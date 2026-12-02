@@ -673,7 +673,7 @@ header.site.compact .nav-tools .btn{display:none}
 .tp-levels{display:flex;flex-direction:column;gap:14px}
 .tp-level h3{font-size:.85rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
 .tp-chips{display:flex;flex-wrap:wrap;gap:8px}
-.tp-chips a{padding:7px 13px;border-radius:999px;background:#fff;border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:.88rem;color:var(--ink)}
+.tp-chips a,.tp-chips span{padding:7px 13px;border-radius:999px;background:#fff;border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:.88rem;color:var(--ink)}
 .tp-chips a:hover{border-color:var(--blue-line);color:var(--blue);background:var(--blue-soft)}
 .tp-others{list-style:none;padding:0;margin:0 0 12px}
 .tp-others a{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);padding:8px 0}

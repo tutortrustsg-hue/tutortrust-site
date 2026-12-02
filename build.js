@@ -83,6 +83,8 @@ const DIR = JSON.parse(homeSrc.slice(homeSrc.indexOf("const DIR = ") + 12, homeS
 const SCHOOLS = readJSON("content/settings/schools.json").schools;
 const SCH = Object.fromEntries(SCHOOLS.map(s => [s.id, s]));
 const CAT = { full: "Full-time Tutor", part: "Part-time Tutor", moe: "Current / Ex-MOE Teacher" };
+// text typed in the editor with line breaks or "•"/"-" bullets -> separate lines
+const lines = v => String(v || "").split(/\n+|\s*[•▪●]\s+(?=\S)/).map(x => x.replace(/^\s*(?:[•▪●*-]\s*)+/, "").trim()).filter(Boolean);
 const TUTORS = fs.readdirSync(path.join(ROOT, "content/tutors")).filter(f => f.endsWith(".json"))
   .map(f => ({ ...readJSON("content/tutors/" + f), _file: "content/tutors/" + f }))
   .filter(t => t.published !== false)
@@ -325,7 +327,7 @@ function homeData(html) {
   dir.schools = Object.fromEntries(SCHOOLS.map(s => [s.id, { abbr: s.abbr, name: s.name, color: s.color, ...(s.logo ? { logo: rel(s.logo, 0) } : {}) }]));
   dir.tutors = TUTORS.map(t => ({ id: t.url_name, name: t.name, category: t.category, years: t.years, qualification: t.qualification,
     school: t.schools[0] || null, schools: t.schools, teaches: t.teaches, levels_text: t.levels_text, locations: t.locations, about: t.about,
-    lessons: t.lessons.map(l => [l.title, l.text]), record: t.record, headline: t.headline, photo: rel(t.photo, 0),
+    lessons: t.lessons.map(l => [l.title, lines(l.text)]), record: t.record.flatMap(r => lines(typeof r === "object" ? r.result : r)), headline: t.headline, photo: rel(t.photo, 0),
     proof: t.proof.map(p => ({ img: rel(p.image, 0), caption: p.caption })), seo_title: titleOf(t), seo_desc: descOf(t) }));
   const a = html.indexOf("const DIR = "), b = html.indexOf("\n", a);
   html = html.slice(0, a) + "const DIR = " + JSON.stringify(dir).replace(/<\//g, "<\\/") + ";" + html.slice(b);
@@ -399,8 +401,8 @@ for (const t of TUTORS) {
         <div><dt>Lesson locations</dt><dd>${esc(t.locations.join(", "))}</dd></div>
       </dl>
       <h2>About ${esc(t.name)}</h2>${String(t.about || "").split(/\n\s*\n/).map(p => `<p>${esc(p.trim())}</p>`).join("")}
-      ${t.lessons.length ? `<h2>How ${esc(t.name)} structures lessons</h2><ol class="tm-steps">${t.lessons.map(l => `<li><b>${esc(l.title)}</b><span>${esc(l.text)}</span></li>`).join("")}</ol>` : ""}
-      ${t.record.length ? `<h2>Track record</h2><ul class="tm-record">${t.record.map(r => `<li>${esc(typeof r === "object" ? r.result : r)}</li>`).join("")}</ul>` : ""}
+      ${t.lessons.length ? `<h2>How ${esc(t.name)} structures lessons</h2><ol class="tm-steps">${t.lessons.map(l => `<li><b>${esc(l.title)}</b><span>${lines(l.text).map(esc).join("<br>")}</span></li>`).join("")}</ol>` : ""}
+      ${t.record.length ? `<h2>Track record</h2><ul class="tm-record">${t.record.flatMap(r => lines(typeof r === "object" ? r.result : r)).map(r => `<li>${esc(r)}</li>`).join("")}</ul>` : ""}
       ${t.proof.length ? `<h2>Results</h2><div class="tm-proof">${t.proof.map(p => `<figure><a href="${rel(p.image, d)}" target="_blank" rel="noopener"><img src="${rel(p.image, d)}"${dims(p.image)} alt="${esc(p.caption)}" loading="lazy"></a><figcaption>${esc(p.caption)}</figcaption></figure>`).join("")}</div>` : ""}
       ${byLevel.length ? `<h2>Subjects ${esc(t.name)} teaches</h2><div class="tp-levels">${byLevel.map(({ lv, subs }) => `<div class="tp-level"><h3>${esc(lv.name.en)}</h3><div class="tp-chips">${subs.map(s => s.page ? `<a href="${up(d)}${s.page}">${esc(s.name.en)}</a>` : `<span>${esc(s.name.en)}</span>`).join("")}</div></div>`).join("")}</div>` : ""}
     </div>

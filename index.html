@@ -2132,8 +2132,8 @@ function openTutor(id, key) {
       <div><dt>${esc(u.loc)}</dt><dd>${tu.locations.map(esc).join(", ")}</dd></div>
     </dl>
     <h3>${esc(u.about)}</h3><p>${esc(tu.about)}</p>
-    <h3>${esc(u.lessons)}</h3><ol class="tm-steps">${tu.lessons.map(([h, p]) => `<li><b>${esc(h)}</b><span>${esc(p)}</span></li>`).join("")}</ol>
-    <h3>${esc(u.record)}</h3><ul class="tm-record">${tu.record.map(r => `<li>${esc(r)}</li>`).join("")}</ul>
+    ${tu.lessons.length ? `<h3>${esc(u.lessons)}</h3><ol class="tm-steps">${tu.lessons.map(([h, p]) => `<li><b>${esc(h)}</b><span>${(Array.isArray(p) ? p : [p]).map(esc).join("<br>")}</span></li>`).join("")}</ol>` : ""}
+    ${tu.record.length ? `<h3>${esc(u.record)}</h3><ul class="tm-record">${tu.record.map(r => `<li>${esc(r)}</li>`).join("")}</ul>` : ""}
     ${tu.proof && tu.proof.length ? `<h3>${esc(u.proof)}</h3><div class="tm-proof">${tu.proof.map((p, i) => `<figure><button type="button" data-proof="${i}"><img src="${p.img}" alt="${esc(p.caption)}" loading="lazy"></button><figcaption>${esc(p.caption)}</figcaption></figure>`).join("")}</div>` : ""}
     <p class="tm-full"><a class="side-more" href="tutors/${tu.id}/${location.protocol === "file:" ? "index.html" : ""}">${esc(u.full)}</a></p>
   </div>`;
