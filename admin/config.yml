@@ -110,8 +110,8 @@ collections:
     widget: string
     pattern:
     - ^[a-z0-9-]+$
-    - Lowercase letters, numbers and hyphens only, e.g. andrea-lee
-    hint: The page will be tutortrust.sg/tutors/THIS-NAME/. Don't change it after publishing.
+    - "Type only the short name (e.g. ms-brenda), not the full web address: lowercase letters, numbers and hyphens, no slashes or spaces"
+    hint: "Type only the short name, e.g. ms-brenda. The page will then be tutortrust.sg/tutors/ms-brenda/. Don't change it after publishing."
   - label: Display name
     name: name
     widget: string
