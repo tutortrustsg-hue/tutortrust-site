@@ -586,6 +586,11 @@ if (PRODUCTS.length) {
   </div></section>
   <section class="section"><div class="wrap narrow">
     <div class="order-box" id="orderRoot"><p class="muted">Loading your downloads…</p></div>
+    <div class="greview" style="margin:22px 0 0">
+      <div class="greview-stars" aria-hidden="true">★★★★★</div>
+      <div class="greview-text"><b>Enjoyed shopping with us?</b><span>A quick Google review helps other parents find Tutor Trust SG.</span></div>
+      <a class="btn btn-gold" href="https://search.google.com/local/writereview?placeid=ChIJZQJrL3y89KARL-YLi-YmYbQ" target="_blank" rel="noopener">Leave a Google review</a>
+    </div>
     <p style="margin-top:22px"><a class="side-more" href="../">← Back to the shop</a></p>
   </div></section>` });
   fs.mkdirSync(path.join(OUT, "shop/thank-you"), { recursive: true });
