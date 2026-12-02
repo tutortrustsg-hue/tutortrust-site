@@ -1,7 +1,7 @@
 # Tutor Trust SG website editor (Decap CMS). Generated – see README-EDITING.md
 backend:
   name: github
-  repo: YOUR-GITHUB-USERNAME/tutortrust-site
+  repo: tutortrustsg-hue/tutortrust-site
   branch: main
   commit_messages:
     create: Add {{collection}} “{{slug}}”
@@ -38,6 +38,11 @@ collections:
     name: description
     widget: text
     hint: 1–2 sentences, about 150 characters. Shown under the title in Google.
+  - label: Google title (optional, max ~60 characters)
+    name: seo_title
+    widget: string
+    required: false
+    hint: Shorter version of the title for Google results. Leave empty to use the title.
   - label: Publish date
     name: date
     widget: datetime
@@ -501,6 +506,138 @@ collections:
             name: ta
             widget: text
             required: false
+          required: false
+  - label: Shop (worksheets & notes)
+    name: shop
+    file: content/settings/shop.json
+    description: Each product gets its own page at tutortrust.sg/shop/<web address>/ and appears in the shop and checkout.
+    fields:
+    - label: Products
+      name: products
+      widget: list
+      summary: '{{fields.name}} – ${{fields.price}}'
+      fields:
+      - label: Web address (lowercase, never change after publishing)
+        name: slug
+        widget: string
+        pattern:
+        - ^[a-z0-9-]+$
+        - Lowercase letters, numbers and hyphens only
+      - label: Product name
+        name: name
+        widget: string
+      - label: Subject group
+        name: group
+        widget: relation
+        collection: settings
+        file: shop
+        search_fields:
+        - groups.*.id
+        display_fields:
+        - groups.*.id
+        value_field: groups.*.id
+      - label: Ribbon label
+        name: ribbon
+        widget: string
+        hint: e.g. JC General Paper
+      - label: Price (S$)
+        name: price
+        widget: number
+        value_type: float
+        min: 0.5
+        step: 0.1
+      - label: Cover image
+        name: image
+        widget: image
+      - label: Paid download file (kept private)
+        name: file
+        widget: file
+        required: false
+        media_folder: /private-downloads
+        public_folder: /private-downloads
+        choose_url: false
+        hint: The PDF customers receive after paying. It is stored privately, not on the public website. Max ~4 MB.
+      - label: Description
+        name: desc
+        widget: object
+        collapsed: false
+        fields:
+        - label: English
+          name: en
+          widget: text
+        - label: 中文 (Chinese)
+          name: zh
+          widget: text
+          required: false
+        - label: Bahasa Melayu
+          name: ms
+          widget: text
+          required: false
+        - label: தமிழ் (Tamil)
+          name: ta
+          widget: text
+          required: false
+      - label: Google title (optional)
+        name: seo_title
+        widget: string
+        required: false
+      - label: Show in shop
+        name: published
+        widget: boolean
+        default: true
+    - label: Subject groups
+      name: groups
+      widget: list
+      summary: '{{fields.id}} – {{fields.name.en}}'
+      fields:
+      - label: Short code (lowercase, never change)
+        name: id
+        widget: string
+        pattern:
+        - ^[a-z0-9-]+$
+        - Lowercase letters/numbers only
+      - label: Icon text (1–2 characters)
+        name: ico
+        widget: string
+      - label: Group name
+        name: name
+        widget: object
+        collapsed: false
+        fields:
+        - label: English
+          name: en
+          widget: string
+        - label: 中文 (Chinese)
+          name: zh
+          widget: string
+          required: false
+        - label: Bahasa Melayu
+          name: ms
+          widget: string
+          required: false
+        - label: தமிழ் (Tamil)
+          name: ta
+          widget: string
+          required: false
+      - label: Subtitle (e.g. JC · Paper 1 notes)
+        name: sub
+        widget: object
+        collapsed: false
+        fields:
+        - label: English
+          name: en
+          widget: string
+        - label: 中文 (Chinese)
+          name: zh
+          widget: string
+          required: false
+        - label: Bahasa Melayu
+          name: ms
+          widget: string
+          required: false
+        - label: தமிழ் (Tamil)
+          name: ta
+          widget: string
           required: false
   - label: Universities (logos)
     name: schools
@@ -1825,6 +1962,96 @@ collections:
         name: ta
         widget: text
         required: false
+    - label: SPAN · What happens next
+      name: span_003
+      widget: object
+      collapsed: true
+      summary: '{{fields.en}}'
+      fields:
+      - label: English
+        name: en
+        widget: string
+    - label: H2 · How requesting a home tutor works
+      name: h2_002
+      widget: object
+      collapsed: true
+      summary: '{{fields.en}}'
+      fields:
+      - label: English
+        name: en
+        widget: string
+    - label: P · Finding a tutor with Tutor Trust SG is free for parents and usually ta…
+      name: p_003
+      widget: object
+      collapsed: true
+      summary: '{{fields.en}}'
+      fields:
+      - label: English
+        name: en
+        widget: text
+    - label: LI · Send us your request Fill in the form above or WhatsApp 9388 8700 with…
+      name: li_001
+      widget: object
+      collapsed: true
+      summary: '{{fields.en}}'
+      fields:
+      - label: English
+        name: en
+        widget: text
+    - label: LI · Get a free tutor shortlist We send you profiles of suitable tutors, us…
+      name: li_002
+      widget: object
+      collapsed: true
+      summary: '{{fields.en}}'
+      fields:
+      - label: English
+        name: en
+        widget: text
+    - label: LI · Start with a first lesson You only pay after the first lesson. If the …
+      name: li_003
+      widget: object
+      collapsed: true
+      summary: '{{fields.en}}'
+      fields:
+      - label: English
+        name: en
+        widget: text
+    - label: H3 · Areas we cover
+      name: h3_001
+      widget: object
+      collapsed: true
+      summary: '{{fields.en}}'
+      fields:
+      - label: English
+        name: en
+        widget: string
+    - label: P · Home tuition across Singapore, in the North, North-East, East, West an…
+      name: p_004
+      widget: object
+      collapsed: true
+      summary: '{{fields.en}}'
+      fields:
+      - label: English
+        name: en
+        widget: text
+    - label: H3 · Levels & subjects
+      name: h3_002
+      widget: object
+      collapsed: true
+      summary: '{{fields.en}}'
+      fields:
+      - label: English
+        name: en
+        widget: string
+    - label: P · Primary & PSLE , Secondary & SEC , JC & A-Level and IB & IGCSE . See o…
+      name: p_005
+      widget: object
+      collapsed: true
+      summary: '{{fields.en}}'
+      fields:
+      - label: English
+        name: en
+        widget: text
   - label: Home Tuition Rates Singapore 2026/2027  (/tuition-rates/)
     name: tuition-rates
     file: content/pages/tuition-rates.json
@@ -3537,6 +3764,33 @@ collections:
         name: ta
         widget: text
         required: false
+    - label: H2 · About Tutor of the Month
+      name: h2_001
+      widget: object
+      collapsed: true
+      summary: '{{fields.en}}'
+      fields:
+      - label: English
+        name: en
+        widget: string
+    - label: P · Each month, Tutor Trust SG recognises home tutors who go the extra mil…
+      name: p_002
+      widget: object
+      collapsed: true
+      summary: '{{fields.en}}'
+      fields:
+      - label: English
+        name: en
+        widget: text
+    - label: P · Looking for a different subject or level? Meet all our home tutors or …
+      name: p_003
+      widget: object
+      collapsed: true
+      summary: '{{fields.en}}'
+      fields:
+      - label: English
+        name: en
+        widget: text
     - label: H3 · Looking for a tutor like them?
       name: h3_001
       widget: object
@@ -3559,7 +3813,7 @@ collections:
         widget: string
         required: false
     - label: P · Tell us the subject and level, and we'll find the right tutor for your…
-      name: p_002
+      name: p_004
       widget: object
       collapsed: true
       summary: '{{fields.en}}'
@@ -3600,6 +3854,109 @@ collections:
         name: ta
         widget: string
         required: false
+  - label: Shop page (/shop/)
+    name: page-shop
+    file: content/pages/page-shop.json
+    fields:
+    - label: SPAN · Shop
+      name: span_001
+      widget: object
+      collapsed: true
+      summary: '{{fields.en}}'
+      fields:
+      - label: English
+        name: en
+        widget: string
+    - label: H1 · Tuition Worksheets & Notes
+      name: h1_001
+      widget: object
+      collapsed: true
+      summary: '{{fields.en}}'
+      fields:
+      - label: English
+        name: en
+        widget: string
+    - label: P · Master the MOE syllabus. Our expert educators design targeted workshee…
+      name: p_001
+      widget: object
+      collapsed: true
+      summary: '{{fields.en}}'
+      fields:
+      - label: English
+        name: en
+        widget: text
+    - label: SPAN · How it works
+      name: span_002
+      widget: object
+      collapsed: true
+      summary: '{{fields.en}}'
+      fields:
+      - label: English
+        name: en
+        widget: string
+    - label: H2 · How to buy a worksheet
+      name: h2_001
+      widget: object
+      collapsed: true
+      summary: '{{fields.en}}'
+      fields:
+      - label: English
+        name: en
+        widget: string
+    - label: LI · Add to cart Choose your worksheets and check out with your email addre…
+      name: li_001
+      widget: object
+      collapsed: true
+      summary: '{{fields.en}}'
+      fields:
+      - label: English
+        name: en
+        widget: text
+    - label: LI · Pay by PayNow Pay with PayLah!, PayNow or any Singapore bank app.
+      name: li_002
+      widget: object
+      collapsed: true
+      summary: '{{fields.en}}'
+      fields:
+      - label: English
+        name: en
+        widget: text
+    - label: LI · Receive by email We email you the worksheet once your payment is confi…
+      name: li_003
+      widget: object
+      collapsed: true
+      summary: '{{fields.en}}'
+      fields:
+      - label: English
+        name: en
+        widget: text
+    - label: H3 · Want 1-to-1 help as well?
+      name: h3_001
+      widget: object
+      collapsed: true
+      summary: '{{fields.en}}'
+      fields:
+      - label: English
+        name: en
+        widget: string
+    - label: P · Our tutors can work through these notes with your child at home or onl…
+      name: p_002
+      widget: object
+      collapsed: true
+      summary: '{{fields.en}}'
+      fields:
+      - label: English
+        name: en
+        widget: text
+    - label: A · Request a Tutor
+      name: a_001
+      widget: object
+      collapsed: true
+      summary: '{{fields.en}}'
+      fields:
+      - label: English
+        name: en
+        widget: string
   - label: 'IB Diploma (IBDP) Tuition Singapore: HL & SL  (/subjects/ib-igcse/ib-diploma/)'
     name: subjects-ib-igcse-ib-diploma
     file: content/pages/subjects-ib-igcse-ib-diploma.json
