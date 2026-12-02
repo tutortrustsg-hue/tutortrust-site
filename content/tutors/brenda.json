@@ -1,0 +1,39 @@
+{
+  "teaches": [
+    "kindergarten/chinese",
+    "primary/chinese",
+    "primary/maths",
+    "kindergarten/maths"
+  ],
+  "name": "Ms Brenda",
+  "about": "I enjoy working with young learners and helping them discover that learning doesn't have to be stressful or difficult. I believe children learn best when they are given enough time, encouragement and guidance to understand things at their own pace. When teaching Chinese and Mathematics, I like to use practical examples and different approaches to help students grasp concepts more easily, whether it's improving their Chinese comprehension or tackling challenging Maths questions. ",
+  "published": true,
+  "order": 99,
+  "qualification": "NUS",
+  "record": [
+    "• Guided students who struggled with Maths problem sums to become more confident in understanding questions and applying the correct solving methods.\n• Supported students in improving their school examination results through consistent revision, targeted exercises and individual guidance."
+  ],
+  "photo": "/images/uploads/6089376818520593137.jpg",
+  "headline": "PSLE Maths & Chinese Home Tutor in Singapore",
+  "years": 5,
+  "seo_title": "Ms Brenda - PSLE Maths & Chinese Tutor (NUS)",
+  "lessons": [
+    {
+      "text": "• For Chinese, focus on building vocabulary, improving comprehension and practising composition writing through regular exercises.\n• For Maths, guide students through problem sums step by step, teaching them how to understand questions and apply the right methods.",
+      "title": "Building Foundation with Practice Drills"
+    }
+  ],
+  "url_name": "brenda",
+  "levels_text": "Primary 1-6 Maths & Chinese",
+  "category": "part",
+  "locations": [
+    "Northeast",
+    "North",
+    "West",
+    "Online",
+    "Central"
+  ],
+  "schools": [
+    "nus"
+  ]
+}
