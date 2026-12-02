@@ -1,0 +1,57 @@
+{
+  "url_name": "chelsea",
+  "name": "Ms Chelsea",
+  "photo": "/images/tutors/chelsea.jpg",
+  "headline": "E-Maths, A-Maths & POA Home Tutor in Singapore",
+  "category": "part",
+  "years": 8,
+  "qualification": "Singapore Management University (SMU)",
+  "schools": [
+    "smu"
+  ],
+  "teaches": [
+    "secondary/e-maths",
+    "secondary/a-maths",
+    "secondary/poa"
+  ],
+  "levels_text": "Sec 1–4 E-Maths, A-Maths & Principles of Accounts (POA)",
+  "locations": [
+    "North",
+    "Northeast",
+    "East",
+    "West",
+    "Central",
+    "Online"
+  ],
+  "about": "I am passionate about helping Secondary School students excel in Mathematics and Principles of Accounts through structured, personalised teaching. I specialise in O-Level Elementary Mathematics (E-Maths), Additional Mathematics (A-Maths) and Principles of Accounts (POA), focusing on simplifying challenging concepts and building strong subject foundations. Familiar with the Singapore MOE syllabus and O-Level examination requirements, I tailor my lessons to each student's learning pace and academic needs. My goal is to help students develop confidence, master problem-solving techniques and achieve better examination results.",
+  "lessons": [
+    {
+      "title": "Initial assessment",
+      "text": "Identify weaknesses in E-Maths, A-Maths and POA, focusing on the key topics that need improvement."
+    },
+    {
+      "title": "Customised notes & worksheets",
+      "text": "Topical worksheets and MOE syllabus-aligned practice questions to strengthen conceptual understanding."
+    },
+    {
+      "title": "Step-by-step methods",
+      "text": "Problem-solving methods, essential formulas, POA accounting principles and effective O-Level answering techniques."
+    },
+    {
+      "title": "Past-year paper practice",
+      "text": "Practise with past-year O-Level papers, review common mistakes and track progress through regular assessments."
+    }
+  ],
+  "record": [
+    "Helped a Secondary 4 student improve from F9 to B3 in O-Level E-Maths.",
+    "Guided a student from F9 to A2 in O-Level A-Maths through targeted practice and structured revision.",
+    "Helped a POA student improve from C6 to A2 in O-Level Principles of Accounts by strengthening accounting concepts and examination techniques.",
+    "Supported students in improving their Mathematics and POA grades through personalised 1-to-1 tuition, consistent practice and focused examination preparation."
+  ],
+  "proof": [],
+  "seo_title": "Ms Chelsea – E-Maths, A-Maths & POA Tutor",
+  "seo_description": "Ms Chelsea is an SMU-educated home tutor in Singapore with 8 years' experience teaching Sec 1–4 E-Maths, A-Maths and Principles of Accounts (POA).",
+  "order": 4,
+  "published": true,
+  "updated": "2026-12-02"
+}

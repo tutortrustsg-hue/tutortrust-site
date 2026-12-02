@@ -1,0 +1,67 @@
+{
+  "schools": [
+    {
+      "id": "nus",
+      "abbr": "NUS",
+      "name": "National University of Singapore",
+      "color": "#0b3d7c",
+      "logo": ""
+    },
+    {
+      "id": "ntu",
+      "abbr": "NTU",
+      "name": "Nanyang Technological University",
+      "color": "#c8102e",
+      "logo": ""
+    },
+    {
+      "id": "smu",
+      "abbr": "SMU",
+      "name": "Singapore Management University",
+      "color": "#8a6d1f",
+      "logo": ""
+    },
+    {
+      "id": "sutd",
+      "abbr": "SUTD",
+      "name": "Singapore University of Technology and Design",
+      "color": "#a3195b",
+      "logo": ""
+    },
+    {
+      "id": "suss",
+      "abbr": "SUSS",
+      "name": "Singapore University of Social Sciences",
+      "color": "#0067b1",
+      "logo": ""
+    },
+    {
+      "id": "sit",
+      "abbr": "SIT",
+      "name": "Singapore Institute of Technology",
+      "color": "#7a2182",
+      "logo": ""
+    },
+    {
+      "id": "nie",
+      "abbr": "NIE",
+      "name": "National Institute of Education",
+      "color": "#1a7f5a",
+      "logo": ""
+    },
+    {
+      "id": "sjtu",
+      "abbr": "SJTU",
+      "name": "Shanghai Jiao Tong University",
+      "color": "#b01f24",
+      "logo": ""
+    },
+    {
+      "id": "ubc",
+      "abbr": "UBC",
+      "name": "University of British Columbia",
+      "color": "#002145",
+      "logo": ""
+    }
+  ]
+}

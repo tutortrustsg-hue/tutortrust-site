@@ -1,0 +1,630 @@
+#!/usr/bin/env node
+/*
+ * Tutor Trust SG – static site build (no dependencies).
+ * Reads the hand-written pages + everything in /content (edited through /admin/),
+ * and writes the finished website to /dist. Page addresses never change, so Google
+ * sees edits as updates to the same pages.
+ *   node build.js
+ */
+"use strict";
+const fs = require("fs");
+const path = require("path");
+const { execSync } = require("child_process");
+
+const ROOT = __dirname;
+const OUT = path.join(ROOT, "dist");
+const BASE = "https://tutortrust.sg";
+const OG = "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1440,h=756,fit=crop,f=jpeg/mxBrowOye3c8Qw2V/happy-parents-pt-2-YNqJa96yZVsorVxJ.jpg";
+const LOGO = "https://assets.zyrosite.com/mxBrowOye3c8Qw2V/blue-minimalist-building-logo-AMqnB4lvWQh2KGGb.png";
+const WA = "6593888700";
+const TODAY = new Date().toISOString().slice(0, 10);
+const SKIP_ROOT = new Set(["dist", "content", "templates", "node_modules", ".git", ".github", "build.js", "netlify.toml",
+  "README-EDITING.md", ".gitignore", "netlify", "private-downloads", "package.json", "package-lock.json", ".DS_Store"]);
+
+/* ------------------------------------------------------------------ helpers */
+const read = p => fs.readFileSync(path.join(ROOT, p), "utf8");
+const readJSON = p => JSON.parse(read(p));
+const exists = p => fs.existsSync(path.join(ROOT, p));
+const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const isHTML = s => /<[a-zA-Z\/!]/.test(String(s ?? ""));
+const val = s => (isHTML(s) ? String(s) : esc(s));          // value from the editor -> HTML
+const strip = s => String(s ?? "").replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
+const up = d => "../".repeat(d);
+const rel = (p, d) => (p && p.startsWith("/") && !p.startsWith("//") ? up(d) + p.slice(1) : p || "");
+const abs = p => (p && p.startsWith("/") && !p.startsWith("//") ? BASE + p : p || "");
+const relativize = (h, d) => h.replace(/\b(src|href)="\/(?!\/)([^"]*)"/g, (_, a, p) => `${a}="${up(d)}${p}"`);
+const slugify = s => String(s).toLowerCase().replace(/<[^>]+>/g, "").replace(/&[a-z#0-9]+;/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 70);
+const ld = o => `<script type="application/ld+json">${JSON.stringify(o).replace(/<\//g, "<\\/")}</script>`;
+const fmtDate = d => new Date(d + "T00:00:00Z").toLocaleDateString("en-SG", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const outputs = [];   // {url, file, sources[], lastmod?}
+
+function writeOut(relPath, html, sources, lastmod) {
+  const f = path.join(OUT, relPath);
+  fs.mkdirSync(path.dirname(f), { recursive: true });
+  fs.writeFileSync(f, html);
+  if (relPath.endsWith("index.html")) outputs.push({ url: "/" + relPath.replace(/index\.html$/, ""), sources, lastmod });
+}
+function copyDir(src, dst, top) {
+  fs.mkdirSync(dst, { recursive: true });
+  for (const e of fs.readdirSync(src, { withFileTypes: true })) {
+    if (top && SKIP_ROOT.has(e.name)) continue;
+    if (e.name === ".DS_Store") continue;
+    const s = path.join(src, e.name), d = path.join(dst, e.name);
+    if (e.isDirectory()) copyDir(s, d, false); else fs.copyFileSync(s, d);
+  }
+}
+function imgSize(p) {   // width/height of a local JPEG/PNG (for layout stability)
+  try {
+    const b = fs.readFileSync(path.join(ROOT, p.replace(/^\//, "")));
+    if (b[0] === 0x89 && b[1] === 0x50) return [b.readUInt32BE(16), b.readUInt32BE(20)];
+    let i = 2;
+    while (i < b.length) {
+      if (b[i] !== 0xff) return null;
+      const m = b[i + 1], len = b.readUInt16BE(i + 2);
+      if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
+      i += 2 + len;
+    }
+  } catch (e) { /* not local */ }
+  return null;
+}
+const dims = p => { const s = imgSize(p); return s ? ` width="${s[0]}" height="${s[1]}"` : ""; };
+let GIT = null;
+function gitDate(files) {
+  if (GIT === false) return null;
+  try {
+    const out = execSync(`git log -1 --format=%cs -- ${files.map(f => JSON.stringify(f)).join(" ")}`, { cwd: ROOT, stdio: ["ignore", "pipe", "ignore"] }).toString().trim();
+    GIT = true; return out || null;
+  } catch (e) { GIT = false; return null; }
+}
+
+/* ------------------------------------------------------------------ content */
+const homeSrc = read("index.html");
+const DIR = JSON.parse(homeSrc.slice(homeSrc.indexOf("const DIR = ") + 12, homeSrc.indexOf("\n", homeSrc.indexOf("const DIR = "))).trim().replace(/;$/, ""));
+const SCHOOLS = readJSON("content/settings/schools.json").schools;
+const SCH = Object.fromEntries(SCHOOLS.map(s => [s.id, s]));
+const CAT = { full: "Full-time Tutor", part: "Part-time Tutor", moe: "Current / Ex-MOE Teacher" };
+const TUTORS = fs.readdirSync(path.join(ROOT, "content/tutors")).filter(f => f.endsWith(".json"))
+  .map(f => ({ ...readJSON("content/tutors/" + f), _file: "content/tutors/" + f }))
+  .filter(t => t.published !== false)
+  .map(t => ({ ...t, url_name: t.url_name || path.basename(t._file, ".json"), schools: t.schools || [], teaches: t.teaches || [],
+               locations: t.locations || [], lessons: t.lessons || [], record: t.record || [], proof: t.proof || [] }))
+  .sort((a, b) => (a.order ?? 99) - (b.order ?? 99) || a.name.localeCompare(b.name));
+const TOTM = readJSON("content/settings/totm.json").entries || [];
+const FAQ = readJSON("content/settings/faq.json").groups || [];
+const REDIRECTS = (readJSON("content/settings/redirects.json").redirects || []).filter(r => r.from && r.to);
+const NOTES = readJSON("templates/notes.json");
+const SHOP = exists("content/settings/shop.json") ? readJSON("content/settings/shop.json") : { groups: [], products: [] };
+const PRODUCTS = (SHOP.products || []).filter(p => p.published !== false && p.slug);
+const money = n => "$" + Number(n).toFixed(2);
+const SUBJ = {};          // "primary/maths" -> {level, subject}
+for (const lv of DIR.levels) for (const s of lv.subjects) SUBJ[`${lv.id}/${s.id}`] = { lv, s };
+
+/* ------------------------------------------------------------------ markdown (posts) */
+function inline(t) {
+  const keep = [];
+  t = t.replace(/`([^`]+)`/g, (_, c) => { keep.push(`<code>${esc(c)}</code>`); return `\u0000${keep.length - 1}\u0000`; });
+  t = t.replace(/<[a-zA-Z\/][^>]*>/g, m => { keep.push(m); return `\u0000${keep.length - 1}\u0000`; });
+  t = esc(t).replace(/&quot;/g, '"');
+  t = t.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)/g, (_, alt, src, title) => `<img src="${src}" alt="${alt}"${title ? ` title="${title}"` : ""} loading="lazy">`)
+       .replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)/g, (_, txt, href, title) =>
+          `<a href="${href}"${/^https?:/.test(href) && !href.startsWith(BASE) ? ' target="_blank" rel="noopener"' : ""}${title ? ` title="${title}"` : ""}>${txt}</a>`)
+       .replace(/\*\*([^*]+)\*\*|__([^_]+)__/g, (_, a, b) => `<strong>${a || b}</strong>`)
+       .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>").replace(/(^|\W)_([^_\s][^_]*)_(?=\W|$)/g, "$1<em>$2</em>");
+  return t.replace(/\u0000(\d+)\u0000/g, (_, i) => keep[+i]).replace(/ {2,}\n|\\\n/g, "<br>");
+}
+function markdown(md) {
+  const lines = String(md || "").replace(/\r\n?/g, "\n").split("\n");
+  const out = []; let i = 0, ids = {};
+  const para = buf => { if (buf.length) out.push(`<p>${inline(buf.join("\n"))}</p>`); };
+  while (i < lines.length) {
+    let l = lines[i];
+    if (!l.trim()) { i++; continue; }
+    let m;
+    if ((m = l.match(/^(#{1,6})\s+(.*?)\s*#*\s*$/))) {
+      const lvl = Math.max(2, m[1].length), txt = inline(m[2]); let id = slugify(strip(txt)) || "section";
+      ids[id] = (ids[id] || 0) + 1; if (ids[id] > 1) id += "-" + ids[id];
+      out.push(`<h${lvl} id="${id}">${txt}</h${lvl}>`); i++; continue;
+    }
+    if (/^(\*\s*\*\s*\*|-\s*-\s*-|_\s*_\s*_)[\s*_-]*$/.test(l)) { out.push("<hr>"); i++; continue; }
+    if (/^\s*>/.test(l)) {
+      const buf = []; while (i < lines.length && /^\s*>/.test(lines[i])) buf.push(lines[i++].replace(/^\s*>\s?/, ""));
+      out.push(`<blockquote>${markdown(buf.join("\n"))}</blockquote>`); continue;
+    }
+    if (/^\s*([-*+]|\d+[.)])\s+/.test(l)) {
+      const ordered = /^\s*\d/.test(l), items = [];
+      while (i < lines.length && (/^\s*([-*+]|\d+[.)])\s+/.test(lines[i]) || (/^\s{2,}\S/.test(lines[i]) && items.length))) {
+        if (/^\s*([-*+]|\d+[.)])\s+/.test(lines[i])) items.push(lines[i].replace(/^\s*([-*+]|\d+[.)])\s+/, ""));
+        else items[items.length - 1] += " " + lines[i].trim();
+        i++;
+      }
+      out.push(`<${ordered ? "ol" : "ul"}>${items.map(x => `<li>${inline(x)}</li>`).join("")}</${ordered ? "ol" : "ul"}>`); continue;
+    }
+    if (/^\s*\|.*\|\s*$/.test(l) && i + 1 < lines.length && /^\s*\|?\s*:?-{3,}/.test(lines[i + 1])) {
+      const row = r => r.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+      const head = row(l); i += 2; const body = [];
+      while (i < lines.length && /^\s*\|.*\|\s*$/.test(lines[i])) body.push(row(lines[i++]));
+      out.push(`<div class="table-wrap"><table><thead><tr>${head.map(h => `<th>${inline(h)}</th>`).join("")}</tr></thead><tbody>${body.map(r => `<tr>${r.map(c => `<td>${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);
+      continue;
+    }
+    if (/^\s*<(div|figure|iframe|table|section|p|h\d|ul|ol|blockquote|details)\b/i.test(l)) {
+      const buf = []; while (i < lines.length && lines[i].trim()) buf.push(lines[i++]);
+      out.push(buf.join("\n")); continue;
+    }
+    const buf = [];
+    while (i < lines.length && lines[i].trim() && !/^(#{1,6}\s|\s*>|\s*([-*+]|\d+[.)])\s+)/.test(lines[i])) buf.push(lines[i++]);
+    para(buf);
+  }
+  return out.join("\n");
+}
+function frontmatter(src) {
+  const m = src.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+  if (!m) return { body: src };
+  const data = {}; const lines = m[1].split(/\r?\n/);
+  for (let i = 0; i < lines.length; i++) {
+    const km = lines[i].match(/^([A-Za-z_][\w-]*):\s?(.*)$/); if (!km) continue;
+    let [, k, v] = km;
+    if (v === ">-" || v === "|-" || v === ">" || v === "|") {     // folded / literal block
+      const buf = []; while (i + 1 < lines.length && /^\s+/.test(lines[i + 1])) buf.push(lines[++i].trim());
+      v = v.startsWith(">") ? buf.join(" ") : buf.join("\n");
+    } else if (/^(['"]).*\1$/.test(v)) {
+      v = v[0] === '"' ? JSON.parse(v) : v.slice(1, -1).replace(/''/g, "'");
+    } else if (v === "true" || v === "false") v = v === "true";
+    else if (/^\d{4}-\d{2}-\d{2}/.test(v)) v = v.slice(0, 10);
+    data[k] = v;
+  }
+  return { ...data, body: m[2] };
+}
+const POSTS = (exists("content/posts") ? fs.readdirSync(path.join(ROOT, "content/posts")) : [])
+  .filter(f => f.endsWith(".md"))
+  .map(f => ({ ...frontmatter(read("content/posts/" + f)), slug: path.basename(f, ".md"), _file: "content/posts/" + f }))
+  .filter(p => p.draft !== true && p.title)
+  .map(p => ({ ...p, date: String(p.date || TODAY).slice(0, 10), updated: p.updated ? String(p.updated).slice(0, 10) : "" }))
+  .sort((a, b) => b.date.localeCompare(a.date));
+
+function postCardHTML(p, d) {
+  return `<a class="post-card" href="${up(d)}resources/${p.slug}/">
+        ${p.cover ? `<img src="${rel(p.cover, d)}" alt="${esc(p.cover_alt || p.title)}" loading="lazy">` : ""}
+        <div class="pc-body"><span class="pc-cat">${esc(p.category || "Article")}</span><h3>${esc(p.title)}</h3><p>${esc(p.description || "")}</p><time datetime="${p.date}">${fmtDate(p.date)}</time></div></a>`;
+}
+const READ_CATS = { primary: ["PSLE"], secondary: ["Secondary & SEC"], jc: ["JC & A-Level"], "ib-igcse": ["IB & IGCSE"] };
+function relatedReading(level, d) {
+  const pri = [...(READ_CATS[level] || []), "Choosing a tutor", "Tuition rates & fees", "Study tips"];
+  const rank = p => { const i = pri.indexOf(p.category); return i < 0 ? 99 : i; };
+  const list = [...POSTS].sort((a, b) => rank(a) - rank(b) || b.date.localeCompare(a.date)).filter(p => rank(p) < 99).slice(0, 3);
+  if (!list.length) return "";
+  return `<div class="subj-reading">
+        <h2><span class="h-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span>Helpful reading for parents</h2>
+        <ul class="read-list">${list.map(p => `<li><a href="${up(d)}resources/${p.slug}/"><b>${esc(p.title)}</b><small>${esc(p.description || "")}</small></a></li>`).join("")}</ul>
+      </div>`;
+}
+
+/* ------------------------------------------------------------------ website wording (data-cms) */
+function pageId(relPath) {
+  if (relPath === "index.html") return "home";
+  if (relPath.startsWith("templates/")) return "page-" + path.basename(relPath, ".html");
+  return relPath.replace(/\/index\.html$/, "").replace(/\//g, "-");
+}
+function setAttr(tag, name, value) {
+  const re = new RegExp(`\\s${name}="[^"]*"`);
+  if (value === undefined) return tag;
+  if (value === "" || value === null) return tag.replace(re, "");
+  const a = ` ${name}="${esc(value)}"`;
+  return re.test(tag) ? tag.replace(re, a) : tag.replace(/(\s*\/?>)$/, a + "$1");
+}
+function applyWording(html, relPath) {
+  const f = `content/pages/${pageId(relPath)}.json`;
+  if (!exists(f)) return html;
+  const data = readJSON(f);
+  for (const [key, item] of Object.entries(data)) {
+    if (key.startsWith("seo_") || !item || typeof item !== "object") continue;
+    const at = html.indexOf(`data-cms="${key}"`); if (at < 0) continue;
+    const ts = html.lastIndexOf("<", at), te = html.indexOf(">", at) + 1;
+    const tagName = html.slice(ts + 1).match(/^[a-zA-Z0-9]+/)[0];
+    const re = new RegExp(`<(/?)${tagName}\\b[^>]*>`, "gi"); re.lastIndex = te;
+    let depth = 1, m, end = -1;
+    while ((m = re.exec(html))) { depth += m[1] ? -1 : 1; if (depth === 0) { end = m.index; break; } }
+    if (end < 0) continue;
+    let tag = html.slice(ts, te);
+    for (const lg of ["zh", "ms", "ta"]) if (lg in item) tag = setAttr(tag, "data-" + lg, item[lg]);
+    html = html.slice(0, ts) + tag + (item.en === undefined ? html.slice(te, end) : val(item.en)) + html.slice(end);
+  }
+  if (data.seo_title) {
+    const t = esc(data.seo_title);
+    html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${t}</title>`)
+      .replace(/(<meta property="og:title" content=")[^"]*"/, `$1${t}"`).replace(/(<meta name="twitter:title" content=")[^"]*"/, `$1${t}"`);
+  }
+  if (data.seo_description) {
+    const d = esc(data.seo_description);
+    html = html.replace(/(<meta name="description" content=")[^"]*"/, `$1${d}"`)
+      .replace(/(<meta property="og:description" content=")[^"]*"/, `$1${d}"`).replace(/(<meta name="twitter:description" content=")[^"]*"/, `$1${d}"`);
+  }
+  return html;
+}
+function finish(html, depth, cmsEntry) {   // editor hooks on every page
+  html = html.replace("</head>", `<meta name="cms-entry" content="${cmsEntry}">\n</head>`);
+  return html.replace("</body>", `<script src="${up(depth)}assets/cms-edit.js" defer></script>\n</body>`);
+}
+
+/* ------------------------------------------------------------------ shared bits */
+const SHELL = read("templates/shell.html");
+function page({ depth, nav, title, desc, url, lds = [], main, cms, ogType = "website", ogImage = OG, extraHead = "", noindex = false }) {
+  let s = SHELL;
+  if (depth !== 1) s = s.replace(/\b(href|src)="\.\.\//g, `$1="${up(depth)}`);
+  s = s.replace(' aria-current="page" class="active"', "");
+  if (nav) s = s.replace(`data-nav="${nav}"`, `data-nav="${nav}" aria-current="page" class="active"`);
+  const head = `<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<meta name="robots" content="${noindex ? "noindex,follow" : "index,follow,max-image-preview:large,max-snippet:-1"}">
+<link rel="canonical" href="${BASE}${url}">
+<meta property="og:type" content="${ogType}">
+<meta property="og:site_name" content="Tutor Trust SG">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${BASE}${url}">
+<meta property="og:image" content="${esc(ogImage)}">${ogImage === OG ? '\n<meta property="og:image:width" content="1440">\n<meta property="og:image:height" content="756">' : ""}
+<meta property="og:locale" content="en_SG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:description" content="${esc(desc)}">
+<meta name="twitter:image" content="${esc(ogImage)}">${extraHead}`;
+  s = s.replace("{{HEAD}}", head).replace("{{LD}}", lds.map(ld).join("\n")).replace("{{MAIN}}", main);
+  return finish(s, depth, cms);
+}
+const crumbs = (depth, items) => `<nav class="crumbs crumbs-light" aria-label="Breadcrumb"><a href="${up(depth)}">Home</a>` +
+  items.map(([name, href]) => `<span class="sep">/</span>` + (href ? `<a href="${up(depth)}${href}">${esc(name)}</a>` : `<span aria-current="page">${esc(name)}</span>`)).join("") + `</nav>`;
+const crumbLD = items => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement":
+  [["Home", "/"], ...items].map(([name, u], i) => ({ "@type": "ListItem", position: i + 1, name, item: BASE + u })) });
+const ORG = { "@type": "EducationalOrganization", "@id": BASE + "/#organization", name: "Tutor Trust SG", url: BASE + "/" };
+const WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.7-1.2-4.4-3.9-4.5-4-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>';
+const PEOPLE_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>';
+const WALLET_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3v3a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V5"/></svg>';
+
+const initials = n => n.replace(/^(Ms|Mr|Mrs|Mdm|Dr|Miss)\.?\s+/i, "").split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
+const avatar = (t, d, size) => `<span class="av" data-ini="${esc(initials(t.name))}">${t.photo ? `<img src="${rel(t.photo, d)}" alt="${esc(t.name)} – ${esc(t.headline || "home tutor in Singapore")}"${size ? ` width="${size}" height="${size}"` : ""} loading="lazy" onerror="this.remove()">` : ""}</span>`;
+const badge = (s, d) => `<span class="sch" style="--c:${esc(s.color || "#1f3c88")}" title="${esc(s.name)}">${s.logo ? `<img src="${rel(s.logo, d)}" alt="${esc(s.name)} logo">` : `<b>${esc(s.abbr)}</b>`}<span>${esc(s.name)}</span></span>`;
+const badges = (t, d) => t.schools.map(id => SCH[id]).filter(Boolean).map(s => badge(s, d)).join(" ");
+const yearsTxt = y => `${y} year${y === 1 ? "" : "s"}' experience`;
+const locTxt = t => { const r = ["North", "Northeast", "East", "West", "Central"]; return r.every(x => t.locations.includes(x)) ? ["Island-wide", ...t.locations.filter(x => !r.includes(x))].join(", ") : t.locations.join(", "); };
+function qualExtra(t) {   // qualification text that the school badges don't already say
+  let q = t.qualification || "";
+  for (const id of t.schools) { const s = SCH[id]; if (s) q = q.split(s.name).join("").split(s.abbr).join(""); }
+  return q.replace(/[()·,;&|/]|\band\b/g, " ").trim() ? t.qualification : "";
+}
+const titleOf = t => `${t.seo_title || `${t.name} – ${t.headline}`} | Tutor Trust SG`;
+const descOf = t => t.seo_description || `${t.name} is a ${CAT[t.category].toLowerCase()} in Singapore with ${yearsTxt(t.years)} teaching ${t.levels_text}.`;
+const waLink = text => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
+
+/* ------------------------------------------------------------------ 1. copy site, apply wording to hand-written pages */
+fs.rmSync(OUT, { recursive: true, force: true });
+copyDir(ROOT, OUT, true);
+const handPages = [];
+(function walk(dir) {
+  for (const e of fs.readdirSync(path.join(OUT, dir), { withFileTypes: true })) {
+    const r = path.posix.join(dir, e.name);
+    if (e.isDirectory()) { if (r !== "admin") walk(r); } else if (e.name.endsWith(".html")) handPages.push(r);
+  }
+})("");
+
+function meetTutors(relPath) {
+  const m = relPath.match(/^subjects\/([^/]+)\/([^/]+)\/index\.html$/); if (!m) return "";
+  const pagePath = `subjects/${m[1]}/${m[2]}/`, level = m[1] === "ib-igcse" ? "ib" : m[1];
+  const list = TUTORS.filter(t => t.teaches.some(k => SUBJ[k] && SUBJ[k].s.page === pagePath));
+  if (!list.length) return "";
+  return `<div class="meet-tutors">
+        <h2><span class="h-ico">${PEOPLE_ICON}</span>Meet some of our tutors</h2>
+        <div class="mt-grid">
+${list.map(t => `          <a class="mt-card" href="../../../tutors/${t.url_name}/">${avatar(t, 3)}<span><b>${esc(t.name)}</b>
+            <small>${esc(CAT[t.category])} · ${esc(yearsTxt(t.years))}</small>
+            <small>${esc(t.qualification)}</small></span></a>`).join("\n")}
+        </div>
+        <a class="side-more" href="../../../#tutors/${level}">Browse all tutors by level &amp; subject →</a>
+      </div>`;
+}
+function homeData(html) {
+  const dir = JSON.parse(JSON.stringify(DIR));
+  dir.schools = Object.fromEntries(SCHOOLS.map(s => [s.id, { abbr: s.abbr, name: s.name, color: s.color, ...(s.logo ? { logo: rel(s.logo, 0) } : {}) }]));
+  dir.tutors = TUTORS.map(t => ({ id: t.url_name, name: t.name, category: t.category, years: t.years, qualification: t.qualification,
+    school: t.schools[0] || null, schools: t.schools, teaches: t.teaches, levels_text: t.levels_text, locations: t.locations, about: t.about,
+    lessons: t.lessons.map(l => [l.title, l.text]), record: t.record, headline: t.headline, photo: rel(t.photo, 0),
+    proof: t.proof.map(p => ({ img: rel(p.image, 0), caption: p.caption })), seo_title: titleOf(t), seo_desc: descOf(t) }));
+  const a = html.indexOf("const DIR = "), b = html.indexOf("\n", a);
+  html = html.slice(0, a) + "const DIR = " + JSON.stringify(dir).replace(/<\//g, "<\\/") + ";" + html.slice(b);
+  const tm = TOTM.filter(x => x.show_on_homepage !== false).map((x, i) => ({ id: "totm-" + i, img: rel(x.poster, 0), avatar: rel(x.avatar || x.poster, 0),
+    name: x.name, subjects: x.subjects || [], quote: x.quote || { en: "" } }));
+  const pa = html.indexOf("const PRODUCTS = ["), pb = html.indexOf("\n];", pa) + 3;
+  html = html.slice(0, pa) + "const PRODUCTS = " + JSON.stringify(PRODUCTS.map(p => ({ slug: p.slug, group: p.group, ribbon: p.ribbon, price: Number(p.price),
+    name: p.name, img: rel(p.image, 0), desc: p.desc }))).replace(/<\//g, "<\\/") + ";" + html.slice(pb);
+  const ga = html.indexOf("const GROUPS = {"), gb = html.indexOf("\n};", ga) + 3;
+  html = html.slice(0, ga) + "const GROUPS = " + JSON.stringify(Object.fromEntries((SHOP.groups || []).map(g => [g.id, { ico: g.ico, name: g.name, sub: g.sub }]))) + ";" + html.slice(gb);
+  const c = html.indexOf("const TUTORS_OF_MONTH = ["), e = html.indexOf("\n];", c) + 3;
+  return html.slice(0, c) + "const TUTORS_OF_MONTH = " + JSON.stringify(tm).replace(/<\//g, "<\\/") + ";" + html.slice(e);
+}
+for (const r of handPages) {
+  const depth = r.split("/").length - 1;
+  let h = applyWording(fs.readFileSync(path.join(OUT, r), "utf8"), r);
+  if (r === "index.html") h = homeData(h);
+  if (h.includes("<!--MEET_TUTORS-->")) h = h.replace("<!--MEET_TUTORS-->", meetTutors(r) + "\n      " + relatedReading(r.split("/")[1], depth));
+  if (h.includes("<!--LATEST_POSTS-->")) h = h.replace("<!--LATEST_POSTS-->", POSTS.length ? `<div class="section">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">Resources</span><h2>Latest articles for parents</h2>
+        <p class="lead">Exam guides, study tips and advice on choosing a home tutor in Singapore.</p></div>
+      <div class="post-grid">${POSTS.slice(0, 3).map(p => postCardHTML(p, 0)).join("")}</div>
+      <p style="margin-top:22px"><a class="side-more" href="resources/">See all articles →</a></p>
+    </div>
+  </div>` : "");
+  h = finish(h, depth, `collections/pages/entries/${pageId(r)}`);
+  fs.writeFileSync(path.join(OUT, r), h);
+  const tutorSrc = [...(h.includes("mt-card") ? TUTORS.map(t => t._file) : []), ...(h.includes("read-list") || h.includes("post-card") ? POSTS.map(p => p._file) : []),
+    ...(r === "index.html" ? ["content/settings/shop.json", "content/settings/totm.json"] : [])];
+  outputs.push({ url: "/" + r.replace(/index\.html$/, ""), sources: [r, `content/pages/${pageId(r)}.json`, ...tutorSrc] });
+}
+const tpl = name => applyWording(read(`templates/${name}.html`), `templates/${name}.html`);
+
+/* ------------------------------------------------------------------ 2. tutors */
+const tutorCard = (t, d) => `
+        <a class="card card-pad x-tutor" href="${t.url_name}/">
+          ${t.photo ? `<img src="${rel(t.photo, d)}" alt="${esc(t.name)} – ${esc(t.headline)}" width="110" height="110" loading="lazy">` : ""}
+          <div><h3>${esc(t.name)}</h3><p class="x-head">${esc(t.headline)}</p>
+            <p class="x-meta">${esc(CAT[t.category])} · ${esc(yearsTxt(t.years))}</p>
+            <p class="muted" style="margin:0">${esc(t.levels_text)}</p>
+            ${t.schools.length ? `<div>${badges(t, d)}</div>` : ""}</div>
+        </a>`;
+writeOut("tutors/index.html", page({ depth: 1, nav: "tutors", url: "/tutors/",
+  title: "Home Tutors in Singapore | MOE & NUS/NTU | Tutor Trust SG",
+  desc: "Meet our home tutors in Singapore: MOE-trained teachers, full-time tutors and NUS/NTU/SMU undergrads for Primary, Secondary, JC, IB & IGCSE.",
+  lds: [crumbLD([["Tutors", "/tutors/"]]), { "@context": "https://schema.org", "@type": "CollectionPage", url: BASE + "/tutors/", name: "Home Tutors in Singapore",
+    mainEntity: { "@type": "ItemList", itemListElement: TUTORS.map((t, i) => ({ "@type": "ListItem", position: i + 1, url: `${BASE}/tutors/${t.url_name}/`, name: t.name })) } }],
+  main: tpl("tutors").replace("{{TUTOR_CARDS}}", `<div class="grid g2 x-tutors">${TUTORS.map(t => tutorCard(t, 1)).join("")}\n      </div>`),
+  cms: "collections/tutors" }), ["templates/tutors.html", "content/pages/page-tutors.json", ...TUTORS.map(t => t._file)]);
+
+for (const t of TUTORS) {
+  const d = 2, url = `/tutors/${t.url_name}/`;
+  const byLevel = DIR.levels.map(lv => ({ lv, subs: lv.subjects.filter(s => t.teaches.includes(`${lv.id}/${s.id}`)) })).filter(x => x.subs.length);
+  const others = TUTORS.filter(o => o !== t);
+  const extra = qualExtra(t);
+  const main = `<section class="page-hero"><div class="wrap">
+    ${crumbs(d, [["Tutors", "tutors/"], [t.name]])}
+    <div class="tp-hero">${avatar(t, d, 600)}
+      <div><h1>${esc(t.name)}</h1>
+        <p class="tp-headline">${esc(t.headline)}</p>
+        <p class="tp-meta">${esc(CAT[t.category])} · ${esc(yearsTxt(t.years))} · ${esc(locTxt(t))}</p>
+        </div></div>
+  </div></section>
+  <section class="section"><div class="wrap subj-layout">
+    <div class="subj-main tp-main">
+      <dl class="tm-facts">
+        <div><dt>Qualification</dt><dd>${t.schools.length ? `<span class="tp-schools">${badges(t, d)}</span>` : ""}${extra || !t.schools.length ? `<span>${esc(t.qualification)}</span>` : ""}</dd></div>
+        <div><dt>Experience</dt><dd>${esc(yearsTxt(t.years))}</dd></div>
+        <div><dt>Levels &amp; subjects</dt><dd>${esc(t.levels_text)}</dd></div>
+        <div><dt>Lesson locations</dt><dd>${esc(t.locations.join(", "))}</dd></div>
+      </dl>
+      <h2>About ${esc(t.name)}</h2>${String(t.about || "").split(/\n\s*\n/).map(p => `<p>${esc(p.trim())}</p>`).join("")}
+      ${t.lessons.length ? `<h2>How ${esc(t.name)} structures lessons</h2><ol class="tm-steps">${t.lessons.map(l => `<li><b>${esc(l.title)}</b><span>${esc(l.text)}</span></li>`).join("")}</ol>` : ""}
+      ${t.record.length ? `<h2>Track record</h2><ul class="tm-record">${t.record.map(r => `<li>${esc(typeof r === "object" ? r.result : r)}</li>`).join("")}</ul>` : ""}
+      ${t.proof.length ? `<h2>Results</h2><div class="tm-proof">${t.proof.map(p => `<figure><a href="${rel(p.image, d)}" target="_blank" rel="noopener"><img src="${rel(p.image, d)}"${dims(p.image)} alt="${esc(p.caption)}" loading="lazy"></a><figcaption>${esc(p.caption)}</figcaption></figure>`).join("")}</div>` : ""}
+      ${byLevel.length ? `<h2>Subjects ${esc(t.name)} teaches</h2><div class="tp-levels">${byLevel.map(({ lv, subs }) => `<div class="tp-level"><h3>${esc(lv.name.en)}</h3><div class="tp-chips">${subs.map(s => s.page ? `<a href="${up(d)}${s.page}">${esc(s.name.en)}</a>` : `<span>${esc(s.name.en)}</span>`).join("")}</div></div>`).join("")}</div>` : ""}
+    </div>
+    <aside class="subj-side">
+      <div class="side-card side-cta">
+        <h3>Request ${esc(t.name)}</h3>
+        <p>Tell us your child's level and schedule, and we'll check ${esc(t.name)}'s availability for you.</p>
+        <a class="btn btn-wa" style="width:100%" href="${waLink(`Hi Tutor Trust SG, I'd like to engage ${t.name} for my child.`)}" target="_blank" rel="noopener">${WA_ICON}WhatsApp 9388 8700</a>
+        <a class="btn btn-outline" style="width:100%;margin-top:10px" href="${up(d)}contact/">Fill in request form</a>
+      </div>
+      ${others.length ? `<div class="side-card"><h3>Other tutors</h3><ul class="tp-others">${others.slice(0, 6).map(o => `<li><a href="../${o.url_name}/">${avatar(o, d)}<span><b>${esc(o.name)}</b><small>${esc(o.headline)}</small></span></a></li>`).join("")}</ul><a class="side-more" href="${up(d)}tutors/">See all tutors →</a></div>` : ""}
+      <a class="side-card side-rates" href="${up(d)}tuition-rates/"><span class="h-ico">${WALLET_ICON}</span><span><b>Tuition rates 2026/2027</b><small>See hourly rates by level →</small></span></a>
+    </aside>
+  </div></section>`;
+  const person = { "@type": "Person", name: t.name, jobTitle: t.headline, description: descOf(t), worksFor: { "@type": "EducationalOrganization", name: "Tutor Trust SG", url: BASE + "/" },
+    knowsAbout: [...new Set(t.teaches.map(k => SUBJ[k] && SUBJ[k].s.name.en).filter(Boolean))].sort(), areaServed: "Singapore", image: abs(t.photo) };
+  const alumni = t.schools.map(id => SCH[id]).filter(Boolean).map(s => ({ "@type": "CollegeOrUniversity", name: s.name }));
+  if (alumni.length) person.alumniOf = alumni.length === 1 ? alumni[0] : alumni;
+  writeOut(`tutors/${t.url_name}/index.html`, page({ depth: d, nav: "tutors", url, title: titleOf(t), desc: descOf(t),
+    lds: [[crumbLD([["Tutors", "/tutors/"], [t.name, url]]), { "@context": "https://schema.org", "@type": "ProfilePage", mainEntity: person }]].flat(),
+    main, cms: `collections/tutors/entries/${t.url_name}`, ogImage: t.photo ? abs(t.photo) : OG }), [t._file, "templates/shell.html"], t.updated || null);
+}
+
+/* ------------------------------------------------------------------ 3. FAQ */
+const tattr = o => ["zh", "ms", "ta"].filter(k => o && o[k]).map(k => ` data-${k}="${esc(o[k])}"`).join("");
+const qIds = {};
+const faqNav = FAQ.map((g, i) => `<a href="#faq-${i}"${tattr(g.topic)}>${val(g.topic.en)}</a>`).join("");
+const faqGroups = FAQ.map((g, i) => `<div class="faq-group" id="faq-${i}"><h2 class="h3"${tattr(g.topic)}>${val(g.topic.en)}</h2><div class="faq-list">` +
+  (g.items || []).map(it => {
+    let id = "q-" + (slugify(strip(it.q.en)).slice(0, 60) || "question"); qIds[id] = (qIds[id] || 0) + 1; if (qIds[id] > 1) id += "-" + qIds[id];
+    const note = it.note && it.note.en ? `<p class="note"${tattr(it.note)}>${val(it.note.en)}</p>` : "";
+    return `<details class="faq-d" id="${id}"><summary><span${tattr(it.q)}>${val(it.q.en)}</span><a class="faq-link" href="#${id}" aria-label="Link to this question">#</a></summary><div class="faq-a"><p${tattr(it.a)}>${val(it.a.en)}</p>${note}</div></details>`;
+  }).join("") + `</div></div>`).join("");
+writeOut("faq/index.html", page({ depth: 1, nav: "faq", url: "/faq/",
+  title: "Home Tuition FAQ Singapore | Tutor Trust SG",
+  desc: "Home tuition FAQs for Singapore parents: hourly and monthly rates, agency fees, trial lessons, tutor types and how to request a tutor.",
+  lds: [crumbLD([["FAQ", "/faq/"]]), { "@context": "https://schema.org", "@type": "FAQPage", url: BASE + "/faq/", mainEntity: FAQ.flatMap(g => (g.items || []).map(it => ({
+    "@type": "Question", name: strip(it.q.en), acceptedAnswer: { "@type": "Answer", text: strip(it.a.en) + (it.note && it.note.en ? " " + strip(it.note.en) : "") } }))) }],
+  main: tpl("faq").replace("{{FAQ_NAV}}", faqNav).replace("{{FAQ_GROUPS}}", faqGroups),
+  extraHead: `\n<script>addEventListener("DOMContentLoaded",function(){var d=location.hash&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS")d.open=true;});</script>`,
+  cms: "collections/settings/entries/faq" }), ["templates/faq.html", "content/pages/page-faq.json", "content/settings/faq.json"]);
+
+/* ------------------------------------------------------------------ 4. Resources (blog) */
+const postCard = postCardHTML;
+const RSS_LINK = `\n<link rel="alternate" type="application/rss+xml" title="Tutor Trust SG – Resources" href="${BASE}/resources/feed.xml">`;
+const notes = `<div class="notes-grid">${NOTES.map(n => `<a href="../#resources/${n.id}"><span class="n-ico" style="background:${n.bg};color:${n.fg}">${esc(n.ico)}</span>${esc(n.name)} notes</a>`).join("")}</div>`;
+writeOut("resources/index.html", page({ depth: 1, nav: "resources", url: "/resources/",
+  title: "Tuition Resources, Study Guides & Tips | Tutor Trust SG",
+  desc: "Free study notes, exam guides and advice for Singapore parents and students, from PSLE to O-Levels, A-Levels and IB, by the Tutor Trust SG team.",
+  lds: [crumbLD([["Resources", "/resources/"]]), { "@context": "https://schema.org", "@type": "Blog", url: BASE + "/resources/", name: "Tutor Trust SG Resources", publisher: ORG,
+    blogPost: POSTS.slice(0, 20).map(p => ({ "@type": "BlogPosting", headline: p.title, url: `${BASE}/resources/${p.slug}/`, datePublished: p.date })) }],
+  main: tpl("resources").replace("{{POSTS}}", POSTS.length ? `<div class="post-grid">${POSTS.map(p => postCard(p, 1)).join("")}</div>`
+    : `<div class="post-empty">New articles are on the way. In the meantime, browse our free study notes below.</div>`).replace("{{NOTES}}", notes),
+  extraHead: RSS_LINK, cms: "collections/posts" }), ["templates/resources.html", "content/pages/page-resources.json", ...POSTS.map(p => p._file)]);
+
+for (const p of POSTS) {
+  const d = 2, url = `/resources/${p.slug}/`;
+  const related = POSTS.filter(o => o !== p).sort((a, b) => (b.category === p.category) - (a.category === p.category)).slice(0, 3);
+  const body = relativize(markdown(p.body), d);
+  const main = `<section class="page-hero"><div class="wrap">
+    ${crumbs(d, [["Resources", "resources/"], [p.title]])}
+    <span class="eyebrow">${esc(p.category || "Article")}</span>
+    <h1>${esc(p.title)}</h1>
+    <p class="article-meta">By ${esc(p.author || "Tutor Trust SG")} · <time datetime="${p.date}">${fmtDate(p.date)}</time>${p.updated && p.updated !== p.date ? ` · Updated <time datetime="${p.updated}">${fmtDate(p.updated)}</time>` : ""}</p>
+  </div></section>
+  <section class="section"><div class="wrap">
+    <article class="article">
+      ${p.cover ? `<img class="article-cover" src="${rel(p.cover, d)}"${dims(p.cover)} alt="${esc(p.cover_alt || p.title)}">` : ""}
+      <div class="article-body">${body}</div>
+      <div class="callout" style="margin-top:40px"><div><h3>Need a home tutor?</h3><p>Tell us your child's level and subject, and we'll send a free shortlist of suitable tutors, usually within 24 hours.</p></div>
+        <div class="btn-row"><a class="btn btn-gold" href="${up(d)}contact/">Request a Tutor</a><a class="btn btn-wa" href="https://wa.me/${WA}" target="_blank" rel="noopener">${WA_ICON}WhatsApp us</a></div></div>
+    </article>
+  </div></section>
+  ${related.length ? `<section class="section white"><div class="wrap"><div class="section-head"><span class="eyebrow">Keep reading</span><h2>More articles</h2></div><div class="post-grid">${related.map(o => postCard(o, d)).join("")}</div></div></section>` : ""}`;
+  writeOut(`resources/${p.slug}/index.html`, page({ depth: d, nav: "resources", url, ogType: "article",
+    title: p.seo_title || `${p.title} | Tutor Trust SG`, desc: p.description || strip(markdown(p.body)).slice(0, 155),
+    ogImage: p.cover ? abs(p.cover) : OG,
+    extraHead: RSS_LINK + `\n<meta property="article:published_time" content="${p.date}">${p.updated ? `\n<meta property="article:modified_time" content="${p.updated}">` : ""}`,
+    lds: [crumbLD([["Resources", "/resources/"], [p.title, url]]), { "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title,
+      description: p.description || "", datePublished: p.date, dateModified: p.updated || p.date, mainEntityOfPage: BASE + url,
+      image: p.cover ? abs(p.cover) : OG, author: p.author && p.author !== "Tutor Trust SG" ? { "@type": "Person", name: p.author } : ORG,
+      publisher: { ...ORG, logo: { "@type": "ImageObject", url: LOGO } } }],
+    main, cms: `collections/posts/entries/${p.slug}` }), [p._file], p.updated || p.date);
+}
+
+/* ------------------------------------------------------------------ 5. Tutor of the Month */
+const monthTxt = m => (m ? new Date(m.slice(0, 7) + "-01T00:00:00Z").toLocaleDateString("en-SG", { month: "long", year: "numeric", timeZone: "UTC" }) : "");
+const totmCur = TOTM.filter(x => x.show_on_homepage !== false), totmPast = TOTM.filter(x => x.show_on_homepage === false);
+const totmCard = (x, i) => {
+  const prof = x.profile && TUTORS.find(t => t.url_name === x.profile);
+  const photo = x.avatar || x.poster;
+  return `
+        <article class="tm2-card" id="totm-${i + 1}">
+          <div class="tm2-top">
+            <span class="tm2-badge" data-zh="★ 本月优秀老师" data-ms="★ Tutor Bulan Ini" data-ta="★ இம்மாத ஆசிரியர்">★ Tutor of the Month</span>${x.month ? `<span class="tm2-month">${esc(monthTxt(x.month))}</span>` : ""}
+            <img class="tm2-photo" src="${rel(photo, 1)}"${dims(photo)} alt="${esc(x.name.en)}, Tutor Trust SG Tutor of the Month" loading="${i > 1 ? "lazy" : "eager"}">
+          </div>
+          <div class="tm2-body">
+            <h2${tattr(x.name)}>${esc(x.name.en)}</h2>
+            <div class="chips">${(x.subjects || []).map(s => `<span${tattr(s)}>${esc(s.en)}</span>`).join("")}</div>
+            ${x.quote && x.quote.en ? `<blockquote class="tm2-quote"${tattr(x.quote)}>${esc(x.quote.en)}</blockquote>` : ""}
+            <div class="tm2-actions">
+              <a class="btn btn-wa" href="${waLink(`Hi Tutor Trust SG, I'd like to request ${x.name.en} for my child.`)}" target="_blank" rel="noopener">${WA_ICON}Request ${esc(x.name.en)}</a>
+              ${x.poster ? `<a class="btn btn-outline" href="${rel(x.poster, 1)}" data-poster data-alt="${esc(x.name.en)} – Tutor of the Month poster" target="_blank" rel="noopener">View poster</a>` : ""}
+              ${prof ? `<a class="side-more" href="../tutors/${prof.url_name}/">Full profile →</a>` : ""}
+            </div>
+          </div>
+        </article>`;
+};
+const totmMini = x => `
+          <div class="tm2-mini"><img src="${rel(x.avatar || x.poster, 1)}" alt="${esc(x.name.en)}" loading="lazy">
+            <div><b${tattr(x.name)}>${esc(x.name.en)}</b><small>${esc([monthTxt(x.month), (x.subjects || []).map(s => s.en).join(" · ")].filter(Boolean).join(" · "))}</small>
+            ${x.poster ? `<a href="${rel(x.poster, 1)}" data-poster data-alt="${esc(x.name.en)} – Tutor of the Month poster" target="_blank" rel="noopener">View poster</a>` : ""}</div></div>`;
+const totmList = `<div class="tm2-grid">${totmCur.map(totmCard).join("")}
+      </div>` + (totmPast.length ? `
+      <div class="tm2-past"><h2>Past Tutors of the Month</h2><div class="tm2-past-grid">${totmPast.map(totmMini).join("")}</div></div>` : "") + `
+      <dialog class="poster-dlg" id="posterDlg"><button type="button" class="lb-btn lb-close" aria-label="Close">×</button><img alt=""></dialog>`;
+writeOut("tutor-of-the-month/index.html", page({ depth: 1, nav: "totm", url: "/tutor-of-the-month/",
+  title: "Tutor of the Month: Top Home Tutors | Tutor Trust SG",
+  desc: "Meet Tutor Trust SG's Tutors of the Month: home tutors in Singapore recognised for going the extra mile for their students. Request them on WhatsApp.",
+  lds: [crumbLD([["Tutor of the Month", "/tutor-of-the-month/"]])],
+  main: tpl("totm").replace("{{TOTM_LIST}}", totmList), cms: "collections/settings/entries/totm" }),
+  ["templates/totm.html", "content/pages/page-totm.json", "content/settings/totm.json"]);
+
+/* ------------------------------------------------------------------ 5b. Shop */
+const GRP = Object.fromEntries((SHOP.groups || []).map(g => [g.id, g]));
+const prodCard = (p, d) => `<a class="product" href="${up(d)}shop/${p.slug}/"><div class="pimg"><img src="${rel(p.image, d)}" alt="${esc(p.name)}" loading="lazy"></div>
+          <div class="pbody"><span class="ribbon">${esc(p.ribbon)}</span><span class="pname">${esc(p.name)}</span>
+          <div class="pfoot"><span class="price">${money(p.price)}</span><span class="view">View →</span></div></div></a>`;
+if (PRODUCTS.length) {
+  const groupsHTML = (SHOP.groups || []).filter(g => PRODUCTS.some(p => p.group === g.id)).map(g => `<div class="shop-group" id="${esc(g.id)}">
+        <div class="shop-group-head"><span class="n-ico">${esc(g.ico)}</span><div><h2${tattr(g.name)}>${esc(g.name.en)}</h2><p${tattr(g.sub)}>${esc(g.sub.en)}</p></div></div>
+        <div class="products">${PRODUCTS.filter(p => p.group === g.id).map(p => prodCard(p, 1)).join("")}</div>
+      </div>`).join("");
+  writeOut("shop/index.html", page({ depth: 1, nav: "shop", url: "/shop/",
+    title: "Worksheets & Notes for Singapore Students | Tutor Trust SG",
+    desc: "Digital worksheets and notes for General Paper, Chinese and History, written by Tutor Trust SG educators. Pay by PayNow and get them by email.",
+    lds: [crumbLD([["Shop", "/shop/"]]), { "@context": "https://schema.org", "@type": "CollectionPage", url: BASE + "/shop/", name: "Tutor Trust SG worksheets & notes",
+      mainEntity: { "@type": "ItemList", itemListElement: PRODUCTS.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${BASE}/shop/${p.slug}/`, name: p.name })) } }],
+    main: tpl("shop").replace("{{SHOP_GROUPS}}", groupsHTML), cms: "collections/settings/entries/shop" }),
+    ["templates/shop.html", "content/pages/page-shop.json", "content/settings/shop.json"]);
+  for (const p of PRODUCTS) {
+    const d = 2, url = `/shop/${p.slug}/`, g = GRP[p.group] || { name: { en: "Worksheets" } };
+    const more = PRODUCTS.filter(o => o.group === p.group && o !== p);
+    const main = `<section class="page-hero"><div class="wrap">
+    ${crumbs(d, [["Shop", "shop/"], [p.name]])}
+    <span class="eyebrow">${esc(g.name.en)}</span>
+    <h1>${esc(p.name)}</h1>
+  </div></section>
+  <section class="section"><div class="wrap sp-layout">
+    <div class="sp-img"><img src="${rel(p.image, d)}" alt="${esc(p.name)}"></div>
+    <div>
+      <span class="ribbon">${esc(p.ribbon)}</span>
+      <p class="sp-price">${money(p.price)}</p>
+      <p class="sp-digital">Digital worksheet · sent to your email</p>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="${up(d)}#product/${p.slug}">Buy now</a>
+        <a class="btn btn-wa" href="${waLink(`Hi Tutor Trust SG, I'd like to buy "${p.name}".`)}" target="_blank" rel="noopener">${WA_ICON}Ask on WhatsApp</a>
+      </div>
+      <div class="sp-box"><h2>About this worksheet</h2><p${tattr(p.desc)}>${esc(p.desc.en)}</p></div>
+      <div class="sp-box"><h2>How it works</h2><ol><li>Add to cart and check out with your email.</li><li>Pay with PayLah!, PayNow or any Singapore bank app.</li><li>We email you the worksheet once your payment is confirmed.</li></ol></div>
+    </div>
+  </div></section>
+  ${more.length ? `<section class="section white"><div class="wrap"><div class="section-head"><span class="eyebrow">More ${esc(g.name.en)}</span><h2>You may also like</h2></div><div class="products">${more.map(o => prodCard(o, d)).join("")}</div></div></section>` : ""}`;
+    writeOut(`shop/${p.slug}/index.html`, page({ depth: d, nav: "shop", url, ogType: "product",
+      title: p.seo_title || `${p.name} | Tutor Trust SG`, desc: strip(p.desc.en).slice(0, 158), ogImage: abs(p.image) || OG,
+      lds: [crumbLD([["Shop", "/shop/"], [p.name, url]]), { "@context": "https://schema.org", "@type": "Product", name: p.name, sku: p.slug,
+        description: strip(p.desc.en), image: abs(p.image), category: g.name.en, brand: { "@type": "Brand", name: "Tutor Trust SG" },
+        offers: { "@type": "Offer", url: BASE + url, price: Number(p.price).toFixed(2), priceCurrency: "SGD", availability: "https://schema.org/InStock",
+          seller: { "@type": "Organization", name: "Tutor Trust SG" } } }],
+      main, cms: "collections/settings/entries/shop" }), ["content/settings/shop.json"]);
+  }
+}
+
+// thank-you page after a Stripe payment (not in the sitemap, not indexed)
+{
+  const html = page({ depth: 2, nav: "shop", url: "/shop/thank-you/", noindex: true, title: "Thank you for your order | Tutor Trust SG",
+    desc: "Your Tutor Trust SG worksheet order.", cms: "collections/settings/entries/shop",
+    main: `<section class="page-hero"><div class="wrap">
+    <span class="eyebrow">Order complete</span>
+    <h1>Thank you for your order!</h1>
+    <p>Your payment was successful. Your worksheets are ready to download below.</p>
+  </div></section>
+  <section class="section"><div class="wrap narrow">
+    <div class="order-box" id="orderRoot"><p class="muted">Loading your downloads…</p></div>
+    <p style="margin-top:22px"><a class="side-more" href="../">← Back to the shop</a></p>
+  </div></section>` });
+  fs.mkdirSync(path.join(OUT, "shop/thank-you"), { recursive: true });
+  fs.writeFileSync(path.join(OUT, "shop/thank-you/index.html"), html);
+}
+
+/* ------------------------------------------------------------------ 5c. RSS feed for articles */
+const xmlEsc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+fs.writeFileSync(path.join(OUT, "resources", "feed.xml"), `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Tutor Trust SG – Resources</title>
+  <link>${BASE}/resources/</link>
+  <atom:link href="${BASE}/resources/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Exam guides, study tips and advice on home tuition in Singapore.</description>
+  <language>en-sg</language>
+${POSTS.slice(0, 30).map(p => `  <item>
+    <title>${xmlEsc(p.title)}</title>
+    <link>${BASE}/resources/${p.slug}/</link>
+    <guid isPermaLink="true">${BASE}/resources/${p.slug}/</guid>
+    <pubDate>${new Date(p.date + "T00:00:00+08:00").toUTCString()}</pubDate>
+    <category>${xmlEsc(p.category || "Article")}</category>
+    <description>${xmlEsc(p.description || "")}</description>
+  </item>`).join("\n")}
+</channel>
+</rss>
+`);
+
+/* ------------------------------------------------------------------ 6. sitemap, redirects */
+const seen = new Set();
+const urls = outputs.filter(o => !o.url.startsWith("/admin") && !seen.has(o.url) && seen.add(o.url)).map(o => {
+  const git = gitDate(o.sources.filter(exists));
+  const lastmod = [o.lastmod, git].filter(Boolean).sort().pop() || TODAY;
+  return { url: o.url, lastmod };
+}).sort((a, b) => (a.url === "/" ? -1 : b.url === "/" ? 1 : a.url.localeCompare(b.url)));
+fs.writeFileSync(path.join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(u => `  <url><loc>${BASE}${u.url}</loc><lastmod>${u.lastmod}</lastmod></url>`).join("\n")}
+</urlset>
+`);
+fs.writeFileSync(path.join(OUT, "_redirects"), REDIRECTS.map(r => `${r.from.trim()}  ${r.to.trim()}  301`).join("\n") + "\n");
+console.log(`Built ${urls.length} pages (${TUTORS.length} tutors, ${POSTS.length} posts, ${FAQ.reduce((n, g) => n + (g.items || []).length, 0)} FAQs) into dist/`);

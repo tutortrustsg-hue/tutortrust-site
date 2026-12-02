@@ -1,0 +1,59 @@
+{
+  "url_name": "deepa",
+  "name": "Ms Deepa",
+  "photo": "/images/tutors/deepa.jpg",
+  "headline": "Maths, Science & Tamil Home Tutor in Singapore",
+  "category": "full",
+  "years": 19,
+  "qualification": "Bachelor of Mathematics",
+  "schools": [],
+  "teaches": [
+    "primary/maths",
+    "primary/science",
+    "primary/english",
+    "primary/tamil",
+    "secondary/e-maths",
+    "secondary/a-maths",
+    "secondary/physics",
+    "secondary/chemistry",
+    "secondary/tamil"
+  ],
+  "levels_text": "Primary 1–6 Maths, Science, English & Tamil · Sec 1–4 E-Maths, A-Maths, Physics, Chemistry & Tamil",
+  "locations": [
+    "Online"
+  ],
+  "about": "I have over 19 years of teaching experience and a strong passion for helping students achieve their full potential. I believe every student can improve with the right guidance, patience and encouragement. My teaching approach focuses on building a strong foundation, clarifying misconceptions and developing students' confidence to tackle challenging questions independently. I am familiar with the latest MOE syllabus and tailor my lessons to suit each student's learning needs, pace and ability. My goal is not only to help students achieve better results but also to develop a positive attitude towards learning.",
+  "lessons": [
+    {
+      "title": "Review & identify gaps",
+      "text": "Assess the student's understanding of previous topics and identify areas that need strengthening."
+    },
+    {
+      "title": "Conceptual understanding",
+      "text": "Explain concepts clearly and systematically, using examples to make sure the fundamentals are understood before moving on to more challenging questions."
+    },
+    {
+      "title": "Guided & independent practice",
+      "text": "Work through questions together, address misconceptions, and gradually encourage students to solve questions on their own."
+    },
+    {
+      "title": "Progress & exam preparation",
+      "text": "Reinforce learning with targeted practice, exam-style questions and regular revision to build confidence, accuracy and strong exam skills."
+    }
+  ],
+  "record": [
+    "Every year, at least 2–3 of my students go on to top-10 secondary schools and top junior colleges.",
+    "2026 Sec 2 subject allocation: one of my students was allocated G3 for Mathematics, A-Maths, Physics, Chemistry and English, and placed in the Sec 3 Honour class."
+  ],
+  "proof": [
+    {
+      "image": "/images/tutors/deepa-result-sec2.jpg",
+      "caption": "Sec 2 Subject Allocation Results 2026 of one of Ms Deepa's students (name hidden for privacy)."
+    }
+  ],
+  "seo_title": "Ms Deepa – Maths & Science Home Tutor",
+  "seo_description": "Ms Deepa is a full-time home tutor in Singapore with 19 years' experience teaching Primary & Secondary Maths, Science, Physics, Chemistry and Tamil.",
+  "order": 1,
+  "published": true,
+  "updated": "2026-12-01"
+}

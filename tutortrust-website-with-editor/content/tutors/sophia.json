@@ -1,0 +1,58 @@
+{
+  "url_name": "sophia",
+  "name": "Ms Sophia",
+  "photo": "/images/tutors/sophia.jpg",
+  "headline": "Maths, Science & English Home Tutor in Singapore",
+  "category": "full",
+  "years": 7,
+  "qualification": "Singapore University of Social Sciences (SUSS) · University of British Columbia (UBC) · Anderson Serangoon Junior College (ASRJC)",
+  "schools": [
+    "suss",
+    "ubc"
+  ],
+  "teaches": [
+    "primary/maths",
+    "primary/science",
+    "primary/english",
+    "secondary/e-maths",
+    "secondary/english"
+  ],
+  "levels_text": "Primary 1–6 Maths, Science & English · Sec 1–4 E-Maths & English",
+  "locations": [
+    "Northeast",
+    "Central",
+    "North",
+    "Online"
+  ],
+  "about": "I believe every student has the potential to excel with the right guidance, encouragement and teaching approach. I enjoy making challenging topics easier to understand and creating a positive learning environment where students feel comfortable asking questions. Through personalised 1-to-1 home tuition and structured lessons, I help students strengthen their subject knowledge, prepare for PSLE and O-Level examinations, and build lasting confidence. Seeing my students progress and achieve better results is what motivates me as a tutor.",
+  "lessons": [
+    {
+      "title": "Starting assessment",
+      "text": "Assess the student's current academic level, learning pace and understanding of key concepts."
+    },
+    {
+      "title": "Customised 1-to-1 lessons",
+      "text": "Lessons tailored to individual needs, focusing on weak areas and building strong subject foundations."
+    },
+    {
+      "title": "Interactive practice",
+      "text": "Interactive exercises, practice questions and school examination papers to reinforce learning."
+    },
+    {
+      "title": "Feedback & parent updates",
+      "text": "Constructive feedback and regular progress updates to parents for continuous improvement."
+    }
+  ],
+  "record": [
+    "Helped a Secondary 4 student improve from F9 in the Preliminary Examinations to B3 in O-Level E-Maths within 8 months.",
+    "Guided a Primary 6 student to achieve AL1 in PSLE English through structured revision and targeted practice.",
+    "Helped students improve by 2 grades through personalised 1-to-1 tuition and focused examination preparation.",
+    "Consistently supported students in strengthening their subject foundations, improving examination techniques and achieving better academic results."
+  ],
+  "proof": [],
+  "seo_title": "Ms Sophia – Maths, Science & English Tutor",
+  "seo_description": "Ms Sophia is a full-time home tutor in Singapore with 7 years' experience teaching Primary Maths, Science and English, and Secondary E-Maths and English.",
+  "order": 5,
+  "published": true,
+  "updated": "2026-12-02"
+}

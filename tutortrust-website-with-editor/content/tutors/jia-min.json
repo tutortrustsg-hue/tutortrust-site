@@ -1,0 +1,56 @@
+{
+  "url_name": "jia-min",
+  "name": "Ms Jia Min",
+  "photo": "/images/tutors/jia-min.jpg",
+  "headline": "Chinese & Higher Chinese Home Tutor in Singapore",
+  "category": "full",
+  "years": 7,
+  "qualification": "National University of Singapore (NUS) · Shanghai Jiao Tong University (SJTU)",
+  "schools": [
+    "nus",
+    "sjtu"
+  ],
+  "teaches": [
+    "primary/chinese",
+    "primary/history",
+    "secondary/chinese",
+    "secondary/history"
+  ],
+  "levels_text": "Primary 1–6 Chinese · Sec 1–4 Chinese & Higher Chinese · Primary & Secondary History",
+  "locations": [
+    "Northeast",
+    "Central",
+    "North",
+    "Online"
+  ],
+  "about": "I have been teaching Chinese full-time for over 7 years and genuinely enjoy helping students from English-speaking households overcome their fear of the language. Having guided more than 60 Primary and Secondary students through the latest MOE Chinese syllabus, I break composition writing, oral picture discussions and comprehension skills down into clear, repeatable frameworks rather than rote memorisation. By building vocabulary naturally through engaging discussions and targeted exam techniques, students stop dreading Chinese and gain the confidence to express themselves clearly. Seeing a student jump from struggling to pass to scoring an AL2 or A1 is why I love what I do.",
+  "lessons": [
+    {
+      "title": "Warm-up (15 min)",
+      "text": "Active vocabulary building and oral discussion around current topics, so students get comfortable expressing their ideas naturally."
+    },
+    {
+      "title": "One exam component in focus",
+      "text": "Composition story arcs, situational writing formats or comprehension inference techniques, taught with model examples and guided editing."
+    },
+    {
+      "title": "Personalised feedback",
+      "text": "Every session ends with feedback on the student's written work."
+    },
+    {
+      "title": "Useful phrases to apply",
+      "text": "A curated list of good phrases to use in school work and exams."
+    }
+  ],
+  "record": [
+    "Helped a P6 student from an English-speaking background at Rosyth School jump from AL7 (Prelims) to AL3 (PSLE) in Chinese within 4 months.",
+    "Guided a Sec 4 student from Anglo-Chinese School (Barker Road) from E8 (WA1) to B3 (O-Levels) in Chinese by focusing on oral discussion frameworks and situational writing.",
+    "90% of my P6 and Sec 4 students achieved Distinction or Merit in their Oral examinations over the past two exam cycles."
+  ],
+  "proof": [],
+  "seo_title": "Ms Jia Min – Chinese Home Tutor (NUS)",
+  "seo_description": "Ms Jia Min is an NUS-educated, full-time Chinese tutor in Singapore with 7 years' experience in Primary & Secondary Chinese, Higher Chinese and History.",
+  "order": 2,
+  "published": true,
+  "updated": "2026-12-02"
+}

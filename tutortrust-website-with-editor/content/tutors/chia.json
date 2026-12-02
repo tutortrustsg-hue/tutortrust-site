@@ -1,0 +1,58 @@
+{
+  "url_name": "chia",
+  "name": "Mr Chia",
+  "photo": "/images/tutors/chia.jpg",
+  "headline": "PSLE Maths & Science Home Tutor in Singapore",
+  "category": "moe",
+  "years": 6,
+  "qualification": "Nanyang Technological University (NTU) · National Institute of Education (NIE) · Singapore Institute of Technology (SIT)",
+  "schools": [
+    "ntu",
+    "nie",
+    "sit"
+  ],
+  "teaches": [
+    "primary/maths",
+    "primary/science"
+  ],
+  "levels_text": "Primary 1–6 Maths & Science (PSLE)",
+  "locations": [
+    "North",
+    "Northeast",
+    "East",
+    "West",
+    "Central",
+    "Online"
+  ],
+  "about": "I am passionate about helping students develop a strong understanding of Science through engaging, structured and effective teaching methods. I enjoy breaking down complex scientific concepts into simple explanations that students can easily understand and apply. Familiar with the Singapore MOE Science syllabus, I focus on strengthening conceptual understanding, scientific reasoning and examination answering techniques. My goal is to help students build confidence, improve their Science grades and develop a genuine interest in learning.",
+  "lessons": [
+    {
+      "title": "Initial assessment",
+      "text": "Identify weak Science topics and gaps in conceptual understanding."
+    },
+    {
+      "title": "Syllabus-aligned materials",
+      "text": "MOE syllabus-aligned notes, customised worksheets and topical exercises to strengthen Science foundations."
+    },
+    {
+      "title": "PSLE answering techniques",
+      "text": "Open-ended questions, scientific keywords and application-based questions, taught step by step."
+    },
+    {
+      "title": "Exam practice & feedback",
+      "text": "Practise with past-year school examination papers, review mistakes and get regular feedback on progress."
+    }
+  ],
+  "record": [
+    "Helped a Primary 6 student improve from AL6 to AL2 in PSLE Science through targeted revision and structured examination preparation.",
+    "Guided a Primary 3 student from AL3 to AL1 in Science.",
+    "Helped students improve their Science examination grades through personalised lessons, conceptual reinforcement and effective answering techniques.",
+    "Supported students in mastering challenging Maths topics and developing confidence in tackling PSLE Maths examination questions."
+  ],
+  "proof": [],
+  "seo_title": "Mr Chia – PSLE Maths & Science Tutor (MOE)",
+  "seo_description": "Mr Chia is a current MOE teacher (NTU, NIE-trained) offering Primary 1–6 Maths and Science home tuition across Singapore, with 6 years' tutoring experience.",
+  "order": 3,
+  "published": true,
+  "updated": "2026-12-02"
+}

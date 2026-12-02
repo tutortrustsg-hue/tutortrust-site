@@ -1,0 +1,23 @@
+[
+  {
+    "id": "emath",
+    "ico": "∑",
+    "bg": "#eaf0fb",
+    "fg": "#1f3c88",
+    "name": "E-Math"
+  },
+  {
+    "id": "english",
+    "ico": "Aa",
+    "bg": "#fff6d6",
+    "fg": "#8a6500",
+    "name": "English"
+  },
+  {
+    "id": "gp",
+    "ico": "GP",
+    "bg": "#e8f6ee",
+    "fg": "#17784a",
+    "name": "General Paper"
+  }
+]

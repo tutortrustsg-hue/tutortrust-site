@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /shop/thank-you/
+
+Sitemap: https://tutortrust.sg/sitemap.xml

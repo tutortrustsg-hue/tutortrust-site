@@ -1,0 +1,95 @@
+{
+  "span_001": {
+    "en": "Tutors",
+    "zh": "补习老师",
+    "ms": "Tutor",
+    "ta": "ஆசிரியர்கள்"
+  },
+  "h1_001": {
+    "en": "Find Home Tutors in Singapore by Level & Subject",
+    "zh": "按年级和科目寻找新加坡家教老师",
+    "ms": "Cari Tutor di Rumah di Singapura mengikut Peringkat & Subjek",
+    "ta": "நிலை & பாடம் வாரியாக சிங்கப்பூரில் வீட்டு ஆசிரியர்களைக் கண்டறியுங்கள்"
+  },
+  "p_001": {
+    "en": "At Tutor Trust SG, we match families with qualified home tutors — MOE-trained teachers, full-time tutors and top university undergraduates from NUS, NTU and SMU. We have successfully matched over 10,000 students with the right tutor for 1-to-1 home and online tuition.",
+    "zh": "Tutor Trust SG 为家庭配对合格的家教老师——包括受过教育部培训的教师、全职补习老师，以及来自新加坡国立大学、南洋理工大学和新加坡管理大学的优秀大学生。我们已成功为超过 10,000 名学生配对合适的一对一上门及网上补习老师。",
+    "ms": "Di Tutor Trust SG, kami memadankan keluarga dengan tutor di rumah yang berkelayakan — guru terlatih MOE, tutor sepenuh masa dan mahasiswa terbaik dari NUS, NTU dan SMU. Kami telah berjaya memadankan lebih 10,000 pelajar dengan tutor yang sesuai untuk tuisyen 1-ke-1 di rumah dan dalam talian.",
+    "ta": "Tutor Trust SG-யில், MOE பயிற்சி பெற்ற ஆசிரியர்கள், முழுநேர ஆசிரியர்கள், NUS, NTU, SMU ஆகியவற்றின் சிறந்த பல்கலைக்கழக மாணவர்கள் உள்ளிட்ட தகுதியான வீட்டு ஆசிரியர்களுடன் குடும்பங்களை இணைக்கிறோம். ஒருவருக்கு ஒருவர் வீட்டு மற்றும் இணையவழித் தனிப்பயிற்சிக்காக 10,000-க்கும் மேற்பட்ட மாணவர்களைப் பொருத்தமான ஆசிரியர்களுடன் வெற்றிகரமாக இணைத்துள்ளோம்."
+  },
+  "span_002": {
+    "en": "Featured tutors"
+  },
+  "h2_001": {
+    "en": "Meet our home tutors"
+  },
+  "p_002": {
+    "en": "Some of the experienced tutors families in Singapore book through us. Our database has over 35,000 tutors, so tell us what your child needs and we'll shortlist the best fit."
+  },
+  "a_001": {
+    "en": "Browse the full tutor directory"
+  },
+  "a_002": {
+    "en": "WhatsApp 9388 8700"
+  },
+  "span_003": {
+    "en": "By level"
+  },
+  "h2_002": {
+    "en": "Find a home tutor by level"
+  },
+  "h3_001": {
+    "en": "Primary & PSLE tutors"
+  },
+  "h3_002": {
+    "en": "Secondary & O-Level tutors"
+  },
+  "h3_003": {
+    "en": "JC & A-Level tutors"
+  },
+  "h3_004": {
+    "en": "IB & IGCSE tutors"
+  },
+  "span_004": {
+    "en": "Our service",
+    "zh": "我们的服务",
+    "ms": "Perkhidmatan kami",
+    "ta": "எங்கள் சேவை"
+  },
+  "h2_003": {
+    "en": "Home Tuition Services in Singapore",
+    "zh": "新加坡家教补习服务",
+    "ms": "Perkhidmatan Tuisyen di Rumah di Singapura",
+    "ta": "சிங்கப்பூரில் வீட்டுத் தனிப்பயிற்சிச் சேவைகள்"
+  },
+  "p_003": {
+    "en": "Tutor Trust SG is a trusted home tuition agency in Singapore, matching students with experienced home tutors at no cost to parents.",
+    "zh": "Tutor Trust SG 是新加坡值得信赖的家教中介，免费为学生配对经验丰富的家教老师。",
+    "ms": "Tutor Trust SG ialah agensi tuisyen di rumah yang dipercayai di Singapura, memadankan pelajar dengan tutor berpengalaman tanpa kos kepada ibu bapa.",
+    "ta": "Tutor Trust SG சிங்கப்பூரின் நம்பகமான வீட்டுத் தனிப்பயிற்சி முகவாண்மை; பெற்றோருக்குக் கட்டணமின்றி அனுபவமிக்க வீட்டு ஆசிரியர்களுடன் மாணவர்களை இணைக்கிறோம்."
+  },
+  "h3_005": {
+    "en": "Personalized Tutor Matching",
+    "zh": "个性化老师匹配",
+    "ms": "Padanan Tutor Peribadi",
+    "ta": "தனிப்பயனாக்கப்பட்ட ஆசிரியர் பொருத்தம்"
+  },
+  "p_004": {
+    "en": "We tailor our tutoring services to your budget, requirements, and child's learning difficulties.",
+    "zh": "我们根据您的预算、要求以及孩子的学习难点，量身定制补习服务。",
+    "ms": "Kami menyesuaikan perkhidmatan tuisyen mengikut bajet, keperluan dan kesukaran pembelajaran anak anda.",
+    "ta": "உங்கள் பட்ஜெட், தேவைகள் மற்றும் பிள்ளையின் கற்றல் சிரமங்களுக்கு ஏற்ப எங்கள் சேவைகளை வடிவமைக்கிறோம்."
+  },
+  "h3_006": {
+    "en": "Experienced Team Members",
+    "zh": "经验丰富的团队",
+    "ms": "Ahli Pasukan Berpengalaman",
+    "ta": "அனுபவமிக்க அணியினர்"
+  },
+  "p_005": {
+    "en": "Our tutors are from top schools like NUS, NTU, and SMU, including MOE trained educators.",
+    "zh": "我们的老师来自新加坡国立大学、南洋理工大学和新加坡管理大学等顶尖学府，其中包括受过教育部培训的教师。",
+    "ms": "Tutor kami datang dari institusi terkemuka seperti NUS, NTU dan SMU, termasuk pendidik terlatih MOE.",
+    "ta": "எங்கள் ஆசிரியர்கள் NUS, NTU, SMU போன்ற முன்னணிக் கல்வி நிறுவனங்களைச் சேர்ந்தவர்கள்; கல்வி அமைச்சின் (MOE) பயிற்சி பெற்ற கல்வியாளர்களும் இதில் அடங்குவர்."
+  }
+}
