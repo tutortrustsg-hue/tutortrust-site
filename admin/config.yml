@@ -252,6 +252,7 @@ collections:
     name: about
     widget: text
   - label: How lessons are structured
+    required: false
     name: lessons
     widget: list
     summary: '{{fields.title}}'
@@ -263,6 +264,7 @@ collections:
       name: text
       widget: text
   - label: Track record
+    required: false
     name: record
     widget: list
     field:
