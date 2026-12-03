@@ -1,0 +1,30 @@
+{
+ "order": 89,
+ "group": "Junior College",
+ "subject": "jcbiology",
+ "level": "jc",
+ "short": "JC2 Biology (H1 & H2)",
+ "color": "#166534",
+ "icon": "🌿",
+ "fullPdf": true,
+ "subjectLink": [
+  "subjects/jc/h2-biology/",
+  "H2 Biology tuition"
+ ],
+ "educationalLevel": "Junior College 2",
+ "about": "Biology",
+ "title": "JC2 H1 & H2 Biology Notes",
+ "seo_title": "JC2 Biology Notes: Free H1 & H2 A-Level Revision | Tutor Trust SG",
+ "description": "Free JC2 Biology notes for H1 and H2 A-Level students in Singapore: genetics and the chi-squared test, gene expression, evolution, ecology and climate change, immunity, and photosynthesis and respiration, with examples, practice and PDFs.",
+ "intro": "Free topical notes for JC2 Biology and A-Level revision in Singapore, written for both H1 and H2 students. Where content is only in the H2 syllabus it is marked \"(H2 only)\"; otherwise, check your school's syllabus for exactly which topics apply to you. Each topic has the key concepts, examples, common mistakes and practice with answers, written by our tutors.",
+ "order_note": "For A-Level revision, start with the topics your child finds hardest.",
+ "related": [
+  [
+   "resources/jc1-biology/",
+   "JC1 Biology notes"
+  ]
+ ],
+ "pdf_t1": "JC2 Biology",
+ "pdf_t2": "H1 & H2 Topical Notes",
+ "pdf_sub": "Key concepts, examples, common mistakes and practice with answers"
+}

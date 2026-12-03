@@ -20,5 +20,11 @@
  "order_note": "JCs teach topics in slightly different orders, so start with the one your child is learning now.",
  "pdf_t1": "JC1 Economics",
  "pdf_t2": "H1 & H2 Topical Notes",
- "pdf_sub": "Key concepts, examples, common mistakes and practice with answers"
+ "pdf_sub": "Key concepts, examples, common mistakes and practice with answers",
+ "related": [
+  [
+   "resources/jc2-economics/",
+   "JC2 Economics notes"
+  ]
+ ]
 }

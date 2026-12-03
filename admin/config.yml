@@ -1149,6 +1149,69 @@ collections:
   - {label: Publish date, name: date, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false}
   - {label: Last updated (optional), name: updated, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false, required: false}
   - {label: Notes, name: body, widget: markdown}
+- name: notes_jc2_biology
+  label: "Free Notes – JC2 Biology (H1 & H2)"
+  label_singular: "JC2 Biology (H1 & H2) topic"
+  folder: content/notes/jc2-biology
+  create: true
+  extension: md
+  format: frontmatter
+  slug: '{{slug}}'
+  summary: '{{order}}. {{title}}'
+  sortable_fields: [order, title]
+  description: "Each topic appears at tutortrust.sg/resources/jc2-biology/<topic>/. Don't rename a published topic's file, so its web address stays the same. After editing, ask for the PDFs to be regenerated."
+  fields:
+  - {label: Title, name: title, widget: string}
+  - {label: Google description, name: description, widget: text, hint: "1–2 sentences, about 150 characters."}
+  - {label: Google title (optional), name: seo_title, widget: string, required: false}
+  - {label: Short summary (shown in the topic list), name: short, widget: string, required: false}
+  - {label: Icon (optional), name: icon, widget: string, required: false}
+  - {label: Topic number, name: order, widget: number, value_type: int}
+  - {label: Publish date, name: date, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false}
+  - {label: Last updated (optional), name: updated, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false, required: false}
+  - {label: Notes, name: body, widget: markdown}
+- name: notes_jc2_economics
+  label: "Free Notes – JC2 Economics (H1 & H2)"
+  label_singular: "JC2 Economics (H1 & H2) topic"
+  folder: content/notes/jc2-economics
+  create: true
+  extension: md
+  format: frontmatter
+  slug: '{{slug}}'
+  summary: '{{order}}. {{title}}'
+  sortable_fields: [order, title]
+  description: "Each topic appears at tutortrust.sg/resources/jc2-economics/<topic>/. Don't rename a published topic's file, so its web address stays the same. After editing, ask for the PDFs to be regenerated."
+  fields:
+  - {label: Title, name: title, widget: string}
+  - {label: Google description, name: description, widget: text, hint: "1–2 sentences, about 150 characters."}
+  - {label: Google title (optional), name: seo_title, widget: string, required: false}
+  - {label: Short summary (shown in the topic list), name: short, widget: string, required: false}
+  - {label: Icon (optional), name: icon, widget: string, required: false}
+  - {label: Topic number, name: order, widget: number, value_type: int}
+  - {label: Publish date, name: date, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false}
+  - {label: Last updated (optional), name: updated, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false, required: false}
+  - {label: Notes, name: body, widget: markdown}
+- name: notes_jc2_history
+  label: "Free Notes – JC2 History (H1 & H2)"
+  label_singular: "JC2 History (H1 & H2) topic"
+  folder: content/notes/jc2-history
+  create: true
+  extension: md
+  format: frontmatter
+  slug: '{{slug}}'
+  summary: '{{order}}. {{title}}'
+  sortable_fields: [order, title]
+  description: "Each topic appears at tutortrust.sg/resources/jc2-history/<topic>/. Don't rename a published topic's file, so its web address stays the same. After editing, ask for the PDFs to be regenerated."
+  fields:
+  - {label: Title, name: title, widget: string}
+  - {label: Google description, name: description, widget: text, hint: "1–2 sentences, about 150 characters."}
+  - {label: Google title (optional), name: seo_title, widget: string, required: false}
+  - {label: Short summary (shown in the topic list), name: short, widget: string, required: false}
+  - {label: Icon (optional), name: icon, widget: string, required: false}
+  - {label: Topic number, name: order, widget: number, value_type: int}
+  - {label: Publish date, name: date, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false}
+  - {label: Last updated (optional), name: updated, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false, required: false}
+  - {label: Notes, name: body, widget: markdown}
 - name: posts
   label: Blog posts
   label_singular: Blog post

@@ -1,0 +1,30 @@
+{
+ "order": 90,
+ "group": "Junior College",
+ "subject": "jceconomics",
+ "level": "jc",
+ "short": "JC2 Economics (H1 & H2)",
+ "color": "#92400e",
+ "icon": "🏦",
+ "fullPdf": true,
+ "subjectLink": [
+  "subjects/jc/h2-economics/",
+  "H2 Economics tuition"
+ ],
+ "educationalLevel": "Junior College 2",
+ "about": "Economics",
+ "title": "JC2 H1 & H2 Economics Notes",
+ "seo_title": "JC2 Economics Notes: Free H1 & H2 A-Level Revision | Tutor Trust SG",
+ "description": "Free JC2 Economics notes for H1 and H2 A-Level students in Singapore: national income and AD/AS, macroeconomic goals, fiscal, monetary and exchange-rate policy, supply-side policies, international trade, and case study technique, with examples, practice and PDFs.",
+ "intro": "Free topical notes for JC2 Economics and A-Level revision in Singapore, written for both H1 and H2 students. Where content is only in the H2 syllabus it is marked \"(H2 only)\"; otherwise, check your school's syllabus for exactly which topics apply to you. Each topic has the key concepts, examples, common mistakes and practice with answers, written by our tutors.",
+ "order_note": "For A-Level revision, start with the topics your child finds hardest.",
+ "related": [
+  [
+   "resources/jc1-economics/",
+   "JC1 Economics notes"
+  ]
+ ],
+ "pdf_t1": "JC2 Economics",
+ "pdf_t2": "H1 & H2 Topical Notes",
+ "pdf_sub": "Key concepts, examples, common mistakes and practice with answers"
+}
