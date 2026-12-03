@@ -245,7 +245,6 @@ function finish(html, depth, cmsEntry) {   // editor hooks + award badge in the 
   html = html.replace("</head>", `<meta name="cms-entry" content="${cmsEntry}">\n</head>`);
   // Footer: link the budget calculator next to Tuition Rates on every page
   html = html.replace(/(<li><a href="([^"]*)tuition-rates\/" data-zh="补习费用"[^>]*>Tuition Rates<\/a><\/li>)/, `$1\n          <li><a href="$2tuition-budget-calculator/">Budget Calculator</a></li>`);
-  html = html.replace('<div class="copy">', `<div class="foot-award"><a href="${AWARD.url}" target="_blank" rel="noopener" title="Tutor Trust SG – ${esc(AWARD.name)} (${AWARD.by} ${AWARD.year})"><img src="${up(depth)}images/awards/award-topsingapore-2026-wide.jpg" width="640" height="197" alt="Recommended Singapore ${AWARD.year}: Tutor Trust SG, ${esc(AWARD.name)}" loading="lazy"></a></div>\n    <div class="copy">`);
   return html.replace("</body>", `<script src="${up(depth)}assets/cms-edit.js" defer></script>\n</body>`);
 }
 
@@ -303,12 +302,12 @@ const AWARD = { url: "https://topsingapore.online/educational-consultant/", img:
 const awardBlock = (d, tone = "") => `<div class="section${tone ? " " + tone : ""} award-sec" id="award">
     <div class="wrap">
       <div class="award-card">
-        <a class="award-badge" href="${AWARD.url}" target="_blank" rel="noopener"><img src="${rel(AWARD.img, d)}"${dims(AWARD.img)} alt="Recommended Singapore ${AWARD.year}: Tutor Trust SG, ${esc(AWARD.name)} (${AWARD.by})" loading="lazy"></a>
+        <span class="award-badge"><img src="${rel(AWARD.img, d)}"${dims(AWARD.img)} alt="Recommended Singapore ${AWARD.year}: Tutor Trust SG, ${esc(AWARD.name)}" loading="lazy"></span>
         <div>
           <span class="eyebrow" data-zh="${AWARD.year} 年度推荐" data-ms="Disyorkan ${AWARD.year}" data-ta="${AWARD.year} பரிந்துரை">Recommended ${AWARD.year}</span>
           <h2 data-zh="入选新加坡 8 大最佳教育顾问" data-ms="Antara 8 Perunding Pendidikan Terbaik di Singapura" data-ta="சிங்கப்பூரின் 8 சிறந்த கல்வி ஆலோசகர்களில் ஒன்று">Named one of the 8 Best Educational Consultants in Singapore</h2>
-          <p data-zh="Tutor Trust SG 获 TopSingapore 评选为 ${AWARD.year} 年新加坡 8 大最佳教育顾问之一。感谢每一位信任我们的家长和老师。" data-ms="Tutor Trust SG telah dinamakan antara 8 Perunding Pendidikan Terbaik di Singapura bagi ${AWARD.year} oleh TopSingapore. Terima kasih kepada semua ibu bapa dan tutor yang mempercayai kami." data-ta="${AWARD.year} ஆம் ஆண்டுக்கான சிங்கப்பூரின் 8 சிறந்த கல்வி ஆலோசகர்களில் ஒன்றாக Tutor Trust SG-ஐ TopSingapore தேர்ந்தெடுத்துள்ளது. எங்களை நம்பும் பெற்றோருக்கும் ஆசிரியர்களுக்கும் நன்றி.">Tutor Trust SG was named one of The 8 Best Educational Consultants in Singapore for ${AWARD.year} by TopSingapore. Thank you to every parent and tutor who trusts us.</p>
-          <a class="side-more" href="${AWARD.url}" target="_blank" rel="noopener" data-zh="查看排名 →" data-ms="Lihat senarai →" data-ta="தரவரிசையைப் பாருங்கள் →">See the ranking on TopSingapore →</a>
+          <p data-zh="Tutor Trust SG 入选独立评选的 ${AWARD.year} 年新加坡 8 大最佳教育顾问。感谢每一位信任我们的家长和老师。" data-ms="Tutor Trust SG telah dinamakan antara 8 Perunding Pendidikan Terbaik di Singapura bagi ${AWARD.year} dalam penarafan bebas. Terima kasih kepada semua ibu bapa dan tutor yang mempercayai kami." data-ta="${AWARD.year} ஆம் ஆண்டுக்கான சுயாதீன தரவரிசையில், சிங்கப்பூரின் 8 சிறந்த கல்வி ஆலோசகர்களில் ஒன்றாக Tutor Trust SG தேர்ந்தெடுக்கப்பட்டுள்ளது. எங்களை நம்பும் பெற்றோருக்கும் ஆசிரியர்களுக்கும் நன்றி.">In an independent ${AWARD.year} ranking, Tutor Trust SG was named one of the 8 Best Educational Consultants in Singapore. Thank you to every parent and tutor who trusts us.</p>
+          <a class="side-more" href="https://maps.google.com/?cid=12997712771185108527" target="_blank" rel="noopener" data-zh="查看家长的 Google 评价 →" data-ms="Baca ulasan Google ibu bapa →" data-ta="பெற்றோரின் Google மதிப்புரைகளைப் படியுங்கள் →">Read what parents say on Google →</a>
         </div>
       </div>
     </div>
