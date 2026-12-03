@@ -25,8 +25,8 @@ JS = '''() => { const pick = s => document.querySelector(s);
     url: location.href.replace('http://localhost:8765', 'https://tutortrust.sg') }; }'''
 CSS = '''
 html,body{background:#fff!important}
-body.pdf{font-family:Inter,"DejaVu Sans",sans-serif;font-size:10.4pt;color:#0f172a;-webkit-print-color-adjust:exact;print-color-adjust:exact;orphans:3;widows:3}
-.pdf *{font-family:Inter,"DejaVu Sans",sans-serif}
+body.pdf{font-family:Inter,"DejaVu Sans","Noto Sans CJK SC","Noto Sans Tamil","FreeSans","FreeSerif",sans-serif;font-size:10.4pt;color:#0f172a;-webkit-print-color-adjust:exact;print-color-adjust:exact;orphans:3;widows:3}
+.pdf *{font-family:Inter,"DejaVu Sans","Noto Sans CJK SC","Noto Sans Tamil","FreeSans","FreeSerif",sans-serif}
 .cover{height:255mm;display:flex;flex-direction:column;justify-content:space-between;padding:20mm 15mm;border-radius:9mm;color:#fff;background:linear-gradient(140deg,var(--c),color-mix(in srgb,var(--c) 50%,#0b1533));break-after:page;box-sizing:border-box}
 .cover .brand{font-weight:800;font-size:12pt;letter-spacing:.06em;text-transform:uppercase;opacity:.9}
 .cover h1{font-size:36pt;line-height:1.05;margin:0 0 6mm;color:#fff}.cover h1 span{display:block;color:#ffd24d}

@@ -638,7 +638,7 @@ for (const ns of NOTE_SETS) {
         <div class="btn-row"><a class="btn btn-gold" href="${up(d)}contact/">Request a Tutor</a><a class="btn btn-outline" href="${up(d)}${ns.subjectLink[0]}">${esc(ns.subjectLink[1])}</a></div></div>`;
   writeOut(`resources/${ns.id}/index.html`, page({ depth: 2, nav: "resources", url: hubUrl, title: ns.seo_title, desc: ns.description,
     lds: [crumbLD([["Free Notes", "/resources/"], [ns.short, hubUrl]]), { "@context": "https://schema.org", "@type": "CollectionPage", url: BASE + hubUrl, name: ns.title,
-      description: ns.description, isAccessibleForFree: true, inLanguage: "en-SG", publisher: ORG,
+      description: ns.description, isAccessibleForFree: true, inLanguage: ns.lang ? ["en-SG", ns.lang] : "en-SG", publisher: ORG,
       ...(ns.hasPdf ? { associatedMedia: { "@type": "MediaObject", name: `${ns.title} (PDF)`, contentUrl: `${BASE}/${ns.pdf}`, encodingFormat: "application/pdf" } } : {}),
       mainEntity: { "@type": "ItemList", itemListElement: ns.topics.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.title, url: `${BASE}${hubUrl}${t.slug}/` })) } }],
     main: `<section class="page-hero notes-hero" style="--c:${ns.color}"><div class="wrap">
@@ -677,7 +677,7 @@ for (const ns of NOTE_SETS) {
       title: (t.seo_title || `${ns.short}: ${t.title}`) + ((t.seo_title || "").length <= 45 ? " | Tutor Trust SG" : ""), desc: t.description || strip(markdown(t.body)).slice(0, 155),
       lds: [crumbLD([["Free Notes", "/resources/"], [ns.short, hubUrl], [t.title, url]]), { "@context": "https://schema.org", "@type": "LearningResource",
         ...(t.pdf ? { encoding: { "@type": "MediaObject", contentUrl: `${BASE}/${t.pdf}`, encodingFormat: "application/pdf", name: `${t.title} (PDF)` } } : {}),
-        name: `${ns.short}: ${t.title}`, description: t.description || "", url: BASE + url, inLanguage: "en-SG", isAccessibleForFree: true,
+        name: `${ns.short}: ${t.title}`, description: t.description || "", url: BASE + url, inLanguage: ns.lang ? ["en-SG", ns.lang] : "en-SG", isAccessibleForFree: true,
         educationalLevel: ns.educationalLevel, learningResourceType: ["Study notes", "Worked examples", "Practice questions"], teaches: t.short || t.title,
         about: { "@type": "Thing", name: ns.about }, isPartOf: { "@type": "CollectionPage", name: ns.title, url: BASE + hubUrl },
         datePublished: t.date, dateModified: t.updated || t.date, author: ORG, publisher: ORG }],
