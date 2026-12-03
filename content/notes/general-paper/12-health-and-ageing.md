@@ -52,6 +52,30 @@ Health questions ask **who is responsible for staying healthy, who pays for care
 - **State and society:** genetics, income and environment affect health; preventive programmes like Healthier SG; regulation of harmful products.
 - **Evaluation:** health outcomes improve most when personal responsibility is supported by good policy.
 
+## More examples to use
+
+- **Mental health (Singapore):** the Singapore Mental Health Study 2016 found that about 1 in 7 adults had experienced a mental disorder in their lifetime.
+- **Sugar (Singapore):** since December 2022, pre-packed drinks must carry Nutri-Grade labels, and the highest-sugar grades face advertising restrictions.
+- **Low birth rate (Singapore):** the resident total fertility rate fell to 0.97 in 2023, well below the 2.1 needed to replace the population without migration.
+- **Ageing (global):** Japan is one of the world's oldest societies; it has encouraged firms to employ older workers up to age 70.
+- **Smoking (global):** the UK has proposed a "generational" smoking ban that would stop anyone born after a certain date from ever legally buying tobacco.
+- **Depression (global):** the World Health Organization describes depression as a leading cause of disability worldwide.
+
+## Model paragraph
+
+### Example: a balanced body paragraph
+
+*Question: "An ageing population is a burden on society." Discuss.*
+
+An ageing population does bring real pressures. With about 1 in 4 Singapore citizens projected to be 65 or older by around 2030, and a resident fertility rate below 1.0 in 2023, fewer working adults will support more retirees, raising healthcare and caregiving costs. However, calling older people a "burden" ignores what they contribute. Many work longer, volunteer, care for grandchildren and pass on skills; Japan has encouraged employers to keep workers up to age 70. Programmes such as Healthier SG aim to keep people healthy for longer, reducing later costs. Whether ageing becomes a burden, then, depends on how well society helps older people stay healthy and active.
+
+## Sources and further reading
+
+- Healthier SG: [healthiersg.gov.sg](https://www.healthiersg.gov.sg/)
+- Ministry of Health Singapore: [moh.gov.sg](https://www.moh.gov.sg/)
+- Population in Brief (National Population and Talent Division): [population.gov.sg](https://www.population.gov.sg/)
+- World Health Organization: [who.int](https://www.who.int/)
+
 ## Common mistakes
 
 - Treating older people only as a burden, rather than as contributors.

@@ -54,6 +54,30 @@ Media questions ask about **power, truth and responsibility**: who shapes what w
 - **Good:** friendships and support communities; creativity and learning; youth activism and volunteering.
 - **Evaluation:** age limits, platform design rules and media literacy education reduce the harm while keeping the benefits.
 
+## More examples to use
+
+- **Youth mental health (global):** in May 2023, the US Surgeon General issued an advisory warning that social media may pose risks to young people's mental health, while noting possible benefits such as connection.
+- **Age limits (global):** Australia's law setting a minimum age of 16 for many social media accounts was passed in November 2024 and took effect in December 2025.
+- **Falsehoods (Singapore):** POFMA lets ministers direct that corrections be placed alongside false online statements of fact; supporters see it as a quick fix for falsehoods, while critics worry about its effect on debate.
+- **Platform rules (Singapore):** under the Online Safety (Miscellaneous Amendments) Act, designated social media services must follow codes of practice to reduce users' exposure to harmful content.
+- **Trust in news (global):** the Reuters Institute's annual Digital News Report tracks how more young people get news from video platforms and influencers rather than news websites.
+- **Fact-checking (global):** news organisations and platforms increasingly label manipulated images and AI-generated content.
+
+## Model paragraph
+
+### Example: a balanced body paragraph
+
+*Question: "The state should control what its citizens read and watch." Discuss.*
+
+Some state control is justified when online content causes real harm to others. False claims during a public-health crisis, or posts that incite hatred between communities, can spread faster than any correction. Singapore's POFMA allows authorities to require corrections to be displayed next to false statements of fact, so readers can see both the claim and the facts. Yet the case for control weakens when it covers opinions rather than facts, because citizens need open debate to hold leaders accountable. The key test, therefore, is whether a measure targets clear harm while leaving room for disagreement.
+
+## Sources and further reading
+
+- Singapore Statutes Online (POFMA and other laws): [sso.agc.gov.sg](https://sso.agc.gov.sg/)
+- Infocomm Media Development Authority, online safety: [imda.gov.sg](https://www.imda.gov.sg/)
+- Reuters Institute Digital News Report: [reutersinstitute.politics.ox.ac.uk](https://reutersinstitute.politics.ox.ac.uk/)
+- Australia's eSafety Commissioner: [esafety.gov.au](https://www.esafety.gov.au/)
+
 ## Common mistakes
 
 - Treating all regulation as censorship, or all criticism as fake news.

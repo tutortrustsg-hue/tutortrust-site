@@ -307,7 +307,7 @@ const awardBlock = (d, tone = "") => `<div class="section${tone ? " " + tone : "
           <span class="eyebrow" data-zh="${AWARD.year} 年度推荐" data-ms="Disyorkan ${AWARD.year}" data-ta="${AWARD.year} பரிந்துரை">Recommended ${AWARD.year}</span>
           <h2 data-zh="入选新加坡 8 大最佳教育顾问" data-ms="Antara 8 Perunding Pendidikan Terbaik di Singapura" data-ta="சிங்கப்பூரின் 8 சிறந்த கல்வி ஆலோசகர்களில் ஒன்று">Named one of the 8 Best Educational Consultants in Singapore</h2>
           <p data-zh="Tutor Trust SG 入选独立评选的 ${AWARD.year} 年新加坡 8 大最佳教育顾问。感谢每一位信任我们的家长和老师。" data-ms="Tutor Trust SG telah dinamakan antara 8 Perunding Pendidikan Terbaik di Singapura bagi ${AWARD.year} dalam penarafan bebas. Terima kasih kepada semua ibu bapa dan tutor yang mempercayai kami." data-ta="${AWARD.year} ஆம் ஆண்டுக்கான சுயாதீன தரவரிசையில், சிங்கப்பூரின் 8 சிறந்த கல்வி ஆலோசகர்களில் ஒன்றாக Tutor Trust SG தேர்ந்தெடுக்கப்பட்டுள்ளது. எங்களை நம்பும் பெற்றோருக்கும் ஆசிரியர்களுக்கும் நன்றி.">In an independent ${AWARD.year} ranking, Tutor Trust SG was named one of the 8 Best Educational Consultants in Singapore. Thank you to every parent and tutor who trusts us.</p>
-          <a class="side-more" href="https://maps.google.com/?cid=12997712771185108527" target="_blank" rel="noopener" data-zh="查看家长的 Google 评价 →" data-ms="Baca ulasan Google ibu bapa →" data-ta="பெற்றோரின் Google மதிப்புரைகளைப் படியுங்கள் →">Read what parents say on Google →</a>
+          <a class="side-more" href="https://www.google.com/search?q=Tutor+Trust+SG&ludocid=12997712771185108527" target="_blank" rel="noopener" data-zh="查看家长的 Google 评价 →" data-ms="Baca ulasan Google ibu bapa →" data-ta="பெற்றோரின் Google மதிப்புரைகளைப் படியுங்கள் →">Read what parents say on Google →</a>
         </div>
       </div>
     </div>
@@ -554,13 +554,13 @@ const nsvg = (k, s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24"
 const PALETTE = ["#1f3c88", "#0f766e", "#b45309", "#6d28d9", "#be123c", "#15803d", "#0369a1", "#c2410c", "#4338ca", "#be185d", "#047857", "#475569"];
 const NOTE_SETS = [
   { id: "sec-1-e-maths", dir: "content/notes/sec-1-e-maths", subject: "emath", level: "lower-sec", short: "Sec 1 E-Maths", color: "#1f3c88", icon: "∑",
-    pdf: "downloads/sec-1-e-maths-notes.pdf", cms: "notes", subjectLink: ["subjects/secondary/e-maths/", "E-Maths tuition"], educationalLevel: "Secondary 1", about: "Mathematics",
+    pdf: "downloads/sec-1-e-maths-notes.pdf", fullPdf: true, cms: "notes", subjectLink: ["subjects/secondary/e-maths/", "E-Maths tuition"], educationalLevel: "Secondary 1", about: "Mathematics",
     title: "Secondary 1 E-Maths Topical Notes", seo_title: "Sec 1 E-Maths Notes: Free Topical Notes | Tutor Trust SG",
     description: "Free Secondary 1 E-Maths topical notes for Singapore students: key ideas, worked examples, diagrams, common mistakes and practice questions, plus a free PDF download.",
     intro: "Free topic-by-topic notes for Secondary 1 Mathematics (G3 and G2 E-Maths). Each topic has the key ideas, step-by-step worked examples, diagrams, common mistakes and practice questions with answers, written by our tutors.",
     order: "Schools teach these topics in different orders, so start with the one your child is learning now." },
   { id: "general-paper", dir: "content/notes/general-paper", subject: "gp", level: "jc", short: "JC General Paper", color: "#17784a", icon: "svg:feather",
-    pdf: "downloads/general-paper-notes.pdf", cms: "notes_gp", subjectLink: ["subjects/jc/general-paper/", "GP tuition"], educationalLevel: "Junior College (A-Level)", about: "General Paper",
+    pdf: "", fullPdf: false, cms: "notes_gp", subjectLink: ["subjects/jc/general-paper/", "GP tuition"], educationalLevel: "Junior College (A-Level)", about: "General Paper",
     title: "General Paper (GP) Notes by Topic", seo_title: "GP Notes by Topic: Free JC General Paper Notes | Tutor Trust SG",
     description: "Free JC General Paper notes by topic: essay and comprehension skills, key issues, balanced arguments, Singapore and global examples, and practice questions. Free PDF download.",
     intro: "Free General Paper notes for JC students, organised by topic. Start with the two skills guides for Paper 1 and Paper 2, then build content for the essay themes. Each theme has the key issues, balanced arguments, Singapore and global examples, and practice questions to plan.",
@@ -570,13 +570,19 @@ const NOTE_SETS = [
     .filter(t => t.title && t.draft !== true).sort((a, b) => (+a.order || 99) - (+b.order || 99))
     .map((t, i) => ({ ...t, color: t.color || PALETTE[i % PALETTE.length] })) }))
   .filter(s => s.topics.length)
-  .map(s => ({ ...s, hasPdf: exists(s.pdf) }));
+  .map(s => ({ ...s, hasPdf: !!s.pdf && s.fullPdf && exists(s.pdf),
+    topics: s.topics.map(t => { const pdf = `downloads/${s.id}/${t.slug}.pdf`; return { ...t, pdf: exists(pdf) ? pdf : "" }; }) }));
+const fileSize = f => { try { const b = fs.statSync(path.join(ROOT, f)).size; return b > 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.round(b / 1024) + " KB"; } catch (e) { return ""; } };
 const tile = (icon, color, cls = "nt-ico") => `<span class="${cls}${String(icon || "").length > 3 && !String(icon).startsWith("svg:") ? " ico-sm" : ""}" style="--c:${color}">${String(icon || "").startsWith("svg:") ? nsvg(icon.slice(4), 22) : esc(icon || "•")}</span>`;
 const topicGrid = (ns, d, base) => `<ol class="topic-grid">${ns.topics.map((t, i) => `<li style="--c:${t.color}"><a href="${base}${t.slug}/">${tile(t.icon || String(i + 1), t.color)}<span><small class="tg-n">Topic ${i + 1}</small><b>${esc(t.title)}</b>${t.short ? `<small>${esc(t.short)}</small>` : ""}</span></a></li>`).join("")}</ol>`;
 const pdfSize = ns => { try { return (fs.statSync(path.join(ROOT, ns.pdf)).size / 1048576).toFixed(1) + " MB"; } catch (e) { return ""; } };
 const pdfCard = (ns, d) => ns.hasPdf ? `<div class="dl-card" style="--c:${ns.color}"><span class="dl-ico">${nsvg("download", 26)}</span>
       <div><b>Download the full ${esc(ns.short)} notes (PDF)</b><small>All ${ns.topics.length} topics in one printable file${pdfSize(ns) ? ` · ${pdfSize(ns)}` : ""} · free, no sign-up</small></div>
       <a class="btn btn-gold" href="${up(d)}${ns.pdf}" download>Download PDF</a></div>` : "";
+const topicPdfCard = (ns, t, d) => t.pdf ? `<div class="dl-card" style="--c:${t.color}"><span class="dl-ico">${nsvg("download", 26)}</span>
+      <div><b>Download these notes (PDF)</b><small>${esc(t.title)} · printable A4${fileSize(t.pdf) ? ` · ${fileSize(t.pdf)}` : ""} · free, no sign-up</small></div>
+      <a class="btn btn-gold" href="${up(d)}${t.pdf}" download>Download PDF</a></div>` : "";
+const pdfList = (ns, d) => ns.topics.some(t => t.pdf) ? `<div class="pdf-list" id="pdf-downloads"><h3>${nsvg("download", 20)} Download each topic (PDF)</h3><ul>${ns.topics.filter(t => t.pdf).map((t, i) => `<li><a href="${up(d)}${t.pdf}" download>${esc(t.title)}</a> <small>${fileSize(t.pdf)}</small></li>`).join("")}</ul></div>` : "";
 // colour-coded boxes for note sections, chosen from the heading text
 const NB_KINDS = [[/^(key ideas|key concepts|key terms|key issues|the big picture|what the examiners|the format|how .* is assessed)/i, "key", "bulb"],
   [/common mistakes|pitfalls|traps/i, "warn", "alert"], [/try these|practice|questions to plan|questions to try/i, "try", "check"],
@@ -647,13 +653,14 @@ for (const ns of NOTE_SETS) {
     <span class="eyebrow">Free study notes · ${n} topics</span>
     <h1>${esc(ns.title)}</h1></div></div>
     <p>${esc(ns.intro)}</p>
-    ${ns.hasPdf ? `<p class="nh-cta"><a class="btn btn-gold" href="../../${ns.pdf}" download>${nsvg("download", 18)} Download all notes (PDF)</a></p>` : ""}
+    ${ns.hasPdf ? `<p class="nh-cta"><a class="btn btn-gold" href="../../${ns.pdf}" download>${nsvg("download", 18)} Download all notes (PDF)</a></p>` : ns.topics.some(t => t.pdf) ? `<p class="nh-cta"><a class="btn btn-gold" href="#pdf-downloads">${nsvg("download", 18)} Free PDF for every topic</a></p>` : ""}
   </div></section>
   <section class="section"><div class="wrap">
     <div class="section-head"><span class="eyebrow">${n} topics</span><h2>Choose a topic</h2>
       <p class="lead">${esc(ns.order)}</p></div>
     ${topicGrid(ns, 2, "")}
     ${pdfCard(ns, 2)}
+    ${pdfList(ns, 2)}
   </div></section>
   <section class="section white"><div class="wrap narrow">
     <h2>How to use these notes</h2>
@@ -675,6 +682,7 @@ for (const ns of NOTE_SETS) {
     writeOut(`resources/${ns.id}/${t.slug}/index.html`, page({ depth: d, nav: "resources", url, ogType: "article",
       title: (t.seo_title || `${ns.short}: ${t.title}`) + ((t.seo_title || "").length <= 45 ? " | Tutor Trust SG" : ""), desc: t.description || strip(markdown(t.body)).slice(0, 155),
       lds: [crumbLD([["Free Notes", "/resources/"], [ns.short, hubUrl], [t.title, url]]), { "@context": "https://schema.org", "@type": "LearningResource",
+        ...(t.pdf ? { encoding: { "@type": "MediaObject", contentUrl: `${BASE}/${t.pdf}`, encodingFormat: "application/pdf", name: `${t.title} (PDF)` } } : {}),
         name: `${ns.short}: ${t.title}`, description: t.description || "", url: BASE + url, inLanguage: "en-SG", isAccessibleForFree: true,
         educationalLevel: ns.educationalLevel, learningResourceType: ["Study notes", "Worked examples", "Practice questions"], teaches: t.short || t.title,
         about: { "@type": "Thing", name: ns.about }, isPartOf: { "@type": "CollectionPage", name: ns.title, url: BASE + hubUrl },
@@ -685,11 +693,13 @@ for (const ns of NOTE_SETS) {
     <span class="eyebrow">${esc(ns.short)} · Topic ${i + 1} of ${n}</span>
     <h1>${esc(t.title)}</h1></div></div>
     ${t.short ? `<p>${esc(t.short)}</p>` : ""}
-    <p class="article-meta">Free notes by Tutor Trust SG tutors · Updated <time datetime="${t.updated || t.date}">${fmtDate(t.updated || t.date)}</time>${ns.hasPdf ? ` · <a href="${up(d)}${ns.pdf}" download>Download all ${n} topics (PDF)</a>` : ""}</p>
+    <p class="article-meta">Free notes by Tutor Trust SG tutors · Updated <time datetime="${t.updated || t.date}">${fmtDate(t.updated || t.date)}</time>${t.pdf ? ` · <a href="${up(d)}${t.pdf}" download>Download this topic (PDF)</a>` : ""}${ns.hasPdf ? ` · <a href="${up(d)}${ns.pdf}" download>All ${n} topics (PDF)</a>` : ""}</p>
   </div></section>
   <section class="section"><div class="wrap">
     <article class="article note-article" style="--c:${t.color}">
+      ${t.pdf ? `<p class="pdf-top"><a href="${up(d)}${t.pdf}" download>${nsvg("download", 16)} Free PDF of these notes</a></p>` : ""}
       <div class="article-body">${body}</div>
+      ${topicPdfCard(ns, t, d)}
       ${pdfCard(ns, d)}
       <nav class="note-nav" aria-label="More ${esc(ns.short)} topics">
         ${prev ? `<a class="nn-prev" href="../${prev.slug}/"><small>← Previous topic</small><b>${esc(prev.title)}</b></a>` : "<span></span>"}
@@ -700,6 +710,24 @@ for (const ns of NOTE_SETS) {
   </div></section>`, cms: `collections/${ns.cms}/entries/${path.basename(t._file, ".md")}` }), [t._file], t.updated || t.date);
   });
 }
+
+// Point each subject page at its free notes, and tell search engines that each PDF's main page is the web version
+const pdfHeaders = [];
+for (const ns of NOTE_SETS) {
+  const f = path.join(OUT, ns.subjectLink[0], "index.html");
+  if (exists(path.join("dist", ns.subjectLink[0], "index.html")) || fs.existsSync(f)) {
+    let h = fs.readFileSync(f, "utf8");
+    const depth = ns.subjectLink[0].split("/").filter(Boolean).length;
+    const promo = `<div class="notes-promo" style="--c:${ns.color}">${tile(ns.icon, ns.color, "nt-ico")}<div><b>Free ${esc(ns.short)} notes</b><small>${ns.topics.length} topics with worked examples and practice questions${ns.hasPdf || ns.topics.some(t => t.pdf) ? ", plus free PDF downloads" : ""}.</small></div><a class="btn btn-outline" href="${up(depth)}resources/${ns.id}/">Open the notes →</a></div>`;
+    if (!h.includes(`resources/${ns.id}/"`)) {
+      h = h.includes('<div class="meet-tutors">') ? h.replace('<div class="meet-tutors">', promo + '\n      <div class="meet-tutors">') : h.replace("</main>", `<div class="wrap">${promo}</div>\n</main>`);
+      fs.writeFileSync(f, h);
+    }
+  }
+  if (ns.hasPdf) pdfHeaders.push(`/${ns.pdf}\n  Link: <${BASE}/resources/${ns.id}/>; rel="canonical"`);
+  for (const t of ns.topics) if (t.pdf) pdfHeaders.push(`/${t.pdf}\n  Link: <${BASE}/resources/${ns.id}/${t.slug}/>; rel="canonical"`);
+}
+if (pdfHeaders.length) fs.writeFileSync(path.join(OUT, "_headers"), pdfHeaders.join("\n") + "\n");
 
 for (const p of POSTS) {
   const d = 2, url = `/resources/${p.slug}/`;
@@ -796,49 +824,45 @@ ${POSTS.slice(0, 30).map(p => `  <item>
 <section class="page-hero"><div class="wrap">
     ${crumbs(1, [["Tuition Rates", "tuition-rates/"], ["Budget Calculator"]])}
     <h1>Home Tuition Budget Calculator (Singapore 2026)</h1>
-    <p>Key in your monthly budget to see which home tutors in Singapore you can afford, from Preschool to JC, IB and IGCSE. Free to use, based on our 2026/2027 rates. Updated ${new Date(TODAY).toLocaleDateString("en-SG", { month: "long", year: "numeric" })}.</p>
-    <ul class="rate-badges"><li><span>$0 agency fees</span></li><li><span>No upfront deposits</span></li><li><span>Tutor profiles within 24 hours</span></li></ul>
+    <p>Find out which home tutors fit your monthly budget in 3 quick steps. Free, no sign-up, based on our 2026/2027 rates.</p>
+    <ol class="bc-steps-strip"><li><b>1</b>Enter your monthly budget</li><li><b>2</b>Choose your child's level</li><li><b>3</b>See which tutors fit</li></ol>
   </div></section>
   <section class="section"><div class="wrap">
-    <div class="calc" id="budget-calculator">
+    <div class="calc calc-simple" id="budget-calculator">
       <div class="calc-form">
         <span class="eyebrow">Budget calculator</span>
-        <h2 style="font-size:1.35rem;margin:6px 0 8px">What can my monthly budget get me?</h2>
-        <p>Key in your monthly budget and lesson plan, and we'll show which tutors fit, based on 4 lessons a month.</p>
+        <h2 style="font-size:1.35rem;margin:6px 0 14px;color:#fff">What can my monthly budget get me?</h2>
         <div class="calc-fields">
-          <label class="calc-budget"><span>Monthly budget</span><span class="calc-money"><i>S$</i><input type="number" id="bcBudget" min="0" step="10" value="300" inputmode="numeric" aria-label="Monthly budget in Singapore dollars"></span></label>
-          <label class="calc-level"><span>Level</span><select id="bcLevel"></select></label>
-          <label><span>Lesson length</span><select id="bcHours"><option value="1">1 hour</option><option value="1.5" selected>1.5 hours</option><option value="2">2 hours</option></select></label>
-          <label><span>Lessons per week</span><select id="bcWeekly"><option value="1" selected>1 lesson</option><option value="2">2 lessons</option><option value="3">3 lessons</option></select></label>
+          <label class="calc-budget"><span><i class="bc-n">1</i> Your monthly budget</span><span class="calc-money"><i>S$</i><input type="number" id="bcBudget" min="0" step="10" value="300" inputmode="numeric" aria-label="Monthly budget in Singapore dollars"></span></label>
+          <div class="bc-chips" role="group" aria-label="Quick budget amounts">${[200, 300, 400, 500, 600].map(v => `<button type="button" data-budget="${v}">$${v}</button>`).join("")}</div>
+          <label class="calc-level"><span><i class="bc-n">2</i> Your child's level</span><select id="bcLevel"></select></label>
+          <label><span><i class="bc-n">3</i> Length of each lesson</span><select id="bcHours"><option value="1">1 hour</option><option value="1.5" selected>1.5 hours</option><option value="2">2 hours</option></select></label>
+          <label><span>Lessons per week</span><select id="bcWeekly"><option value="1" selected>1 a week</option><option value="2">2 a week</option><option value="3">3 a week</option></select></label>
         </div>
+        <p class="bc-note">Not sure? Leave the lesson settings as they are. Most families book one 1.5-hour lesson a week per subject.</p>
       </div>
-      <div class="calc-out" id="bcOut" aria-live="polite"><p class="muted">Turn on JavaScript to use the calculator, or see the tables below. You can also WhatsApp us your budget and we'll suggest tutors.</p></div>
+      <div class="calc-out" id="bcOut" aria-live="polite"><p class="muted">Turn on JavaScript to use the calculator, or see the quick answers below. You can also WhatsApp us your budget and we'll suggest tutors.</p></div>
     </div>
     <div class="answer-box"><h2>How much does home tuition cost per month in Singapore?</h2><p>${esc(answer)}</p></div>
   </div></section>
 
   <section class="section white"><div class="wrap">
-    <div class="section-head"><span class="eyebrow">Quick answer</span><h2 id="what-budget-covers">What Your Monthly Budget Covers</h2>
-      <p class="lead">Based on one 1.5-hour lesson a week (6 hours a month) for the local (MOE) syllabus.</p></div>
+    <div class="section-head"><span class="eyebrow">Quick answers</span><h2 id="what-budget-covers">What Your Monthly Budget Covers</h2>
+      <p class="lead">Based on one 1.5-hour lesson a week (6 hours a month) for the local (MOE) syllabus. Tap a section to open it.</p></div>
+    <details class="bc-more" open><summary>What each monthly budget covers</summary>
     <div class="rate-wrap"><table class="rate-table bt"><caption class="sr-only">Which tutors each monthly budget covers</caption>
         <thead><tr><th scope="col">Monthly budget</th>${TYPES.map(t => `<th scope="col">${t}</th>`).join("")}</tr></thead><tbody>
           ${budgetRows}
-        </tbody></table></div>
-  </div></section>
-
-  <section class="section"><div class="wrap">
-    <div class="section-head"><span class="eyebrow">Monthly cost by level</span><h2 id="monthly-cost">Home Tuition Cost Per Month by Level (2026/2027)</h2>
-      <p class="lead">One 1.5-hour lesson a week, 4 lessons a month. Two lessons a week doubles these amounts.</p></div>
+        </tbody></table></div></details>
+    <details class="bc-more"><summary>Monthly cost by level (2026/2027)</summary>
     <div class="rate-wrap"><table class="rate-table bt"><caption class="sr-only">Monthly home tuition cost by level and tutor type</caption>
         <thead><tr><th scope="col">Academic level</th>${TYPES.map(t => `<th scope="col">${t}</th>`).join("")}</tr></thead><tbody>
           ${monthRows}
         </tbody></table></div>
-  </div></section>
-
-  <section class="section white"><div class="wrap">
-    <div class="section-head"><span class="eyebrow">Hourly rates</span><h2 id="hourly-rates">Hourly Rates Used by the Calculator</h2>
-      <p class="lead">1-to-1 home tuition rates in Singapore by level and tutor type. Full details on our <a href="../tuition-rates/">tuition rates page</a>.</p></div>
-    ${wraps.join("\n    <div style=\"height:22px\"></div>\n    ")}
+      <p class="muted" style="margin-top:10px">Two lessons a week doubles these amounts.</p></details>
+    <details class="bc-more"><summary>Hourly rates used by the calculator</summary>
+      <p>1-to-1 home tuition rates in Singapore by level and tutor type. Full details are on our <a href="../tuition-rates/">tuition rates page</a>.</p>
+    ${wraps.join("\n    <div style=\"height:22px\"></div>\n    ")}</details>
   </div></section>
 
   <section class="section"><div class="wrap narrow">
@@ -916,7 +940,8 @@ ${NOTE_SETS.map(ns => `- [${ns.title}](${BASE}/resources/${ns.id}/): ${ns.descri
 `);
 const BUILTIN_REDIRECTS = [   // pages that were merged or removed: keep their Google history pointing to the new home
   { from: "/tutor-of-the-month", to: "/tutors/" }, { from: "/tutor-of-the-month/*", to: "/tutors/" },
-  { from: "/shop", to: "/resources/" }, { from: "/shop/*", to: "/resources/" }];
+  { from: "/shop", to: "/resources/" }, { from: "/shop/*", to: "/resources/" },
+  { from: "/downloads/general-paper-notes.pdf", to: "/resources/general-paper/" }];
 const allRedirects = [...REDIRECTS, ...BUILTIN_REDIRECTS.filter(b => !REDIRECTS.some(r => r.from.trim() === b.from))];
 // Other addresses that serve this same site send visitors (and Google) to the main domain, keeping the page path
 const DOMAIN_REDIRECTS = ["tutortrustsg.com", "www.tutortrustsg.com", "tutortrustsg.netlify.app"]

@@ -53,6 +53,30 @@ Governance questions ask **how much power the state should have** and how it sho
 - **Against:** paternalism can ignore people's values; mistakes affect everyone; citizens need a voice and the right to disagree.
 - **Evaluation:** the more an action harms others, the stronger the case for the state to decide.
 
+## More examples to use
+
+- **Leadership transition (Singapore):** Lawrence Wong became Singapore's fourth Prime Minister in May 2024; Singapore held a general election in May 2025.
+- **Anti-corruption (Singapore):** Singapore regularly ranks among the least corrupt countries in Transparency International's Corruption Perceptions Index.
+- **Public consultation (Singapore):** the Forward Singapore exercise (2022–2023) gathered views from many Singaporeans before publishing a report on the country's social compact.
+- **Elections worldwide (global):** 2024 was described as a "super election year", with countries representing about half the world's population holding national elections.
+- **Direct democracy (global):** the UK's 2016 Brexit referendum showed the power of letting citizens decide directly, and how a close result can leave a country divided.
+- **Compulsory voting (global):** Australia and Singapore both require citizens to vote, which raises turnout but is debated as a limit on choice.
+
+## Model paragraph
+
+### Example: a balanced body paragraph
+
+*Question: "Governments should always listen to the majority." Discuss.*
+
+Listening to the majority gives decisions legitimacy, because people are more likely to accept policies they helped to shape. Consultations such as Singapore's Forward Singapore exercise show governments seeking public views before making major choices. However, always following the majority can be dangerous when minority rights are at stake, or when an issue needs specialist knowledge that most voters lack. The narrow Brexit referendum result, for example, left many people feeling that a complex decision had been reduced to a single yes-or-no vote. Governments should therefore listen carefully to the majority, but also protect minorities and explain decisions that rely on expert evidence.
+
+## Sources and further reading
+
+- Elections Department Singapore: [eld.gov.sg](https://www.eld.gov.sg/)
+- Forward Singapore: [forwardsingapore.gov.sg](https://www.forwardsingapore.gov.sg/)
+- Corrupt Practices Investigation Bureau: [cpib.gov.sg](https://www.cpib.gov.sg/)
+- Transparency International, Corruption Perceptions Index: [transparency.org](https://www.transparency.org/)
+
 ## Common mistakes
 
 - Taking an emotional, one-sided political position.

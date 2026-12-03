@@ -55,6 +55,30 @@ Environment questions are rarely about whether climate change is real. They ask 
 - **Disagree:** consumer choices shift markets; individuals vote and campaign; youth movements raised climate awareness worldwide.
 - **Evaluation:** the most effective change combines government rules (such as carbon pricing) with individual and community action.
 
+## More examples to use
+
+- **Record heat (global):** the World Meteorological Organization confirmed 2024 as the warmest year on record, with average temperatures around 1.5 °C above pre-industrial levels.
+- **Small emitter, big exposure (Singapore):** Singapore produces only about 0.1% of global emissions but, as a low-lying island, faces serious risks from rising sea levels.
+- **Coastal protection (Singapore):** the government has said that protecting the coastline could cost $100 billion or more over the next 50 to 100 years, and is studying projects such as reclaiming land off the east coast ("Long Island").
+- **Food security (Singapore):** Singapore imports more than 90% of its food, so climate shocks overseas can raise local food prices.
+- **Carbon pricing (Singapore):** companies can use high-quality international carbon credits to offset up to 5% of their taxable emissions, which supporters see as flexibility and critics see as a loophole.
+- **Clean energy (global):** solar and wind have become the cheapest sources of new electricity in many countries, according to the International Energy Agency.
+
+## Model paragraph
+
+### Example: a balanced body paragraph
+
+*Question: "Small countries can do little to fight climate change." Discuss.*
+
+It is true that a small country's own emissions make little difference to global warming. Singapore, for example, produces only about 0.1% of the world's greenhouse gas emissions, so even cutting them to zero would barely change global temperatures. However, this view overlooks how small countries can influence others. By introducing a carbon tax that will rise to $45 per tonne in 2026 and 2027, Singapore shows that a trade-dependent economy can put a price on carbon without losing competitiveness, offering a model for other countries. Small states also have a strong voice at climate negotiations precisely because they are among the most vulnerable. Their impact, then, lies less in their own emissions and more in their example and diplomacy.
+
+## Sources and further reading
+
+- Singapore Green Plan 2030: [greenplan.gov.sg](https://www.greenplan.gov.sg/)
+- National Climate Change Secretariat (carbon tax, net zero): [nccs.gov.sg](https://www.nccs.gov.sg/)
+- UN Framework Convention on Climate Change (Paris Agreement, COP28): [unfccc.int](https://unfccc.int/)
+- World Meteorological Organization: [wmo.int](https://wmo.int/)
+
 ## Common mistakes
 
 - Writing about the science of climate change instead of the question.

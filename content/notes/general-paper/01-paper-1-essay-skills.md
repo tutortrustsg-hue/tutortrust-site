@@ -74,6 +74,41 @@ Use a clear structure for each paragraph, such as **PEEL**:
 - Show **both sides**, then **judge** between them.
 - Manage your time: about 10 minutes to plan, 70 to write, 10 to check.
 
+## Common question types
+
+| Type | Example (our own wording) | What a strong answer does |
+| --- | --- | --- |
+| Extent | "To what extent is technology making people lazier?" | Gives a clear judgement such as "to a limited extent", and explains the conditions |
+| Absolute statement | "Science can solve all our problems." Discuss. | Challenges "all", showing where it is true and where it is not |
+| Comparison | "Is the individual or the state more responsible for health?" | Compares both sides directly in each paragraph |
+| Evaluation of a solution | "How effective are laws in changing people's behaviour?" | Judges effectiveness with criteria: cost, fairness, results |
+| "In your society" | "How far is your society prepared for an ageing population?" | Uses mostly Singapore evidence, with overseas examples only for comparison |
+
+## Sample introduction and conclusion
+
+### Example: introduction
+
+*Question: "Technology has made us more isolated." Do you agree?*
+
+From group chats to video calls, technology now shapes almost every relationship we have. Critics argue that screens have replaced real conversations, leaving many people lonelier than before. Yet for families separated by distance, or people looking for others who share their experiences, technology has created connections that were once impossible. While heavy and passive use can isolate some, technology has on the whole changed how we connect rather than made us more isolated.
+
+### Example: conclusion
+
+Technology is neither a cure for loneliness nor its cause. It isolates people when it replaces face-to-face contact, and connects them when it adds to it. As digital life becomes even more central, the real question is not whether to use technology, but how to use it in ways that strengthen our relationships.
+
+## Useful phrases for evaluation
+
+- "This argument holds true mainly when…"
+- "However, this is less convincing in the case of…, because…"
+- "The key factor, then, is not… but…"
+- "While this may be true in the short term, in the long term…"
+- "On balance, the stronger view is… because…"
+
+## Sources and further reading
+
+- SEAB, A-Level syllabuses (General Paper 8881): [seab.gov.sg](https://www.seab.gov.sg/)
+- Read widely: quality news sources such as The Straits Times, CNA, BBC and The Economist, and government sites (gov.sg) for Singapore policies.
+
 ## Common mistakes
 
 - Writing a "content dump" about the topic instead of answering the question.

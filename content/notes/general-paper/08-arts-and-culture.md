@@ -54,6 +54,29 @@ Arts questions ask **what the arts are for**, who should pay for them, and how f
 - **For funding:** heritage and minority art forms may not survive commercially; access for all income groups; national identity.
 - **Evaluation:** a mix of public and private funding protects both access and artistic independence.
 
+## More examples to use
+
+- **Arts policy (Singapore):** the National Arts Council's Our SG Arts Plan (2023–2027) sets goals for the arts to connect communities and support artists' livelihoods.
+- **Culture and the economy (Singapore):** Taylor Swift's six 2024 concerts in Singapore, supported by a government grant, drew large numbers of overseas visitors; neighbouring countries criticised the exclusive deal, sparking debate about using public money for big cultural events.
+- **AI and copyright (global):** in 2023, Getty Images sued Stability AI, claiming its image generator was trained on millions of Getty photos without permission.
+- **Creative workers (global):** the 2023 Hollywood writers' strike ended with protections on how studios can use AI in scriptwriting.
+- **Heritage (Singapore):** hawker culture's UNESCO listing (2020) and the Botanic Gardens' World Heritage status (2015) show that culture includes everyday traditions as well as galleries.
+- **Access (Singapore):** many arts events at the Esplanade are free, helping to make the arts less elitist.
+
+## Model paragraph
+
+### Example: a balanced body paragraph
+
+*Question: "Art created by artificial intelligence is not real art." Discuss.*
+
+Many people argue that AI art lacks the human intention and experience that give art its meaning. A painting expresses what an artist felt or believed; an image generator predicts patterns from millions of existing works. The lawsuit by Getty Images against Stability AI, which claims the company used photographs without permission, also raises the question of whether such art is built on other people's creativity. Yet artists have always used new tools, from photography to digital editing, and many now use AI as a starting point that they shape with their own choices. Whether AI art is "real" may therefore depend on how much human vision guides it.
+
+## Sources and further reading
+
+- National Arts Council (Our SG Arts Plan): [nac.gov.sg](https://www.nac.gov.sg/)
+- National Heritage Board: [nhb.gov.sg](https://www.nhb.gov.sg/)
+- UNESCO World Heritage and Intangible Cultural Heritage: [unesco.org](https://www.unesco.org/)
+
 ## Common mistakes
 
 - Treating "the arts" as only paintings.

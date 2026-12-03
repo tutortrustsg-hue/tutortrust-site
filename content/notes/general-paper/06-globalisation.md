@@ -53,6 +53,30 @@ Globalisation is the growing connection between countries through **trade, inves
 - **Disagree:** poverty has fallen sharply in countries that joined global trade; consumers everywhere enjoy cheaper goods.
 - **Evaluation:** outcomes depend on education, retraining and social safety nets.
 
+## More examples to use
+
+- **Supply-chain shocks (global):** in March 2021, the container ship *Ever Given* blocked the Suez Canal for six days, holding up billions of dollars of trade each day.
+- **Shipping disruption (global):** attacks on ships in the Red Sea from late 2023 forced many shipping lines to take the much longer route around Africa, raising freight costs.
+- **Tariffs (global):** in April 2025, the United States announced sweeping new tariffs on imports from most countries, including a 10% baseline tariff that applied to Singapore, showing how quickly trade rules can change.
+- **Openness (Singapore):** Singapore's total trade is about three times its GDP, which makes it one of the most trade-dependent economies in the world.
+- **Cultural flows (global):** the global popularity of K-pop and Korean dramas shows that culture now flows in many directions, not only from the West.
+- **Local identity (Singapore):** UNESCO recognised Singapore's hawker culture in 2020, a sign of efforts to protect local heritage in a global city.
+
+## Model paragraph
+
+### Example: a balanced body paragraph
+
+*Question: "Globalisation makes countries more vulnerable." Discuss.*
+
+Global supply chains have certainly made countries vulnerable to disruptions far beyond their borders. When the *Ever Given* blocked the Suez Canal in 2021, factories and shops worldwide faced delays, and attacks on Red Sea shipping from 2023 raised freight costs again. For a country like Singapore, whose trade is about three times its economy, such shocks are felt quickly. Yet the same openness also provides resilience: being connected to many partners means a country can switch suppliers when one route or market fails. Vulnerability, therefore, comes less from globalisation itself than from relying on too few sources, which is why many firms and governments are now diversifying rather than retreating from trade.
+
+## Sources and further reading
+
+- Ministry of Trade and Industry Singapore: [mti.gov.sg](https://www.mti.gov.sg/)
+- World Trade Organization: [wto.org](https://www.wto.org/)
+- UNESCO Intangible Cultural Heritage (hawker culture): [ich.unesco.org](https://ich.unesco.org/)
+- Department of Statistics Singapore: [singstat.gov.sg](https://www.singstat.gov.sg/)
+
 ## Common mistakes
 
 - Defining globalisation only as trade.

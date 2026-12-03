@@ -168,12 +168,17 @@
         tip = "Your budget fits some tutors at this level. We'll shortlist the ones within it, usually within 24 hours.";
       }
       var msg = "Hi Tutor Trust SG, my monthly tuition budget is $" + Math.round(budget) + " for " + lv.name + ", " + wk + " lesson" + (wk > 1 ? "s" : "") + " a week of " + hrs + " hour" + (hrs === 1 ? "" : "s") + ". Can you recommend suitable tutors?";
-      $("#bcOut").innerHTML = '<p class="bc-cap"><span>Your budget covers up to</span><b>' + $$m(cap) + "<small>/hr</small></b><span>" +
+      var best = TYPES.filter(function (t, i) { var r = lv.r[i]; return r && cap >= r[0]; }).map(function (t) { return t.name.toLowerCase(); });
+      var head = '<p class="bc-head">' + (best.length ? "With " + $$m(budget) + " a month for " + esc2(lv.name) + ", you can afford a <b>" + best.join("</b> or <b>") + "</b>." : "Your budget is below typical rates for " + esc2(lv.name) + ". See the tip below.") + "</p>";
+      $("#bcOut").innerHTML = head + '<p class="bc-cap"><span>Your budget covers up to</span><b>' + $$m(cap) + "<small>/hr</small></b><span>" +
         perMonth + " hours of lessons a month (" + wk * 4 + " lessons × " + hrs + " hr)</span></p><ul class=\"bc-list\">" + rows + "</ul>" +
         (tip ? '<p class="bc-tip">' + tip + "</p>" : "") +
         '<a class="btn btn-wa" href="https://wa.me/6593888700?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener">Get tutor options on WhatsApp</a>';
     };
     ["#bcBudget", "#bcLevel", "#bcHours", "#bcWeekly"].forEach(function (id) { $(id).addEventListener("input", calc); $(id).addEventListener("change", calc); });
+    var chips = $$(".bc-chips button"), markChip = function () { chips.forEach(function (c) { c.setAttribute("aria-pressed", String(+c.dataset.budget === +$("#bcBudget").value)); }); };
+    chips.forEach(function (c) { c.addEventListener("click", function () { $("#bcBudget").value = c.dataset.budget; calc(); markChip(); }); });
+    $("#bcBudget").addEventListener("input", markChip); markChip();
     calc();
   }
 

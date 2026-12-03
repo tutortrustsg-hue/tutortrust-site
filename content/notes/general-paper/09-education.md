@@ -53,6 +53,29 @@ Education questions ask **what schools are for** and whether education systems a
 - **Good:** fair, common standard; motivates effort; gives clear feedback.
 - **Evaluation:** reforms that reduce high-stakes testing and value other abilities (like Singapore's changes to PSLE scoring and streaming) keep the benefits while reducing harm.
 
+## More examples to use
+
+- **International results (Singapore):** in the OECD's PISA 2022 study, Singapore's 15-year-olds ranked first in mathematics, reading and science among participating countries and economies.
+- **Technology in schools (Singapore):** MOE's EdTech Masterplan 2030 aims to help students use technology, including AI, to learn more independently.
+- **Personal learning devices (Singapore):** every secondary school student now has a personal learning device under the National Digital Literacy Programme.
+- **Lifelong learning (Singapore):** SkillsFuture credits help adults pay for courses; the SkillsFuture Level-Up Programme (2024) adds support for those aged 40 and above.
+- **Less testing (global):** Finland is often cited for having few standardised tests before the end of upper secondary school and for highly trained teachers.
+- **Debate on AI (global):** schools and universities worldwide are rewriting rules on assignments as students use generative AI tools.
+
+## Model paragraph
+
+### Example: a balanced body paragraph
+
+*Question: "Examinations are the fairest way to measure ability." Discuss.*
+
+Examinations are fair in one important sense: every candidate answers the same questions under the same conditions and is marked against the same standard. This transparency is one reason Singapore's education system has produced strong results in international studies such as PISA 2022, where its students ranked first in mathematics, reading and science. However, exams measure only what can be tested in a few hours, and students whose families can afford extra tuition may be better prepared. Recognising this, Singapore has reduced some high-stakes pressures, for example by removing mid-year exams and scoring the PSLE in broader Achievement Levels. Exams are fair as one measure of ability, but they are fairest when combined with other ways of recognising talent.
+
+## Sources and further reading
+
+- Ministry of Education Singapore: [moe.gov.sg](https://www.moe.gov.sg/)
+- SkillsFuture Singapore: [skillsfuture.gov.sg](https://www.skillsfuture.gov.sg/)
+- OECD PISA: [oecd.org/pisa](https://www.oecd.org/pisa/)
+
 ## Common mistakes
 
 - Turning the essay into a personal complaint about stress.

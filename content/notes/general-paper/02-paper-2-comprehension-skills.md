@@ -59,6 +59,31 @@ A useful structure for each point: *the author argues X → this is true/less tr
 - Quote only when asked. Otherwise, paraphrase.
 - Leave about 30 to 35 minutes for the summary and the application question.
 
+## Worked examples
+
+### Example: an own-words question
+
+*Passage line: "Social media has dramatically widened the audience for amateur opinion."*
+
+A weak answer copies the key words: "Social media has widened the audience for opinion." A strong answer paraphrases them: "Online platforms have greatly increased the number of people who can read the views of non-experts." The key words (social media, dramatically, widened, amateur) are all replaced, and the meaning is unchanged.
+
+### Example: an inference question
+
+*Passage line: "The city's new cycling lanes are mostly empty, except on weekends."*
+
+Question: What does the writer imply about the cycling lanes? A strong answer goes beyond the literal: "The writer implies that the lanes are used mainly for leisure rather than for commuting to work, so they may not be meeting their purpose."
+
+### Example: one application point
+
+*Author's idea: "Convenience now matters more to people than privacy."*
+
+In Singapore, this is largely true: many people readily use e-payments, digital identity apps and loyalty programmes that collect personal data, because they save time. However, public concern after incidents such as the 2018 SingHealth data breach shows that people do care about privacy when it is clearly at risk. On balance, the author's view applies to everyday choices, but less so when the potential harm is serious and visible.
+
+## Sources and further reading
+
+- SEAB, A-Level syllabuses (General Paper 8881): [seab.gov.sg](https://www.seab.gov.sg/)
+- Practise paraphrasing with editorials from The Straits Times, CNA and BBC, and compare your versions with a dictionary or thesaurus.
+
 ## Common mistakes
 
 - "Lifting" whole phrases from the passage when own words are required.

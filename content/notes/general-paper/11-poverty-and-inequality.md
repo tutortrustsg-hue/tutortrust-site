@@ -53,6 +53,30 @@ Inequality questions ask **why gaps exist, whether they matter, and who should c
 - **State:** illness, disability, economic downturns and family circumstances; children can't choose their start in life.
 - **Evaluation:** support that rewards work (like Workfare) combines both responsibilities.
 
+## More examples to use
+
+- **Measuring inequality (Singapore):** the Department of Statistics reports income inequality both before and after government transfers and taxes; transfers and taxes noticeably lower the Gini coefficient.
+- **Family support (Singapore):** ComLink+ (2024) gives lower-income families with young children dedicated support and progress payouts linked to goals such as school attendance and stable work.
+- **Wage floors (Singapore):** the Progressive Wage Model sets wage ladders linked to skills in sectors such as cleaning, security and landscaping, an alternative to a single minimum wage.
+- **Global poverty (global):** the World Bank tracks extreme poverty using an international poverty line; the share of people in extreme poverty fell sharply from the 1990s, though progress slowed after COVID-19.
+- **Basic income trial (global):** Finland's 2017–2018 basic income experiment found improvements in well-being but only small effects on employment.
+- **Housing (global and Singapore):** rising housing costs in many cities have made home ownership harder for young people, while Singapore's public housing system houses most of its resident population.
+
+## Model paragraph
+
+### Example: a balanced body paragraph
+
+*Question: "Giving money to the poor discourages them from working." Discuss.*
+
+Critics argue that cash handouts can reduce the motivation to work, especially when benefits are withdrawn sharply once people earn more. This concern shapes how many governments design their support. Singapore's Workfare scheme, for instance, tops up the incomes of lower-wage workers only when they work, so help rewards rather than replaces employment. Evidence from Finland's basic income trial also suggests the fear may be exaggerated: recipients reported better well-being, while effects on employment were small. Well-designed support, therefore, need not discourage work; the design matters more than the amount.
+
+## Sources and further reading
+
+- Department of Statistics Singapore (household income): [singstat.gov.sg](https://www.singstat.gov.sg/)
+- Ministry of Social and Family Development (ComCare, ComLink+): [msf.gov.sg](https://www.msf.gov.sg/)
+- Ministry of Manpower (Progressive Wage Model, Workfare): [mom.gov.sg](https://www.mom.gov.sg/)
+- World Bank, poverty and inequality: [worldbank.org](https://www.worldbank.org/en/topic/poverty)
+
 ## Common mistakes
 
 - Using "the poor" as one group with one cause.

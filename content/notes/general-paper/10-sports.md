@@ -54,6 +54,29 @@ Sports questions ask whether sport today is about **health, unity and fair play*
 - **Disagree:** fair-play moments and athlete activism; community sport and school teams; athletes speaking up about mental health.
 - **Evaluation:** strong anti-doping rules and athlete welfare policies help protect values from money.
 
+## More examples to use
+
+- **World champion (Singapore):** Loh Kean Yew won the men's singles title at the 2021 BWF World Championships, Singapore's first badminton world champion.
+- **Track and field (Singapore):** Shanti Pereira won the 200m gold at the 2023 Asian Athletics Championships and a 200m silver at the 2022 Asian Games (held in 2023).
+- **Sportswashing debate (global):** the LIV Golf series, backed by Saudi Arabia's sovereign wealth fund since 2022, led to accusations of sportswashing.
+- **Athletes' mental health (global):** Simone Biles withdrew from several events at the Tokyo 2020 Olympics to protect her mental health, sparking wider discussion of pressure on athletes.
+- **Anti-doping (global):** the World Anti-Doping Agency (WADA) sets global rules; Russia's state-sponsored doping led to its athletes competing as neutrals at several Games.
+- **Sport for all (Singapore):** ActiveSG and the Kallang Alive masterplan aim to make sport and recreation more accessible to the community.
+
+## Model paragraph
+
+### Example: a balanced body paragraph
+
+*Question: "The pressure to win has ruined sport." Discuss.*
+
+The pressure to win has clearly harmed some athletes and the integrity of sport. Russia's state-sponsored doping programme showed how far a country might go for medals, and Simone Biles's withdrawal from events at the Tokyo 2020 Olympics drew attention to the mental cost of constant expectations. However, the desire to win also drives the dedication that inspires others. Loh Kean Yew's world title in 2021 and Joseph Schooling's Olympic gold in 2016 encouraged many young Singaporeans to take up sport. The problem, therefore, is not ambition itself but winning at any cost, which strong anti-doping rules and better athlete welfare can help to prevent.
+
+## Sources and further reading
+
+- Sport Singapore: [sportsingapore.gov.sg](https://www.sportsingapore.gov.sg/)
+- International Olympic Committee: [olympics.com](https://olympics.com/)
+- World Anti-Doping Agency: [wada-ama.org](https://www.wada-ama.org/)
+
 ## Common mistakes
 
 - Writing only about football.
