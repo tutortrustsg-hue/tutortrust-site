@@ -621,5 +621,8 @@ const BUILTIN_REDIRECTS = [   // pages that were merged or removed: keep their G
   { from: "/tutor-of-the-month", to: "/tutors/" }, { from: "/tutor-of-the-month/*", to: "/tutors/" },
   { from: "/shop", to: "/resources/" }, { from: "/shop/*", to: "/resources/" }];
 const allRedirects = [...REDIRECTS, ...BUILTIN_REDIRECTS.filter(b => !REDIRECTS.some(r => r.from.trim() === b.from))];
-fs.writeFileSync(path.join(OUT, "_redirects"), allRedirects.map(r => `${r.from.trim()}  ${r.to.trim()}  301`).join("\n") + "\n");
+// Other addresses that serve this same site send visitors (and Google) to the main domain, keeping the page path
+const DOMAIN_REDIRECTS = ["tutortrustsg.com", "www.tutortrustsg.com", "tutortrustsg.netlify.app"]
+  .flatMap(h => ["https", "http"].map(p => `${p}://${h}/*  ${BASE}/:splat  301!`));
+fs.writeFileSync(path.join(OUT, "_redirects"), [...DOMAIN_REDIRECTS, ...allRedirects.map(r => `${r.from.trim()}  ${r.to.trim()}  301`)].join("\n") + "\n");
 console.log(`Built ${urls.length} pages (${TUTORS.length} tutors, ${POSTS.length} posts, ${FAQ.reduce((n, g) => n + (g.items || []).length, 0)} FAQs) into dist/`);
