@@ -1,0 +1,24 @@
+{
+ "order": 71,
+ "group": "Secondary",
+ "subject": "science",
+ "level": "secondary",
+ "short": "Sec 3 Chemistry",
+ "color": "#065f46",
+ "icon": "⚗",
+ "fullPdf": true,
+ "subjectLink": [
+  "subjects/secondary/sciences/",
+  "Science tuition"
+ ],
+ "educationalLevel": "Secondary 3",
+ "about": "Chemistry",
+ "title": "Secondary 3 Chemistry Notes (SEC / O-Level)",
+ "seo_title": "Sec 3 Chemistry Notes: Free SEC / O-Level Notes | Tutor Trust SG",
+ "description": "Free Secondary 3 Chemistry notes for SEC / O-Level students in Singapore: atomic structure and the Periodic Table, chemical bonding, formulae and equations, the mole, and acids, bases and salts, with worked examples, practice and PDFs.",
+ "intro": "Free topical notes for Secondary 3 Chemistry (SEC / O-Level) in Singapore. Each topic has the key concepts, definitions, worked examples, common mistakes and practice questions with answers, written by our tutors.",
+ "order_note": "Schools teach these topics in different orders, so start with the one your child is learning now.",
+ "pdf_t1": "Secondary 3 Chemistry",
+ "pdf_t2": "Topical Notes",
+ "pdf_sub": "Key concepts, definitions, worked examples, common mistakes and practice questions with answers"
+}

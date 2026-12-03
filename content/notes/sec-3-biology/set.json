@@ -1,0 +1,24 @@
+{
+ "order": 72,
+ "group": "Secondary",
+ "subject": "science",
+ "level": "secondary",
+ "short": "Sec 3 Biology",
+ "color": "#166534",
+ "icon": "🔬",
+ "fullPdf": true,
+ "subjectLink": [
+  "subjects/secondary/sciences/",
+  "Science tuition"
+ ],
+ "educationalLevel": "Secondary 3",
+ "about": "Biology",
+ "title": "Secondary 3 Biology Notes (SEC / O-Level)",
+ "seo_title": "Sec 3 Biology Notes: Free SEC / O-Level Notes | Tutor Trust SG",
+ "description": "Free Secondary 3 Biology notes for SEC / O-Level students in Singapore: cells, movement of substances, biological molecules and enzymes, human nutrition, and transport in plants and humans, with worked examples, practice and PDFs.",
+ "intro": "Free topical notes for Secondary 3 Biology (SEC / O-Level) in Singapore. Each topic has the key concepts, definitions, worked examples, common mistakes and practice questions with answers, written by our tutors.",
+ "order_note": "Schools teach these topics in different orders, so start with the one your child is learning now.",
+ "pdf_t1": "Secondary 3 Biology",
+ "pdf_t2": "Topical Notes",
+ "pdf_sub": "Key concepts, definitions, worked examples, common mistakes and practice questions with answers"
+}

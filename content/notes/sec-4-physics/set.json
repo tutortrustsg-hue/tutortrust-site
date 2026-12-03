@@ -1,0 +1,24 @@
+{
+ "order": 73,
+ "group": "Secondary",
+ "subject": "science",
+ "level": "secondary",
+ "short": "Sec 4 Physics",
+ "color": "#312e81",
+ "icon": "🧲",
+ "fullPdf": true,
+ "subjectLink": [
+  "subjects/secondary/sciences/",
+  "Science tuition"
+ ],
+ "educationalLevel": "Secondary 4",
+ "about": "Physics",
+ "title": "Secondary 4 Physics Notes (SEC / O-Level)",
+ "seo_title": "Sec 4 Physics Notes: Free SEC / O-Level Notes | Tutor Trust SG",
+ "description": "Free Secondary 4 Physics notes for SEC / O-Level students in Singapore: thermal properties, waves and the EM spectrum, light and lenses, current electricity, and electromagnetism, with worked examples, practice and PDFs.",
+ "intro": "Free topical notes for Secondary 4 Physics (SEC / O-Level) in Singapore. Each topic has the key concepts, definitions, worked examples, common mistakes and practice questions with answers, written by our tutors.",
+ "order_note": "Schools teach these topics in different orders, so start with the one your child is learning now.",
+ "pdf_t1": "Secondary 4 Physics",
+ "pdf_t2": "Topical Notes",
+ "pdf_sub": "Key concepts, definitions, worked examples, common mistakes and practice questions with answers"
+}

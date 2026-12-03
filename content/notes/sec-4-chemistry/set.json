@@ -1,0 +1,24 @@
+{
+ "order": 74,
+ "group": "Secondary",
+ "subject": "science",
+ "level": "secondary",
+ "short": "Sec 4 Chemistry",
+ "color": "#134e4a",
+ "icon": "🔋",
+ "fullPdf": true,
+ "subjectLink": [
+  "subjects/secondary/sciences/",
+  "Science tuition"
+ ],
+ "educationalLevel": "Secondary 4",
+ "about": "Chemistry",
+ "title": "Secondary 4 Chemistry Notes (SEC / O-Level)",
+ "seo_title": "Sec 4 Chemistry Notes: Free SEC / O-Level Notes | Tutor Trust SG",
+ "description": "Free Secondary 4 Chemistry notes for SEC / O-Level students in Singapore: redox and electrolysis, energy changes, rate of reaction, metals and the reactivity series, and organic chemistry, with worked examples, practice and PDFs.",
+ "intro": "Free topical notes for Secondary 4 Chemistry (SEC / O-Level) in Singapore. Each topic has the key concepts, definitions, worked examples, common mistakes and practice questions with answers, written by our tutors.",
+ "order_note": "Schools teach these topics in different orders, so start with the one your child is learning now.",
+ "pdf_t1": "Secondary 4 Chemistry",
+ "pdf_t2": "Topical Notes",
+ "pdf_sub": "Key concepts, definitions, worked examples, common mistakes and practice questions with answers"
+}
