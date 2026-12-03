@@ -188,10 +188,10 @@ function postCardHTML(p, d) {
         <div class="pc-body"><span class="pc-cat">${esc(p.category || "Article")}</span><h3>${esc(p.title)}</h3><p>${esc(p.description || "")}</p><time datetime="${p.date}">${fmtDate(p.date)}</time></div></a>`;
 }
 const READ_CATS = { primary: ["PSLE"], secondary: ["Secondary & SEC"], jc: ["JC & A-Level"], "ib-igcse": ["IB & IGCSE"] };
-function relatedReading(level, d) {
+function relatedReading(level, d, keep = () => true) {
   const pri = [...(READ_CATS[level] || []), "Choosing a tutor", "Tuition rates & fees", "Study tips"];
   const rank = p => { const i = pri.indexOf(p.category); return i < 0 ? 99 : i; };
-  const list = [...POSTS].sort((a, b) => rank(a) - rank(b) || b.date.localeCompare(a.date)).filter(p => rank(p) < 99).slice(0, 3);
+  const list = [...POSTS].sort((a, b) => rank(a) - rank(b) || b.date.localeCompare(a.date)).filter(p => rank(p) < 99 && keep(p)).slice(0, 3);
   if (!list.length) return "";
   return `<div class="subj-reading">
         <h2><span class="h-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span>Helpful reading for parents</h2>
@@ -241,8 +241,9 @@ function applyWording(html, relPath) {
   }
   return html;
 }
-function finish(html, depth, cmsEntry) {   // editor hooks on every page
+function finish(html, depth, cmsEntry) {   // editor hooks + award badge in the footer of every page
   html = html.replace("</head>", `<meta name="cms-entry" content="${cmsEntry}">\n</head>`);
+  html = html.replace('<div class="copy">', `<div class="foot-award"><a href="${AWARD.url}" target="_blank" rel="noopener" title="Tutor Trust SG – ${esc(AWARD.name)} (${AWARD.by} ${AWARD.year})"><img src="${up(depth)}images/awards/award-topsingapore-2026-wide.jpg" width="640" height="197" alt="Recommended Singapore ${AWARD.year}: Tutor Trust SG, ${esc(AWARD.name)}" loading="lazy"></a></div>\n    <div class="copy">`);
   return html.replace("</body>", `<script src="${up(depth)}assets/cms-edit.js" defer></script>\n</body>`);
 }
 
@@ -281,8 +282,8 @@ const PEOPLE_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none"
 const WALLET_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3v3a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2V5"/></svg>';
 
 const initials = n => n.replace(/^(Ms|Mr|Mrs|Mdm|Dr|Miss)\.?\s+/i, "").split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
-const avatar = (t, d, size) => `<span class="av" data-ini="${esc(initials(t.name))}">${t.photo ? `<img src="${rel(t.photo, d)}" alt="${esc(t.name)} – ${esc(t.headline || "home tutor in Singapore")}"${size ? ` width="${size}" height="${size}"` : ""} loading="lazy" onerror="this.remove()">` : ""}</span>`;
-const badge = (s, d) => `<span class="sch" style="--c:${esc(s.color || "#1f3c88")}" title="${esc(s.name)}">${s.logo ? `<img src="${rel(s.logo, d)}" alt="${esc(s.name)} logo">` : `<b>${esc(s.abbr)}</b>`}<span>${esc(s.name)}</span></span>`;
+const avatar = (t, d, size) => `<span class="av" data-ini="${esc(initials(t.name))}">${t.photo ? `<img src="${rel(t.photo, d)}" alt="${esc(t.name)} – ${esc(t.headline || "home tutor in Singapore")}"${size ? ` width="${size}" height="${size}"` : dims(t.photo)} loading="lazy" onerror="this.remove()">` : ""}</span>`;
+const badge = (s, d) => `<span class="sch" style="--c:${esc(s.color || "#1f3c88")}" title="${esc(s.name)}">${s.logo ? `<img src="${rel(s.logo, d)}"${dims(s.logo)} alt="${esc(s.name)} logo">` : `<b>${esc(s.abbr)}</b>`}<span>${esc(s.name)}</span></span>`;
 const badges = (t, d) => t.schools.map(id => SCH[id]).filter(Boolean).map(s => badge(s, d)).join(" ");
 const schoolStrip = (d, tone = "") => {
   const list = SCHOOLS.filter(s => s.strip && s.wordmark);
@@ -318,7 +319,11 @@ function qualExtra(t) {   // qualification text that the school badges don't alr
   return q.replace(/[()·,;&|/]|\band\b/g, " ").trim() ? t.qualification : "";
 }
 const titleOf = t => `${t.seo_title || `${t.name} – ${t.headline}`} | Tutor Trust SG`;
-const descOf = t => t.seo_description || `${t.name} is a ${CAT[t.category].toLowerCase()} in Singapore with ${yearsTxt(t.years)} teaching ${t.levels_text}.`;
+const descOf = t => {
+  if (t.seo_description) return t.seo_description;
+  const d = `${t.name} is a ${CAT[t.category].toLowerCase()} in Singapore with ${yearsTxt(t.years)} teaching ${t.levels_text}.`;
+  return d.length < 120 ? `${d} Request ${t.name} for 1-to-1 home or online tuition.` : d;
+};
 const waLink = text => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
 
 /* ------------------------------------------------------------------ 1. copy site, apply wording to hand-written pages */
@@ -423,6 +428,15 @@ const starTutors = TOTM.length ? `<div class="section white star-tutors" id="sta
       <dialog class="poster-dlg" id="posterDlg"><button type="button" class="lb-btn lb-close" aria-label="Close">×</button><img alt=""></dialog>
     </div>
   </div>` : "";
+// "Helpful reading" on tutor profiles: articles for the level the tutor teaches most
+const tutorReading = (t, d) => {
+  const counts = {};
+  for (const k of t.teaches) { const lv = k.split("/")[0]; if (READ_CATS[lv]) counts[lv] = (counts[lv] || 0) + 1; }
+  const level = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0] || "";
+  const teaches = t.teaches.join(" ");
+  const subjectOk = p => !(/chinese/.test(p.slug) && !/chinese/.test(teaches)) && !(/math/.test(p.slug) && !/math/.test(teaches));
+  return relatedReading(level, d, subjectOk);
+};
 const tutorCard = (t, d) => `
         <a class="card card-pad x-tutor" href="${t.url_name}/">
           ${t.photo ? `<img src="${rel(t.photo, d)}" alt="${esc(t.name)} – ${esc(t.headline)}" width="110" height="110" loading="lazy">` : ""}
@@ -466,6 +480,7 @@ for (const t of TUTORS) {
       ${t.record.length ? `<h2>Track record</h2><ul class="tm-record">${t.record.flatMap(r => lines(typeof r === "object" ? r.result : r)).map(r => `<li>${esc(r)}</li>`).join("")}</ul>` : ""}
       ${t.proof.length ? `<h2>Results</h2><div class="tm-proof">${t.proof.map(p => `<figure><a href="${rel(p.image, d)}" target="_blank" rel="noopener"><img src="${rel(p.image, d)}"${dims(p.image)} alt="${esc(p.caption)}" loading="lazy"></a><figcaption>${esc(p.caption)}</figcaption></figure>`).join("")}</div>` : ""}
       ${byLevel.length ? `<h2>Subjects ${esc(t.name)} teaches</h2><div class="tp-levels">${byLevel.map(({ lv, subs }) => `<div class="tp-level"><h3>${esc(lv.name.en)}</h3><div class="tp-chips">${subs.map(s => s.page ? `<a href="${up(d)}${s.page}">${esc(s.name.en)}</a>` : `<span>${esc(s.name.en)}</span>`).join("")}</div></div>`).join("")}</div>` : ""}
+      ${tutorReading(t, d)}
     </div>
     <aside class="subj-side">
       <div class="side-card side-cta">
@@ -508,6 +523,21 @@ writeOut("faq/index.html", page({ depth: 1, nav: "faq", url: "/faq/",
 /* ------------------------------------------------------------------ 4. Blog (articles keep their /resources/<slug>/ addresses) and Free Notes (/resources/) */
 const postCard = postCardHTML;
 const RSS_LINK = `\n<link rel="alternate" type="application/rss+xml" title="Tutor Trust SG Blog" href="${BASE}/resources/feed.xml">`;
+// the free-notes library lives in the homepage script; read it so the Free Notes page can describe every note set
+const NOTE_LIB = (() => {
+  const src = homeSrc, z = src.slice(src.indexOf("const Z = "), src.indexOf("\n", src.indexOf("const Z = ")));
+  const t = src.slice(src.indexOf("const T_SECMATH"), src.indexOf("\n", src.indexOf("const T_SECMATH")));
+  const a = src.indexOf("const RESOURCES = ["), b = src.indexOf("\n];", a) + 3;
+  try { return require("vm").runInNewContext(`${z}\n${t}\n${src.slice(a, b)}\nRESOURCES`, {}); } catch (e) { console.warn("Could not read notes library:", e.message); return []; }
+})();
+const notesList = NOTE_LIB.length ? `<div class="notes-lib">${NOTE_LIB.map(sub => `
+        <div class="notes-sub" id="notes-${sub.id}">
+          <h3>${esc(sub.full ? sub.full.en : sub.name.en)} notes</h3>
+          <ul>${sub.levels.map(lv => `<li><b>${esc(lv.name.en)} (${esc(lv.sub.en)})</b>: ${(lv.articles || []).length
+            ? (lv.articles || []).map(a => `<a href="../#resources/${sub.id}/${lv.id}/${a.slug}">${esc(a.title)}</a>${a.desc ? ` <span class="muted">(${esc(a.desc)})</span>` : ""}`).join(", ")
+            : `<span class="muted">coming soon</span>`}</li>`).join("")}</ul>
+        </div>`).join("")}
+      </div>` : "";
 const notes = `<div class="notes-grid">${NOTES.map(n => `<a href="../#resources/${n.id}"><span class="n-ico" style="background:${n.bg};color:${n.fg}">${esc(n.ico)}</span>${esc(n.name)} notes</a>`).join("")}</div>`;
 writeOut("blog/index.html", page({ depth: 1, nav: "blog", url: "/blog/",
   title: "Tuition Blog: Exam Guides & Study Tips | Tutor Trust SG",
@@ -521,7 +551,7 @@ writeOut("resources/index.html", page({ depth: 1, nav: "resources", url: "/resou
   title: "Free Study Notes for Singapore Students | Tutor Trust SG",
   desc: "Free illustrated study notes and worked examples for Singapore students, including E-Maths, English and General Paper, from the Tutor Trust SG team.",
   lds: [crumbLD([["Free Notes", "/resources/"]]), { "@context": "https://schema.org", "@type": "CollectionPage", url: BASE + "/resources/", name: "Free Study Notes", publisher: ORG }],
-  main: tpl("resources").replace("{{NOTES}}", notes), cms: "collections/pages/entries/page-resources" }), ["templates/resources.html", "content/pages/page-resources.json", "templates/notes.json"]);
+  main: tpl("resources").replace("{{NOTES}}", notes).replace("{{NOTES_LIST}}", notesList), cms: "collections/pages/entries/page-resources" }), ["templates/resources.html", "content/pages/page-resources.json", "templates/notes.json"]);
 
 for (const p of POSTS) {
   const d = 2, url = `/resources/${p.slug}/`;

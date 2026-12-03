@@ -1,7 +1,7 @@
 ---
 title: "PSLE Chinese Exam Format and How to Help Your Child Score Higher"
 seo_title: "PSLE Chinese Exam Format & Tips to Score Higher"
-description: "The PSLE Standard Chinese paper format, marks and weighting for composition, Paper 2, listening and oral, plus practical tips to help your child improve in each paper."
+description: "The PSLE Standard Chinese format, with marks and weighting for composition, Paper 2, listening and oral, plus practical tips to help your child improve."
 date: 2026-12-03
 category: PSLE
 author: Tutor Trust SG

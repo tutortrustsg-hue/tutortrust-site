@@ -1,7 +1,7 @@
 ---
 title: "Secondary 1 Posting Explained: PSLE Score, Choice Order and Tie-Breakers"
 seo_title: "S1 Posting Explained: How Secondary School Posting Works"
-description: "How Secondary 1 posting works in Singapore: Posting Groups, your 6 school choices, cut-off points, tie-breakers, affiliation and what to do after the posting results."
+description: "How Secondary 1 posting works: Posting Groups, your 6 school choices, cut-off points, tie-breakers, affiliation and what to do after the posting results."
 date: 2026-12-03
 category: PSLE
 author: Tutor Trust SG
