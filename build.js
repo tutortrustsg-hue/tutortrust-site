@@ -552,20 +552,11 @@ const NI = {   // small line icons (24×24, stroke)
 };
 const nsvg = (k, s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NI[k] || NI.book}</svg>`;
 const PALETTE = ["#1f3c88", "#0f766e", "#b45309", "#6d28d9", "#be123c", "#15803d", "#0369a1", "#c2410c", "#4338ca", "#be185d", "#047857", "#475569"];
-const NOTE_SETS = [
-  { id: "sec-1-e-maths", dir: "content/notes/sec-1-e-maths", subject: "emath", level: "lower-sec", short: "Sec 1 E-Maths", color: "#1f3c88", icon: "∑",
-    pdf: "downloads/sec-1-e-maths-notes.pdf", fullPdf: true, cms: "notes", subjectLink: ["subjects/secondary/e-maths/", "E-Maths tuition"], educationalLevel: "Secondary 1", about: "Mathematics",
-    title: "Secondary 1 E-Maths Topical Notes", seo_title: "Sec 1 E-Maths Notes: Free Topical Notes | Tutor Trust SG",
-    description: "Free Secondary 1 E-Maths topical notes for Singapore students: key ideas, worked examples, diagrams, common mistakes and practice questions, plus a free PDF download.",
-    intro: "Free topic-by-topic notes for Secondary 1 Mathematics (G3 and G2 E-Maths). Each topic has the key ideas, step-by-step worked examples, diagrams, common mistakes and practice questions with answers, written by our tutors.",
-    order: "Schools teach these topics in different orders, so start with the one your child is learning now." },
-  { id: "general-paper", dir: "content/notes/general-paper", subject: "gp", level: "jc", short: "JC General Paper", color: "#17784a", icon: "svg:feather",
-    pdf: "", fullPdf: false, cms: "notes_gp", subjectLink: ["subjects/jc/general-paper/", "GP tuition"], educationalLevel: "Junior College (A-Level)", about: "General Paper",
-    title: "General Paper (GP) Notes by Topic", seo_title: "GP Notes by Topic: Free JC General Paper Notes | Tutor Trust SG",
-    description: "Free JC General Paper notes by topic: essay and comprehension skills, key issues, balanced arguments, Singapore and global examples, and practice questions. Free PDF download.",
-    intro: "Free General Paper notes for JC students, organised by topic. Start with the two skills guides for Paper 1 and Paper 2, then build content for the essay themes. Each theme has the key issues, balanced arguments, Singapore and global examples, and practice questions to plan.",
-    order: "Start with the two skills guides, then pick the themes you want to prepare for the essay paper." }
-].map(s => ({ ...s, topics: (exists(s.dir) ? fs.readdirSync(path.join(ROOT, s.dir)) : []).filter(f => f.endsWith(".md"))
+const NOTE_SETS = (exists("content/notes") ? fs.readdirSync(path.join(ROOT, "content/notes")) : [])
+  .filter(id => exists(`content/notes/${id}/set.json`))
+  .map(id => { const c = readJSON(`content/notes/${id}/set.json`); return { ...c, id, dir: `content/notes/${id}`, order: c.order_note || "", sort: +c.order || 99,
+    pdf: c.fullPdf ? `downloads/${id}-notes.pdf` : "", cms: "notes_" + id.replace(/-/g, "_") }; })
+  .sort((a, b) => a.sort - b.sort).map(s => ({ ...s, topics: (exists(s.dir) ? fs.readdirSync(path.join(ROOT, s.dir)) : []).filter(f => f.endsWith(".md"))
     .map(f => ({ ...frontmatter(read(`${s.dir}/${f}`)), slug: path.basename(f, ".md").replace(/^\d+-/, ""), _file: `${s.dir}/${f}` }))
     .filter(t => t.title && t.draft !== true).sort((a, b) => (+a.order || 99) - (+b.order || 99))
     .map((t, i) => ({ ...t, color: t.color || PALETTE[i % PALETTE.length] })) }))
@@ -627,15 +618,14 @@ writeOut("resources/index.html", page({ depth: 1, nav: "resources", url: "/resou
   title: "Free Study Notes for Singapore Students | Tutor Trust SG",
   desc: "Free illustrated study notes and worked examples for Singapore students, including E-Maths, English and General Paper, from the Tutor Trust SG team.",
   lds: [crumbLD([["Free Notes", "/resources/"]]), { "@context": "https://schema.org", "@type": "CollectionPage", url: BASE + "/resources/", name: "Free Study Notes", publisher: ORG }],
-  main: tpl("resources").replace("{{NOTES}}", notes).replace("{{NOTES_LIST}}", notesList).replace("{{TOPICAL}}", NOTE_SETS.map(ns => `<div class="section white">
+  main: tpl("resources").replace("{{NOTES}}", notes).replace("{{NOTES_LIST}}", notesList).replace("{{TOPICAL}}", NOTE_SETS.length ? `<div class="section white" id="topical-notes">
     <div class="wrap">
-      <div class="section-head"><span class="eyebrow">New · Topical notes</span><h2 class="ns-title">${tile(ns.icon, ns.color, "ns-ico")}${esc(ns.title)}</h2>
-        <p class="lead">${esc(ns.intro)}</p></div>
-      ${topicGrid(ns, 1, ns.id + "/")}
-      ${pdfCard(ns, 1)}
-      <p style="margin-top:22px"><a class="side-more" href="${ns.id}/">See all ${esc(ns.short)} notes →</a></p>
+      <div class="section-head"><span class="eyebrow">Topical notes · free PDFs</span><h2>Notes by level and subject</h2>
+        <p class="lead">Pick your level and subject. Every topic has key ideas, worked examples and practice questions, with a free PDF to download.</p></div>
+      ${["Primary", "Secondary", "Junior College"].filter(g => NOTE_SETS.some(ns => ns.group === g)).map(g => `<h3 class="ns-group">${g}</h3>
+      <div class="ns-grid">${NOTE_SETS.filter(ns => ns.group === g).map(ns => `<a class="ns-card" href="${ns.id}/" style="--c:${ns.color}">${tile(ns.icon, ns.color, "nt-ico")}<span><b>${esc(ns.short)}</b><small>${ns.topics.length} topics${ns.topics.some(t => t.pdf) ? " · free PDFs" : ""}</small></span></a>`).join("")}</div>`).join("")}
     </div>
-  </div>`).join("")), cms: "collections/pages/entries/page-resources" }), ["templates/resources.html", "content/pages/page-resources.json", "templates/notes.json", ...NOTE_SETS.flatMap(ns => ns.topics.map(t => t._file))]);
+  </div>` : ""), cms: "collections/pages/entries/page-resources" }), ["templates/resources.html", "content/pages/page-resources.json", "templates/notes.json", ...NOTE_SETS.flatMap(ns => ns.topics.map(t => t._file))]);
 
 /* ------------------------------------------------------------------ 4a. Topical notes pages (/resources/<set>/ and /resources/<set>/<topic>/) */
 for (const ns of NOTE_SETS) {

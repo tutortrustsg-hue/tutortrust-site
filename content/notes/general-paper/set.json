@@ -1,0 +1,24 @@
+{
+  "order": 41,
+  "group": "Junior College",
+  "subject": "gp",
+  "level": "jc",
+  "short": "JC General Paper",
+  "color": "#17784a",
+  "icon": "svg:feather",
+  "fullPdf": false,
+  "subjectLink": [
+    "subjects/jc/general-paper/",
+    "GP tuition"
+  ],
+  "educationalLevel": "Junior College (A-Level)",
+  "about": "General Paper",
+  "title": "General Paper (GP) Notes by Topic",
+  "seo_title": "GP Notes by Topic: Free JC General Paper Notes | Tutor Trust SG",
+  "description": "Free JC General Paper notes by topic: essay and comprehension skills, key issues, balanced arguments, Singapore and global examples, model paragraphs and a free PDF for every topic.",
+  "intro": "Free General Paper notes for JC students, organised by topic. Start with the two skills guides for Paper 1 and Paper 2, then build content for the essay themes. Each theme has the key issues, balanced arguments, Singapore and global examples, a model paragraph, sources and practice questions.",
+  "order_note": "Start with the two skills guides, then pick the themes you want to prepare for the essay paper.",
+  "pdf_t1": "JC General Paper",
+  "pdf_t2": "Notes by Topic",
+  "pdf_sub": "Essay and comprehension skills · Key issues, balanced arguments, Singapore and global examples, practice questions"
+}

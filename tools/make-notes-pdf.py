@@ -8,7 +8,13 @@ BASE = 'http://localhost:8765'
 ROOT = sys.argv[1]
 ONLY = set(sys.argv[2:])
 # set id -> (also make a single PDF of the whole set?, colour, title line 1, title line 2, subtitle)
-SETS = json.load(open(os.path.join(ROOT, 'tools', 'notes-sets.json')))
+SETS = []
+for d in sorted(os.listdir(os.path.join(ROOT, 'content', 'notes'))):
+    f = os.path.join(ROOT, 'content', 'notes', d, 'set.json')
+    if os.path.exists(f):
+        c = json.load(open(f))
+        SETS.append({'id': d, 'full': c.get('fullPdf', False), 'pdf': f'downloads/{d}-notes.pdf', 'color': c['color'],
+                     't1': c.get('pdf_t1', c['short']), 't2': c.get('pdf_t2', 'Topical Notes'), 'sub': c.get('pdf_sub', c['intro'])})
 JS = '''() => { const pick = s => document.querySelector(s);
   const body = pick('.article-body').cloneNode(true);
   body.querySelectorAll('img').forEach(i => i.setAttribute('src', i.src));

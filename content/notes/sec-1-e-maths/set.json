@@ -1,0 +1,24 @@
+{
+  "order": 21,
+  "group": "Secondary",
+  "subject": "emath",
+  "level": "lower-sec",
+  "short": "Sec 1 E-Maths",
+  "color": "#1f3c88",
+  "icon": "∑",
+  "fullPdf": true,
+  "subjectLink": [
+    "subjects/secondary/e-maths/",
+    "E-Maths tuition"
+  ],
+  "educationalLevel": "Secondary 1",
+  "about": "Mathematics",
+  "title": "Secondary 1 E-Maths Topical Notes",
+  "seo_title": "Sec 1 E-Maths Notes: Free Topical Notes | Tutor Trust SG",
+  "description": "Free Secondary 1 E-Maths topical notes for Singapore students: key ideas, worked examples, diagrams, common mistakes and practice questions, plus free PDF downloads.",
+  "intro": "Free topic-by-topic notes for Secondary 1 Mathematics (G3 and G2 E-Maths). Each topic has the key ideas, step-by-step worked examples, diagrams, common mistakes and practice questions with answers, written by our tutors.",
+  "order_note": "Schools teach these topics in different orders, so start with the one your child is learning now.",
+  "pdf_t1": "Secondary 1 E-Maths",
+  "pdf_t2": "Topical Notes",
+  "pdf_sub": "For Sec 1 (G3 and G2) Mathematics · Key ideas, worked examples, diagrams, common mistakes and practice questions with answers"
+}
