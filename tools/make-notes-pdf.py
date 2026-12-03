@@ -25,8 +25,8 @@ JS = '''() => { const pick = s => document.querySelector(s);
     url: location.href.replace('http://localhost:8765', 'https://tutortrust.sg') }; }'''
 CSS = '''
 html,body{background:#fff!important}
-body.pdf{font-family:Inter,"DejaVu Sans","Noto Sans CJK SC","Noto Sans Tamil","FreeSans","FreeSerif",sans-serif;font-size:10.4pt;color:#0f172a;-webkit-print-color-adjust:exact;print-color-adjust:exact;orphans:3;widows:3}
-.pdf *{font-family:Inter,"DejaVu Sans","Noto Sans CJK SC","Noto Sans Tamil","FreeSans","FreeSerif",sans-serif}
+body.pdf{font-family:Inter,"DejaVu Sans","Noto Sans CJK SC","TTSG Tamil","FreeSans","FreeSerif",sans-serif;font-size:10.4pt;color:#0f172a;-webkit-print-color-adjust:exact;print-color-adjust:exact;orphans:3;widows:3}
+.pdf *{font-family:Inter,"DejaVu Sans","Noto Sans CJK SC","TTSG Tamil","FreeSans","FreeSerif",sans-serif}
 .cover{height:255mm;display:flex;flex-direction:column;justify-content:space-between;padding:20mm 15mm;border-radius:9mm;color:#fff;background:linear-gradient(140deg,var(--c),color-mix(in srgb,var(--c) 50%,#0b1533));break-after:page;box-sizing:border-box}
 .cover .brand{font-weight:800;font-size:12pt;letter-spacing:.06em;text-transform:uppercase;opacity:.9}
 .cover h1{font-size:36pt;line-height:1.05;margin:0 0 6mm;color:#fff}.cover h1 span{display:block;color:#ffd24d}
@@ -78,6 +78,15 @@ def save(pg, path, footer_label, meta):
     pg.pdf(path=path, format='A4', print_background=True, display_header_footer=True, header_template='<div></div>', footer_template=foot,
            margin={'top': '13mm', 'bottom': '15mm', 'left': '13mm', 'right': '13mm'})
     r = PdfReader(path); w = PdfWriter(clone_from=r); w.add_metadata(meta); w.write(path)
+# Modern-script Tamil font (FreeSans without the pre-1978 ணா/னா/றா ligatures), installed for Chromium
+_fd = os.path.expanduser("~/.local/share/fonts")
+_src = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts", "TTSGTamil-Regular.ttf")
+if os.path.exists(_src) and not os.path.exists(os.path.join(_fd, "TTSGTamil-Regular.ttf")):
+    os.makedirs(_fd, exist_ok=True)
+    import shutil, subprocess
+    shutil.copy(_src, _fd)
+    subprocess.run(["fc-cache", "-f", _fd], check=False)
+
 with sync_playwright() as p:
     b = p.chromium.launch(); pg = b.new_page()
     for s in SETS:
