@@ -1,0 +1,24 @@
+{
+ "order": 85,
+ "group": "Junior College",
+ "subject": "jchistory",
+ "level": "jc",
+ "short": "JC1 History (H1 & H2)",
+ "color": "#7f1d1d",
+ "icon": "🌏",
+ "fullPdf": true,
+ "subjectLink": [
+  "subjects/jc/h2-humanities/",
+  "H2 History tuition"
+ ],
+ "educationalLevel": "Junior College 1",
+ "about": "History",
+ "title": "JC1 H1 & H2 History Notes",
+ "seo_title": "JC1 History Notes: Free H1 & H2 A-Level Notes | Tutor Trust SG",
+ "description": "Free JC1 History notes for H1 and H2 A-Level students in Singapore: source-based questions, essay technique, the Cold War in Asia, the UN, economic globalisation and Southeast Asian independence, with examples, practice and PDFs.",
+ "intro": "Free topical notes for JC1 History in Singapore, written for both H1 and H2 students. Where content is only in the H2 syllabus it is marked \"(H2 only)\"; otherwise, check your school's syllabus for exactly which topics apply to you. Each topic has the key concepts, examples, common mistakes and practice with answers, written by our tutors.",
+ "order_note": "JCs teach topics in slightly different orders, so start with the one your child is learning now.",
+ "pdf_t1": "JC1 History",
+ "pdf_t2": "H1 & H2 Topical Notes",
+ "pdf_sub": "Key concepts, examples, common mistakes and practice with answers"
+}

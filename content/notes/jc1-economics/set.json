@@ -1,0 +1,24 @@
+{
+ "order": 84,
+ "group": "Junior College",
+ "subject": "jceconomics",
+ "level": "jc",
+ "short": "JC1 Economics (H1 & H2)",
+ "color": "#b45309",
+ "icon": "📊",
+ "fullPdf": true,
+ "subjectLink": [
+  "subjects/jc/h2-economics/",
+  "H2 Economics tuition"
+ ],
+ "educationalLevel": "Junior College 1",
+ "about": "Economics",
+ "title": "JC1 H1 & H2 Economics Notes",
+ "seo_title": "JC1 Economics Notes: Free H1 & H2 A-Level Notes | Tutor Trust SG",
+ "description": "Free JC1 Economics notes for H1 and H2 A-Level students in Singapore: scarcity and the PPC, demand and supply, elasticities, market failure, firms and market structures, and essay technique, with examples, practice and PDFs.",
+ "intro": "Free topical notes for JC1 Economics in Singapore, written for both H1 and H2 students. Where content is only in the H2 syllabus it is marked \"(H2 only)\"; otherwise, check your school's syllabus for exactly which topics apply to you. Each topic has the key concepts, examples, common mistakes and practice with answers, written by our tutors.",
+ "order_note": "JCs teach topics in slightly different orders, so start with the one your child is learning now.",
+ "pdf_t1": "JC1 Economics",
+ "pdf_t2": "H1 & H2 Topical Notes",
+ "pdf_sub": "Key concepts, examples, common mistakes and practice with answers"
+}

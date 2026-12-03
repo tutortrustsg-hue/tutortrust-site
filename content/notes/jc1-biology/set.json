@@ -1,0 +1,24 @@
+{
+ "order": 83,
+ "group": "Junior College",
+ "subject": "jcbiology",
+ "level": "jc",
+ "short": "JC1 Biology (H1 & H2)",
+ "color": "#15803d",
+ "icon": "🧬",
+ "fullPdf": true,
+ "subjectLink": [
+  "subjects/jc/h2-biology/",
+  "H2 Biology tuition"
+ ],
+ "educationalLevel": "Junior College 1",
+ "about": "Biology",
+ "title": "JC1 H1 & H2 Biology Notes",
+ "seo_title": "JC1 Biology Notes: Free H1 & H2 A-Level Notes | Tutor Trust SG",
+ "description": "Free JC1 Biology notes for H1 and H2 A-Level students in Singapore: cells and viruses, biomolecules, enzymes, membranes and transport, the cell cycle, and DNA and protein synthesis, with examples, practice and PDFs.",
+ "intro": "Free topical notes for JC1 Biology in Singapore, written for both H1 and H2 students. Where content is only in the H2 syllabus it is marked \"(H2 only)\"; otherwise, check your school's syllabus for exactly which topics apply to you. Each topic has the key concepts, examples, common mistakes and practice with answers, written by our tutors.",
+ "order_note": "JCs teach topics in slightly different orders, so start with the one your child is learning now.",
+ "pdf_t1": "JC1 Biology",
+ "pdf_t2": "H1 & H2 Topical Notes",
+ "pdf_sub": "Key concepts, examples, common mistakes and practice with answers"
+}
