@@ -1,0 +1,24 @@
+{
+ "order": 64,
+ "group": "Secondary",
+ "subject": "science",
+ "level": "lower-sec",
+ "short": "Sec 1 Science: Physics",
+ "color": "#0369a1",
+ "icon": "⚙",
+ "fullPdf": true,
+ "subjectLink": [
+  "subjects/secondary/sciences/",
+  "Science tuition"
+ ],
+ "educationalLevel": "Secondary 1",
+ "about": "Science (Physics)",
+ "title": "Secondary 1 Science: Physics Topics",
+ "seo_title": "Sec 1 Science Notes: Physics Topics | Tutor Trust SG",
+ "description": "Free Secondary 1 Science notes (physics topics) for Singapore students: measurement, density, forces, mass and weight, and pressure, with worked examples, practice and PDFs.",
+ "intro": "Free notes for the physics topics in Secondary 1 (lower secondary) Science. Each topic has the key concepts, worked examples, common mistakes and practice questions with answers, written by our tutors.",
+ "order_note": "Schools teach lower secondary Science topics in different orders, so start with the one your child is learning now.",
+ "pdf_t1": "Secondary 1 Science",
+ "pdf_t2": "Physics Topics",
+ "pdf_sub": "Key concepts, worked examples, common mistakes and practice questions with answers"
+}

@@ -1,0 +1,24 @@
+{
+ "order": 68,
+ "group": "Secondary",
+ "subject": "science",
+ "level": "lower-sec",
+ "short": "Sec 2 Science: Chemistry",
+ "color": "#0f766e",
+ "icon": "🧪",
+ "fullPdf": true,
+ "subjectLink": [
+  "subjects/secondary/sciences/",
+  "Science tuition"
+ ],
+ "educationalLevel": "Secondary 2",
+ "about": "Science (Chemistry)",
+ "title": "Secondary 2 Science: Chemistry Topics",
+ "seo_title": "Sec 2 Science Notes: Chemistry Topics | Tutor Trust SG",
+ "description": "Free Secondary 2 Science notes (chemistry topics) for Singapore students: atoms, physical and chemical changes, acids and alkalis, chemical reactions and the air, with worked examples, practice and PDFs.",
+ "intro": "Free notes for the chemistry topics in Secondary 2 (lower secondary) Science. Each topic has the key concepts, worked examples, common mistakes and practice questions with answers, written by our tutors.",
+ "order_note": "Schools teach lower secondary Science topics in different orders, so start with the one your child is learning now.",
+ "pdf_t1": "Secondary 2 Science",
+ "pdf_t2": "Chemistry Topics",
+ "pdf_sub": "Key concepts, worked examples, common mistakes and practice questions with answers"
+}

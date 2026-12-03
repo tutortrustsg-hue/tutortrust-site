@@ -1,0 +1,24 @@
+{
+ "order": 67,
+ "group": "Secondary",
+ "subject": "science",
+ "level": "lower-sec",
+ "short": "Sec 2 Science: Physics",
+ "color": "#1d4ed8",
+ "icon": "💡",
+ "fullPdf": true,
+ "subjectLink": [
+  "subjects/secondary/sciences/",
+  "Science tuition"
+ ],
+ "educationalLevel": "Secondary 2",
+ "about": "Science (Physics)",
+ "title": "Secondary 2 Science: Physics Topics",
+ "seo_title": "Sec 2 Science Notes: Physics Topics | Tutor Trust SG",
+ "description": "Free Secondary 2 Science notes (physics topics) for Singapore students: work, energy and power, heat transfer, light, sound and waves, and electricity, with worked examples, practice and PDFs.",
+ "intro": "Free notes for the physics topics in Secondary 2 (lower secondary) Science. Each topic has the key concepts, worked examples, common mistakes and practice questions with answers, written by our tutors.",
+ "order_note": "Schools teach lower secondary Science topics in different orders, so start with the one your child is learning now.",
+ "pdf_t1": "Secondary 2 Science",
+ "pdf_t2": "Physics Topics",
+ "pdf_sub": "Key concepts, worked examples, common mistakes and practice questions with answers"
+}
