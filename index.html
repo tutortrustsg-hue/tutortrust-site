@@ -781,6 +781,9 @@ header.site.compact .nav-tools .btn{display:none}
     </div>
   </div>
 
+  <!--SCHOOL_LOGOS-->
+  <!--AWARD-->
+
   <div class="section white">
     <div class="wrap">
       <div class="section-head center">
@@ -857,8 +860,6 @@ header.site.compact .nav-tools .btn{display:none}
     </div>
   </div>
 
-  <!--SCHOOL_LOGOS-->
-  <!--AWARD-->
   <div class="section" style="padding-top:0">
     <div class="wrap">
       <div class="totm-band">
@@ -1772,7 +1773,21 @@ function route(langOnly) {
 window.addEventListener("hashchange", () => route());
 
 /* ---------- Tutor request forms → WhatsApp ---------- */
-function sendWA(lines) { window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines.filter(Boolean).join("\n"))}`, "_blank", "noopener"); }
+/* WhatsApp lead tag: every chat started from the website ends with the page it came from */
+var waTag = function (url) {
+  try {
+    var u = new URL(url, location.href);
+    if (u.hostname !== "wa.me") return url;
+    var t = u.searchParams.get("text") || "Hi Tutor Trust SG, I'd like to find a tutor for my child.";
+    if (t.indexOf("(Sent from tutortrust.sg") >= 0) return url;
+    t += "\n\n(Sent from tutortrust.sg" + location.pathname + (location.hash || "") + ")";
+    return u.origin + u.pathname + "?text=" + encodeURIComponent(t);
+  } catch (e) { return url; }
+};
+["click", "auxclick"].forEach(function (ev) {
+  document.addEventListener(ev, function (e) { var a = e.target.closest && e.target.closest('a[href*="wa.me/"]'); if (a) a.href = waTag(a.href); }, true);
+});
+function sendWA(lines) { window.open(waTag(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines.filter(Boolean).join("\n"))}`), "_blank", "noopener"); }
 const sep = () => LANG === "zh" ? "：" : ": ";
 const contactForm = $("#contactForm");
 if (contactForm) {

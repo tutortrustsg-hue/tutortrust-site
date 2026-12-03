@@ -1,6 +1,21 @@
 /* Shared script for the Subjects pages: language picker, menu, quick request form. */
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); };
+
+  /* WhatsApp lead tag: every chat started from the website ends with the page it came from */
+  var waTag = function (url) {
+    try {
+      var u = new URL(url, location.href);
+      if (u.hostname !== "wa.me") return url;
+      var t = u.searchParams.get("text") || "Hi Tutor Trust SG, I'd like to find a tutor for my child.";
+      if (t.indexOf("(Sent from tutortrust.sg") >= 0) return url;
+      t += "\n\n(Sent from tutortrust.sg" + location.pathname + (location.hash || "") + ")";
+      return u.origin + u.pathname + "?text=" + encodeURIComponent(t);
+    } catch (e) { return url; }
+  };
+  ["click", "auxclick"].forEach(function (ev) {
+    document.addEventListener(ev, function (e) { var a = e.target.closest && e.target.closest('a[href*="wa.me/"]'); if (a) a.href = waTag(a.href); }, true);
+  });
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var get = function (k, d) { try { var v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
   var set = function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
@@ -65,7 +80,7 @@
     var zh = LANG === "zh";
     var lines = zh ? ["您好 Tutor Trust SG，我想申请补习老师。", "", "姓名：" + d.name, "电话号码：" + d.phone, "科目和年级：" + d.subject]
                    : ["Hi Tutor Trust SG, I'd like to request a tutor.", "", "Name: " + d.name, "Contact no.: " + d.phone, "Subject & level: " + d.subject];
-    window.open("https://wa.me/6593888700?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+    window.open(waTag("https://wa.me/6593888700?text=" + encodeURIComponent(lines.join("\n"))), "_blank", "noopener");
   });
 
   /* Contact page request form → WhatsApp */
@@ -95,7 +110,7 @@
       msg.style.display = "none";
       var lines = [w.hello, "", w.name + sep + d.name, w.phone + sep + d.phone, w.subject + sep + d.subject, w.loc + sep + w.locs[cf.loc.value],
                    online ? "" : w.region + sep + d.region, d.budget ? w.budget + sep + "$" + d.budget + w.perHour : ""];
-      window.open("https://wa.me/6593888700?text=" + encodeURIComponent(lines.filter(Boolean).join("\n")), "_blank", "noopener");
+      window.open(waTag("https://wa.me/6593888700?text=" + encodeURIComponent(lines.filter(Boolean).join("\n"))), "_blank", "noopener");
     });
   }
 
