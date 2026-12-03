@@ -1,0 +1,9 @@
+{
+  "order": 32, "group": "Secondary", "subject": "english", "level": "secondary", "short": "Sec 2 English", "color": "#c2410c", "icon": "¶",
+  "fullPdf": true, "subjectLink": ["subjects/secondary/english/", "English tuition"], "educationalLevel": "Secondary 2", "about": "English Language",
+  "title": "Secondary 2 English Notes", "seo_title": "Sec 2 English Notes: Writing, Comprehension & Oral | Tutor Trust SG",
+  "description": "Free Secondary 2 English notes: descriptive and expository writing, inference and language questions, visual texts, summary skills and spoken interaction, with PDFs.",
+  "intro": "Free Secondary 2 English notes that move from foundations to exam skills: descriptive and expository writing, deeper comprehension, visual texts, summary writing and spoken interaction. Each topic has original examples, common mistakes and practice with answers.",
+  "order_note": "These skills build towards the Upper Secondary and SEC English papers. Start with your weakest area.",
+  "pdf_t1": "Secondary 2 English", "pdf_t2": "Notes", "pdf_sub": "Writing, comprehension, visual texts, summary and oral · Original examples, common mistakes and practice with answers"
+}

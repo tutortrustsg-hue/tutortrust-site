@@ -1,0 +1,9 @@
+{
+  "order": 31, "group": "Secondary", "subject": "english", "level": "secondary", "short": "Sec 1 English", "color": "#b45309", "icon": "Aa",
+  "fullPdf": true, "subjectLink": ["subjects/secondary/english/", "English tuition"], "educationalLevel": "Secondary 1", "about": "English Language",
+  "title": "Secondary 1 English Notes", "seo_title": "Sec 1 English Notes: Grammar, Writing & Comprehension | Tutor Trust SG",
+  "description": "Free Secondary 1 English notes: tenses, subject-verb agreement, punctuation, vocabulary, narrative writing, comprehension, email writing and reading aloud, with PDFs.",
+  "intro": "Free Secondary 1 English notes that build strong foundations: grammar, vocabulary, narrative writing, comprehension, situational writing and oral reading. Each topic has clear rules, original examples, common mistakes and practice with answers.",
+  "order_note": "Start with grammar if your child loses marks on accuracy, or with writing if their ideas need more structure.",
+  "pdf_t1": "Secondary 1 English", "pdf_t2": "Notes", "pdf_sub": "Grammar, vocabulary, writing, comprehension and oral · Rules, original examples, common mistakes and practice with answers"
+}
