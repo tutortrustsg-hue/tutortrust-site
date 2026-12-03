@@ -1,0 +1,9 @@
+{
+  "order": 23, "group": "Secondary", "subject": "emath", "level": "upper-sec", "short": "Sec 3 E-Maths", "color": "#6d28d9", "icon": "√",
+  "fullPdf": true, "subjectLink": ["subjects/secondary/e-maths/", "E-Maths tuition"], "educationalLevel": "Secondary 3", "about": "Mathematics",
+  "title": "Secondary 3 E-Maths Topical Notes", "seo_title": "Sec 3 E-Maths Notes: Free Topical Notes + PDF | Tutor Trust SG",
+  "description": "Free Secondary 3 E-Maths notes for Singapore students: indices, quadratics, graphs, coordinate geometry, trigonometry, circles, sets and more, with free PDFs.",
+  "intro": "Free topic-by-topic notes for Secondary 3 Mathematics (G3 E-Maths, preparing for the SEC exam). Each topic has the key ideas, worked examples, common mistakes and practice questions with answers, written by our tutors.",
+  "order_note": "Schools teach these topics in different orders, so start with the one your child is learning now.",
+  "pdf_t1": "Secondary 3 E-Maths", "pdf_t2": "Topical Notes", "pdf_sub": "For Sec 3 (G3) Mathematics · Key ideas, worked examples, common mistakes and practice questions with answers"
+}
