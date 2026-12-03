@@ -129,7 +129,7 @@
     var esc2 = function (t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
     var TYPES = [{ name: "Part-time tutor", rec: true }, { name: "Full-time tutor", rec: true }, { name: "Current / ex-MOE teacher" }];
     var LV = [];
-    $$(".rate-table").forEach(function (t, ti) {
+    $$(".rate-table:not(.bt)").forEach(function (t, ti) {
       $$("tbody tr", t).forEach(function (tr) {
         var r = [].map.call(tr.querySelectorAll("td"), function (td) {
           var n = (td.textContent.match(/\d+(?:\.\d+)?/g) || []).map(Number); return n.length ? [n[0], n[n.length - 1]] : null; });

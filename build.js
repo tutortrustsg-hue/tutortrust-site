@@ -243,6 +243,8 @@ function applyWording(html, relPath) {
 }
 function finish(html, depth, cmsEntry) {   // editor hooks + award badge in the footer of every page
   html = html.replace("</head>", `<meta name="cms-entry" content="${cmsEntry}">\n</head>`);
+  // Footer: link the budget calculator next to Tuition Rates on every page
+  html = html.replace(/(<li><a href="([^"]*)tuition-rates\/" data-zh="补习费用"[^>]*>Tuition Rates<\/a><\/li>)/, `$1\n          <li><a href="$2tuition-budget-calculator/">Budget Calculator</a></li>`);
   html = html.replace('<div class="copy">', `<div class="foot-award"><a href="${AWARD.url}" target="_blank" rel="noopener" title="Tutor Trust SG – ${esc(AWARD.name)} (${AWARD.by} ${AWARD.year})"><img src="${up(depth)}images/awards/award-topsingapore-2026-wide.jpg" width="640" height="197" alt="Recommended Singapore ${AWARD.year}: Tutor Trust SG, ${esc(AWARD.name)}" loading="lazy"></a></div>\n    <div class="copy">`);
   return html.replace("</body>", `<script src="${up(depth)}assets/cms-edit.js" defer></script>\n</body>`);
 }
@@ -605,6 +607,133 @@ ${POSTS.slice(0, 30).map(p => `  <item>
 </rss>
 `);
 
+
+/* ------------------------------------------------------------------ 4b. Budget calculator page (/tuition-budget-calculator/)
+   Built from the live rate tables on /tuition-rates/, so editing rates in the editor updates both pages. Plain-text answers
+   (monthly costs, what each budget covers) are written into the page so search engines and AI assistants can quote them. */
+{
+  const ratesHTML = fs.readFileSync(path.join(OUT, "tuition-rates/index.html"), "utf8");
+  const wraps = ratesHTML.match(/<div class="rate-wrap"><table class="rate-table">[\s\S]*?<\/table><\/div>/g) || [];
+  const strip = s => s.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&#x27;/g, "'").trim();
+  const parse = t => [...t.matchAll(/<tr><th scope="row"[^>]*>([\s\S]*?)<\/th>([\s\S]*?)<\/tr>/g)].map(m => ({
+    name: strip(m[1]), r: [...m[2].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map(c => { const n = (strip(c[1]).match(/\d+(?:\.\d+)?/g) || []).map(Number); return n.length ? [n[0], n[n.length - 1]] : null; }) }));
+  const LOCAL = wraps[0] ? parse(wraps[0]) : [];
+  if (LOCAL.length) {
+    const SHORT = n => (n.match(/\(([^)]*)\)/) || [, n])[1].replace(/ \/.*$/, "").replace("Nursery, K1–K2", "Preschool").replace(/^JC1–JC2$/, "JC");
+    const TYPES = ["Part-time tutor", "Full-time tutor", "Current / ex-MOE teacher"];
+    const HRS = 6; // one 1.5-hour lesson a week, 4 lessons a month
+    const $m = n => "$" + Math.round(n).toLocaleString("en-SG");
+    const span = i => { const lo = Math.min(...LOCAL.map(l => l.r[i] ? l.r[i][0] : 1e9)), hi = Math.max(...LOCAL.map(l => l.r[i] ? l.r[i][1] : 0)); return [lo * HRS, hi * HRS]; };
+    const [pt, ft, moe] = [0, 1, 2].map(span);
+    const answer = `For one 1.5-hour lesson a week (4 lessons, 6 hours a month), home tuition in Singapore costs about ${$m(pt[0])}–${$m(pt[1])} a month with a part-time tutor, ${$m(ft[0])}–${$m(ft[1])} with a full-time tutor, and ${$m(moe[0])}–${$m(moe[1])} with a current or ex-MOE teacher, depending on your child's level (2026/2027 rates).`;
+    const monthRows = LOCAL.map(l => `<tr><th scope="row">${esc(l.name)}</th>${l.r.map((r, i) => `<td data-label="${TYPES[i]}"><span>${r ? `${$m(r[0] * HRS)} – ${$m(r[1] * HRS)}<small>/month</small>` : "–"}</span></td>`).join("")}</tr>`).join("\n          ");
+    const BUDGETS = [150, 200, 250, 300, 400, 500, 600];
+    const covers = (cap, i) => {
+      const full = LOCAL.filter(l => l.r[i] && l.r[i][1] <= cap).map(l => SHORT(l.name)), some = LOCAL.filter(l => l.r[i] && l.r[i][0] <= cap && l.r[i][1] > cap).map(l => SHORT(l.name));
+      if (!full.length && !some.length) return "Not within budget";
+      if (full.length === LOCAL.length) return "All levels";
+      const txt = [full.length ? full.join(", ") : "", some.length ? "some tutors for " + some.join(", ") : ""].filter(Boolean).join("; ");
+      return txt.charAt(0).toUpperCase() + txt.slice(1);
+    };
+    const budgetRows = BUDGETS.map(b => `<tr><th scope="row">${$m(b)} a month<small class="bt-cap">up to ${$m(b / HRS)}/hr</small></th>${[0, 1, 2].map(i => `<td data-label="${TYPES[i]}">${esc(covers(b / HRS, i))}</td>`).join("")}</tr>`).join("\n          ");
+    const budgetText = b => { const cap = b / HRS; const parts = [0, 1, 2].map(i => [TYPES[i], covers(cap, i)]).filter(([, c]) => c !== "Not within budget");
+      return `A budget of ${$m(b)} a month covers up to ${$m(cap)} an hour for one 1.5-hour lesson a week. ` + (parts.length ? parts.map(([t, c]) => `${t}: ${c}`).join(". ") + "." : "That is below typical rates, so consider 1-hour lessons or WhatsApp us for options."); };
+    const FAQS = [
+      ["How much should I budget for home tuition in Singapore?", answer + " Most families book one lesson a week per subject; two lessons a week doubles the monthly cost."],
+      ["What tutor can I get with a budget of $300 a month?", budgetText(300)],
+      ["What tutor can I get with a budget of $200 a month?", budgetText(200)],
+      ["How much does a PSLE home tutor cost per month?", (() => { const l = LOCAL.find(x => /PSLE/.test(x.name)) || LOCAL[0]; return `For ${l.name}, one 1.5-hour lesson a week costs about ${l.r.map((r, i) => r ? `${$m(r[0] * HRS)}–${$m(r[1] * HRS)} a month with a ${TYPES[i].toLowerCase()}` : "").filter(Boolean).join(", ")}.`; })()],
+      ["Where can I find a home tutor in Singapore within my budget?", "Tutor Trust SG matches families with vetted home tutors across Singapore for free. Tell us your child's level, subject, location and monthly budget on WhatsApp (+65 9388 8700) or at tutortrust.sg/contact, and we'll send tutor profiles within your budget, usually within 24 hours. There are no agency fees or deposits for parents."],
+      ["Are there any agency fees on top of the tutor's rate?", "No. Tutor Trust SG charges parents $0 agency fees and no upfront deposits. You pay only for lessons conducted, after the first lesson."]];
+    const url = "/tuition-budget-calculator/";
+    const main = `<main>
+<section class="page-hero"><div class="wrap">
+    ${crumbs(1, [["Tuition Rates", "tuition-rates/"], ["Budget Calculator"]])}
+    <h1>Home Tuition Budget Calculator (Singapore 2026)</h1>
+    <p>Key in your monthly budget to see which home tutors in Singapore you can afford, from Preschool to JC, IB and IGCSE. Free to use, based on our 2026/2027 rates. Updated ${new Date(TODAY).toLocaleDateString("en-SG", { month: "long", year: "numeric" })}.</p>
+    <ul class="rate-badges"><li><span>$0 agency fees</span></li><li><span>No upfront deposits</span></li><li><span>Tutor profiles within 24 hours</span></li></ul>
+  </div></section>
+  <section class="section"><div class="wrap">
+    <div class="calc" id="budget-calculator">
+      <div class="calc-form">
+        <span class="eyebrow">Budget calculator</span>
+        <h2 style="font-size:1.35rem;margin:6px 0 8px">What can my monthly budget get me?</h2>
+        <p>Key in your monthly budget and lesson plan, and we'll show which tutors fit, based on 4 lessons a month.</p>
+        <div class="calc-fields">
+          <label class="calc-budget"><span>Monthly budget</span><span class="calc-money"><i>S$</i><input type="number" id="bcBudget" min="0" step="10" value="300" inputmode="numeric" aria-label="Monthly budget in Singapore dollars"></span></label>
+          <label class="calc-level"><span>Level</span><select id="bcLevel"></select></label>
+          <label><span>Lesson length</span><select id="bcHours"><option value="1">1 hour</option><option value="1.5" selected>1.5 hours</option><option value="2">2 hours</option></select></label>
+          <label><span>Lessons per week</span><select id="bcWeekly"><option value="1" selected>1 lesson</option><option value="2">2 lessons</option><option value="3">3 lessons</option></select></label>
+        </div>
+      </div>
+      <div class="calc-out" id="bcOut" aria-live="polite"><p class="muted">Turn on JavaScript to use the calculator, or see the tables below. You can also WhatsApp us your budget and we'll suggest tutors.</p></div>
+    </div>
+    <div class="answer-box"><h2>How much does home tuition cost per month in Singapore?</h2><p>${esc(answer)}</p></div>
+  </div></section>
+
+  <section class="section white"><div class="wrap">
+    <div class="section-head"><span class="eyebrow">Quick answer</span><h2 id="what-budget-covers">What Your Monthly Budget Covers</h2>
+      <p class="lead">Based on one 1.5-hour lesson a week (6 hours a month) for the local (MOE) syllabus.</p></div>
+    <div class="rate-wrap"><table class="rate-table bt"><caption class="sr-only">Which tutors each monthly budget covers</caption>
+        <thead><tr><th scope="col">Monthly budget</th>${TYPES.map(t => `<th scope="col">${t}</th>`).join("")}</tr></thead><tbody>
+          ${budgetRows}
+        </tbody></table></div>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <div class="section-head"><span class="eyebrow">Monthly cost by level</span><h2 id="monthly-cost">Home Tuition Cost Per Month by Level (2026/2027)</h2>
+      <p class="lead">One 1.5-hour lesson a week, 4 lessons a month. Two lessons a week doubles these amounts.</p></div>
+    <div class="rate-wrap"><table class="rate-table bt"><caption class="sr-only">Monthly home tuition cost by level and tutor type</caption>
+        <thead><tr><th scope="col">Academic level</th>${TYPES.map(t => `<th scope="col">${t}</th>`).join("")}</tr></thead><tbody>
+          ${monthRows}
+        </tbody></table></div>
+  </div></section>
+
+  <section class="section white"><div class="wrap">
+    <div class="section-head"><span class="eyebrow">Hourly rates</span><h2 id="hourly-rates">Hourly Rates Used by the Calculator</h2>
+      <p class="lead">1-to-1 home tuition rates in Singapore by level and tutor type. Full details on our <a href="../tuition-rates/">tuition rates page</a>.</p></div>
+    ${wraps.join("\n    <div style=\"height:22px\"></div>\n    ")}
+  </div></section>
+
+  <section class="section"><div class="wrap narrow">
+    <div class="section-head"><span class="eyebrow">Find a tutor</span><h2 id="find-a-tutor">Where to Find a Home Tutor Within Your Budget</h2></div>
+    <ol class="factor-list bt-steps">
+      <li><div><h3><span class="f-num">1.</span> Work out your budget</h3><p>Use the calculator above to see the hourly rate your monthly budget covers.</p></div></li>
+      <li><div><h3><span class="f-num">2.</span> Tell us your needs</h3><p>Share your child's level, subject, location and budget on <a href="https://wa.me/6593888700?text=${encodeURIComponent("Hi Tutor Trust SG, I'd like tutor options within my monthly budget.")}" target="_blank" rel="noopener">WhatsApp</a> or through our <a href="../contact/">request form</a>.</p></div></li>
+      <li><div><h3><span class="f-num">3.</span> Choose from tutor profiles</h3><p>We send suitable, vetted tutors within your budget, usually within 24 hours. Matching is free, with no agency fees or deposits. Browse <a href="../tutors/">our tutors</a> to see who teaches with us.</p></div></li>
+    </ol>
+  </div></section>
+
+  <section class="section white" id="faq"><div class="wrap narrow">
+    <div class="section-head"><span class="eyebrow">FAQ</span><h2>Home Tuition Budget: Common Questions</h2></div>
+    <div class="faq-list">
+${FAQS.map(([q, a]) => `        <details class="faq-d"><summary>${esc(q)}</summary><div class="faq-a"><p>${esc(a)}</p></div></details>`).join("\n")}
+    </div>
+  </div></section>
+
+  <section class="section"><div class="wrap">
+    <div class="callout">
+      <div><h3>Get tutor options within your budget</h3><p>Tell us your budget, level and subject. We'll send suitable tutor profiles, usually within 24 hours.</p></div>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="../contact/">Request a Tutor →</a>
+        <a class="btn btn-wa" href="https://wa.me/6593888700?text=${encodeURIComponent("Hi Tutor Trust SG, I'd like tutor options within my monthly budget.")}" target="_blank" rel="noopener">${WA_ICON}WhatsApp Us</a>
+      </div>
+    </div>
+  </div></section>
+</main>`;
+    const title = "Home Tuition Budget Calculator Singapore 2026 | Tutor Trust SG";
+    const desc = `Free home tuition budget calculator for Singapore. See which tutors your monthly budget covers: part-time from ${$m(pt[0])}/month, full-time and MOE teachers.`;
+    writeOut("tuition-budget-calculator/index.html", page({ depth: 1, nav: "rates", title, desc, url, cms: "collections/pages/entries/tuition-rates",
+      lds: [crumbLD([["Tuition Rates", "/tuition-rates/"], ["Budget Calculator", url]]),
+        { "@context": "https://schema.org", "@type": "WebApplication", name: "Home Tuition Budget Calculator (Singapore)", url: BASE + url,
+          description: "Free calculator that shows which home tutors in Singapore a family's monthly budget covers, by level, tutor type, lesson length and lessons per week.",
+          applicationCategory: "EducationalApplication", operatingSystem: "Any (web browser)", isAccessibleForFree: true, inLanguage: "en-SG",
+          offers: { "@type": "Offer", price: "0", priceCurrency: "SGD" }, provider: ORG, publisher: ORG,
+          featureList: ["Monthly budget to hourly rate", "Part-time, full-time and MOE teacher comparison", "Preschool to JC, IB and IGCSE levels", "WhatsApp tutor request within budget"] },
+        { "@context": "https://schema.org", "@type": "FAQPage", url: BASE + url, mainEntity: FAQS.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }],
+      main }), ["tuition-rates/index.html", "content/pages/tuition-rates.json", "build.js"]);
+  }
+}
 /* ------------------------------------------------------------------ 6. sitemap, redirects */
 const seen = new Set();
 const urls = outputs.filter(o => !o.url.startsWith("/admin") && !seen.has(o.url) && seen.add(o.url)).map(o => {
@@ -616,6 +745,27 @@ fs.writeFileSync(path.join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="U
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.map(u => `  <url><loc>${BASE}${u.url}</loc><lastmod>${u.lastmod}</lastmod></url>`).join("\n")}
 </urlset>
+`);
+// llms.txt: a plain-text guide to the site for AI assistants (ChatGPT, Claude, Perplexity)
+fs.writeFileSync(path.join(OUT, "llms.txt"), `# Tutor Trust SG
+
+> Tutor Trust SG (https://tutortrust.sg) is a Singapore home tuition agency. It matches families with vetted 1-to-1 home and online tutors for Preschool, Primary (PSLE), Secondary (O-Level/SEC), JC (A-Level), IB and IGCSE. Matching is free for parents: no agency fees and no deposits. Tutor profiles are usually sent within 24 hours. Contact: WhatsApp +65 9388 8700, tutortrustsg@gmail.com.
+
+## Costs and budget
+- [Home Tuition Budget Calculator](${BASE}/tuition-budget-calculator/): free calculator showing which tutors a monthly budget covers, with monthly costs by level and tutor type
+- [Home Tuition Rates 2026/2027](${BASE}/tuition-rates/): hourly rates for part-time tutors, full-time tutors and current/ex-MOE teachers, by level
+
+## Find a tutor
+- [Request a tutor](${BASE}/contact/): share level, subject, location and budget to receive tutor profiles
+- [Our tutors](${BASE}/tutors/): profiles of tutors, including Star Tutors
+${TUTORS.map(t => `- [${t.name}](${BASE}/tutors/${t.url_name}/): ${t.headline}`).join("\n")}
+- [Subjects](${BASE}/subjects/): Primary, Secondary, JC, IB and IGCSE subjects we cover
+- [FAQ](${BASE}/faq/)
+- [About Tutor Trust SG](${BASE}/about/)
+
+## Guides for parents
+${POSTS.map(p => `- [${p.title}](${BASE}/resources/${p.slug}/): ${p.description || ""}`).join("\n")}
+- [Free Notes](${BASE}/resources/): free revision notes
 `);
 const BUILTIN_REDIRECTS = [   // pages that were merged or removed: keep their Google history pointing to the new home
   { from: "/tutor-of-the-month", to: "/tutors/" }, { from: "/tutor-of-the-month/*", to: "/tutors/" },

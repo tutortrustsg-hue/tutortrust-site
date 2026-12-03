@@ -1822,7 +1822,7 @@ $("#miniForm").addEventListener("submit", e => {
 
 /* ---------- Opened from your computer (not the live site): make folder links open their index.html ---------- */
 if (location.protocol === "file:") {
-  $$('a[href^="subjects/"], a[href^="tuition-rates/"], a[href^="about/"], a[href^="faq/"], a[href^="contact/"], a[href^="tutors/"], a[href^="resources/"], a[href^="blog/"]').forEach(a => { const h = a.getAttribute("href"); if (/\/$/.test(h)) a.setAttribute("href", h + "index.html"); });
+  $$('a[href^="subjects/"], a[href^="tuition-rates/"], a[href^="tuition-budget-calculator/"], a[href^="about/"], a[href^="faq/"], a[href^="contact/"], a[href^="tutors/"], a[href^="resources/"], a[href^="blog/"]').forEach(a => { const h = a.getAttribute("href"); if (/\/$/.test(h)) a.setAttribute("href", h + "index.html"); });
 }
 
 /* ---------- Start ---------- */

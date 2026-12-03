@@ -899,3 +899,13 @@ header.site.compact .nav-tools .btn{display:none}
 .award-sec{padding-top:56px;padding-bottom:56px}.award-card{display:grid;grid-template-columns:200px minmax(0,1fr);gap:36px;align-items:center;max-width:920px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 32px;box-shadow:var(--shadow)}.award-badge{display:block;border-radius:12px;overflow:hidden}.award-badge img{display:block;width:100%;height:auto}.award-card h2{margin:6px 0 10px;font-size:1.6rem}.award-card p{color:var(--muted);margin:0 0 12px}@media (max-width:640px){.award-card{grid-template-columns:minmax(0,1fr);text-align:center;padding:24px 20px;gap:18px}.award-badge{max-width:200px;margin:0 auto}.award-card .eyebrow{justify-content:center}}
 .foot-award{display:flex;justify-content:center;margin-top:30px;padding-top:26px;border-top:1px solid rgba(255,255,255,.12)}.foot-award a{display:block;border-radius:8px;overflow:hidden;transition:transform .15s}.foot-award a:hover{transform:translateY(-2px)}.foot-award img{display:block;width:300px;max-width:100%;height:auto}
 .notes-lib{display:grid;gap:22px}.notes-sub h3{margin:0 0 8px}.notes-sub ul{margin:0;padding-left:20px}.notes-sub li{margin:6px 0;line-height:1.6}
+
+/* Budget calculator page */
+.answer-box{margin-top:26px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold,#f2b705);border-radius:16px;padding:20px 22px;box-shadow:var(--shadow)}
+.answer-box h2{font-size:1.2rem;margin:0 0 8px}
+.answer-box p{margin:0}
+.rate-table.bt td{white-space:normal;font-weight:600;color:var(--ink)}
+.rate-table.bt td span{font-weight:700;color:var(--blue)}
+.rate-table .bt-cap{display:block;font-weight:600;color:var(--muted);font-size:.82rem;margin-top:2px}
+.bt-steps li{display:block}
+.calc-more{margin:14px 0 0;font-weight:700}
