@@ -15,6 +15,28 @@ logo_url: https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,fit=crop/m
 media_folder: images/uploads
 public_folder: /images/uploads
 collections:
+- name: notes
+  label: Free Notes – Sec 1 E-Maths topics
+  label_singular: Sec 1 E-Maths topic
+  folder: content/notes/sec-1-e-maths
+  create: true
+  extension: md
+  format: frontmatter
+  slug: '{{slug}}'
+  summary: '{{order}}. {{title}}'
+  sortable_fields:
+  - order
+  - title
+  description: Each topic appears at tutortrust.sg/resources/sec-1-e-maths/<topic>/ and is listed on the Free Notes page. Don't rename a published topic's file, so its web address stays the same.
+  fields:
+  - {label: Title, name: title, widget: string}
+  - {label: Google description, name: description, widget: text, hint: "1–2 sentences, about 150 characters."}
+  - {label: Google title (optional), name: seo_title, widget: string, required: false}
+  - {label: Short summary (shown in the topic list), name: short, widget: string, required: false}
+  - {label: Topic number, name: order, widget: number, value_type: int, hint: Sets the order in the topic list.}
+  - {label: Publish date, name: date, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false}
+  - {label: Last updated (optional), name: updated, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false, required: false}
+  - {label: Notes, name: body, widget: markdown}
 - name: posts
   label: Blog posts
   label_singular: Blog post

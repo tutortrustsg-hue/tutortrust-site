@@ -909,3 +909,23 @@ header.site.compact .nav-tools .btn{display:none}
 .rate-table .bt-cap{display:block;font-weight:600;color:var(--muted);font-size:.82rem;margin-top:2px}
 .bt-steps li{display:block}
 .calc-more{margin:14px 0 0;font-weight:700}
+
+/* Topical notes */
+.topic-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.topic-grid a{display:flex;gap:14px;align-items:flex-start;height:100%;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:16px;color:var(--ink);text-decoration:none;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+.topic-grid a:hover{transform:translateY(-2px);border-color:var(--blue)}
+.topic-grid .tg-num{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#eaf0fb;color:var(--blue);font-weight:800}
+.topic-grid b{display:block;line-height:1.3}
+.topic-grid small{display:block;color:var(--muted);font-size:.86rem;margin-top:4px;line-height:1.4}
+.note-article .article-body h3{font-size:1.08rem}
+.note-ans{margin:18px 0;border:1px solid var(--line);border-radius:14px;background:#f8faff;padding:12px 18px}
+.note-ans summary{cursor:pointer;font-weight:700;color:var(--blue)}
+.note-ans ol{margin:12px 0 4px}
+.note-nav{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:36px}
+.note-nav a{display:block;padding:14px 18px;border:1px solid var(--line);border-radius:14px;text-decoration:none;color:var(--ink);background:#fff}
+.note-nav a:hover{border-color:var(--blue)}
+.note-nav small{display:block;color:var(--muted);font-weight:600}
+.note-nav .nn-next{text-align:right}
+@media (max-width:640px){.note-nav{grid-template-columns:1fr}.note-nav .nn-next{text-align:left}}
+.note-article .article-body td,.note-article .article-body th{white-space:normal;min-width:0}
+.note-article .table-wrap table{min-width:0;width:100%}

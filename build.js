@@ -524,6 +524,17 @@ writeOut("faq/index.html", page({ depth: 1, nav: "faq", url: "/faq/",
 /* ------------------------------------------------------------------ 4. Blog (articles keep their /resources/<slug>/ addresses) and Free Notes (/resources/) */
 const postCard = postCardHTML;
 const RSS_LINK = `\n<link rel="alternate" type="application/rss+xml" title="Tutor Trust SG Blog" href="${BASE}/resources/feed.xml">`;
+// Topical notes written as pages (content/notes/<set>/NN-topic.md) – each topic gets its own address under /resources/<set>/
+const NOTE_SETS = [
+  { id: "sec-1-e-maths", dir: "content/notes/sec-1-e-maths", subject: "emath", level: "lower-sec", short: "Sec 1 E-Maths",
+    title: "Secondary 1 E-Maths Topical Notes", seo_title: "Sec 1 E-Maths Notes: Free Topical Notes | Tutor Trust SG",
+    description: "Free Secondary 1 E-Maths topical notes for Singapore students: key ideas, worked examples, common mistakes and practice questions with answers for every topic.",
+    intro: "Free topic-by-topic notes for Secondary 1 Mathematics (G3 and G2 E-Maths). Each topic has the key ideas, step-by-step worked examples, common mistakes and practice questions with answers, written by our tutors." }
+].map(s => ({ ...s, topics: (exists(s.dir) ? fs.readdirSync(path.join(ROOT, s.dir)) : []).filter(f => f.endsWith(".md"))
+    .map(f => ({ ...frontmatter(read(`${s.dir}/${f}`)), slug: path.basename(f, ".md").replace(/^\d+-/, ""), _file: `${s.dir}/${f}` }))
+    .filter(t => t.title && t.draft !== true).sort((a, b) => (+a.order || 99) - (+b.order || 99)) }))
+  .filter(s => s.topics.length);
+const topicGrid = (ns, d, base) => `<ol class="topic-grid">${ns.topics.map((t, i) => `<li><a href="${base}${t.slug}/"><span class="tg-num">${i + 1}</span><span><b>${esc(t.title)}</b>${t.short ? `<small>${esc(t.short)}</small>` : ""}</span></a></li>`).join("")}</ol>`;
 // the free-notes library lives in the homepage script; read it so the Free Notes page can describe every note set
 const NOTE_LIB = (() => {
   const src = homeSrc, z = src.slice(src.indexOf("const Z = "), src.indexOf("\n", src.indexOf("const Z = ")));
@@ -534,7 +545,7 @@ const NOTE_LIB = (() => {
 const notesList = NOTE_LIB.length ? `<div class="notes-lib">${NOTE_LIB.map(sub => `
         <div class="notes-sub" id="notes-${sub.id}">
           <h3>${esc(sub.full ? sub.full.en : sub.name.en)} notes</h3>
-          <ul>${sub.levels.map(lv => `<li><b>${esc(lv.name.en)} (${esc(lv.sub.en)})</b>: ${(lv.articles || []).length
+          <ul>${sub.levels.map(lv => `<li><b>${esc(lv.name.en)} (${esc(lv.sub.en)})</b>: ${NOTE_SETS.filter(ns => ns.subject === sub.id && ns.level === lv.id).map(ns => `<a href="${ns.id}/"><b>${esc(ns.short)} topical notes (${ns.topics.length} topics)</b></a>, `).join("")}${(lv.articles || []).length
             ? (lv.articles || []).map(a => `<a href="../#resources/${sub.id}/${lv.id}/${a.slug}">${esc(a.title)}</a>${a.desc ? ` <span class="muted">(${esc(a.desc)})</span>` : ""}`).join(", ")
             : `<span class="muted">coming soon</span>`}</li>`).join("")}</ul>
         </div>`).join("")}
@@ -552,7 +563,78 @@ writeOut("resources/index.html", page({ depth: 1, nav: "resources", url: "/resou
   title: "Free Study Notes for Singapore Students | Tutor Trust SG",
   desc: "Free illustrated study notes and worked examples for Singapore students, including E-Maths, English and General Paper, from the Tutor Trust SG team.",
   lds: [crumbLD([["Free Notes", "/resources/"]]), { "@context": "https://schema.org", "@type": "CollectionPage", url: BASE + "/resources/", name: "Free Study Notes", publisher: ORG }],
-  main: tpl("resources").replace("{{NOTES}}", notes).replace("{{NOTES_LIST}}", notesList), cms: "collections/pages/entries/page-resources" }), ["templates/resources.html", "content/pages/page-resources.json", "templates/notes.json"]);
+  main: tpl("resources").replace("{{NOTES}}", notes).replace("{{NOTES_LIST}}", notesList).replace("{{TOPICAL}}", NOTE_SETS.map(ns => `<div class="section white">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">New · Topical notes</span><h2>${esc(ns.title)}</h2>
+        <p class="lead">${esc(ns.intro)}</p></div>
+      ${topicGrid(ns, 1, ns.id + "/")}
+      <p style="margin-top:22px"><a class="side-more" href="${ns.id}/">See all ${esc(ns.short)} notes →</a></p>
+    </div>
+  </div>`).join("")), cms: "collections/pages/entries/page-resources" }), ["templates/resources.html", "content/pages/page-resources.json", "templates/notes.json", ...NOTE_SETS.flatMap(ns => ns.topics.map(t => t._file))]);
+
+/* ------------------------------------------------------------------ 4a. Topical notes pages (/resources/<set>/ and /resources/<set>/<topic>/) */
+for (const ns of NOTE_SETS) {
+  const hubUrl = `/resources/${ns.id}/`, n = ns.topics.length;
+  const subjLink = ns.subject === "emath" ? "subjects/secondary/e-maths/" : "subjects/";
+  const cta = d => `<div class="callout" style="margin-top:40px"><div><h3>Need help with ${esc(ns.short)}?</h3><p>Our tutors teach 1-to-1 at home or online and can work through any topic your child finds hard. Tell us the level and subject, and we'll send suitable tutor profiles, usually within 24 hours.</p></div>
+        <div class="btn-row"><a class="btn btn-gold" href="${up(d)}contact/">Request a Tutor</a><a class="btn btn-outline" href="${up(d)}${subjLink}">${ns.subject === "emath" ? "E-Maths tuition" : "Our subjects"}</a></div></div>`;
+  writeOut(`resources/${ns.id}/index.html`, page({ depth: 2, nav: "resources", url: hubUrl, title: ns.seo_title, desc: ns.description,
+    lds: [crumbLD([["Free Notes", "/resources/"], [ns.short, hubUrl]]), { "@context": "https://schema.org", "@type": "CollectionPage", url: BASE + hubUrl, name: ns.title,
+      description: ns.description, isAccessibleForFree: true, inLanguage: "en-SG", publisher: ORG,
+      mainEntity: { "@type": "ItemList", itemListElement: ns.topics.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.title, url: `${BASE}${hubUrl}${t.slug}/` })) } }],
+    main: `<section class="page-hero"><div class="wrap">
+    ${crumbs(2, [["Free Notes", "resources/"], [ns.short]])}
+    <span class="eyebrow">Free study notes</span>
+    <h1>${esc(ns.title)}</h1>
+    <p>${esc(ns.intro)}</p>
+  </div></section>
+  <section class="section"><div class="wrap">
+    <div class="section-head"><span class="eyebrow">${n} topics</span><h2>Choose a topic</h2>
+      <p class="lead">Schools teach these topics in different orders, so start with the one your child is learning now.</p></div>
+    ${topicGrid(ns, 2, "")}
+  </div></section>
+  <section class="section white"><div class="wrap narrow">
+    <h2>How to use these notes</h2>
+    <ul>
+      <li><b>Read the key ideas</b>, then cover each worked example and try it yourself before checking the steps.</li>
+      <li><b>Check the common mistakes.</b> They are the errors our tutors see most often in Sec 1 work.</li>
+      <li><b>Do the practice questions</b> on paper, then open the answers to mark your work.</li>
+      <li><b>Come back before tests.</b> A 15-minute review of one topic a day is more effective than cramming.</li>
+    </ul>
+    <p>Looking for more? See our <a href="../">illustrated notes</a>, read our guide to <a href="../e-math-vs-a-math-difference/">E-Math vs A-Math</a>, or browse <a href="../../blog/">study tips on our blog</a>.</p>
+    ${cta(2)}
+  </div></section>`, cms: "collections/pages/entries/page-resources" }), ns.topics.map(t => t._file), ns.topics.map(t => t.date).filter(Boolean).sort().pop());
+  ns.topics.forEach((t, i) => {
+    const d = 3, url = `${hubUrl}${t.slug}/`, prev = ns.topics[i - 1], next = ns.topics[i + 1];
+    // in notes, consecutive lines (working steps) each start on a new line
+    const special = l => !l.trim() || /^\s*([-*+]|\d+[.)])\s|^\s*[|#<>]/.test(l);
+    const src = t.body.split("\n").map((l, k, a) => !special(l) && a[k + 1] !== undefined && !special(a[k + 1]) ? l + "  " : l).join("\n");
+    const body = relativize(markdown(src), d);
+    writeOut(`resources/${ns.id}/${t.slug}/index.html`, page({ depth: d, nav: "resources", url, ogType: "article",
+      title: (t.seo_title || `${ns.short}: ${t.title}`) + ((t.seo_title || "").length <= 45 ? " | Tutor Trust SG" : ""), desc: t.description || strip(markdown(t.body)).slice(0, 155),
+      lds: [crumbLD([["Free Notes", "/resources/"], [ns.short, hubUrl], [t.title, url]]), { "@context": "https://schema.org", "@type": "LearningResource",
+        name: `${ns.short}: ${t.title}`, description: t.description || "", url: BASE + url, inLanguage: "en-SG", isAccessibleForFree: true,
+        educationalLevel: "Secondary 1", learningResourceType: ["Study notes", "Worked examples", "Practice questions"], teaches: t.short || t.title,
+        about: { "@type": "Thing", name: "Mathematics" }, isPartOf: { "@type": "CollectionPage", name: ns.title, url: BASE + hubUrl },
+        datePublished: t.date, dateModified: t.updated || t.date, author: ORG, publisher: ORG }],
+      main: `<section class="page-hero"><div class="wrap">
+    ${crumbs(d, [["Free Notes", "resources/"], [ns.short, `resources/${ns.id}/`], [t.title]])}
+    <span class="eyebrow">${esc(ns.short)} · Topic ${i + 1} of ${n}</span>
+    <h1>${esc(t.title)}</h1>
+    <p class="article-meta">Free notes by Tutor Trust SG tutors · Updated <time datetime="${t.updated || t.date}">${fmtDate(t.updated || t.date)}</time></p>
+  </div></section>
+  <section class="section"><div class="wrap">
+    <article class="article note-article">
+      <div class="article-body">${body}</div>
+      <nav class="note-nav" aria-label="More ${esc(ns.short)} topics">
+        ${prev ? `<a class="nn-prev" href="../${prev.slug}/"><small>← Previous topic</small><b>${esc(prev.title)}</b></a>` : "<span></span>"}
+        ${next ? `<a class="nn-next" href="../${next.slug}/"><small>Next topic →</small><b>${esc(next.title)}</b></a>` : `<a class="nn-next" href="../"><small>All topics →</small><b>${esc(ns.title)}</b></a>`}
+      </nav>
+      ${cta(d)}
+    </article>
+  </div></section>`, cms: "collections/notes" }), [t._file], t.updated || t.date);
+  });
+}
 
 for (const p of POSTS) {
   const d = 2, url = `/resources/${p.slug}/`;
@@ -765,6 +847,7 @@ ${TUTORS.map(t => `- [${t.name}](${BASE}/tutors/${t.url_name}/): ${t.headline}`)
 ## Guides for parents
 ${POSTS.map(p => `- [${p.title}](${BASE}/resources/${p.slug}/): ${p.description || ""}`).join("\n")}
 - [Free Notes](${BASE}/resources/): free revision notes
+${NOTE_SETS.map(ns => `- [${ns.title}](${BASE}/resources/${ns.id}/): ${ns.description}\n` + ns.topics.map(t => `  - [${t.title}](${BASE}/resources/${ns.id}/${t.slug}/)`).join("\n")).join("\n")}
 `);
 const BUILTIN_REDIRECTS = [   // pages that were merged or removed: keep their Google history pointing to the new home
   { from: "/tutor-of-the-month", to: "/tutors/" }, { from: "/tutor-of-the-month/*", to: "/tutors/" },
