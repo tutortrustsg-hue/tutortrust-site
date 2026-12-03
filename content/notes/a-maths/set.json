@@ -1,0 +1,9 @@
+{
+  "order": 25, "group": "Secondary", "subject": "amath", "level": "upper-sec", "short": "Sec 3–4 A-Maths", "color": "#4338ca", "icon": "∫",
+  "fullPdf": true, "subjectLink": ["subjects/secondary/a-maths/", "A-Maths tuition"], "educationalLevel": "Secondary 3 and 4", "about": "Additional Mathematics",
+  "title": "Additional Maths (A-Maths) Topical Notes", "seo_title": "A-Maths Notes: Free Sec 3–4 Topical Notes + PDF | Tutor Trust SG",
+  "description": "Free Sec 3 and Sec 4 A-Maths notes for Singapore students: quadratics, surds, polynomials, logarithms, trigonometry, calculus and more, with worked examples and PDFs.",
+  "intro": "Free topic-by-topic notes for Additional Mathematics (Sec 3 and Sec 4). Each topic has the key ideas, worked examples, common mistakes and practice questions with answers, written by our tutors.",
+  "order_note": "Algebra topics come first because the rest of A-Maths builds on them. Start with whichever topic your child is learning now.",
+  "pdf_t1": "Additional Mathematics", "pdf_t2": "Topical Notes (Sec 3–4)", "pdf_sub": "For Sec 3 and Sec 4 A-Maths · Key ideas, worked examples, common mistakes and practice questions with answers"
+}
