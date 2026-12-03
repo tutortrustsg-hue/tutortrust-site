@@ -1,0 +1,10 @@
+{
+  "order": 12, "group": "Primary", "subject": "pmath", "level": "primary", "short": "P5 Maths", "color": "#15803d", "icon": "➗",
+  "fullPdf": true, "subjectLink": ["subjects/primary/maths/", "Primary Maths tuition"], "educationalLevel": "Primary 5", "about": "Mathematics",
+  "title": "Primary 5 Maths Topical Notes",
+  "seo_title": "P5 Maths Notes: Free Topical Notes & Worksheets | Tutor Trust SG",
+  "description": "Free Primary 5 Maths notes for Singapore students: fractions, decimals, percentage, ratio, rate, area of triangles, volume, angles and geometry, average and word problems, with PDFs.",
+  "intro": "Free topic-by-topic notes for Primary 5 Mathematics in Singapore. Each topic has the key ideas, worked examples with bar models, common mistakes and practice questions with answers, written by our tutors.",
+  "order_note": "Schools teach these topics in different orders, so start with the one your child is learning now.",
+  "pdf_t1": "Primary 5 Maths", "pdf_t2": "Topical Notes", "pdf_sub": "Key ideas, worked examples, bar models, common mistakes and practice questions with answers"
+}

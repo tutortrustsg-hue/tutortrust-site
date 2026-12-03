@@ -619,8 +619,9 @@ writeOut("blog/index.html", page({ depth: 1, nav: "blog", url: "/blog/",
   extraHead: RSS_LINK, cms: "collections/posts" }), ["templates/blog.html", ...POSTS.map(p => p._file)]);
 writeOut("resources/index.html", page({ depth: 1, nav: "resources", url: "/resources/",
   title: "Free Study Notes for Singapore Students | Tutor Trust SG",
-  desc: "Free illustrated study notes and worked examples for Singapore students, including E-Maths, English and General Paper, from the Tutor Trust SG team.",
-  lds: [crumbLD([["Free Notes", "/resources/"]]), { "@context": "https://schema.org", "@type": "CollectionPage", url: BASE + "/resources/", name: "Free Study Notes", publisher: ORG }],
+  desc: "Free topical notes with PDF downloads for Primary, Secondary and JC students in Singapore: Maths, English, Science, GP and more, written by Tutor Trust SG tutors.",
+  lds: [crumbLD([["Free Notes", "/resources/"]]), { "@context": "https://schema.org", "@type": "CollectionPage", url: BASE + "/resources/", name: "Free Study Notes", publisher: ORG,
+    mainEntity: { "@type": "ItemList", itemListElement: NOTE_SETS.map((ns, i) => ({ "@type": "ListItem", position: i + 1, name: ns.title, url: `${BASE}/resources/${ns.id}/` })) } }],
   main: tpl("resources").replace("{{NOTES}}", notes).replace("{{NOTES_LIST}}", notesList).replace("{{TOPICAL}}", NOTE_SETS.length ? `<div class="section white" id="topical-notes">
     <div class="wrap">
       <div class="section-head"><span class="eyebrow">Topical notes · free PDFs</span><h2>Notes by level and subject</h2>
