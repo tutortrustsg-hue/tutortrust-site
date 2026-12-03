@@ -1003,3 +1003,5 @@ header.site.compact .nav-tools .btn{display:none}
 .ns-card{display:flex;gap:12px;align-items:center;padding:14px 16px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:16px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);transition:transform .15s}
 .ns-card:hover{transform:translateY(-2px);border-color:var(--c)}
 .ns-card b{display:block}.ns-card small{color:var(--muted)}
+
+.nh-related{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}.nh-related a{display:inline-block;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:inherit;font-weight:700;font-size:.9rem;text-decoration:none}.nh-related a:hover{background:rgba(255,255,255,.28)}

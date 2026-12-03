@@ -1,9 +1,30 @@
 {
-  "order": 22, "group": "Secondary", "subject": "emath", "level": "lower-sec", "short": "Sec 2 E-Maths", "color": "#0f766e", "icon": "x²",
-  "fullPdf": true, "subjectLink": ["subjects/secondary/e-maths/", "E-Maths tuition"], "educationalLevel": "Secondary 2", "about": "Mathematics",
-  "title": "Secondary 2 E-Maths Topical Notes", "seo_title": "Sec 2 E-Maths Notes: Free Topical Notes + PDF | Tutor Trust SG",
+  "order": 22,
+  "group": "Secondary",
+  "subject": "emath",
+  "level": "lower-sec",
+  "short": "Sec 2 E-Maths",
+  "color": "#0f766e",
+  "icon": "x²",
+  "fullPdf": true,
+  "subjectLink": [
+    "subjects/secondary/e-maths/",
+    "E-Maths tuition"
+  ],
+  "educationalLevel": "Secondary 2",
+  "about": "Mathematics",
+  "title": "Secondary 2 E-Maths Topical Notes",
+  "seo_title": "Sec 2 E-Maths Notes: Free Topical Notes + PDF | Tutor Trust SG",
   "description": "Free Secondary 2 E-Maths notes for Singapore students: proportion, quadratics, simultaneous equations, Pythagoras, trigonometry, probability and more, with free PDFs.",
   "intro": "Free topic-by-topic notes for Secondary 2 Mathematics (G3 and G2 E-Maths). Each topic has the key ideas, worked examples, common mistakes and practice questions with answers, written by our tutors.",
   "order_note": "Schools teach these topics in different orders, so start with the one your child is learning now.",
-  "pdf_t1": "Secondary 2 E-Maths", "pdf_t2": "Topical Notes", "pdf_sub": "For Sec 2 (G3 and G2) Mathematics · Key ideas, worked examples, common mistakes and practice questions with answers"
+  "pdf_t1": "Secondary 2 E-Maths",
+  "pdf_t2": "Topical Notes",
+  "pdf_sub": "For Sec 2 (G3 and G2) Mathematics · Key ideas, worked examples, common mistakes and practice questions with answers",
+  "related": [
+    [
+      "resources/e-maths-cheat-sheets/sec-2-e-maths-cheat-sheet/",
+      "Sec 2 E-Maths cheat sheet"
+    ]
+  ]
 }

@@ -1,0 +1,34 @@
+{
+ "order": 26,
+ "group": "Secondary",
+ "subject": "emath",
+ "level": "lower-sec",
+ "short": "Sec 1–2 E-Maths Cheat Sheets",
+ "color": "#be123c",
+ "icon": "⚡",
+ "fullPdf": true,
+ "subjectLink": [
+  "subjects/secondary/e-maths/",
+  "E-Maths tuition"
+ ],
+ "educationalLevel": "Secondary 1–2",
+ "about": "Mathematics",
+ "title": "Sec 1 and Sec 2 E-Maths Cheat Sheets",
+ "seo_title": "Sec 1 & Sec 2 E-Maths Cheat Sheets: Formulas & Exam Traps | Tutor Trust SG",
+ "description": "Free Secondary 1 and 2 E-Maths cheat sheets: every key formula and rule on one page per level, plus exam traps, quick checks and practice with answers. Free PDF download.",
+ "intro": "Every key Secondary 1 and Secondary 2 Maths formula and rule, condensed into one cheat sheet per level, with the exam traps our tutors see most often and quick ways to check answers. Print the PDF and keep it in your file for revision.",
+ "order_note": "Use the cheat sheet for quick revision, and the full topical notes when you need worked examples.",
+ "related": [
+  [
+   "resources/sec-1-e-maths/",
+   "Full Sec 1 E-Maths notes"
+  ],
+  [
+   "resources/sec-2-e-maths/",
+   "Full Sec 2 E-Maths notes"
+  ]
+ ],
+ "pdf_t1": "Sec 1–2 E-Maths",
+ "pdf_t2": "Cheat Sheets",
+ "pdf_sub": "Every key formula and rule · Exam traps · Quick checks · Practice with answers"
+}

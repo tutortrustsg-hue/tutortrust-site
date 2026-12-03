@@ -647,6 +647,7 @@ for (const ns of NOTE_SETS) {
     <span class="eyebrow">Free study notes · ${n} topics</span>
     <h1>${esc(ns.title)}</h1></div></div>
     <p>${esc(ns.intro)}</p>
+    ${(ns.related || []).length ? `<p class="nh-related">${ns.related.map(([u, l]) => `<a href="../../${u}">${esc(l)} →</a>`).join(" ")}</p>` : ""}
     ${ns.hasPdf ? `<p class="nh-cta"><a class="btn btn-gold" href="../../${ns.pdf}" download>${nsvg("download", 18)} Download all notes (PDF)</a></p>` : ns.topics.some(t => t.pdf) ? `<p class="nh-cta"><a class="btn btn-gold" href="#pdf-downloads">${nsvg("download", 18)} Free PDF for every topic</a></p>` : ""}
   </div></section>
   <section class="section"><div class="wrap">

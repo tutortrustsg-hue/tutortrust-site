@@ -20,5 +20,11 @@
   "order_note": "Schools teach these topics in different orders, so start with the one your child is learning now.",
   "pdf_t1": "Secondary 1 E-Maths",
   "pdf_t2": "Topical Notes",
-  "pdf_sub": "For Sec 1 (G3 and G2) Mathematics · Key ideas, worked examples, diagrams, common mistakes and practice questions with answers"
+  "pdf_sub": "For Sec 1 (G3 and G2) Mathematics · Key ideas, worked examples, diagrams, common mistakes and practice questions with answers",
+  "related": [
+    [
+      "resources/e-maths-cheat-sheets/sec-1-e-maths-cheat-sheet/",
+      "Sec 1 E-Maths cheat sheet"
+    ]
+  ]
 }
