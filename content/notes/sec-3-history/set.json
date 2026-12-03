@@ -1,0 +1,24 @@
+{
+ "order": 62,
+ "group": "Secondary",
+ "subject": "history",
+ "level": "secondary",
+ "short": "Sec 3 History",
+ "color": "#1e3a8a",
+ "icon": "🌍",
+ "fullPdf": true,
+ "subjectLink": [
+  "subjects/secondary/humanities/",
+  "Humanities tuition"
+ ],
+ "educationalLevel": "Secondary 3",
+ "about": "History",
+ "title": "Secondary 3 History Notes (SEC / O-Level)",
+ "seo_title": "Sec 3 History Notes: SBQ, SEQ, Versailles to WWII | Tutor Trust SG",
+ "description": "Free Secondary 3 History notes: source-based question (SBQ) and essay (SEQ) skills, the Treaty of Versailles, the League of Nations, Stalin's USSR, Nazi Germany and the road to WWII.",
+ "intro": "Free notes for Secondary 3 History (SEC / O-Level) in Singapore. Each topic covers the key content and exam skills, with clear explanations, common mistakes and practice with answers, written by our tutors.",
+ "order_note": "Learn the SBQ and SEQ skills first, then apply them to each content topic.",
+ "pdf_t1": "Secondary 3 History",
+ "pdf_t2": "Topical Notes",
+ "pdf_sub": "Exam skills and 1919–1939 · Key events, skills, common mistakes and practice with answers"
+}

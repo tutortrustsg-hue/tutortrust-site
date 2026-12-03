@@ -1,0 +1,24 @@
+{
+ "order": 61,
+ "group": "Secondary",
+ "subject": "history",
+ "level": "secondary",
+ "short": "Sec 2 History",
+ "color": "#7c2d12",
+ "icon": "🗝",
+ "fullPdf": true,
+ "subjectLink": [
+  "subjects/secondary/humanities/",
+  "Humanities tuition"
+ ],
+ "educationalLevel": "Secondary 2",
+ "about": "History",
+ "title": "Secondary 2 History Notes: Singapore's Journey",
+ "seo_title": "Sec 2 History Notes: Singapore's Journey | Tutor Trust SG",
+ "description": "Free Secondary 2 History notes for Singapore students: the Japanese Occupation, post-war Singapore, merger and separation, and nation-building after 1965, with practice.",
+ "intro": "Free notes for Secondary 2 History in Singapore. Each topic covers the key events, causes and consequences, plus historical skills, with practice questions and answers, written by our tutors.",
+ "order_note": "Schools teach these topics in different orders, so start with the one your child is learning now.",
+ "pdf_t1": "Secondary 2 History",
+ "pdf_t2": "Topical Notes",
+ "pdf_sub": "Occupation to independence · Key events, skills, common mistakes and practice with answers"
+}

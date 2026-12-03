@@ -1,0 +1,24 @@
+{
+ "order": 60,
+ "group": "Secondary",
+ "subject": "history",
+ "level": "secondary",
+ "short": "Sec 1 History",
+ "color": "#78350f",
+ "icon": "🏛",
+ "fullPdf": true,
+ "subjectLink": [
+  "subjects/secondary/humanities/",
+  "Humanities tuition"
+ ],
+ "educationalLevel": "Secondary 1",
+ "about": "History",
+ "title": "Secondary 1 History Notes: Singapore's Past",
+ "seo_title": "Sec 1 History Notes: Singapore's Past | Tutor Trust SG",
+ "description": "Free Secondary 1 History notes for Singapore students: historical sources and skills, 14th-century Singapura, Singapore as a port, 1819 and colonial Singapore, with practice.",
+ "intro": "Free notes for Secondary 1 History in Singapore. Each topic covers the key events and the historical skills you need, with clear explanations, common mistakes and practice questions with answers, written by our tutors.",
+ "order_note": "Schools teach these topics in different orders, so start with the one your child is learning now.",
+ "pdf_t1": "Secondary 1 History",
+ "pdf_t2": "Topical Notes",
+ "pdf_sub": "Singapore's past, 1299–1900s · Key events, skills, common mistakes and practice with answers"
+}

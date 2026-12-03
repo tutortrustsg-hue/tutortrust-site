@@ -1,0 +1,24 @@
+{
+ "order": 63,
+ "group": "Secondary",
+ "subject": "history",
+ "level": "secondary",
+ "short": "Sec 4 History",
+ "color": "#312e81",
+ "icon": "🕊",
+ "fullPdf": true,
+ "subjectLink": [
+  "subjects/secondary/humanities/",
+  "Humanities tuition"
+ ],
+ "educationalLevel": "Secondary 4",
+ "about": "History",
+ "title": "Secondary 4 History Notes (SEC / O-Level)",
+ "seo_title": "Sec 4 History Notes: WWII, the Cold War and Exam Revision | Tutor Trust SG",
+ "description": "Free Secondary 4 History notes: WWII in the Asia-Pacific, why the Axis powers lost, the origins of the Cold War, the Korean War, the Cuban Missile Crisis and the end of the Cold War.",
+ "intro": "Free notes for Secondary 4 History (SEC / O-Level) revision in Singapore. Each topic covers the key events, causes and consequences, with exam tips, common mistakes and practice with answers, written by our tutors.",
+ "order_note": "For exam revision, practise SBQ and SEQ questions on each topic after reading the notes.",
+ "pdf_t1": "Secondary 4 History",
+ "pdf_t2": "Topical Notes",
+ "pdf_sub": "WWII and the Cold War, 1931–1991 · Key events, skills, common mistakes and practice with answers"
+}
