@@ -1,0 +1,24 @@
+{
+ "order": 81,
+ "group": "Junior College",
+ "subject": "jcphysics",
+ "level": "jc",
+ "short": "JC1 Physics (H1 & H2)",
+ "color": "#1d4ed8",
+ "icon": "⚛",
+ "fullPdf": true,
+ "subjectLink": [
+  "subjects/jc/h2-physics/",
+  "H2 Physics tuition"
+ ],
+ "educationalLevel": "Junior College 1",
+ "about": "Physics",
+ "title": "JC1 H1 & H2 Physics Notes",
+ "seo_title": "JC1 Physics Notes: Free H1 & H2 A-Level Notes | Tutor Trust SG",
+ "description": "Free JC1 Physics notes for H1 and H2 A-Level students in Singapore: measurement and uncertainties, kinematics and projectiles, dynamics and momentum, forces and equilibrium, work, energy and power, and circular motion and gravitation, with worked examples, practice and PDFs.",
+ "intro": "Free topical notes for JC1 Physics in Singapore, covering both H1 and H2. Content that is only in the H2 syllabus is clearly marked \"(H2 only)\". Each topic has the key concepts, worked examples, common mistakes and practice questions with answers, written by our tutors.",
+ "order_note": "JCs teach topics in slightly different orders, so start with the one your child is learning now. Check your school's syllabus for which topics apply to H1.",
+ "pdf_t1": "JC1 Physics",
+ "pdf_t2": "H1 & H2 Topical Notes",
+ "pdf_sub": "Key concepts, worked examples, common mistakes and practice questions with answers · H2-only content marked"
+}

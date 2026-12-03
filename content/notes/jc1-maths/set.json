@@ -1,0 +1,24 @@
+{
+ "order": 80,
+ "group": "Junior College",
+ "subject": "jcmaths",
+ "level": "jc",
+ "short": "JC1 Maths (H1 & H2)",
+ "color": "#7c3aed",
+ "icon": "∫",
+ "fullPdf": true,
+ "subjectLink": [
+  "subjects/jc/h2-maths/",
+  "H2 Maths tuition"
+ ],
+ "educationalLevel": "Junior College 1",
+ "about": "Mathematics",
+ "title": "JC1 H1 & H2 Mathematics Notes",
+ "seo_title": "JC1 Mathematics Notes: Free H1 & H2 A-Level Notes | Tutor Trust SG",
+ "description": "Free JC1 Mathematics notes for H1 and H2 A-Level students in Singapore: functions and graphs, equations and inequalities, sequences and series, vectors, differentiation and integration, with worked examples, practice and PDFs.",
+ "intro": "Free topical notes for JC1 Mathematics in Singapore, covering both H1 and H2. Content that is only in the H2 syllabus is clearly marked \"(H2 only)\". Each topic has the key concepts, worked examples, common mistakes and practice questions with answers, written by our tutors.",
+ "order_note": "JCs teach topics in slightly different orders, so start with the one your child is learning now. Check your school's syllabus for which topics apply to H1.",
+ "pdf_t1": "JC1 Mathematics",
+ "pdf_t2": "H1 & H2 Topical Notes",
+ "pdf_sub": "Key concepts, worked examples, common mistakes and practice questions with answers · H2-only content marked"
+}

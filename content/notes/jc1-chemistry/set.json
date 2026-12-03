@@ -1,0 +1,24 @@
+{
+ "order": 82,
+ "group": "Junior College",
+ "subject": "jcchemistry",
+ "level": "jc",
+ "short": "JC1 Chemistry (H1 & H2)",
+ "color": "#047857",
+ "icon": "⚗",
+ "fullPdf": true,
+ "subjectLink": [
+  "subjects/jc/h2-chemistry/",
+  "H2 Chemistry tuition"
+ ],
+ "educationalLevel": "Junior College 1",
+ "about": "Chemistry",
+ "title": "JC1 H1 & H2 Chemistry Notes",
+ "seo_title": "JC1 Chemistry Notes: Free H1 & H2 A-Level Notes | Tutor Trust SG",
+ "description": "Free JC1 Chemistry notes for H1 and H2 A-Level students in Singapore: atomic structure and the mole, chemical bonding, the gaseous state, chemical energetics, reaction kinetics and chemical equilibria, with worked examples, practice and PDFs.",
+ "intro": "Free topical notes for JC1 Chemistry in Singapore, covering both H1 and H2. Content that is only in the H2 syllabus is clearly marked \"(H2 only)\". Each topic has the key concepts, worked examples, common mistakes and practice questions with answers, written by our tutors.",
+ "order_note": "JCs teach topics in slightly different orders, so start with the one your child is learning now. Check your school's syllabus for which topics apply to H1.",
+ "pdf_t1": "JC1 Chemistry",
+ "pdf_t2": "H1 & H2 Topical Notes",
+ "pdf_sub": "Key concepts, worked examples, common mistakes and practice questions with answers · H2-only content marked"
+}
