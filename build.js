@@ -295,6 +295,21 @@ const schoolStrip = (d, tone = "") => {
     </div>
   </div>`;
 };
+const AWARD = { url: "https://topsingapore.online/educational-consultant/", img: "/images/awards/award-topsingapore-2026.jpg",
+  name: "The 8 Best Educational Consultants in Singapore", by: "TopSingapore", year: 2026 };
+const awardBlock = (d, tone = "") => `<div class="section${tone ? " " + tone : ""} award-sec" id="award">
+    <div class="wrap">
+      <div class="award-card">
+        <a class="award-badge" href="${AWARD.url}" target="_blank" rel="noopener"><img src="${rel(AWARD.img, d)}"${dims(AWARD.img)} alt="Recommended Singapore ${AWARD.year}: Tutor Trust SG, ${esc(AWARD.name)} (${AWARD.by})" loading="lazy"></a>
+        <div>
+          <span class="eyebrow" data-zh="${AWARD.year} 年度推荐" data-ms="Disyorkan ${AWARD.year}" data-ta="${AWARD.year} பரிந்துரை">Recommended ${AWARD.year}</span>
+          <h2 data-zh="入选新加坡 8 大最佳教育顾问" data-ms="Antara 8 Perunding Pendidikan Terbaik di Singapura" data-ta="சிங்கப்பூரின் 8 சிறந்த கல்வி ஆலோசகர்களில் ஒன்று">Named one of the 8 Best Educational Consultants in Singapore</h2>
+          <p data-zh="Tutor Trust SG 获 TopSingapore 评选为 ${AWARD.year} 年新加坡 8 大最佳教育顾问之一。感谢每一位信任我们的家长和老师。" data-ms="Tutor Trust SG telah dinamakan antara 8 Perunding Pendidikan Terbaik di Singapura bagi ${AWARD.year} oleh TopSingapore. Terima kasih kepada semua ibu bapa dan tutor yang mempercayai kami." data-ta="${AWARD.year} ஆம் ஆண்டுக்கான சிங்கப்பூரின் 8 சிறந்த கல்வி ஆலோசகர்களில் ஒன்றாக Tutor Trust SG-ஐ TopSingapore தேர்ந்தெடுத்துள்ளது. எங்களை நம்பும் பெற்றோருக்கும் ஆசிரியர்களுக்கும் நன்றி.">Tutor Trust SG was named one of The 8 Best Educational Consultants in Singapore for ${AWARD.year} by TopSingapore. Thank you to every parent and tutor who trusts us.</p>
+          <a class="side-more" href="${AWARD.url}" target="_blank" rel="noopener" data-zh="查看排名 →" data-ms="Lihat senarai →" data-ta="தரவரிசையைப் பாருங்கள் →">See the ranking on TopSingapore →</a>
+        </div>
+      </div>
+    </div>
+  </div>`;
 const yearsTxt = y => `${y} year${y === 1 ? "" : "s"}' experience`;
 const locTxt = t => { const r = ["North", "Northeast", "East", "West", "Central"]; return r.every(x => t.locations.includes(x)) ? ["Island-wide", ...t.locations.filter(x => !r.includes(x))].join(", ") : t.locations.join(", "); };
 function qualExtra(t) {   // qualification text that the school badges don't already say
@@ -351,6 +366,7 @@ for (const r of handPages) {
   const depth = r.split("/").length - 1;
   let h = applyWording(fs.readFileSync(path.join(OUT, r), "utf8"), r);
   if (r === "index.html") h = homeData(h);
+  if (h.includes("<!--AWARD-->")) h = h.replace("<!--AWARD-->", awardBlock(depth, r === "index.html" ? "" : "white"));
   if (h.includes("<!--MEET_TUTORS-->")) h = h.replace("<!--MEET_TUTORS-->", meetTutors(r) + "\n      " + relatedReading(r.split("/")[1], depth));
   if (h.includes("<!--LATEST_POSTS-->")) h = h.replace("<!--LATEST_POSTS-->", POSTS.length ? `<div class="section">
     <div class="wrap">

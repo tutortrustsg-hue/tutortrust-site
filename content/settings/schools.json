@@ -50,9 +50,9 @@
       "abbr": "SIT",
       "name": "Singapore Institute of Technology",
       "color": "#7a2182",
-      "logo": "",
-      "wordmark": "",
-      "strip": false
+      "logo": "/images/schools/sit-crest.png",
+      "wordmark": "/images/schools/sit.png",
+      "strip": true
     },
     {
       "id": "nie",
