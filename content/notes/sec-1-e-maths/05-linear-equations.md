@@ -3,6 +3,7 @@ title: "Linear Equations and Word Problems"
 seo_title: "Sec 1 Maths: Solving Linear Equations & Word Problems Notes"
 description: "Free Sec 1 E-Maths notes on solving linear equations, including brackets and fractions, and setting up equations from word problems."
 short: "Solving equations with brackets and fractions, and word problems"
+icon: "="
 order: 5
 date: 2026-12-03
 ---

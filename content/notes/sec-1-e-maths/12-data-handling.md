@@ -3,6 +3,7 @@ title: "Statistics: Data Handling and Charts"
 seo_title: "Sec 1 Maths: Statistics, Data Handling and Pie Charts Notes"
 description: "Free Sec 1 E-Maths notes on collecting and displaying data, choosing the right chart, drawing and reading pie charts, and spotting misleading graphs."
 short: "Collecting and displaying data, pie charts and misleading graphs"
+icon: "▥"
 order: 12
 date: 2026-12-03
 ---
@@ -40,6 +41,8 @@ Each sector's angle is its share of 360°:
 | Grapes | 10 | 10/40 × 360° = 90° |
 
 Check that the angles add up to 360°.
+
+![Pie chart: apple 126°, banana 90°, orange 54°, grapes 90°](/images/notes/sec-1-e-maths/pie-chart-fruit.svg)
 
 ### Worked example 2: reading a pie chart
 

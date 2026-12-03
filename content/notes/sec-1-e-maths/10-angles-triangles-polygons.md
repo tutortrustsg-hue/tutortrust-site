@@ -3,6 +3,7 @@ title: "Angles, Triangles and Polygons"
 seo_title: "Sec 1 Maths: Angles, Parallel Lines, Triangles & Polygons Notes"
 description: "Free Sec 1 E-Maths notes on angle properties, angles with parallel lines, triangles, and interior and exterior angles of polygons."
 short: "Angle properties, parallel lines, triangles, interior and exterior angles"
+icon: "∠"
 order: 10
 date: 2026-12-03
 ---
@@ -28,12 +29,16 @@ When a line cuts across two parallel lines:
 - **Alternate angles** are equal (a Z shape): (alt. ∠s, AB // CD)
 - **Interior angles** add up to 180° (a C or U shape): (int. ∠s, AB // CD)
 
+![Two parallel lines cut by a transversal, showing corresponding, alternate and interior angles](/images/notes/sec-1-e-maths/parallel-lines.svg)
+
 ## Triangles
 
 - The angles in a triangle add up to **180°**.
 - An **exterior angle** equals the sum of the two **interior opposite** angles.
 - An **isosceles** triangle has two equal sides and two equal base angles.
 - An **equilateral** triangle has three equal sides and three 60° angles.
+
+![A triangle with interior angles a and b, and an exterior angle equal to a + b](/images/notes/sec-1-e-maths/triangle-exterior-angle.svg)
 
 ### Worked example 1
 

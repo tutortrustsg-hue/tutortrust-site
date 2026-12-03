@@ -3,6 +3,7 @@ title: "Coordinates, Linear Graphs and Gradient"
 seo_title: "Sec 1 Maths: Linear Graphs, Gradient and y = mx + c Notes"
 description: "Free Sec 1 E-Maths notes on coordinates, drawing straight-line graphs, finding the gradient and writing the equation y = mx + c."
 short: "Coordinates, straight-line graphs, gradient and y = mx + c"
+icon: "↗"
 order: 6
 date: 2026-12-03
 ---
@@ -39,6 +40,8 @@ Find the equation of the line through A(1, 3) and B(4, 9).
 Gradient m = (9 − 3) ÷ (4 − 1) = 6 ÷ 3 = 2, so y = 2x + c.
 Substitute A(1, 3): 3 = 2(1) + c, so c = 1.
 The equation is **y = 2x + 1**. Check with B: 2(4) + 1 = 9 ✓
+
+![Graph of y = 2x + 1 through A(1, 3) and B(4, 9), showing a run of 3 and a rise of 6](/images/notes/sec-1-e-maths/gradient-graph.svg)
 
 ## Drawing a straight-line graph
 

@@ -3,6 +3,7 @@ title: "Primes, Prime Factorisation, HCF and LCM"
 seo_title: "Sec 1 Maths: Prime Factorisation, HCF and LCM Notes"
 description: "Free Sec 1 E-Maths notes on prime numbers, prime factorisation, HCF, LCM, square roots and cube roots, with worked examples and practice."
 short: "Prime numbers, index notation, HCF, LCM, square and cube roots"
+icon: "2·3"
 order: 1
 date: 2026-12-03
 ---
@@ -27,6 +28,8 @@ Express 360 as a product of its prime factors.
 - 45 ÷ 3 = 15, 15 ÷ 3 = 5, 5 ÷ 5 = 1
 
 So **360 = 2³ × 3² × 5**. Check: 8 × 9 × 5 = 360.
+
+![Factor tree for 360: 360 splits into 2 and 180, then 2 and 90, 2 and 45, 3 and 15, and 3 and 5](/images/notes/sec-1-e-maths/factor-tree-360.svg)
 
 ## HCF and LCM using prime factors
 

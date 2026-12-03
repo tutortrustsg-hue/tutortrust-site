@@ -3,6 +3,7 @@ title: "Perimeter, Area, Volume and Surface Area"
 seo_title: "Sec 1 Maths: Mensuration Notes (Area, Volume, Surface Area)"
 description: "Free Sec 1 E-Maths mensuration notes: perimeter and area of plane figures and circles, and volume and surface area of prisms and cylinders."
 short: "Area of plane figures and circles, volume and surface area of prisms and cylinders"
+icon: "πr²"
 order: 11
 date: 2026-12-03
 ---
@@ -41,6 +42,8 @@ A **prism** has the same cross-section along its length.
 - **Volume of a cylinder = πr²h**
 - **Curved surface area of a cylinder = 2πrh**
 - **Total surface area of a closed cylinder = 2πr² + 2πrh**
+
+![A cylinder with radius r and height h, and its net: two circles and a rectangle measuring 2πr by h](/images/notes/sec-1-e-maths/cylinder-net.svg)
 
 ### Worked example 3: triangular prism
 

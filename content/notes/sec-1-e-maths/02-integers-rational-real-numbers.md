@@ -3,6 +3,7 @@ title: "Integers, Rational Numbers and Real Numbers"
 seo_title: "Sec 1 Maths: Integers, Rational and Real Numbers Notes"
 description: "Free Sec 1 E-Maths notes on negative numbers, the four operations with integers, and rational, irrational and real numbers, with worked examples."
 short: "Negative numbers, operations with integers, rational and irrational numbers"
+icon: "±"
 order: 2
 date: 2026-12-03
 ---
@@ -15,6 +16,8 @@ In Sec 1, numbers go below zero and beyond fractions. This topic covers **negati
 On a number line, numbers get **bigger to the right**. So −3 > −7, even though 7 is bigger than 3.
 
 A real-life example: the temperature is −4 °C and rises by 9 °C. The new temperature is −4 + 9 = **5 °C**.
+
+![Number line from −8 to 8 showing a jump of +9 from −4 to 5](/images/notes/sec-1-e-maths/number-line.svg)
 
 ## Rules for the four operations
 

@@ -3,6 +3,7 @@ title: "Percentage"
 seo_title: "Sec 1 Maths: Percentage, Percentage Change & Reverse Percentage"
 description: "Free Sec 1 E-Maths notes on percentages: converting, percentage of a quantity, percentage increase and decrease, and reverse percentage."
 short: "Percentage change, increasing and decreasing, reverse percentage"
+icon: "%"
 order: 8
 date: 2026-12-03
 ---

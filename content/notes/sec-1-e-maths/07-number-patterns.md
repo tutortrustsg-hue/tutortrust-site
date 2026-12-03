@@ -3,6 +3,7 @@ title: "Number Patterns and the General Term"
 seo_title: "Sec 1 Maths: Number Patterns and General Term (nth Term) Notes"
 description: "Free Sec 1 E-Maths notes on number sequences, finding the general term (nth term) of a linear sequence, and pattern diagrams, with practice."
 short: "Sequences, the general term (nth term) and pattern diagrams"
+icon: "1,4,9"
 order: 7
 date: 2026-12-03
 ---
@@ -45,6 +46,8 @@ The first negative term: 23 − 3n < 0 means n > 7.67, so n = 8. T₈ = 23 − 2
 ## Pattern diagrams
 
 Squares made from matchsticks in a row: 1 square uses 4 sticks, 2 squares use 7, 3 squares use 10. The difference is +3, so the number of sticks for n squares is **3n + 1**.
+
+![Matchstick squares: 1 square uses 4 sticks, 2 squares use 7, 3 squares use 10](/images/notes/sec-1-e-maths/matchstick-pattern.svg)
 
 ## Common mistakes
 

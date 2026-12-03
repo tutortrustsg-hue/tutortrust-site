@@ -3,6 +3,7 @@ title: "Approximation and Estimation"
 seo_title: "Sec 1 Maths: Decimal Places, Significant Figures & Estimation"
 description: "Free Sec 1 E-Maths notes on rounding to decimal places and significant figures, and estimating answers, with worked examples and practice."
 short: "Decimal places, significant figures and estimating answers"
+icon: "≈"
 order: 3
 date: 2026-12-03
 ---

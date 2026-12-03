@@ -95,3 +95,8 @@ A starter article, *"How to Choose the Right Home Tutor in Singapore: A Parent's
 - `templates/`: the shared header/footer shell and the layouts for generated pages (tutors, FAQ, blog, free notes).
 - Hand-written pages (homepage, about, contact, rates, subjects) contain `data-cms="…"` markers. The build replaces those elements' text with `content/pages/<page>.json`. If you add new text to a hand-written page, add a matching `data-cms` key, a JSON entry and a field in `admin/config.yml`.
 - `admin/config.yml`: the editor's configuration (Decap CMS 3.17.3, GitHub backend).
+
+## Free Notes: topical notes and PDFs
+
+- Topic pages live in `content/notes/sec-1-e-maths/` and `content/notes/general-paper/` (editable in the editor under "Free Notes – …").
+- Each set has a downloadable PDF in `downloads/`. After editing notes, rebuild the PDFs with `tools/make-notes-pdf.py` (see the comments at the top of that file) and commit them, so the download matches the web pages.

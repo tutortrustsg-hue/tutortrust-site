@@ -19,7 +19,7 @@ const LOGO = "https://assets.zyrosite.com/mxBrowOye3c8Qw2V/blue-minimalist-build
 const WA = "6593888700";
 const TODAY = new Date().toISOString().slice(0, 10);
 const SKIP_ROOT = new Set(["dist", "content", "templates", "node_modules", ".git", ".github", "build.js", "netlify.toml",
-  "README-EDITING.md", ".gitignore", "netlify", "private-downloads", "package.json", "package-lock.json", ".DS_Store"]);
+  "README-EDITING.md", ".gitignore", "tools", "netlify", "private-downloads", "package.json", "package-lock.json", ".DS_Store"]);
 
 /* ------------------------------------------------------------------ helpers */
 const read = p => fs.readFileSync(path.join(ROOT, p), "utf8");
@@ -525,16 +525,74 @@ writeOut("faq/index.html", page({ depth: 1, nav: "faq", url: "/faq/",
 const postCard = postCardHTML;
 const RSS_LINK = `\n<link rel="alternate" type="application/rss+xml" title="Tutor Trust SG Blog" href="${BASE}/resources/feed.xml">`;
 // Topical notes written as pages (content/notes/<set>/NN-topic.md) – each topic gets its own address under /resources/<set>/
+const NI = {   // small line icons (24×24, stroke)
+  bulb: '<path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/>',
+  pencil: '<path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>',
+  alert: '<path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4M12 17h.01"/>',
+  check: '<path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+  star: '<path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/>',
+  book: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+  plus: '<circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/>',
+  minus: '<circle cx="12" cy="12" r="10"/><path d="M8 12h8"/>',
+  globe: '<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+  download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/>',
+  zap: '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>',
+  tv: '<rect x="2" y="7" width="20" height="15" rx="2"/><path d="m17 2-5 5-5-5"/>',
+  leaf: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+  landmark: '<path d="M14 22v-4a2 2 0 1 0-4 0v4"/><path d="m18 10 4 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8l4-2"/><path d="M18 5v17M6 5v17"/><path d="m4 6 8-4 8 4"/>',
+  music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+  award: '<circle cx="12" cy="8" r="7"/><path d="M8.21 13.89 7 23l5-3 5 3-1.21-9.12"/>',
+  activity: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+  dollar: '<path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
+  heart: '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
+  shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+  feather: '<path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><path d="M16 8 2 22M17.5 15H9"/>',
+  search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>',
+  cpu: '<rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/>'
+};
+const nsvg = (k, s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NI[k] || NI.book}</svg>`;
+const PALETTE = ["#1f3c88", "#0f766e", "#b45309", "#6d28d9", "#be123c", "#15803d", "#0369a1", "#c2410c", "#4338ca", "#be185d", "#047857", "#475569"];
 const NOTE_SETS = [
-  { id: "sec-1-e-maths", dir: "content/notes/sec-1-e-maths", subject: "emath", level: "lower-sec", short: "Sec 1 E-Maths",
+  { id: "sec-1-e-maths", dir: "content/notes/sec-1-e-maths", subject: "emath", level: "lower-sec", short: "Sec 1 E-Maths", color: "#1f3c88", icon: "∑",
+    pdf: "downloads/sec-1-e-maths-notes.pdf", cms: "notes", subjectLink: ["subjects/secondary/e-maths/", "E-Maths tuition"], educationalLevel: "Secondary 1", about: "Mathematics",
     title: "Secondary 1 E-Maths Topical Notes", seo_title: "Sec 1 E-Maths Notes: Free Topical Notes | Tutor Trust SG",
-    description: "Free Secondary 1 E-Maths topical notes for Singapore students: key ideas, worked examples, common mistakes and practice questions with answers for every topic.",
-    intro: "Free topic-by-topic notes for Secondary 1 Mathematics (G3 and G2 E-Maths). Each topic has the key ideas, step-by-step worked examples, common mistakes and practice questions with answers, written by our tutors." }
+    description: "Free Secondary 1 E-Maths topical notes for Singapore students: key ideas, worked examples, diagrams, common mistakes and practice questions, plus a free PDF download.",
+    intro: "Free topic-by-topic notes for Secondary 1 Mathematics (G3 and G2 E-Maths). Each topic has the key ideas, step-by-step worked examples, diagrams, common mistakes and practice questions with answers, written by our tutors.",
+    order: "Schools teach these topics in different orders, so start with the one your child is learning now." },
+  { id: "general-paper", dir: "content/notes/general-paper", subject: "gp", level: "jc", short: "JC General Paper", color: "#17784a", icon: "svg:feather",
+    pdf: "downloads/general-paper-notes.pdf", cms: "notes_gp", subjectLink: ["subjects/jc/general-paper/", "GP tuition"], educationalLevel: "Junior College (A-Level)", about: "General Paper",
+    title: "General Paper (GP) Notes by Topic", seo_title: "GP Notes by Topic: Free JC General Paper Notes | Tutor Trust SG",
+    description: "Free JC General Paper notes by topic: essay and comprehension skills, key issues, balanced arguments, Singapore and global examples, and practice questions. Free PDF download.",
+    intro: "Free General Paper notes for JC students, organised by topic. Start with the two skills guides for Paper 1 and Paper 2, then build content for the essay themes. Each theme has the key issues, balanced arguments, Singapore and global examples, and practice questions to plan.",
+    order: "Start with the two skills guides, then pick the themes you want to prepare for the essay paper." }
 ].map(s => ({ ...s, topics: (exists(s.dir) ? fs.readdirSync(path.join(ROOT, s.dir)) : []).filter(f => f.endsWith(".md"))
     .map(f => ({ ...frontmatter(read(`${s.dir}/${f}`)), slug: path.basename(f, ".md").replace(/^\d+-/, ""), _file: `${s.dir}/${f}` }))
-    .filter(t => t.title && t.draft !== true).sort((a, b) => (+a.order || 99) - (+b.order || 99)) }))
-  .filter(s => s.topics.length);
-const topicGrid = (ns, d, base) => `<ol class="topic-grid">${ns.topics.map((t, i) => `<li><a href="${base}${t.slug}/"><span class="tg-num">${i + 1}</span><span><b>${esc(t.title)}</b>${t.short ? `<small>${esc(t.short)}</small>` : ""}</span></a></li>`).join("")}</ol>`;
+    .filter(t => t.title && t.draft !== true).sort((a, b) => (+a.order || 99) - (+b.order || 99))
+    .map((t, i) => ({ ...t, color: t.color || PALETTE[i % PALETTE.length] })) }))
+  .filter(s => s.topics.length)
+  .map(s => ({ ...s, hasPdf: exists(s.pdf) }));
+const tile = (icon, color, cls = "nt-ico") => `<span class="${cls}${String(icon || "").length > 3 && !String(icon).startsWith("svg:") ? " ico-sm" : ""}" style="--c:${color}">${String(icon || "").startsWith("svg:") ? nsvg(icon.slice(4), 22) : esc(icon || "•")}</span>`;
+const topicGrid = (ns, d, base) => `<ol class="topic-grid">${ns.topics.map((t, i) => `<li style="--c:${t.color}"><a href="${base}${t.slug}/">${tile(t.icon || String(i + 1), t.color)}<span><small class="tg-n">Topic ${i + 1}</small><b>${esc(t.title)}</b>${t.short ? `<small>${esc(t.short)}</small>` : ""}</span></a></li>`).join("")}</ol>`;
+const pdfSize = ns => { try { return (fs.statSync(path.join(ROOT, ns.pdf)).size / 1048576).toFixed(1) + " MB"; } catch (e) { return ""; } };
+const pdfCard = (ns, d) => ns.hasPdf ? `<div class="dl-card" style="--c:${ns.color}"><span class="dl-ico">${nsvg("download", 26)}</span>
+      <div><b>Download the full ${esc(ns.short)} notes (PDF)</b><small>All ${ns.topics.length} topics in one printable file${pdfSize(ns) ? ` · ${pdfSize(ns)}` : ""} · free, no sign-up</small></div>
+      <a class="btn btn-gold" href="${up(d)}${ns.pdf}" download>Download PDF</a></div>` : "";
+// colour-coded boxes for note sections, chosen from the heading text
+const NB_KINDS = [[/^(key ideas|key concepts|key terms|key issues|the big picture|what the examiners|the format|how .* is assessed)/i, "key", "bulb"],
+  [/common mistakes|pitfalls|traps/i, "warn", "alert"], [/try these|practice|questions to plan|questions to try/i, "try", "check"],
+  [/tips|habits|how to score|checklist/i, "tip", "star"], [/arguments for|benefits|in favour/i, "pro", "plus"],
+  [/arguments against|concerns|risks|criticisms|costs/i, "con", "minus"], [/examples|evidence|case stud|singapore/i, "eg", "globe"]];
+function decorateNotes(html) {
+  const parts = html.split(/(?=<h2 )/);
+  return parts.map((chunk, i) => {
+    if (!chunk.startsWith("<h2 ")) return chunk.trim() ? `<div class="nb nb-intro">${chunk}</div>` : "";
+    const head = chunk.match(/^<h2[^>]*>([\s\S]*?)<\/h2>/), text = head ? head[1].replace(/<[^>]+>/g, "") : "";
+    const kind = (NB_KINDS.find(([re]) => re.test(text)) || [null, "plain", "book"]);
+    let inner = chunk.replace(/^<h2([^>]*)>/, `<h2$1><span class="nb-ico">${nsvg(kind[2])}</span>`);
+    inner = inner.split(/(?=<h3 )/).map(c => /^<h3[^>]*>\s*(worked example|example|model outline|sample|essay plan|how to)/i.test(c) ? `<div class="ex">${c}</div>` : c).join("");
+    return `<section class="nb nb-${kind[1]}">${inner}</section>`;
+  }).join("");
+}
 // the free-notes library lives in the homepage script; read it so the Free Notes page can describe every note set
 const NOTE_LIB = (() => {
   const src = homeSrc, z = src.slice(src.indexOf("const Z = "), src.indexOf("\n", src.indexOf("const Z = ")));
@@ -565,9 +623,10 @@ writeOut("resources/index.html", page({ depth: 1, nav: "resources", url: "/resou
   lds: [crumbLD([["Free Notes", "/resources/"]]), { "@context": "https://schema.org", "@type": "CollectionPage", url: BASE + "/resources/", name: "Free Study Notes", publisher: ORG }],
   main: tpl("resources").replace("{{NOTES}}", notes).replace("{{NOTES_LIST}}", notesList).replace("{{TOPICAL}}", NOTE_SETS.map(ns => `<div class="section white">
     <div class="wrap">
-      <div class="section-head"><span class="eyebrow">New · Topical notes</span><h2>${esc(ns.title)}</h2>
+      <div class="section-head"><span class="eyebrow">New · Topical notes</span><h2 class="ns-title">${tile(ns.icon, ns.color, "ns-ico")}${esc(ns.title)}</h2>
         <p class="lead">${esc(ns.intro)}</p></div>
       ${topicGrid(ns, 1, ns.id + "/")}
+      ${pdfCard(ns, 1)}
       <p style="margin-top:22px"><a class="side-more" href="${ns.id}/">See all ${esc(ns.short)} notes →</a></p>
     </div>
   </div>`).join("")), cms: "collections/pages/entries/page-resources" }), ["templates/resources.html", "content/pages/page-resources.json", "templates/notes.json", ...NOTE_SETS.flatMap(ns => ns.topics.map(t => t._file))]);
@@ -575,64 +634,70 @@ writeOut("resources/index.html", page({ depth: 1, nav: "resources", url: "/resou
 /* ------------------------------------------------------------------ 4a. Topical notes pages (/resources/<set>/ and /resources/<set>/<topic>/) */
 for (const ns of NOTE_SETS) {
   const hubUrl = `/resources/${ns.id}/`, n = ns.topics.length;
-  const subjLink = ns.subject === "emath" ? "subjects/secondary/e-maths/" : "subjects/";
   const cta = d => `<div class="callout" style="margin-top:40px"><div><h3>Need help with ${esc(ns.short)}?</h3><p>Our tutors teach 1-to-1 at home or online and can work through any topic your child finds hard. Tell us the level and subject, and we'll send suitable tutor profiles, usually within 24 hours.</p></div>
-        <div class="btn-row"><a class="btn btn-gold" href="${up(d)}contact/">Request a Tutor</a><a class="btn btn-outline" href="${up(d)}${subjLink}">${ns.subject === "emath" ? "E-Maths tuition" : "Our subjects"}</a></div></div>`;
+        <div class="btn-row"><a class="btn btn-gold" href="${up(d)}contact/">Request a Tutor</a><a class="btn btn-outline" href="${up(d)}${ns.subjectLink[0]}">${esc(ns.subjectLink[1])}</a></div></div>`;
   writeOut(`resources/${ns.id}/index.html`, page({ depth: 2, nav: "resources", url: hubUrl, title: ns.seo_title, desc: ns.description,
     lds: [crumbLD([["Free Notes", "/resources/"], [ns.short, hubUrl]]), { "@context": "https://schema.org", "@type": "CollectionPage", url: BASE + hubUrl, name: ns.title,
       description: ns.description, isAccessibleForFree: true, inLanguage: "en-SG", publisher: ORG,
+      ...(ns.hasPdf ? { associatedMedia: { "@type": "MediaObject", name: `${ns.title} (PDF)`, contentUrl: `${BASE}/${ns.pdf}`, encodingFormat: "application/pdf" } } : {}),
       mainEntity: { "@type": "ItemList", itemListElement: ns.topics.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.title, url: `${BASE}${hubUrl}${t.slug}/` })) } }],
-    main: `<section class="page-hero"><div class="wrap">
+    main: `<section class="page-hero notes-hero" style="--c:${ns.color}"><div class="wrap">
     ${crumbs(2, [["Free Notes", "resources/"], [ns.short]])}
-    <span class="eyebrow">Free study notes</span>
-    <h1>${esc(ns.title)}</h1>
+    <div class="nh-row">${tile(ns.icon, ns.color, "nh-ico")}<div>
+    <span class="eyebrow">Free study notes · ${n} topics</span>
+    <h1>${esc(ns.title)}</h1></div></div>
     <p>${esc(ns.intro)}</p>
+    ${ns.hasPdf ? `<p class="nh-cta"><a class="btn btn-gold" href="../../${ns.pdf}" download>${nsvg("download", 18)} Download all notes (PDF)</a></p>` : ""}
   </div></section>
   <section class="section"><div class="wrap">
     <div class="section-head"><span class="eyebrow">${n} topics</span><h2>Choose a topic</h2>
-      <p class="lead">Schools teach these topics in different orders, so start with the one your child is learning now.</p></div>
+      <p class="lead">${esc(ns.order)}</p></div>
     ${topicGrid(ns, 2, "")}
+    ${pdfCard(ns, 2)}
   </div></section>
   <section class="section white"><div class="wrap narrow">
     <h2>How to use these notes</h2>
-    <ul>
-      <li><b>Read the key ideas</b>, then cover each worked example and try it yourself before checking the steps.</li>
-      <li><b>Check the common mistakes.</b> They are the errors our tutors see most often in Sec 1 work.</li>
-      <li><b>Do the practice questions</b> on paper, then open the answers to mark your work.</li>
-      <li><b>Come back before tests.</b> A 15-minute review of one topic a day is more effective than cramming.</li>
+    <ul class="howto">
+      <li><span style="--c:#1f3c88">${nsvg("bulb")}</span><div><b>Read the key ideas</b> first, then cover each worked example and try it yourself before checking.</div></li>
+      <li><span style="--c:#be123c">${nsvg("alert")}</span><div><b>Check the common mistakes.</b> They are the errors our tutors see most often.</div></li>
+      <li><span style="--c:#15803d">${nsvg("check")}</span><div><b>Do the practice questions</b> on paper, then open the answers or guidance to check your work.</div></li>
+      <li><span style="--c:#b45309">${nsvg("star")}</span><div><b>Come back before tests.</b> Reviewing one topic a day works better than cramming.</div></li>
     </ul>
-    <p>Looking for more? See our <a href="../">illustrated notes</a>, read our guide to <a href="../e-math-vs-a-math-difference/">E-Math vs A-Math</a>, or browse <a href="../../blog/">study tips on our blog</a>.</p>
+    <p>Looking for more? See our <a href="../">other free notes</a> or browse <a href="../../blog/">study tips on our blog</a>.</p>
     ${cta(2)}
-  </div></section>`, cms: "collections/pages/entries/page-resources" }), ns.topics.map(t => t._file), ns.topics.map(t => t.date).filter(Boolean).sort().pop());
+  </div></section>`, cms: "collections/pages/entries/page-resources" }), [...ns.topics.map(t => t._file), ...(ns.hasPdf ? [ns.pdf] : [])], ns.topics.map(t => t.updated || t.date).filter(Boolean).sort().pop());
   ns.topics.forEach((t, i) => {
     const d = 3, url = `${hubUrl}${t.slug}/`, prev = ns.topics[i - 1], next = ns.topics[i + 1];
     // in notes, consecutive lines (working steps) each start on a new line
-    const special = l => !l.trim() || /^\s*([-*+]|\d+[.)])\s|^\s*[|#<>]/.test(l);
+    const special = l => !l.trim() || /^\s*([-*+]|\d+[.)])\s|^\s*[|#<>!]/.test(l);
     const src = t.body.split("\n").map((l, k, a) => !special(l) && a[k + 1] !== undefined && !special(a[k + 1]) ? l + "  " : l).join("\n");
-    const body = relativize(markdown(src), d);
+    const body = decorateNotes(relativize(markdown(src), d));
     writeOut(`resources/${ns.id}/${t.slug}/index.html`, page({ depth: d, nav: "resources", url, ogType: "article",
       title: (t.seo_title || `${ns.short}: ${t.title}`) + ((t.seo_title || "").length <= 45 ? " | Tutor Trust SG" : ""), desc: t.description || strip(markdown(t.body)).slice(0, 155),
       lds: [crumbLD([["Free Notes", "/resources/"], [ns.short, hubUrl], [t.title, url]]), { "@context": "https://schema.org", "@type": "LearningResource",
         name: `${ns.short}: ${t.title}`, description: t.description || "", url: BASE + url, inLanguage: "en-SG", isAccessibleForFree: true,
-        educationalLevel: "Secondary 1", learningResourceType: ["Study notes", "Worked examples", "Practice questions"], teaches: t.short || t.title,
-        about: { "@type": "Thing", name: "Mathematics" }, isPartOf: { "@type": "CollectionPage", name: ns.title, url: BASE + hubUrl },
+        educationalLevel: ns.educationalLevel, learningResourceType: ["Study notes", "Worked examples", "Practice questions"], teaches: t.short || t.title,
+        about: { "@type": "Thing", name: ns.about }, isPartOf: { "@type": "CollectionPage", name: ns.title, url: BASE + hubUrl },
         datePublished: t.date, dateModified: t.updated || t.date, author: ORG, publisher: ORG }],
-      main: `<section class="page-hero"><div class="wrap">
+      main: `<section class="page-hero notes-hero" style="--c:${t.color}"><div class="wrap">
     ${crumbs(d, [["Free Notes", "resources/"], [ns.short, `resources/${ns.id}/`], [t.title]])}
+    <div class="nh-row">${tile(t.icon || String(i + 1), t.color, "nh-ico")}<div>
     <span class="eyebrow">${esc(ns.short)} · Topic ${i + 1} of ${n}</span>
-    <h1>${esc(t.title)}</h1>
-    <p class="article-meta">Free notes by Tutor Trust SG tutors · Updated <time datetime="${t.updated || t.date}">${fmtDate(t.updated || t.date)}</time></p>
+    <h1>${esc(t.title)}</h1></div></div>
+    ${t.short ? `<p>${esc(t.short)}</p>` : ""}
+    <p class="article-meta">Free notes by Tutor Trust SG tutors · Updated <time datetime="${t.updated || t.date}">${fmtDate(t.updated || t.date)}</time>${ns.hasPdf ? ` · <a href="${up(d)}${ns.pdf}" download>Download all ${n} topics (PDF)</a>` : ""}</p>
   </div></section>
   <section class="section"><div class="wrap">
-    <article class="article note-article">
+    <article class="article note-article" style="--c:${t.color}">
       <div class="article-body">${body}</div>
+      ${pdfCard(ns, d)}
       <nav class="note-nav" aria-label="More ${esc(ns.short)} topics">
         ${prev ? `<a class="nn-prev" href="../${prev.slug}/"><small>← Previous topic</small><b>${esc(prev.title)}</b></a>` : "<span></span>"}
         ${next ? `<a class="nn-next" href="../${next.slug}/"><small>Next topic →</small><b>${esc(next.title)}</b></a>` : `<a class="nn-next" href="../"><small>All topics →</small><b>${esc(ns.title)}</b></a>`}
       </nav>
       ${cta(d)}
     </article>
-  </div></section>`, cms: "collections/notes" }), [t._file], t.updated || t.date);
+  </div></section>`, cms: `collections/${ns.cms}/entries/${path.basename(t._file, ".md")}` }), [t._file], t.updated || t.date);
   });
 }
 

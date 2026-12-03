@@ -3,6 +3,7 @@ title: "Basic Algebra and Algebraic Manipulation"
 seo_title: "Sec 1 Maths: Basic Algebra Notes (Expand, Simplify, Factorise)"
 description: "Free Sec 1 E-Maths notes on algebraic expressions: substitution, simplifying like terms, expanding brackets, factorising and algebraic fractions."
 short: "Expressions, substitution, like terms, expanding, factorising, algebraic fractions"
+icon: "x²"
 order: 4
 date: 2026-12-03
 ---

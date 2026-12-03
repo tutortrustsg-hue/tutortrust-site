@@ -3,6 +3,7 @@ title: "Ratio, Rate and Speed"
 seo_title: "Sec 1 Maths: Ratio, Rate and Speed Notes with Examples"
 description: "Free Sec 1 E-Maths notes on simplifying and sharing ratios, rates and best buys, speed, average speed and converting km/h to m/s."
 short: "Ratios, sharing in a ratio, rates, speed and average speed"
+icon: "a:b"
 order: 9
 date: 2026-12-03
 ---
@@ -19,6 +20,8 @@ Ratio compares quantities of the same kind; rate compares quantities of differen
 Share $360 in the ratio 2 : 3 : 4.
 
 Total parts = 9, so 1 part = $40. The shares are **$80, $120 and $160**.
+
+![Bar model: A has 2 units, B has 3 units, C has 4 units; 9 units = $360, so 1 unit = $40](/images/notes/sec-1-e-maths/ratio-bar-model.svg)
 
 ### Worked example 2: using the difference
 
