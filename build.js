@@ -293,7 +293,10 @@ const schoolStrip = (d, tone = "") => {
     <div class="wrap">
       <div class="section-head center"><span class="eyebrow" data-zh="我们的老师来自" data-ms="Tutor kami dari" data-ta="எங்கள் ஆசிரியர்கள் பயின்ற இடங்கள்">Where our tutors studied</span>
         <h2 data-zh="来自顶尖大学的老师" data-ms="Tutor dari universiti terkemuka" data-ta="முன்னணிப் பல்கலைக்கழக ஆசிரியர்கள்">Tutors from leading universities</h2></div>
-      <ul class="logo-strip">${list.map(s => `<li><img src="${rel(s.wordmark, d)}"${dims(s.wordmark)} alt="${esc(s.name)}" title="${esc(s.name)}" loading="lazy"></li>`).join("")}</ul>
+      <div class="logo-marquee" style="--n:${list.length}">
+        <ul class="logo-strip">${list.map(s => `<li><img src="${rel(s.wordmark, d)}"${dims(s.wordmark)} alt="${esc(s.name)}" title="${esc(s.name)}" decoding="async" fetchpriority="low"></li>`).join("")}${list.map(s => `<li aria-hidden="true"><img src="${rel(s.wordmark, d)}"${dims(s.wordmark)} alt="" decoding="async" fetchpriority="low"></li>`).join("")}</ul>
+      </div>
+      <p class="logo-more" data-zh="……以及新加坡和海外的更多大学" data-ms="…dan banyak lagi universiti di Singapura dan luar negara" data-ta="…மேலும் சிங்கப்பூர் மற்றும் வெளிநாடுகளில் உள்ள பல பல்கலைக்கழகங்கள்">…and many more universities in Singapore and overseas</p>
     </div>
   </div>`;
 };
