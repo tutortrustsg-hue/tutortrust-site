@@ -1,0 +1,30 @@
+{
+ "order": 87,
+ "group": "Junior College",
+ "subject": "jcphysics",
+ "level": "jc",
+ "short": "JC2 Physics (H1 & H2)",
+ "color": "#1e3a8a",
+ "icon": "〰",
+ "fullPdf": true,
+ "subjectLink": [
+  "subjects/jc/h2-physics/",
+  "H2 Physics tuition"
+ ],
+ "educationalLevel": "Junior College 2",
+ "about": "Physics",
+ "title": "JC2 H1 & H2 Physics Notes",
+ "seo_title": "JC2 Physics Notes: Free H1 & H2 A-Level Revision | Tutor Trust SG",
+ "description": "Free JC2 Physics notes for H1 and H2 A-Level students in Singapore: oscillations, waves and superposition, DC circuits, electromagnetism, quantum physics and nuclear physics, with worked examples, practice and PDFs.",
+ "intro": "Free topical notes for JC2 Physics and A-Level revision in Singapore, covering both H1 and H2. Content that is only in the H2 syllabus is marked \"(H2 only)\"; check your school's syllabus for exactly which topics apply to you. Each topic has the key concepts, worked examples, common mistakes and practice questions with answers, written by our tutors.",
+ "order_note": "For A-Level revision, start with the topics your child finds hardest.",
+ "related": [
+  [
+   "resources/jc1-physics/",
+   "JC1 Physics notes"
+  ]
+ ],
+ "pdf_t1": "JC2 Physics",
+ "pdf_t2": "H1 & H2 Topical Notes",
+ "pdf_sub": "Key concepts, worked examples, common mistakes and practice questions with answers · H2-only content marked"
+}

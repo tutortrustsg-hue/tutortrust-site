@@ -12,7 +12,7 @@ date: 2026-12-04
 | f(x) | ∫ f(x) dx |
 | --- | --- |
 | xⁿ (n ≠ −1) | xⁿ⁺¹/(n + 1) + C |
-| 1/x | ln|x| + C |
+| 1/x | ln\|x\| + C |
 | eᵃˣ | eᵃˣ/a + C |
 | sin ax | −cos ax / a + C |
 | cos ax | sin ax / a + C |

@@ -141,7 +141,7 @@ function markdown(md) {
       out.push(`<${ordered ? "ol" : "ul"}>${items.map(x => `<li>${inline(x)}</li>`).join("")}</${ordered ? "ol" : "ul"}>`); continue;
     }
     if (/^\s*\|.*\|\s*$/.test(l) && i + 1 < lines.length && /^\s*\|?\s*:?-{3,}/.test(lines[i + 1])) {
-      const row = r => r.trim().replace(/^\||\|$/g, "").split("|").map(c => c.trim());
+      const row = r => r.trim().replace(/\\\|/g, "\u0000").replace(/^\||\|$/g, "").split("|").map(c => c.trim().replace(/\u0000/g, "|"));
       const head = row(l); i += 2; const body = [];
       while (i < lines.length && /^\s*\|.*\|\s*$/.test(lines[i])) body.push(row(lines[i++]));
       out.push(`<div class="table-wrap"><table><thead><tr>${head.map(h => `<th>${inline(h)}</th>`).join("")}</tr></thead><tbody>${body.map(r => `<tr>${r.map(c => `<td>${inline(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);

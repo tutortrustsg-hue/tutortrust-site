@@ -15,7 +15,7 @@ This topic is in the **H2** syllabus.
 | --- | --- | --- |
 | nth term | uₙ = a + (n − 1)d | uₙ = arⁿ⁻¹ |
 | Sum of n terms | Sₙ = n/2 [2a + (n − 1)d] | Sₙ = a(1 − rⁿ)/(1 − r), r ≠ 1 |
-| Sum to infinity | — | S∞ = a/(1 − r), only if **|r| < 1** |
+| Sum to infinity | — | S∞ = a/(1 − r), only if **\|r\| < 1** |
 
 - **uₙ = Sₙ − Sₙ₋₁** (for n ≥ 2).
 - **Sigma notation:** Σ r from r = 1 to n = n(n + 1)/2; Σ r² = n(n + 1)(2n + 1)/6.

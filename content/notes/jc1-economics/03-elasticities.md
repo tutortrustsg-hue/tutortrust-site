@@ -11,7 +11,7 @@ date: 2026-12-04
 
 | Elasticity | Formula | Interpretation |
 | --- | --- | --- |
-| **PED** | %ΔQd ÷ %ΔP | |PED| > 1 elastic; < 1 inelastic |
+| **PED** | %ΔQd ÷ %ΔP | \|PED\| > 1 elastic; < 1 inelastic |
 | **PES** | %ΔQs ÷ %ΔP | > 1 elastic; < 1 inelastic |
 | **YED** | %ΔQd ÷ %ΔY | > 0 normal (> 1 luxury); < 0 inferior |
 | **XED** | %ΔQd of A ÷ %ΔP of B | > 0 substitutes; < 0 complements |

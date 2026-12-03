@@ -20,5 +20,11 @@
  "order_note": "JCs teach topics in slightly different orders, so start with the one your child is learning now. Check your school's syllabus for which topics apply to H1.",
  "pdf_t1": "JC1 Physics",
  "pdf_t2": "H1 & H2 Topical Notes",
- "pdf_sub": "Key concepts, worked examples, common mistakes and practice questions with answers · H2-only content marked"
+ "pdf_sub": "Key concepts, worked examples, common mistakes and practice questions with answers · H2-only content marked",
+ "related": [
+  [
+   "resources/jc2-physics/",
+   "JC2 Physics notes"
+  ]
+ ]
 }

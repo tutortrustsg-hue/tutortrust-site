@@ -1,0 +1,30 @@
+{
+ "order": 86,
+ "group": "Junior College",
+ "subject": "jcmaths",
+ "level": "jc",
+ "short": "JC2 Maths (H1 & H2)",
+ "color": "#6d28d9",
+ "icon": "Σ",
+ "fullPdf": true,
+ "subjectLink": [
+  "subjects/jc/h2-maths/",
+  "H2 Maths tuition"
+ ],
+ "educationalLevel": "Junior College 2",
+ "about": "Mathematics",
+ "title": "JC2 H1 & H2 Mathematics Notes",
+ "seo_title": "JC2 Mathematics Notes: Free H1 & H2 A-Level Revision | Tutor Trust SG",
+ "description": "Free JC2 Mathematics notes for H1 and H2 A-Level students in Singapore: complex numbers, probability, binomial and normal distributions, hypothesis testing, correlation and regression, differential equations and Maclaurin series, with worked examples, practice and PDFs.",
+ "intro": "Free topical notes for JC2 Mathematics and A-Level revision in Singapore, covering both H1 and H2. Content that is only in the H2 syllabus is marked \"(H2 only)\"; check your school's syllabus for exactly which topics apply to you. Each topic has the key concepts, worked examples, common mistakes and practice questions with answers, written by our tutors.",
+ "order_note": "For A-Level revision, start with the topics your child finds hardest.",
+ "related": [
+  [
+   "resources/jc1-maths/",
+   "JC1 Maths notes"
+  ]
+ ],
+ "pdf_t1": "JC2 Mathematics",
+ "pdf_t2": "H1 & H2 Topical Notes",
+ "pdf_sub": "Key concepts, worked examples, common mistakes and practice questions with answers · H2-only content marked"
+}

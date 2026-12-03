@@ -1,0 +1,30 @@
+{
+ "order": 88,
+ "group": "Junior College",
+ "subject": "jcchemistry",
+ "level": "jc",
+ "short": "JC2 Chemistry (H1 & H2)",
+ "color": "#065f46",
+ "icon": "🧪",
+ "fullPdf": true,
+ "subjectLink": [
+  "subjects/jc/h2-chemistry/",
+  "H2 Chemistry tuition"
+ ],
+ "educationalLevel": "Junior College 2",
+ "about": "Chemistry",
+ "title": "JC2 H1 & H2 Chemistry Notes",
+ "seo_title": "JC2 Chemistry Notes: Free H1 & H2 A-Level Revision | Tutor Trust SG",
+ "description": "Free JC2 Chemistry notes for H1 and H2 A-Level students in Singapore: acid-base equilibria, electrochemistry, organic chemistry, transition elements and periodic trends, with worked examples, practice and PDFs.",
+ "intro": "Free topical notes for JC2 Chemistry and A-Level revision in Singapore, covering both H1 and H2. Content that is only in the H2 syllabus is marked \"(H2 only)\"; check your school's syllabus for exactly which topics apply to you. Each topic has the key concepts, worked examples, common mistakes and practice questions with answers, written by our tutors.",
+ "order_note": "For A-Level revision, start with the topics your child finds hardest.",
+ "related": [
+  [
+   "resources/jc1-chemistry/",
+   "JC1 Chemistry notes"
+  ]
+ ],
+ "pdf_t1": "JC2 Chemistry",
+ "pdf_t2": "H1 & H2 Topical Notes",
+ "pdf_sub": "Key concepts, worked examples, common mistakes and practice questions with answers · H2-only content marked"
+}
