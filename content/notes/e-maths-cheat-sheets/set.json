@@ -30,5 +30,6 @@
  ],
  "pdf_t1": "Sec 1–2 E-Maths",
  "pdf_t2": "Cheat Sheets",
- "pdf_sub": "Every key formula and rule · Exam traps · Quick checks · Practice with answers"
+ "pdf_sub": "Every key formula and rule · Exam traps · Quick checks · Practice with answers",
+ "pdfCompact": true
 }

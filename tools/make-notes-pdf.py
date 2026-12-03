@@ -14,7 +14,7 @@ for d in sorted(os.listdir(os.path.join(ROOT, 'content', 'notes'))):
     if os.path.exists(f):
         c = json.load(open(f))
         SETS.append({'id': d, 'full': c.get('fullPdf', False), 'pdf': f'downloads/{d}-notes.pdf', 'color': c['color'],
-                     't1': c.get('pdf_t1', c['short']), 't2': c.get('pdf_t2', 'Topical Notes'), 'sub': c.get('pdf_sub', c['intro'])})
+                     't1': c.get('pdf_t1', c['short']), 't2': c.get('pdf_t2', 'Topical Notes'), 'sub': c.get('pdf_sub', c['intro']), 'compact': c.get('pdfCompact', False)})
 JS = '''() => { const pick = s => document.querySelector(s);
   const body = pick('.article-body').cloneNode(true);
   body.querySelectorAll('img').forEach(i => i.setAttribute('src', i.src));
@@ -59,9 +59,17 @@ body.pdf{font-family:Inter,"DejaVu Sans","Noto Sans CJK SC","TTSG Tamil","FreeSa
 .end h2{font-size:19pt;margin:0 0 4mm;color:var(--c)}.end p{font-size:10.8pt;line-height:1.6}.end a{color:var(--c);font-weight:700}
 '''
 PAGE_H_PX = 900  # roughly one A4 page of content at print scale: boxes taller than this may split
-def doc(color, cover, inner, end):
-    return f'''<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="{BASE}/assets/site.css"><style>{CSS}</style></head>
-<body class="pdf" style="--c:{color}">{cover}{inner}{end}
+COMPACT_CSS = """
+body.pdf.compact{font-size:9.2pt}
+.pdf.compact .note-article .nb{break-inside:auto;margin:2.5mm 0;padding:0.5mm 4mm 2mm}
+.pdf.compact .note-article h2{font-size:12pt;margin:2mm 0 1.5mm}
+.pdf.compact .note-article table{font-size:8.6pt}
+.pdf.compact .note-article th,.pdf.compact .note-article td{padding:1.2mm 2.2mm}
+.pdf.compact .note-article p,.pdf.compact .note-article li{margin:1mm 0}
+"""
+def doc(color, cover, inner, end, compact=False):
+    return f'''<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="{BASE}/assets/site.css"><style>{CSS}{COMPACT_CSS if compact else ""}</style></head>
+<body class="pdf{' compact' if compact else ''}" style="--c:{color}">{cover}{inner}{end}
 <script>document.querySelectorAll('.nb').forEach(n => {{ if (n.getBoundingClientRect().height > {PAGE_H_PX}) n.classList.add('big'); }});</script></body></html>'''
 def topic_html(t, label, i, n):
     return f'''<section class="topic"><div class="thead" style="--c:{t["color"]}">{t["ico"]}<div><small>{label} · Topic {i+1} of {n}</small><h2>{t["title"]}</h2><p>{t["short"]}</p></div></div>
@@ -100,7 +108,7 @@ with sync_playwright() as p:
         label = f"{s['t1']} {s['t2']}"
         for i, t in enumerate(topics):
             slug = t['url'].rstrip('/').split('/')[-1]
-            html = doc(t['color'], '', topic_html(t, s['t1'], i, len(topics)), end_html(t['color'], hub))
+            html = doc(t['color'], '', topic_html(t, s['t1'], i, len(topics)), end_html(t['color'], hub), s['compact'])
             pg.set_content(html, wait_until='networkidle')
             save(pg, os.path.join(ROOT, 'downloads', sid, slug + '.pdf'), f"{s['t1']}: {t['title']}",
                  {'/Title': f"{t['title']} | {s['t1']} Notes | Tutor Trust SG", '/Author': 'Tutor Trust SG', '/Subject': t['short'],
@@ -112,7 +120,7 @@ with sync_playwright() as p:
 <div class="foot">Updated {s.get("updated","December 2026")} · <a href="{hub}">{hub.replace("https://","")}</a><br>© 2026 Tutor Trust SG. Free for personal study and classroom use. Not for resale.</div></div>
 <div class="toc" style="--c:{s["color"]}"><h2>Contents</h2><ol>{toc}</ol></div>'''
             inner = ''.join(topic_html(t, s['t1'], i, len(topics)) for i, t in enumerate(topics))
-            pg.set_content(doc(s['color'], cover, inner, end_html(s['color'], hub)), wait_until='networkidle')
+            pg.set_content(doc(s['color'], cover, inner, end_html(s['color'], hub), s['compact']), wait_until='networkidle')
             save(pg, os.path.join(ROOT, s['pdf']), label, {'/Title': f"{label} (Free PDF) | Tutor Trust SG", '/Author': 'Tutor Trust SG', '/Subject': s['sub'],
                  '/Keywords': f"{label}, free notes, PDF, Singapore, Tutor Trust SG, {hub}"})
         print('done', sid, len(topics))
