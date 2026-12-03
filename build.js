@@ -67,6 +67,7 @@ function imgSize(p) {   // width/height of a local JPEG/PNG (for layout stabilit
   } catch (e) { /* not local */ }
   return null;
 }
+const tattr = o => ["zh", "ms", "ta"].filter(k => o && o[k]).map(k => ` data-${k}="${esc(o[k])}"`).join("");
 const dims = p => { const s = imgSize(p); return s ? ` width="${s[0]}" height="${s[1]}"` : ""; };
 let GIT = null;
 function gitDate(files) {
@@ -95,8 +96,6 @@ const TOTM = readJSON("content/settings/totm.json").entries || [];
 const FAQ = readJSON("content/settings/faq.json").groups || [];
 const REDIRECTS = (readJSON("content/settings/redirects.json").redirects || []).filter(r => r.from && r.to);
 const NOTES = readJSON("templates/notes.json");
-const SHOP = exists("content/settings/shop.json") ? readJSON("content/settings/shop.json") : { groups: [], products: [] };
-const PRODUCTS = (SHOP.products || []).filter(p => p.published !== false && p.slug);
 const money = n => "$" + Number(n).toFixed(2);
 const SUBJ = {};          // "primary/maths" -> {level, subject}
 for (const lv of DIR.levels) for (const s of lv.subjects) SUBJ[`${lv.id}/${s.id}`] = { lv, s };
@@ -285,6 +284,17 @@ const initials = n => n.replace(/^(Ms|Mr|Mrs|Mdm|Dr|Miss)\.?\s+/i, "").split(/\s
 const avatar = (t, d, size) => `<span class="av" data-ini="${esc(initials(t.name))}">${t.photo ? `<img src="${rel(t.photo, d)}" alt="${esc(t.name)} – ${esc(t.headline || "home tutor in Singapore")}"${size ? ` width="${size}" height="${size}"` : ""} loading="lazy" onerror="this.remove()">` : ""}</span>`;
 const badge = (s, d) => `<span class="sch" style="--c:${esc(s.color || "#1f3c88")}" title="${esc(s.name)}">${s.logo ? `<img src="${rel(s.logo, d)}" alt="${esc(s.name)} logo">` : `<b>${esc(s.abbr)}</b>`}<span>${esc(s.name)}</span></span>`;
 const badges = (t, d) => t.schools.map(id => SCH[id]).filter(Boolean).map(s => badge(s, d)).join(" ");
+const schoolStrip = (d, tone = "") => {
+  const list = SCHOOLS.filter(s => s.strip && s.wordmark);
+  if (!list.length) return "";
+  return `<div class="section${tone ? " " + tone : ""} schools-strip" id="our-tutors-schools">
+    <div class="wrap">
+      <div class="section-head center"><span class="eyebrow" data-zh="我们的老师来自" data-ms="Tutor kami dari" data-ta="எங்கள் ஆசிரியர்கள் பயின்ற இடங்கள்">Where our tutors studied</span>
+        <h2 data-zh="来自顶尖大学的老师" data-ms="Tutor dari universiti terkemuka" data-ta="முன்னணிப் பல்கலைக்கழக ஆசிரியர்கள்">Tutors from leading universities</h2></div>
+      <ul class="logo-strip">${list.map(s => `<li><img src="${rel(s.wordmark, d)}"${dims(s.wordmark)} alt="${esc(s.name)}" title="${esc(s.name)}" loading="lazy"></li>`).join("")}</ul>
+    </div>
+  </div>`;
+};
 const yearsTxt = y => `${y} year${y === 1 ? "" : "s"}' experience`;
 const locTxt = t => { const r = ["North", "Northeast", "East", "West", "Central"]; return r.every(x => t.locations.includes(x)) ? ["Island-wide", ...t.locations.filter(x => !r.includes(x))].join(", ") : t.locations.join(", "); };
 function qualExtra(t) {   // qualification text that the school badges don't already say
@@ -333,11 +343,7 @@ function homeData(html) {
   html = html.slice(0, a) + "const DIR = " + JSON.stringify(dir).replace(/<\//g, "<\\/") + ";" + html.slice(b);
   const tm = TOTM.filter(x => x.show_on_homepage !== false).map((x, i) => ({ id: "totm-" + i, img: rel(x.poster, 0), avatar: rel(x.avatar || x.poster, 0),
     name: x.name, subjects: x.subjects || [], quote: x.quote || { en: "" } }));
-  const pa = html.indexOf("const PRODUCTS = ["), pb = html.indexOf("\n];", pa) + 3;
-  html = html.slice(0, pa) + "const PRODUCTS = " + JSON.stringify(PRODUCTS.map(p => ({ slug: p.slug, group: p.group, ribbon: p.ribbon, price: Number(p.price),
-    name: p.name, img: rel(p.image, 0), desc: p.desc }))).replace(/<\//g, "<\\/") + ";" + html.slice(pb);
-  const ga = html.indexOf("const GROUPS = {"), gb = html.indexOf("\n};", ga) + 3;
-  html = html.slice(0, ga) + "const GROUPS = " + JSON.stringify(Object.fromEntries((SHOP.groups || []).map(g => [g.id, { ico: g.ico, name: g.name, sub: g.sub }]))) + ";" + html.slice(gb);
+  html = html.replace("<!--SCHOOL_LOGOS-->", schoolStrip(0, "white"));
   const c = html.indexOf("const TUTORS_OF_MONTH = ["), e = html.indexOf("\n];", c) + 3;
   return html.slice(0, c) + "const TUTORS_OF_MONTH = " + JSON.stringify(tm).replace(/<\//g, "<\\/") + ";" + html.slice(e);
 }
@@ -348,21 +354,59 @@ for (const r of handPages) {
   if (h.includes("<!--MEET_TUTORS-->")) h = h.replace("<!--MEET_TUTORS-->", meetTutors(r) + "\n      " + relatedReading(r.split("/")[1], depth));
   if (h.includes("<!--LATEST_POSTS-->")) h = h.replace("<!--LATEST_POSTS-->", POSTS.length ? `<div class="section">
     <div class="wrap">
-      <div class="section-head"><span class="eyebrow">Resources</span><h2>Latest articles for parents</h2>
+      <div class="section-head"><span class="eyebrow">Blog</span><h2>Latest articles for parents</h2>
         <p class="lead">Exam guides, study tips and advice on choosing a home tutor in Singapore.</p></div>
       <div class="post-grid">${POSTS.slice(0, 3).map(p => postCardHTML(p, 0)).join("")}</div>
-      <p style="margin-top:22px"><a class="side-more" href="resources/">See all articles →</a></p>
+      <p style="margin-top:22px"><a class="side-more" href="blog/">See all articles →</a></p>
     </div>
   </div>` : "");
   h = finish(h, depth, `collections/pages/entries/${pageId(r)}`);
   fs.writeFileSync(path.join(OUT, r), h);
   const tutorSrc = [...(h.includes("mt-card") ? TUTORS.map(t => t._file) : []), ...(h.includes("read-list") || h.includes("post-card") ? POSTS.map(p => p._file) : []),
-    ...(r === "index.html" ? ["content/settings/shop.json", "content/settings/totm.json"] : [])];
+    ...(r === "index.html" ? ["content/settings/schools.json", "content/settings/totm.json"] : [])];
   outputs.push({ url: "/" + r.replace(/index\.html$/, ""), sources: [r, `content/pages/${pageId(r)}.json`, ...tutorSrc] });
 }
 const tpl = name => applyWording(read(`templates/${name}.html`), `templates/${name}.html`);
 
-/* ------------------------------------------------------------------ 2. tutors */
+/* ------------------------------------------------------------------ 2. tutors (with Star Tutors / Tutor of the Month on top) */
+const monthTxt = m => (m ? new Date(m.slice(0, 7) + "-01T00:00:00Z").toLocaleDateString("en-SG", { month: "long", year: "numeric", timeZone: "UTC" }) : "");
+const totmCur = TOTM.filter(x => x.show_on_homepage !== false), totmPast = TOTM.filter(x => x.show_on_homepage === false);
+const totmCard = (x, i) => {
+  const prof = x.profile && TUTORS.find(t => t.url_name === x.profile);
+  const photo = x.avatar || x.poster;
+  return `
+        <article class="tm2-card" id="totm-${i + 1}">
+          <div class="tm2-top">
+            <span class="tm2-badge" data-zh="★ 本月优秀老师" data-ms="★ Tutor Bulan Ini" data-ta="★ இம்மாத ஆசிரியர்">★ Tutor of the Month</span>${x.month ? `<span class="tm2-month">${esc(monthTxt(x.month))}</span>` : ""}
+            <img class="tm2-photo" src="${rel(photo, 1)}"${dims(photo)} alt="${esc(x.name.en)}, Tutor Trust SG Tutor of the Month" loading="${i > 1 ? "lazy" : "eager"}">
+          </div>
+          <div class="tm2-body">
+            <h3${tattr(x.name)}>${esc(x.name.en)}</h3>
+            <div class="chips">${(x.subjects || []).map(s => `<span${tattr(s)}>${esc(s.en)}</span>`).join("")}</div>
+            ${x.quote && x.quote.en ? `<blockquote class="tm2-quote"${tattr(x.quote)}>${esc(x.quote.en)}</blockquote>` : ""}
+            <div class="tm2-actions">
+              <a class="btn btn-wa" href="${waLink(`Hi Tutor Trust SG, I'd like to request ${x.name.en} for my child.`)}" target="_blank" rel="noopener">${WA_ICON}Request ${esc(x.name.en)}</a>
+              ${x.poster ? `<a class="btn btn-outline" href="${rel(x.poster, 1)}" data-poster data-alt="${esc(x.name.en)} – Tutor of the Month poster" target="_blank" rel="noopener">View poster</a>` : ""}
+              ${prof ? `<a class="side-more" href="${prof.url_name}/">Full profile →</a>` : ""}
+            </div>
+          </div>
+        </article>`;
+};
+const totmMini = x => `
+          <div class="tm2-mini"><img src="${rel(x.avatar || x.poster, 1)}" alt="${esc(x.name.en)}" loading="lazy">
+            <div><b${tattr(x.name)}>${esc(x.name.en)}</b><small>${esc([monthTxt(x.month), (x.subjects || []).map(s => s.en).join(" · ")].filter(Boolean).join(" · "))}</small>
+            ${x.poster ? `<a href="${rel(x.poster, 1)}" data-poster data-alt="${esc(x.name.en)} – Tutor of the Month poster" target="_blank" rel="noopener">View poster</a>` : ""}</div></div>`;
+const starTutors = TOTM.length ? `<div class="section white star-tutors" id="star-tutors">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow" data-zh="本月优秀老师" data-ms="Tutor Bulan Ini" data-ta="இம்மாத ஆசிரியர்">Tutor of the Month</span>
+        <h2 data-zh="明星老师" data-ms="Tutor Bintang" data-ta="நட்சத்திர ஆசிரியர்கள்">Star Tutors</h2>
+        <p class="lead">Each month, Tutor Trust SG recognises home tutors who go the extra mile for their students. Featured tutors can be requested for 1-to-1 home or online tuition across Singapore. Just WhatsApp us with your child's level and subject.</p></div>
+      <div class="tm2-grid">${totmCur.map(totmCard).join("")}
+      </div>${totmPast.length ? `
+      <div class="tm2-past"><h3>Past Tutors of the Month</h3><div class="tm2-past-grid">${totmPast.map(totmMini).join("")}</div></div>` : ""}
+      <dialog class="poster-dlg" id="posterDlg"><button type="button" class="lb-btn lb-close" aria-label="Close">×</button><img alt=""></dialog>
+    </div>
+  </div>` : "";
 const tutorCard = (t, d) => `
         <a class="card card-pad x-tutor" href="${t.url_name}/">
           ${t.photo ? `<img src="${rel(t.photo, d)}" alt="${esc(t.name)} – ${esc(t.headline)}" width="110" height="110" loading="lazy">` : ""}
@@ -376,8 +420,9 @@ writeOut("tutors/index.html", page({ depth: 1, nav: "tutors", url: "/tutors/",
   desc: "Meet our home tutors in Singapore: MOE-trained teachers, full-time tutors and NUS/NTU/SMU undergrads for Primary, Secondary, JC, IB & IGCSE.",
   lds: [crumbLD([["Tutors", "/tutors/"]]), { "@context": "https://schema.org", "@type": "CollectionPage", url: BASE + "/tutors/", name: "Home Tutors in Singapore",
     mainEntity: { "@type": "ItemList", itemListElement: TUTORS.map((t, i) => ({ "@type": "ListItem", position: i + 1, url: `${BASE}/tutors/${t.url_name}/`, name: t.name })) } }],
-  main: tpl("tutors").replace("{{TUTOR_CARDS}}", `<div class="grid g2 x-tutors">${TUTORS.map(t => tutorCard(t, 1)).join("")}\n      </div>`),
-  cms: "collections/tutors" }), ["templates/tutors.html", "content/pages/page-tutors.json", ...TUTORS.map(t => t._file)]);
+  main: tpl("tutors").replace("{{TUTOR_CARDS}}", `<div class="grid g2 x-tutors">${TUTORS.map(t => tutorCard(t, 1)).join("")}\n      </div>`)
+    .replace("<!--STAR_TUTORS-->", starTutors).replace("<!--SCHOOL_LOGOS-->", schoolStrip(1, "white")),
+  cms: "collections/tutors" }), ["templates/tutors.html", "content/pages/page-tutors.json", "content/settings/totm.json", "content/settings/schools.json", ...TUTORS.map(t => t._file)]);
 
 for (const t of TUTORS) {
   const d = 2, url = `/tutors/${t.url_name}/`;
@@ -427,7 +472,6 @@ for (const t of TUTORS) {
 }
 
 /* ------------------------------------------------------------------ 3. FAQ */
-const tattr = o => ["zh", "ms", "ta"].filter(k => o && o[k]).map(k => ` data-${k}="${esc(o[k])}"`).join("");
 const qIds = {};
 const faqNav = FAQ.map((g, i) => `<a href="#faq-${i}"${tattr(g.topic)}>${val(g.topic.en)}</a>`).join("");
 const faqGroups = FAQ.map((g, i) => `<div class="faq-group" id="faq-${i}"><h2 class="h3"${tattr(g.topic)}>${val(g.topic.en)}</h2><div class="faq-list">` +
@@ -445,25 +489,30 @@ writeOut("faq/index.html", page({ depth: 1, nav: "faq", url: "/faq/",
   extraHead: `\n<script>addEventListener("DOMContentLoaded",function(){var d=location.hash&&document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS")d.open=true;});</script>`,
   cms: "collections/settings/entries/faq" }), ["templates/faq.html", "content/pages/page-faq.json", "content/settings/faq.json"]);
 
-/* ------------------------------------------------------------------ 4. Resources (blog) */
+/* ------------------------------------------------------------------ 4. Blog (articles keep their /resources/<slug>/ addresses) and Free Notes (/resources/) */
 const postCard = postCardHTML;
-const RSS_LINK = `\n<link rel="alternate" type="application/rss+xml" title="Tutor Trust SG – Resources" href="${BASE}/resources/feed.xml">`;
+const RSS_LINK = `\n<link rel="alternate" type="application/rss+xml" title="Tutor Trust SG Blog" href="${BASE}/resources/feed.xml">`;
 const notes = `<div class="notes-grid">${NOTES.map(n => `<a href="../#resources/${n.id}"><span class="n-ico" style="background:${n.bg};color:${n.fg}">${esc(n.ico)}</span>${esc(n.name)} notes</a>`).join("")}</div>`;
-writeOut("resources/index.html", page({ depth: 1, nav: "resources", url: "/resources/",
-  title: "Tuition Resources, Study Guides & Tips | Tutor Trust SG",
-  desc: "Free study notes, exam guides and advice for Singapore parents and students, from PSLE to O-Levels, A-Levels and IB, by the Tutor Trust SG team.",
-  lds: [crumbLD([["Resources", "/resources/"]]), { "@context": "https://schema.org", "@type": "Blog", url: BASE + "/resources/", name: "Tutor Trust SG Resources", publisher: ORG,
+writeOut("blog/index.html", page({ depth: 1, nav: "blog", url: "/blog/",
+  title: "Tuition Blog: Exam Guides & Study Tips | Tutor Trust SG",
+  desc: "Exam guides, study tips and advice for Singapore parents, from PSLE and Secondary 1 posting to SEC, A-Levels and choosing a home tutor.",
+  lds: [crumbLD([["Blog", "/blog/"]]), { "@context": "https://schema.org", "@type": "Blog", url: BASE + "/blog/", name: "Tutor Trust SG Blog", publisher: ORG,
     blogPost: POSTS.slice(0, 20).map(p => ({ "@type": "BlogPosting", headline: p.title, url: `${BASE}/resources/${p.slug}/`, datePublished: p.date })) }],
-  main: tpl("resources").replace("{{POSTS}}", POSTS.length ? `<div class="post-grid">${POSTS.map(p => postCard(p, 1)).join("")}</div>`
-    : `<div class="post-empty">New articles are on the way. In the meantime, browse our free study notes below.</div>`).replace("{{NOTES}}", notes),
-  extraHead: RSS_LINK, cms: "collections/posts" }), ["templates/resources.html", "content/pages/page-resources.json", ...POSTS.map(p => p._file)]);
+  main: tpl("blog").replace("{{POSTS}}", POSTS.length ? `<div class="post-grid">${POSTS.map(p => postCard(p, 1)).join("")}</div>`
+    : `<div class="post-empty">New articles are on the way. In the meantime, browse our <a href="../resources/">free notes</a>.</div>`),
+  extraHead: RSS_LINK, cms: "collections/posts" }), ["templates/blog.html", ...POSTS.map(p => p._file)]);
+writeOut("resources/index.html", page({ depth: 1, nav: "resources", url: "/resources/",
+  title: "Free Study Notes for Singapore Students | Tutor Trust SG",
+  desc: "Free illustrated study notes and worked examples for Singapore students, including E-Maths, English and General Paper, from the Tutor Trust SG team.",
+  lds: [crumbLD([["Free Notes", "/resources/"]]), { "@context": "https://schema.org", "@type": "CollectionPage", url: BASE + "/resources/", name: "Free Study Notes", publisher: ORG }],
+  main: tpl("resources").replace("{{NOTES}}", notes), cms: "collections/pages/entries/page-resources" }), ["templates/resources.html", "content/pages/page-resources.json", "templates/notes.json"]);
 
 for (const p of POSTS) {
   const d = 2, url = `/resources/${p.slug}/`;
   const related = POSTS.filter(o => o !== p).sort((a, b) => (b.category === p.category) - (a.category === p.category)).slice(0, 3);
   const body = relativize(markdown(p.body), d);
   const main = `<section class="page-hero"><div class="wrap">
-    ${crumbs(d, [["Resources", "resources/"], [p.title]])}
+    ${crumbs(d, [["Blog", "blog/"], [p.title]])}
     <span class="eyebrow">${esc(p.category || "Article")}</span>
     <h1>${esc(p.title)}</h1>
     <p class="article-meta">By ${esc(p.author || "Tutor Trust SG")} · <time datetime="${p.date}">${fmtDate(p.date)}</time>${p.updated && p.updated !== p.date ? ` · Updated <time datetime="${p.updated}">${fmtDate(p.updated)}</time>` : ""}</p>
@@ -477,126 +526,15 @@ for (const p of POSTS) {
     </article>
   </div></section>
   ${related.length ? `<section class="section white"><div class="wrap"><div class="section-head"><span class="eyebrow">Keep reading</span><h2>More articles</h2></div><div class="post-grid">${related.map(o => postCard(o, d)).join("")}</div></div></section>` : ""}`;
-  writeOut(`resources/${p.slug}/index.html`, page({ depth: d, nav: "resources", url, ogType: "article",
+  writeOut(`resources/${p.slug}/index.html`, page({ depth: d, nav: "blog", url, ogType: "article",
     title: p.seo_title || `${p.title} | Tutor Trust SG`, desc: p.description || strip(markdown(p.body)).slice(0, 155),
     ogImage: p.cover ? abs(p.cover) : OG,
     extraHead: RSS_LINK + `\n<meta property="article:published_time" content="${p.date}">${p.updated ? `\n<meta property="article:modified_time" content="${p.updated}">` : ""}`,
-    lds: [crumbLD([["Resources", "/resources/"], [p.title, url]]), { "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title,
+    lds: [crumbLD([["Blog", "/blog/"], [p.title, url]]), { "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title,
       description: p.description || "", datePublished: p.date, dateModified: p.updated || p.date, mainEntityOfPage: BASE + url,
       image: p.cover ? abs(p.cover) : OG, author: p.author && p.author !== "Tutor Trust SG" ? { "@type": "Person", name: p.author } : ORG,
       publisher: { ...ORG, logo: { "@type": "ImageObject", url: LOGO } } }],
     main, cms: `collections/posts/entries/${p.slug}` }), [p._file], p.updated || p.date);
-}
-
-/* ------------------------------------------------------------------ 5. Tutor of the Month */
-const monthTxt = m => (m ? new Date(m.slice(0, 7) + "-01T00:00:00Z").toLocaleDateString("en-SG", { month: "long", year: "numeric", timeZone: "UTC" }) : "");
-const totmCur = TOTM.filter(x => x.show_on_homepage !== false), totmPast = TOTM.filter(x => x.show_on_homepage === false);
-const totmCard = (x, i) => {
-  const prof = x.profile && TUTORS.find(t => t.url_name === x.profile);
-  const photo = x.avatar || x.poster;
-  return `
-        <article class="tm2-card" id="totm-${i + 1}">
-          <div class="tm2-top">
-            <span class="tm2-badge" data-zh="★ 本月优秀老师" data-ms="★ Tutor Bulan Ini" data-ta="★ இம்மாத ஆசிரியர்">★ Tutor of the Month</span>${x.month ? `<span class="tm2-month">${esc(monthTxt(x.month))}</span>` : ""}
-            <img class="tm2-photo" src="${rel(photo, 1)}"${dims(photo)} alt="${esc(x.name.en)}, Tutor Trust SG Tutor of the Month" loading="${i > 1 ? "lazy" : "eager"}">
-          </div>
-          <div class="tm2-body">
-            <h2${tattr(x.name)}>${esc(x.name.en)}</h2>
-            <div class="chips">${(x.subjects || []).map(s => `<span${tattr(s)}>${esc(s.en)}</span>`).join("")}</div>
-            ${x.quote && x.quote.en ? `<blockquote class="tm2-quote"${tattr(x.quote)}>${esc(x.quote.en)}</blockquote>` : ""}
-            <div class="tm2-actions">
-              <a class="btn btn-wa" href="${waLink(`Hi Tutor Trust SG, I'd like to request ${x.name.en} for my child.`)}" target="_blank" rel="noopener">${WA_ICON}Request ${esc(x.name.en)}</a>
-              ${x.poster ? `<a class="btn btn-outline" href="${rel(x.poster, 1)}" data-poster data-alt="${esc(x.name.en)} – Tutor of the Month poster" target="_blank" rel="noopener">View poster</a>` : ""}
-              ${prof ? `<a class="side-more" href="../tutors/${prof.url_name}/">Full profile →</a>` : ""}
-            </div>
-          </div>
-        </article>`;
-};
-const totmMini = x => `
-          <div class="tm2-mini"><img src="${rel(x.avatar || x.poster, 1)}" alt="${esc(x.name.en)}" loading="lazy">
-            <div><b${tattr(x.name)}>${esc(x.name.en)}</b><small>${esc([monthTxt(x.month), (x.subjects || []).map(s => s.en).join(" · ")].filter(Boolean).join(" · "))}</small>
-            ${x.poster ? `<a href="${rel(x.poster, 1)}" data-poster data-alt="${esc(x.name.en)} – Tutor of the Month poster" target="_blank" rel="noopener">View poster</a>` : ""}</div></div>`;
-const totmList = `<div class="tm2-grid">${totmCur.map(totmCard).join("")}
-      </div>` + (totmPast.length ? `
-      <div class="tm2-past"><h2>Past Tutors of the Month</h2><div class="tm2-past-grid">${totmPast.map(totmMini).join("")}</div></div>` : "") + `
-      <dialog class="poster-dlg" id="posterDlg"><button type="button" class="lb-btn lb-close" aria-label="Close">×</button><img alt=""></dialog>`;
-writeOut("tutor-of-the-month/index.html", page({ depth: 1, nav: "totm", url: "/tutor-of-the-month/",
-  title: "Tutor of the Month: Top Home Tutors | Tutor Trust SG",
-  desc: "Meet Tutor Trust SG's Tutors of the Month: home tutors in Singapore recognised for going the extra mile for their students. Request them on WhatsApp.",
-  lds: [crumbLD([["Tutor of the Month", "/tutor-of-the-month/"]])],
-  main: tpl("totm").replace("{{TOTM_LIST}}", totmList), cms: "collections/settings/entries/totm" }),
-  ["templates/totm.html", "content/pages/page-totm.json", "content/settings/totm.json"]);
-
-/* ------------------------------------------------------------------ 5b. Shop */
-const GRP = Object.fromEntries((SHOP.groups || []).map(g => [g.id, g]));
-const prodCard = (p, d) => `<a class="product" href="${up(d)}shop/${p.slug}/"><div class="pimg"><img src="${rel(p.image, d)}" alt="${esc(p.name)}" loading="lazy"></div>
-          <div class="pbody"><span class="ribbon">${esc(p.ribbon)}</span><span class="pname">${esc(p.name)}</span>
-          <div class="pfoot"><span class="price">${money(p.price)}</span><span class="view">View →</span></div></div></a>`;
-if (PRODUCTS.length) {
-  const groupsHTML = (SHOP.groups || []).filter(g => PRODUCTS.some(p => p.group === g.id)).map(g => `<div class="shop-group" id="${esc(g.id)}">
-        <div class="shop-group-head"><span class="n-ico">${esc(g.ico)}</span><div><h2${tattr(g.name)}>${esc(g.name.en)}</h2><p${tattr(g.sub)}>${esc(g.sub.en)}</p></div></div>
-        <div class="products">${PRODUCTS.filter(p => p.group === g.id).map(p => prodCard(p, 1)).join("")}</div>
-      </div>`).join("");
-  writeOut("shop/index.html", page({ depth: 1, nav: "shop", url: "/shop/",
-    title: "Worksheets & Notes for Singapore Students | Tutor Trust SG",
-    desc: "Digital worksheets and notes for General Paper, Chinese and History, written by Tutor Trust SG educators. Pay by PayNow and get them by email.",
-    lds: [crumbLD([["Shop", "/shop/"]]), { "@context": "https://schema.org", "@type": "CollectionPage", url: BASE + "/shop/", name: "Tutor Trust SG worksheets & notes",
-      mainEntity: { "@type": "ItemList", itemListElement: PRODUCTS.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${BASE}/shop/${p.slug}/`, name: p.name })) } }],
-    main: tpl("shop").replace("{{SHOP_GROUPS}}", groupsHTML), cms: "collections/settings/entries/shop" }),
-    ["templates/shop.html", "content/pages/page-shop.json", "content/settings/shop.json"]);
-  for (const p of PRODUCTS) {
-    const d = 2, url = `/shop/${p.slug}/`, g = GRP[p.group] || { name: { en: "Worksheets" } };
-    const more = PRODUCTS.filter(o => o.group === p.group && o !== p);
-    const main = `<section class="page-hero"><div class="wrap">
-    ${crumbs(d, [["Shop", "shop/"], [p.name]])}
-    <span class="eyebrow">${esc(g.name.en)}</span>
-    <h1>${esc(p.name)}</h1>
-  </div></section>
-  <section class="section"><div class="wrap sp-layout">
-    <div class="sp-img"><img src="${rel(p.image, d)}" alt="${esc(p.name)}"></div>
-    <div>
-      <span class="ribbon">${esc(p.ribbon)}</span>
-      <p class="sp-price">${money(p.price)}</p>
-      <p class="sp-digital">Digital worksheet · sent to your email</p>
-      <div class="btn-row">
-        <a class="btn btn-gold" href="${up(d)}#product/${p.slug}">Buy now</a>
-        <a class="btn btn-wa" href="${waLink(`Hi Tutor Trust SG, I'd like to buy "${p.name}".`)}" target="_blank" rel="noopener">${WA_ICON}Ask on WhatsApp</a>
-      </div>
-      <div class="sp-box"><h2>About this worksheet</h2><p${tattr(p.desc)}>${esc(p.desc.en)}</p></div>
-      <div class="sp-box"><h2>How it works</h2><ol><li>Add to cart and check out with your email.</li><li>Pay with PayLah!, PayNow or any Singapore bank app.</li><li>We email you the worksheet once your payment is confirmed.</li></ol></div>
-    </div>
-  </div></section>
-  ${more.length ? `<section class="section white"><div class="wrap"><div class="section-head"><span class="eyebrow">More ${esc(g.name.en)}</span><h2>You may also like</h2></div><div class="products">${more.map(o => prodCard(o, d)).join("")}</div></div></section>` : ""}`;
-    writeOut(`shop/${p.slug}/index.html`, page({ depth: d, nav: "shop", url, ogType: "product",
-      title: p.seo_title || `${p.name} | Tutor Trust SG`, desc: strip(p.desc.en).slice(0, 158), ogImage: abs(p.image) || OG,
-      lds: [crumbLD([["Shop", "/shop/"], [p.name, url]]), { "@context": "https://schema.org", "@type": "Product", name: p.name, sku: p.slug,
-        description: strip(p.desc.en), image: abs(p.image), category: g.name.en, brand: { "@type": "Brand", name: "Tutor Trust SG" },
-        offers: { "@type": "Offer", url: BASE + url, price: Number(p.price).toFixed(2), priceCurrency: "SGD", availability: "https://schema.org/InStock",
-          seller: { "@type": "Organization", name: "Tutor Trust SG" } } }],
-      main, cms: "collections/settings/entries/shop" }), ["content/settings/shop.json"]);
-  }
-}
-
-// thank-you page after a Stripe payment (not in the sitemap, not indexed)
-{
-  const html = page({ depth: 2, nav: "shop", url: "/shop/thank-you/", noindex: true, title: "Thank you for your order | Tutor Trust SG",
-    desc: "Your Tutor Trust SG worksheet order.", cms: "collections/settings/entries/shop",
-    main: `<section class="page-hero"><div class="wrap">
-    <span class="eyebrow">Order complete</span>
-    <h1>Thank you for your order!</h1>
-    <p>Your payment was successful. Your worksheets are ready to download below.</p>
-  </div></section>
-  <section class="section"><div class="wrap narrow">
-    <div class="order-box" id="orderRoot"><p class="muted">Loading your downloads…</p></div>
-    <div class="greview" style="margin:22px 0 0">
-      <div class="greview-stars" aria-hidden="true">★★★★★</div>
-      <div class="greview-text"><b>Enjoyed shopping with us?</b><span>A quick Google review helps other parents find Tutor Trust SG.</span></div>
-      <a class="btn btn-gold" href="https://search.google.com/local/writereview?placeid=ChIJZQJrL3y89KARL-YLi-YmYbQ" target="_blank" rel="noopener">Leave a Google review</a>
-    </div>
-    <p style="margin-top:22px"><a class="side-more" href="../">← Back to the shop</a></p>
-  </div></section>` });
-  fs.mkdirSync(path.join(OUT, "shop/thank-you"), { recursive: true });
-  fs.writeFileSync(path.join(OUT, "shop/thank-you/index.html"), html);
 }
 
 /* ------------------------------------------------------------------ 5c. RSS feed for articles */
@@ -604,8 +542,8 @@ const xmlEsc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;")
 fs.writeFileSync(path.join(OUT, "resources", "feed.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 <channel>
-  <title>Tutor Trust SG – Resources</title>
-  <link>${BASE}/resources/</link>
+  <title>Tutor Trust SG Blog</title>
+  <link>${BASE}/blog/</link>
   <atom:link href="${BASE}/resources/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Exam guides, study tips and advice on home tuition in Singapore.</description>
   <language>en-sg</language>
@@ -633,5 +571,9 @@ fs.writeFileSync(path.join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="U
 ${urls.map(u => `  <url><loc>${BASE}${u.url}</loc><lastmod>${u.lastmod}</lastmod></url>`).join("\n")}
 </urlset>
 `);
-fs.writeFileSync(path.join(OUT, "_redirects"), REDIRECTS.map(r => `${r.from.trim()}  ${r.to.trim()}  301`).join("\n") + "\n");
+const BUILTIN_REDIRECTS = [   // pages that were merged or removed: keep their Google history pointing to the new home
+  { from: "/tutor-of-the-month", to: "/tutors/" }, { from: "/tutor-of-the-month/*", to: "/tutors/" },
+  { from: "/shop", to: "/resources/" }, { from: "/shop/*", to: "/resources/" }];
+const allRedirects = [...REDIRECTS, ...BUILTIN_REDIRECTS.filter(b => !REDIRECTS.some(r => r.from.trim() === b.from))];
+fs.writeFileSync(path.join(OUT, "_redirects"), allRedirects.map(r => `${r.from.trim()}  ${r.to.trim()}  301`).join("\n") + "\n");
 console.log(`Built ${urls.length} pages (${TUTORS.length} tutors, ${POSTS.length} posts, ${FAQ.reduce((n, g) => n + (g.items || []).length, 0)} FAQs) into dist/`);

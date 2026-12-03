@@ -10,13 +10,3 @@
   for = "/admin/*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
-
-# Shop payments & downloads (see README-EDITING.md → "Automatic worksheet delivery")
-[functions]
-  directory = "netlify/functions"
-  included_files = ["private-downloads/**", "content/settings/shop.json"]
-
-[[headers]]
-  for = "/shop/thank-you/*"
-  [headers.values]
-    X-Robots-Tag = "noindex"

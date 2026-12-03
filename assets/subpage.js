@@ -1,4 +1,4 @@
-/* Shared script for the Subjects pages: language picker, menu, cart count, quick request form. */
+/* Shared script for the Subjects pages: language picker, menu, quick request form. */
 (function () {
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -53,10 +53,6 @@
   $("#burger").addEventListener("click", function () {
     var open = $("#navLinks").classList.toggle("open"); this.setAttribute("aria-expanded", open);
   });
-
-  /* Cart count from the shop */
-  var cart = get("tt-cart", []), badge = $("#cartCount");
-  if (badge) { badge.textContent = cart.length; badge.hidden = cart.length === 0; }
 
   /* Footer quick request → WhatsApp */
   var mini = $("#miniForm");
@@ -175,30 +171,6 @@
       });
     });
     dlg.addEventListener("click", function (e) { if (e.target === dlg || e.target.closest(".lb-close")) dlg.close(); });
-  }
-
-  /* Shop thank-you page: show download buttons for a paid Stripe order */
-  var orderRoot = $("#orderRoot");
-  if (orderRoot) {
-    try { localStorage.removeItem("tt-cart"); localStorage.removeItem("tt-order"); } catch (e) {}
-    var cc = $("#cartCount"); if (cc) { cc.textContent = "0"; cc.hidden = true; }
-    var sid = new URLSearchParams(location.search).get("session_id");
-    var e2 = function (t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); };
-    var show = function (h) { orderRoot.innerHTML = h; };
-    var fallback = "<p>Your download links have been emailed to you. Please check your inbox (and spam folder). If they haven't arrived within 15 minutes, WhatsApp us at 9388 8700.</p>";
-    if (!sid) show(fallback);
-    else fetch("/api/order?session_id=" + encodeURIComponent(sid)).then(function (r) { return r.json(); }).then(function (j) {
-      if (j.paid && j.items && j.items.length) {
-        var until = new Date(j.expires * 1000).toLocaleDateString("en-SG", { day: "numeric", month: "long", year: "numeric" });
-        show('<ul class="dl-list">' + j.items.map(function (i) {
-          return '<li><span>' + e2(i.name) + '</span><a class="btn btn-gold" href="' + e2(i.url) + '">Download</a></li>'; }).join("") + "</ul>" +
-          "<p class=\"muted\">We've also emailed these links" + (j.email ? " to <b>" + e2(j.email) + "</b>" : "") + ". They work until " + until + ", so please save the files to your device.</p>");
-      } else if (j.paid && j.expired) {
-        show("<p>These download links have expired. WhatsApp us at 9388 8700 with your order email and we'll send fresh links.</p>");
-      } else if (j.paid === false) {
-        show("<p>Your payment is still being confirmed. We'll email your download links as soon as it goes through, usually within a few minutes.</p>");
-      } else show(fallback);
-    }).catch(function () { show(fallback); });
   }
 
   applyLang();

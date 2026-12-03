@@ -16,7 +16,7 @@ media_folder: images/uploads
 public_folder: /images/uploads
 collections:
 - name: posts
-  label: Blog posts (Resources)
+  label: Blog posts
   label_singular: Blog post
   folder: content/posts
   create: true
@@ -310,11 +310,11 @@ collections:
     time_format: false
     required: false
 - name: settings
-  label: Tutor of the Month, FAQ & settings
+  label: Star Tutors, FAQ & settings
   editor:
     preview: false
   files:
-  - label: Tutor of the Month
+  - label: Star Tutors (Tutor of the Month, shown at the top of the Tutors page)
     name: totm
     file: content/settings/totm.json
     description: Add the new Tutor of the Month at the TOP of the list each month. Older ones stay on the archive page.
@@ -509,142 +509,10 @@ collections:
             widget: text
             required: false
           required: false
-  - label: Shop (worksheets & notes)
-    name: shop
-    file: content/settings/shop.json
-    description: Each product gets its own page at tutortrust.sg/shop/<web address>/ and appears in the shop and checkout.
-    fields:
-    - label: Products
-      name: products
-      widget: list
-      summary: '{{fields.name}} – ${{fields.price}}'
-      fields:
-      - label: Web address (lowercase, never change after publishing)
-        name: slug
-        widget: string
-        pattern:
-        - ^[a-z0-9-]+$
-        - Lowercase letters, numbers and hyphens only
-      - label: Product name
-        name: name
-        widget: string
-      - label: Subject group
-        name: group
-        widget: relation
-        collection: settings
-        file: shop
-        search_fields:
-        - groups.*.id
-        display_fields:
-        - groups.*.id
-        value_field: groups.*.id
-      - label: Ribbon label
-        name: ribbon
-        widget: string
-        hint: e.g. JC General Paper
-      - label: Price (S$)
-        name: price
-        widget: number
-        value_type: float
-        min: 0.5
-        step: 0.1
-      - label: Cover image
-        name: image
-        widget: image
-      - label: Paid download file (kept private)
-        name: file
-        widget: file
-        required: false
-        media_folder: /private-downloads
-        public_folder: /private-downloads
-        choose_url: false
-        hint: The PDF customers receive after paying. It is stored privately, not on the public website. Max ~4 MB.
-      - label: Description
-        name: desc
-        widget: object
-        collapsed: false
-        fields:
-        - label: English
-          name: en
-          widget: text
-        - label: 中文 (Chinese)
-          name: zh
-          widget: text
-          required: false
-        - label: Bahasa Melayu
-          name: ms
-          widget: text
-          required: false
-        - label: தமிழ் (Tamil)
-          name: ta
-          widget: text
-          required: false
-      - label: Google title (optional)
-        name: seo_title
-        widget: string
-        required: false
-      - label: Show in shop
-        name: published
-        widget: boolean
-        default: true
-    - label: Subject groups
-      name: groups
-      widget: list
-      summary: '{{fields.id}} – {{fields.name.en}}'
-      fields:
-      - label: Short code (lowercase, never change)
-        name: id
-        widget: string
-        pattern:
-        - ^[a-z0-9-]+$
-        - Lowercase letters/numbers only
-      - label: Icon text (1–2 characters)
-        name: ico
-        widget: string
-      - label: Group name
-        name: name
-        widget: object
-        collapsed: false
-        fields:
-        - label: English
-          name: en
-          widget: string
-        - label: 中文 (Chinese)
-          name: zh
-          widget: string
-          required: false
-        - label: Bahasa Melayu
-          name: ms
-          widget: string
-          required: false
-        - label: தமிழ் (Tamil)
-          name: ta
-          widget: string
-          required: false
-      - label: Subtitle (e.g. JC · Paper 1 notes)
-        name: sub
-        widget: object
-        collapsed: false
-        fields:
-        - label: English
-          name: en
-          widget: string
-        - label: 中文 (Chinese)
-          name: zh
-          widget: string
-          required: false
-        - label: Bahasa Melayu
-          name: ms
-          widget: string
-          required: false
-        - label: தமிழ் (Tamil)
-          name: ta
-          widget: string
-          required: false
   - label: Universities (logos)
     name: schools
     file: content/settings/schools.json
-    description: Upload each university's official logo (only logos you have permission to use). Until a logo is uploaded, a coloured badge with the short name is shown.
+    description: Each university's logo. The small crest appears beside the university name on tutor profiles; the full logo appears in the logo strip on the Home and Tutors pages. Until a crest is uploaded, a coloured badge with the short name is shown.
     fields:
     - label: Universities
       name: schools
@@ -668,10 +536,18 @@ collections:
         widget: string
         default: '#1f3c88'
         hint: 'Hex colour, e.g. #0b3d7c'
-      - label: Logo (PNG or SVG, transparent background)
+      - label: Small crest (badge beside the name on tutor profiles)
         name: logo
         widget: image
         required: false
+      - label: Full logo (for the "Our tutors come from" logo strip)
+        name: wordmark
+        widget: image
+        required: false
+      - label: Show in the logo strip (Home and Tutors pages)
+        name: strip
+        widget: boolean
+        default: false
   - label: Redirects (when a page address changes)
     name: redirects
     file: content/settings/redirects.json
@@ -3578,11 +3454,11 @@ collections:
         name: ta
         widget: string
         required: false
-  - label: Resources page (/resources/)
+  - label: Free Notes page (/resources/)
     name: page-resources
     file: content/pages/page-resources.json
     fields:
-    - label: SPAN · Free learning resources
+    - label: SPAN · Free study notes
       name: span_001
       widget: object
       collapsed: true
@@ -3603,7 +3479,7 @@ collections:
         name: ta
         widget: string
         required: false
-    - label: H1 · Tuition Resources & Study Guides
+    - label: H1 · Free Notes
       name: h1_001
       widget: object
       collapsed: true
@@ -3624,7 +3500,7 @@ collections:
         name: ta
         widget: string
         required: false
-    - label: P · Articles, exam guides and free study notes for Singapore parents and s…
+    - label: P · Free illustrated notes and worked examples for Singapore students…
       name: p_001
       widget: object
       collapsed: true
@@ -3645,33 +3521,6 @@ collections:
         name: ta
         widget: text
         required: false
-    - label: SPAN · Articles
-      name: span_002
-      widget: object
-      collapsed: true
-      summary: '{{fields.en}}'
-      fields:
-      - label: English
-        name: en
-        widget: string
-    - label: H2 · Latest articles for parents & students
-      name: h2_001
-      widget: object
-      collapsed: true
-      summary: '{{fields.en}}'
-      fields:
-      - label: English
-        name: en
-        widget: string
-    - label: P · Study tips, exam guides and advice on choosing a home tutor in Singapo…
-      name: p_002
-      widget: object
-      collapsed: true
-      summary: '{{fields.en}}'
-      fields:
-      - label: English
-        name: en
-        widget: text
     - label: SPAN · Free study notes
       name: span_003
       widget: object
@@ -3699,266 +3548,6 @@ collections:
       - label: English
         name: en
         widget: text
-  - label: Tutor of the Month page (/tutor-of-the-month/)
-    name: page-totm
-    file: content/pages/page-totm.json
-    fields:
-    - label: SPAN · Tutor of the Month
-      name: span_001
-      widget: object
-      collapsed: true
-      summary: '{{fields.en}}'
-      fields:
-      - label: English
-        name: en
-        widget: string
-      - label: 中文 (Chinese)
-        name: zh
-        widget: string
-        required: false
-      - label: Bahasa Melayu
-        name: ms
-        widget: string
-        required: false
-      - label: தமிழ் (Tamil)
-        name: ta
-        widget: string
-        required: false
-    - label: H1 · Meet our Tutors of the Month
-      name: h1_001
-      widget: object
-      collapsed: true
-      summary: '{{fields.en}}'
-      fields:
-      - label: English
-        name: en
-        widget: string
-      - label: 中文 (Chinese)
-        name: zh
-        widget: string
-        required: false
-      - label: Bahasa Melayu
-        name: ms
-        widget: string
-        required: false
-      - label: தமிழ் (Tamil)
-        name: ta
-        widget: string
-        required: false
-    - label: P · Every month we celebrate tutors who go the extra mile for their studen…
-      name: p_001
-      widget: object
-      collapsed: true
-      summary: '{{fields.en}}'
-      fields:
-      - label: English
-        name: en
-        widget: text
-      - label: 中文 (Chinese)
-        name: zh
-        widget: text
-        required: false
-      - label: Bahasa Melayu
-        name: ms
-        widget: text
-        required: false
-      - label: தமிழ் (Tamil)
-        name: ta
-        widget: text
-        required: false
-    - label: H2 · About Tutor of the Month
-      name: h2_001
-      widget: object
-      collapsed: true
-      summary: '{{fields.en}}'
-      fields:
-      - label: English
-        name: en
-        widget: string
-    - label: P · Each month, Tutor Trust SG recognises home tutors who go the extra mil…
-      name: p_002
-      widget: object
-      collapsed: true
-      summary: '{{fields.en}}'
-      fields:
-      - label: English
-        name: en
-        widget: text
-    - label: P · Looking for a different subject or level? Meet all our home tutors or …
-      name: p_003
-      widget: object
-      collapsed: true
-      summary: '{{fields.en}}'
-      fields:
-      - label: English
-        name: en
-        widget: text
-    - label: H3 · Looking for a tutor like them?
-      name: h3_001
-      widget: object
-      collapsed: true
-      summary: '{{fields.en}}'
-      fields:
-      - label: English
-        name: en
-        widget: string
-      - label: 中文 (Chinese)
-        name: zh
-        widget: string
-        required: false
-      - label: Bahasa Melayu
-        name: ms
-        widget: string
-        required: false
-      - label: தமிழ் (Tamil)
-        name: ta
-        widget: string
-        required: false
-    - label: P · Tell us the subject and level, and we'll find the right tutor for your…
-      name: p_004
-      widget: object
-      collapsed: true
-      summary: '{{fields.en}}'
-      fields:
-      - label: English
-        name: en
-        widget: text
-      - label: 中文 (Chinese)
-        name: zh
-        widget: text
-        required: false
-      - label: Bahasa Melayu
-        name: ms
-        widget: text
-        required: false
-      - label: தமிழ் (Tamil)
-        name: ta
-        widget: text
-        required: false
-    - label: A · Request a Tutor
-      name: a_001
-      widget: object
-      collapsed: true
-      summary: '{{fields.en}}'
-      fields:
-      - label: English
-        name: en
-        widget: string
-      - label: 中文 (Chinese)
-        name: zh
-        widget: string
-        required: false
-      - label: Bahasa Melayu
-        name: ms
-        widget: string
-        required: false
-      - label: தமிழ் (Tamil)
-        name: ta
-        widget: string
-        required: false
-  - label: Shop page (/shop/)
-    name: page-shop
-    file: content/pages/page-shop.json
-    fields:
-    - label: SPAN · Shop
-      name: span_001
-      widget: object
-      collapsed: true
-      summary: '{{fields.en}}'
-      fields:
-      - label: English
-        name: en
-        widget: string
-    - label: H1 · Tuition Worksheets & Notes
-      name: h1_001
-      widget: object
-      collapsed: true
-      summary: '{{fields.en}}'
-      fields:
-      - label: English
-        name: en
-        widget: string
-    - label: P · Master the MOE syllabus. Our expert educators design targeted workshee…
-      name: p_001
-      widget: object
-      collapsed: true
-      summary: '{{fields.en}}'
-      fields:
-      - label: English
-        name: en
-        widget: text
-    - label: SPAN · How it works
-      name: span_002
-      widget: object
-      collapsed: true
-      summary: '{{fields.en}}'
-      fields:
-      - label: English
-        name: en
-        widget: string
-    - label: H2 · How to buy a worksheet
-      name: h2_001
-      widget: object
-      collapsed: true
-      summary: '{{fields.en}}'
-      fields:
-      - label: English
-        name: en
-        widget: string
-    - label: LI · Add to cart Choose your worksheets and check out with your email addre…
-      name: li_001
-      widget: object
-      collapsed: true
-      summary: '{{fields.en}}'
-      fields:
-      - label: English
-        name: en
-        widget: text
-    - label: LI · Pay by PayNow Pay with PayLah!, PayNow or any Singapore bank app.
-      name: li_002
-      widget: object
-      collapsed: true
-      summary: '{{fields.en}}'
-      fields:
-      - label: English
-        name: en
-        widget: text
-    - label: LI · Receive by email We email you the worksheet once your payment is confi…
-      name: li_003
-      widget: object
-      collapsed: true
-      summary: '{{fields.en}}'
-      fields:
-      - label: English
-        name: en
-        widget: text
-    - label: H3 · Want 1-to-1 help as well?
-      name: h3_001
-      widget: object
-      collapsed: true
-      summary: '{{fields.en}}'
-      fields:
-      - label: English
-        name: en
-        widget: string
-    - label: P · Our tutors can work through these notes with your child at home or onl…
-      name: p_002
-      widget: object
-      collapsed: true
-      summary: '{{fields.en}}'
-      fields:
-      - label: English
-        name: en
-        widget: text
-    - label: A · Request a Tutor
-      name: a_001
-      widget: object
-      collapsed: true
-      summary: '{{fields.en}}'
-      fields:
-      - label: English
-        name: en
-        widget: string
   - label: 'IB Diploma (IBDP) Tuition Singapore: HL & SL  (/subjects/ib-igcse/ib-diploma/)'
     name: subjects-ib-igcse-ib-diploma
     file: content/pages/subjects-ib-igcse-ib-diploma.json

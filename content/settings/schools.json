@@ -5,63 +5,90 @@
       "abbr": "NUS",
       "name": "National University of Singapore",
       "color": "#0b3d7c",
-      "logo": ""
+      "logo": "/images/schools/nus-crest.png",
+      "wordmark": "/images/schools/nus.png",
+      "strip": true
     },
     {
       "id": "ntu",
       "abbr": "NTU",
       "name": "Nanyang Technological University",
       "color": "#c8102e",
-      "logo": ""
+      "logo": "/images/schools/ntu-crest.png",
+      "wordmark": "/images/schools/ntu.png",
+      "strip": true
     },
     {
       "id": "smu",
       "abbr": "SMU",
       "name": "Singapore Management University",
       "color": "#8a6d1f",
-      "logo": ""
+      "logo": "/images/schools/smu-crest.png",
+      "wordmark": "/images/schools/smu.png",
+      "strip": true
     },
     {
       "id": "sutd",
       "abbr": "SUTD",
       "name": "Singapore University of Technology and Design",
       "color": "#a3195b",
-      "logo": ""
+      "logo": "",
+      "wordmark": "",
+      "strip": false
     },
     {
       "id": "suss",
       "abbr": "SUSS",
       "name": "Singapore University of Social Sciences",
       "color": "#0067b1",
-      "logo": ""
+      "logo": "",
+      "wordmark": "/images/schools/suss.png",
+      "strip": true
     },
     {
       "id": "sit",
       "abbr": "SIT",
       "name": "Singapore Institute of Technology",
       "color": "#7a2182",
-      "logo": ""
+      "logo": "",
+      "wordmark": "",
+      "strip": false
     },
     {
       "id": "nie",
       "abbr": "NIE",
       "name": "National Institute of Education",
       "color": "#1a7f5a",
-      "logo": ""
+      "logo": "/images/schools/nie-crest.png",
+      "wordmark": "/images/schools/nie.png",
+      "strip": true
     },
     {
       "id": "sjtu",
       "abbr": "SJTU",
       "name": "Shanghai Jiao Tong University",
       "color": "#b01f24",
-      "logo": ""
+      "logo": "/images/schools/sjtu-crest.png",
+      "wordmark": "/images/schools/sjtu.png",
+      "strip": true
     },
     {
       "id": "ubc",
       "abbr": "UBC",
       "name": "University of British Columbia",
       "color": "#002145",
-      "logo": ""
+      "logo": "/images/schools/ubc-crest.png",
+      "wordmark": "/images/schools/ubc.png",
+      "strip": true
+    },
+    {
+      "id": "mit",
+      "abbr": "MIT",
+      "name": "Massachusetts Institute of Technology",
+      "color": "#a31f34",
+      "logo": "/images/schools/mit-crest.png",
+      "wordmark": "/images/schools/mit.png",
+      "strip": true
     }
   ]
 }

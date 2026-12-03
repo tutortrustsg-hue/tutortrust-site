@@ -646,7 +646,7 @@ header.site.compact .nav-tools .btn{display:none}
 .tc-go{margin-top:auto;padding-top:10px;display:inline-flex;align-items:center;gap:6px;color:var(--blue);font-weight:700;font-size:.9rem}
 .sch{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:.82rem;font-weight:600;color:var(--ink);text-align:left}
 .sch b{display:grid;place-items:center;min-width:38px;height:26px;padding:0 7px;border-radius:999px;background:var(--c);color:#fff;font-size:.72rem;letter-spacing:.04em}
-.sch img{height:28px;width:auto;max-width:60px;object-fit:contain}
+.sch img,.x-tutor .sch img,.mt-card .sch img,.tutor-card .sch img,.tm-head .sch img{height:28px;width:auto;max-width:60px;object-fit:contain;border-radius:0;border:0;box-shadow:none;flex:none;margin:0;background:none}
 .tm-head .sch,.tutor-card .sch{margin:2px 4px 2px 0}
 /* profile popup */
 .tmodal{border:0;padding:0;border-radius:24px;width:min(760px,calc(100vw - 32px));max-height:calc(100vh - 48px);overflow:auto;box-shadow:0 30px 80px rgba(10,18,45,.35);color:var(--ink)}
@@ -715,6 +715,7 @@ header.site.compact .nav-tools .btn{display:none}
 .tp-main .tm-facts div{background:#fff;border:1px solid var(--line)}
 
 .greview{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow);margin:0 0 44px}.greview-stars{color:#f5b301;font-size:1.35rem;letter-spacing:2px;flex:none;line-height:1}.greview-text{flex:1 1 260px;display:flex;flex-direction:column;gap:4px;min-width:0}.greview-text b{font-size:1.05rem;color:var(--ink)}.greview-text span{color:var(--muted)}.greview .btn{flex:none}@media (max-width:560px){.greview .btn{width:100%}}
+.schools-strip{padding-top:56px;padding-bottom:56px}.schools-strip .section-head{margin-bottom:30px}.logo-strip{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:30px 48px}.logo-strip li{display:flex;align-items:center;justify-content:center;height:64px}.logo-strip img{height:54px;width:auto;max-width:210px;object-fit:contain}@media (max-width:640px){.logo-strip{gap:22px 30px}.logo-strip li{height:46px}.logo-strip img{height:40px;max-width:150px}}.star-tutors .section-head{max-width:820px}
 </style>
 </head>
 <body>
@@ -732,12 +733,11 @@ header.site.compact .nav-tools .btn{display:none}
       <li><a href="subjects/" data-nav="subjects" data-zh="科目" data-ms="Subjek" data-ta="பாடங்கள்">Subjects</a></li>
       <li><a href="tuition-rates/" data-nav="rates" data-zh="补习费用" data-ms="Kadar Tuisyen" data-ta="கட்டண விகிதங்கள்">Tuition Rates</a></li>
       <li><a href="tutors/" data-nav="tutors" data-zh="补习老师" data-ms="Tutor" data-ta="ஆசிரியர்கள்">Tutors</a></li>
-      <li><a href="tutor-of-the-month/" data-nav="totm" data-zh="本月优秀老师" data-ms="Tutor Bulan Ini" data-ta="இம்மாத ஆசிரியர்">Tutor of the Month</a></li>
-      <li><a href="shop/" data-nav="shop" data-zh="商店" data-ms="Kedai" data-ta="கடை">Shop</a></li>
-      <li><a href="#feedback" data-nav="feedback" data-zh="家长反馈" data-ms="Maklum Balas Ibu Bapa" data-ta="பெற்றோர் கருத்துகள்">Parent's Feedback</a></li>
+      <li><a href="#feedback" data-nav="feedback" data-zh="反馈" data-ms="Maklum Balas" data-ta="கருத்துகள்">Feedback</a></li>
       <li><a href="faq/" data-nav="faq" data-zh="常见问题" data-ms="Soalan Lazim" data-ta="கேள்வி-பதில்">FAQ</a></li>
       <li><a href="contact/" data-nav="contact" data-zh="联系我们" data-ms="Hubungi" data-ta="தொடர்புக்கு">Contact</a></li>
-      <li><a href="resources/" data-nav="resources" data-zh="学习资源" data-ms="Sumber" data-ta="வளங்கள்">Resources</a></li>
+      <li><a href="blog/" data-nav="blog" data-zh="博客" data-ms="Blog" data-ta="வலைப்பதிவு">Blog</a></li>
+      <li><a href="resources/" data-nav="resources" data-zh="免费笔记" data-ms="Nota Percuma" data-ta="இலவசக் குறிப்புகள்">Free Notes</a></li>
     </ul>
     <div class="nav-tools">
       <label class="lang" title="Language">
@@ -751,10 +751,6 @@ header.site.compact .nav-tools .btn{display:none}
           <option value="ta">தமிழ்</option>
         </select>
       </label>
-      <a class="cart-btn" id="cartBtn" href="#cart" aria-label="Cart">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
-        <span class="badge" id="cartCount" hidden>0</span>
-      </a>
       <a class="btn btn-gold" href="contact/" data-zh="寻找补习老师" data-ms="Dapatkan Tutor" data-ta="ஆசிரியரைக் கோருங்கள்">Request a Tutor</a>
     </div>
     <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span><span></span></button>
@@ -859,6 +855,7 @@ header.site.compact .nav-tools .btn{display:none}
     </div>
   </div>
 
+  <!--SCHOOL_LOGOS-->
   <div class="section" style="padding-top:0">
     <div class="wrap">
       <div class="totm-band">
@@ -867,7 +864,7 @@ header.site.compact .nav-tools .btn{display:none}
           <h2 data-zh="认识本月优秀老师" data-ms="Kenali Tutor Bulan Ini" data-ta="இம்மாதச் சிறந்த ஆசிரியர்களைச் சந்தியுங்கள்" data-cms="h2_003">Meet our Tutors of the Month</h2>
           <div class="totm-people" id="homeTotm"></div>
         </div>
-        <a class="btn btn-gold" href="tutor-of-the-month/" data-zh="认识他们 →" data-ms="Kenali mereka →" data-ta="அவர்களைச் சந்தியுங்கள் →" data-cms="a_006">Meet them →</a>
+        <a class="btn btn-gold" href="tutors/#star-tutors" data-zh="认识他们 →" data-ms="Kenali mereka →" data-ta="அவர்களைச் சந்தியுங்கள் →" data-cms="a_006">Meet them →</a>
       </div>
     </div>
   </div>
@@ -976,56 +973,11 @@ header.site.compact .nav-tools .btn{display:none}
   </div>
 </section>
 
-<!-- ================= SHOP ================= -->
-<section data-page="shop">
-  <div class="page-hero"><div class="wrap">
-    <span class="eyebrow" data-zh="商店" data-ms="Kedai" data-ta="கடை">Shop</span>
-    <h2 class="ph1" data-zh="巩固练习" data-ms="Lembaran Kerja Pilihan" data-ta="தேர்ந்தெடுக்கப்பட்ட பயிற்சித் தாள்கள்">Curated Worksheets</h2>
-    <p data-zh="浏览我们由经验丰富的老师精心制作的作业，这些作业与教育部课程大纲完美契合。每一份工作表都旨在增强学习，巩固关键概念，为学生的学业进步提供全面支持。" data-ms="Kuasai sukatan pelajaran MOE. Pendidik pakar kami mereka lembaran kerja khusus untuk mengukuhkan konsep utama, menjejak kemajuan dan memacu peningkatan akademik yang sebenar." data-ta="MOE பாடத்திட்டத்தில் தேர்ச்சி பெறுங்கள். முக்கியக் கருத்துகளை வலுப்படுத்தவும், முன்னேற்றத்தைக் கண்காணிக்கவும், உண்மையான கல்வி வளர்ச்சியை ஏற்படுத்தவும் எங்கள் நிபுணத்துவக் கல்வியாளர்கள் இலக்குசார்ந்த பயிற்சித் தாள்களை வடிவமைக்கின்றனர்.">Master the MOE syllabus. Our expert educators design targeted worksheets to reinforce key concepts, track progress, and drive real academic growth.</p>
-  </div></div>
-  <div class="section white">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 data-zh="按科目浏览" data-ms="Layari Mengikut Subjek" data-ta="பாடவாரியாகப் பாருங்கள்">Browse by Subject</h2>
-        <p class="lead" data-zh="点击科目即可查看相关资料。" data-ms="Ketik subjek untuk melihat kertas yang tersedia." data-ta="கிடைக்கும் தாள்களைப் பார்க்க ஒரு பாடத்தைத் தட்டுங்கள்.">Tap a subject to see the papers available.</p>
-      </div>
-      <div class="acc" data-catalog></div>
-    </div>
-  </div>
-  <div class="section">
-    <div class="wrap">
-      <div class="section-head center"><span class="eyebrow" data-zh="家长怎么说" data-ms="Kata ibu bapa" data-ta="பெற்றோர் சொல்வது">What parents say</span><h2 data-zh="家长反馈" data-ms="Maklum Balas Ibu Bapa" data-ta="பெற்றோர் கருத்துகள்">Parent's Feedback</h2></div>
-      <div class="grid g2" data-lang="en ms ta">
-        <div class="quote">
-          <p><b>Enrolling my child with Tutor Trust SG was one of the best decisions I've made for their academic journey.</b></p>
-          <p>The tutor played a pivotal role in enhancing my child's understanding of key subjects. Not only did my child's grades improve significantly, but their confidence in tackling challenging topics also soared. I highly recommend Tutor Trust SG to any parent seeking quality tutoring services.</p>
-          <div class="who"><span>Ms Joanna – P4 Science</span><span class="stars">★★★★★</span></div>
-        </div>
-        <div class="quote">
-          <p>Tutor Trust SG提供的家教在提高孩子对关键科目的理解方面发挥了关键作用。我的孩子不仅成绩显著提高，而且在应对具有挑战性的课题时信心倍增。</p>
-          <div class="who"><span>刘女士 – 小学二年级数学</span><span class="stars">★★★★★</span></div>
-        </div>
-      </div>
-      <div class="grid g2" data-lang="zh">
-        <div class="quote">
-          <p>我们对Tutor Trust SG的家教服务印象深刻。家教不仅教学水平高，而且能够与孩子建立良好的关系，让孩子更加享受学习的过程。我们非常满意孩子的学习成果。</p>
-          <div class="who"><span>陈先生 – 中学中三数学</span><span class="stars">★★★★★</span></div>
-        </div>
-        <div class="quote">
-          <p>孩子在Tutor Trust SG找到的家教师对他的学习帮助非常大。家教的耐心和专业使孩子更有信心地面对学业挑战，成绩也有了显著提升。非常感谢Tutor Trust SG提供的优质服务！</p>
-          <div class="who"><span>思宁女士 – 小学三年级中文</span><span class="stars">★★★★★</span></div>
-        </div>
-      </div>
-      <div class="center" style="margin-top:28px"><a class="btn btn-blue" href="#feedback" data-zh="更多家长反馈" data-ms="Lagi Maklum Balas Ibu Bapa" data-ta="மேலும் பெற்றோர் கருத்துகள்">More Parent's Feedback</a></div>
-    </div>
-  </div>
-</section>
-
 <!-- ================= FEEDBACK ================= -->
 <section data-page="feedback">
   <div class="page-hero"><div class="wrap">
     <span class="eyebrow" data-zh="家长评价" data-ms="Testimoni" data-ta="சான்றுரைகள்">Testimonials</span>
-    <h2 class="ph1" data-zh="家长反馈" data-ms="Maklum Balas Ibu Bapa" data-ta="பெற்றோர் கருத்துகள்">Parent's Feedback</h2>
+    <h2 class="ph1" data-zh="家长反馈" data-ms="Maklum Balas Ibu Bapa" data-ta="பெற்றோர் கருத்துகள்">Feedback from Parents</h2>
     <p data-zh="我们重视来自客户的反馈，并自豪地分享他们的见证，突出了我们的家教服务对孩子学业历程的积极影响。" data-ms="Baca pengalaman ibu bapa bersama Tutor Trust SG! Kami menghargai maklum balas pelanggan dan berbangga berkongsi testimoni mereka yang menunjukkan kesan positif perkhidmatan tuisyen kami terhadap perjalanan akademik anak-anak mereka." data-ta="Tutor Trust SG உடனான தங்கள் அனுபவங்களைப் பற்றிப் பெற்றோர் சொல்வதைப் படியுங்கள்! வாடிக்கையாளர்களின் கருத்துகளை நாங்கள் மதிக்கிறோம்; எங்கள் சேவைகள் அவர்களின் பிள்ளைகளின் கல்விப் பயணத்தில் ஏற்படுத்திய நேர்மறையான தாக்கத்தை எடுத்துக்காட்டும் சான்றுரைகளைப் பகிர்வதில் பெருமை கொள்கிறோம்.">Read what parents are saying about their experiences with Tutor Trust SG! We value feedback from our clients and are proud to share their testimonials highlighting the positive impact our tutoring services have had on their children's academic journeys.</p>
   </div></div>
   <div class="section">
@@ -1084,7 +1036,7 @@ header.site.compact .nav-tools .btn{display:none}
 <section data-page="resources">
   <div class="page-hero"><div class="wrap">
     <span class="eyebrow" data-zh="免费学习资源" data-ms="Sumber pembelajaran percuma" data-ta="இலவசக் கற்றல் வளங்கள்">Free learning resources</span>
-    <h2 class="ph1" data-zh="学习资源" data-ms="Sumber Pendidikan" data-ta="கல்வி வளங்கள்">Educational Resources</h2>
+    <h2 class="ph1" data-zh="免费笔记" data-ms="Nota Percuma" data-ta="இலவசக் குறிப்புகள்">Free Notes</h2>
     <p data-zh="选择科目和年级，即可打开您需要的笔记。" data-ms="Pilih subjek, pilih tahap dan buka nota yang anda perlukan." data-ta="ஒரு பாடத்தையும் நிலையையும் தேர்ந்தெடுத்து, உங்களுக்குத் தேவையான குறிப்புகளைத் திறவுங்கள்.">Pick a subject, choose a level, and open the notes you need.</p>
   </div></div>
   <div class="section">
@@ -1092,42 +1044,6 @@ header.site.compact .nav-tools .btn{display:none}
   </div>
 </section>
 
-<!-- ================= TUTOR OF THE MONTH ================= -->
-<section data-page="totm">
-  <div class="page-hero"><div class="wrap">
-    <span class="eyebrow" data-zh="本月优秀老师" data-ms="Tutor Bulan Ini" data-ta="இம்மாத ஆசிரியர்">Tutor of the Month</span>
-    <h2 class="ph1" data-zh="认识本月优秀老师" data-ms="Kenali Tutor Bulan Ini" data-ta="இம்மாதச் சிறந்த ஆசிரியர்களைச் சந்தியுங்கள்">Meet our Tutors of the Month</h2>
-    <p data-zh="每个月，我们都会表扬为学生付出更多努力的老师。欢迎通过 WhatsApp 为您的孩子预约他们。" data-ms="Setiap bulan, kami meraikan tutor yang berusaha lebih untuk pelajar mereka. WhatsApp kami untuk mendapatkan mereka bagi anak anda." data-ta="ஒவ்வொரு மாதமும், தங்கள் மாணவர்களுக்காகக் கூடுதல் முயற்சி எடுக்கும் ஆசிரியர்களைக் கொண்டாடுகிறோம். அவர்களை உங்கள் பிள்ளைக்குக் கோர WhatsApp-இல் எங்களைத் தொடர்புகொள்ளுங்கள்.">Every month we celebrate tutors who go the extra mile for their students. WhatsApp us to request them for your child.</p>
-  </div></div>
-  <div class="section">
-    <div class="wrap">
-      <div class="totm-list" id="totmList"></div>
-      <div class="callout" style="margin-top:36px">
-        <div><h3 data-zh="想找一位像他们一样的老师？" data-ms="Mahu tutor seperti mereka?" data-ta="இவர்களைப் போன்ற ஆசிரியர் வேண்டுமா?">Looking for a tutor like them?</h3>
-          <p data-zh="告诉我们科目和年级，我们会为您的孩子找到合适的老师。" data-ms="Beritahu kami subjek dan tahap, dan kami akan mencarikan tutor yang sesuai untuk anak anda." data-ta="பாடத்தையும் நிலையையும் எங்களிடம் சொல்லுங்கள்; உங்கள் பிள்ளைக்குப் பொருத்தமான ஆசிரியரைக் கண்டுபிடித்துத் தருவோம்.">Tell us the subject and level, and we'll find the right tutor for your child.</p></div>
-        <a class="btn btn-gold" href="contact/" data-zh="寻找补习老师" data-ms="Dapatkan Tutor" data-ta="ஆசிரியரைக் கோருங்கள்">Request a Tutor</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= SHOP: PRODUCT / CART / PAYMENT / THANK YOU ================= -->
-<section data-page="product"><div class="section"><div class="wrap" id="productRoot"></div></div></section>
-<section data-page="cart">
-  <div class="page-hero slim"><div class="wrap">
-    <span class="eyebrow" data-zh="商店" data-ms="Kedai" data-ta="கடை">Shop</span>
-    <h2 class="ph1" data-zh="购物车" data-ms="Troli anda" data-ta="உங்கள் கூடை">Your cart</h2>
-  </div></div>
-  <div class="section"><div class="wrap" id="cartRoot"></div></div>
-</section>
-<section data-page="checkout">
-  <div class="page-hero slim"><div class="wrap">
-    <span class="eyebrow" data-zh="商店" data-ms="Kedai" data-ta="கடை">Shop</span>
-    <h2 class="ph1" data-zh="付款" data-ms="Pembayaran" data-ta="கட்டணம்">Payment</h2>
-  </div></div>
-  <div class="section"><div class="wrap" id="checkoutRoot"></div></div>
-</section>
-<section data-page="thanks"><div class="section"><div class="wrap" id="thanksRoot"></div></div></section>
 
 </main>
 
@@ -1146,10 +1062,9 @@ header.site.compact .nav-tools .btn{display:none}
           <li><a href="subjects/" data-zh="科目" data-ms="Subjek" data-ta="பாடங்கள்">Subjects</a></li>
           <li><a href="tuition-rates/" data-zh="补习费用" data-ms="Kadar Tuisyen" data-ta="கட்டண விகிதங்கள்">Tuition Rates</a></li>
           <li><a href="tutors/" data-zh="补习老师" data-ms="Tutor" data-ta="ஆசிரியர்கள்">Tutors</a></li>
-          <li><a href="tutor-of-the-month/" data-zh="本月优秀老师" data-ms="Tutor Bulan Ini" data-ta="இம்மாத ஆசிரியர்">Tutor of the Month</a></li>
-          <li><a href="shop/" data-zh="商店" data-ms="Kedai" data-ta="கடை">Shop</a></li>
-          <li><a href="resources/" data-zh="学习资源" data-ms="Sumber" data-ta="வளங்கள்">Resources</a></li>
-          <li><a href="#feedback" data-zh="家长反馈" data-ms="Maklum Balas Ibu Bapa" data-ta="பெற்றோர் கருத்துகள்">Parent's Feedback</a></li>
+          <li><a href="blog/" data-zh="博客" data-ms="Blog" data-ta="வலைப்பதிவு">Blog</a></li>
+          <li><a href="resources/" data-zh="免费笔记" data-ms="Nota Percuma" data-ta="இலவசக் குறிப்புகள்">Free Notes</a></li>
+          <li><a href="#feedback" data-zh="反馈" data-ms="Maklum Balas" data-ta="கருத்துகள்">Feedback</a></li>
           <li><a href="faq/" data-zh="常见问题" data-ms="Soalan Lazim" data-ta="கேள்வி-பதில்">FAQ</a></li>
         </ul>
       </div>
@@ -1208,9 +1123,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
    Lists below use { en:"…", zh:"…", ms:"…", ta:"…" } for each piece of text.
    ===================================================================== */
 const WHATSAPP = "6593888700";
-const PAYNOW = { uen: "53472477M", name: "Tutor Trust SG" };   // where shop payments go
+
 const Z = (p, w = 1024) => `https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=${w},fit=crop/mxBrowOye3c8Qw2V/${p}`;
-const STORE = "https://cdn.zyrosite.com/cdn-ecommerce/store_01HYYTD8ZRE5EGN32QQRFHK3JN/assets/";
+
 
 /* ---- Tutor of the Month (newest first). Put new posters in the images folder. ---- */
 const TUTORS_OF_MONTH = [
@@ -1231,54 +1146,6 @@ const TUTORS_OF_MONTH = [
 ];
 
 /* ---- Shop worksheets (price in S$). `slug` is the product page address: #product/<slug> ---- */
-const PRODUCTS = [
-  { slug:"gp-gender-equality", group:"gp", ribbon:"General Paper", price:1.90,
-    name:"General Paper Paper 1 Notes and Examples (Gender Equality)", img:STORE+"eaae80f3-3c22-421b-a3cb-4887627a9424.png",
-    desc:{ en:"General Paper 1 notes and examples on the theme of Gender Equality — from an introduction and definition of the topic to examples you can use in your essays.",
-           zh:"关于“性别平等”主题的普通试卷 (GP) 试卷一笔记与范例——从主题介绍和定义，到可用于作文的例子。",
-           ms:"Nota dan contoh Kertas Am 1 bertemakan Kesaksamaan Gender — daripada pengenalan dan definisi topik hingga contoh yang boleh digunakan dalam esei anda.",
-           ta:"பாலினச் சமத்துவம் என்ற கருப்பொருளில் General Paper தாள் 1 குறிப்புகளும் எடுத்துக்காட்டுகளும் — தலைப்பின் அறிமுகம், வரையறை முதல் உங்கள் கட்டுரைகளில் பயன்படுத்தக்கூடிய எடுத்துக்காட்டுகள் வரை." } },
-  { slug:"gp-science-technology", group:"gp", ribbon:"JC General Paper", price:1.90,
-    name:"General Paper Paper 1 Notes and Examples (Science & Technology)", img:STORE+"34ccb518-e9f4-4553-88bf-6d4ad07449b4.png",
-    desc:{ en:"General Paper 1 notes and examples on the theme of Science and Technology — from an introduction to the topic to examples you can use in your essays.",
-           zh:"关于“科学与科技”主题的普通试卷 (GP) 试卷一笔记与范例——从主题介绍到可用于作文的例子。",
-           ms:"Nota dan contoh Kertas Am 1 bertemakan Sains dan Teknologi — daripada pengenalan topik hingga contoh yang boleh digunakan dalam esei anda.",
-           ta:"அறிவியல் மற்றும் தொழில்நுட்பம் என்ற கருப்பொருளில் General Paper தாள் 1 குறிப்புகளும் எடுத்துக்காட்டுகளும் — தலைப்பின் அறிமுகம் முதல் உங்கள் கட்டுரைகளில் பயன்படுத்தக்கூடிய எடுத்துக்காட்டுகள் வரை." } },
-  { slug:"gp-sg-characteristics", group:"gp", ribbon:"JC General Paper", price:1.90,
-    name:"JC General Paper SG Characteristics", img:STORE+"9c10ab7d-14f0-4101-9da5-6dfc491ca1aa.png",
-    desc:{ en:"52 Singapore characteristics you can use in JC General Paper Paper 1 compositions and the Paper 2 Application Question (AQ).",
-           zh:"52 个新加坡特点，可用于初院普通试卷 (GP) 试卷一作文及试卷二应用题 (AQ)。",
-           ms:"52 ciri Singapura yang boleh digunakan dalam karangan Kertas 1 Kertas Am Maktab Rendah dan Soalan Aplikasi (AQ) Kertas 2.",
-           ta:"JC General Paper தாள் 1 கட்டுரைகளிலும் தாள் 2 பயன்பாட்டுக் கேள்வியிலும் (AQ) பயன்படுத்தக்கூடிய 52 சிங்கப்பூர் சிறப்பம்சங்கள்." } },
-  { slug:"p4-chinese-revision-1", group:"chinese", ribbon:"P4 Chinese", price:1.90,
-    name:"P4 Chinese Revision Worksheet 1 四年级单词复习 1", img:"https://cdn.zyrosite.com/cdn-ecommerce/store_01HYYTD8ZRE5EGN32QQRFHK3JN%2Fassets%2F1717483693100-Screenshot%202024-05-28%20165017.png",
-    desc:{ en:"Primary 4 Chinese vocabulary revision worksheet, covering words such as 参加, 忍, 幸运, 辛苦, 认真 and 预防针.",
-           zh:"小学四年级华文单词复习练习，包括参加、忍、幸运、辛苦、认真、预防针等词语。",
-           ms:"Lembaran kerja ulang kaji kosa kata Bahasa Cina Darjah 4, merangkumi perkataan seperti 参加, 忍, 幸运, 辛苦, 认真 dan 预防针.",
-           ta:"தொடக்கநிலை 4 சீன மொழிச் சொல்லகராதி மீள்பார்வைப் பயிற்சித் தாள்; 参加, 忍, 幸运, 辛苦, 认真, 预防针 போன்ற சொற்கள் அடங்கியது." } },
-  { slug:"psle-chinese-composition-openings", group:"chinese", ribbon:"PSLE Chinese", price:1.90,
-    name:"小学必备作文好开头法 Primary School Chinese Composition Useful Opening Phrases", img:"https://cdn.zyrosite.com/cdn-ecommerce/store_01HYYTD8ZRE5EGN32QQRFHK3JN%2Fassets%2F1717483288004-Screenshot%202024-06-04%20144043.png",
-    desc:{ en:"Useful ways to open a primary school Chinese composition, with good phrases for openings such as sunny days (阳光明媚), rainy days (下雨天), dialogue, the school bell and flashbacks.",
-           zh:"小学华文作文必备好开头法，好词好句包括：阳光明媚、下雨天、对话开头法、铃声开头法、回忆开头法。",
-           ms:"Cara berguna untuk memulakan karangan Bahasa Cina sekolah rendah, dengan frasa menarik bagi pembukaan cuaca cerah (阳光明媚), hari hujan (下雨天), dialog, bunyi loceng dan imbas kembali.",
-           ta:"தொடக்கப்பள்ளி சீன மொழிக் கட்டுரையைத் தொடங்குவதற்கான பயனுள்ள வழிகள்; வெயில் நாள் (阳光明媚), மழை நாள் (下雨天), உரையாடல், பள்ளி மணியோசை, நினைவுகூரல் போன்ற தொடக்கங்களுக்கான நல்ல சொற்றொடர்கள் அடங்கியது." } },
-  { slug:"s2-history-unit-3", group:"history", ribbon:"S2 History", price:1.90,
-    name:"S2 History Unit 3 Comprehensive Notes", img:"https://cdn.zyrosite.com/cdn-ecommerce/store_01HYYTD8ZRE5EGN32QQRFHK3JN%2Fassets%2F1717609733421-S2_Hist_Unit3_Notes_Cover.png",
-    desc:{ en:"Comprehensive notes for Secondary 2 History Unit 3, on British rule and external developments.",
-           zh:"中二历史第三单元完整笔记，内容涵盖英国统治与外部发展。",
-           ms:"Nota lengkap Sejarah Menengah 2 Unit 3, tentang pemerintahan British dan perkembangan luar.",
-           ta:"உயர்நிலை 2 வரலாறு, அலகு 3-க்கான விரிவான குறிப்புகள் — பிரிட்டிஷ் ஆட்சியும் வெளிப்புற நிகழ்வுகளும்." } }
-];
-const GROUPS = {
-  gp:      { ico:"GP", name:{ en:"General Paper", zh:"普通试卷 (GP)", ms:"Kertas Am (GP)", ta:"General Paper (GP)" },
-             sub:{ en:"JC · Paper 1 notes & examples", zh:"初级学院 · 试卷一笔记与范例", ms:"Maktab Rendah · Nota & contoh Kertas 1", ta:"தொடக்கக் கல்லூரி · தாள் 1 குறிப்புகள் & எடுத்துக்காட்டுகள்" } },
-  chinese: { ico:"华", name:{ en:"Chinese", zh:"华文", ms:"Bahasa Cina", ta:"சீன மொழி" },
-             sub:{ en:"Primary · P4 & PSLE", zh:"小学 · 小四及小六会考", ms:"Rendah · P4 & PSLE", ta:"தொடக்கநிலை · P4 & PSLE" } },
-  history: { ico:"H", name:{ en:"History", zh:"历史", ms:"Sejarah", ta:"வரலாறு" },
-             sub:{ en:"Secondary · S2", zh:"中学 · 中二", ms:"Menengah · S2", ta:"உயர்நிலை · S2" } }
-};
-
-/* ---- FAQ, grouped by topic ---- */
 const FAQ = [
   { topic:{ en:"Getting started", zh:"开始了解", ms:"Bermula", ta:"தொடக்கம்" }, items:[
     { q:{ en:"How can I request a tutor for my child?", zh:"如何为我的孩子申请补习老师？", ms:"Bagaimanakah saya boleh mendapatkan tutor untuk anak saya?", ta:"என் பிள்ளைக்கு ஆசிரியரை எப்படிக் கோருவது?" },
@@ -1392,7 +1259,7 @@ const FEEDBACK = ["ttsg-review-2-m5Kv5P1N91TykQGG.jpg","ttsg-review-15-mxBr6xkno
 const UI = {
   en:{ papers:n=>`${n} paper${n>1?"s":""}`, view:"View →", resources:n=>`${n} resource${n===1?"":"s"}`, soon:"Coming soon",
        step1:"Step 1", chooseSubject:"Choose a subject", step2:"Step 2", chooseLevel:s=>`${s}: choose a level`, notes:l=>`${l} notes`,
-       pages:n=>`${n} page${n>1?"s":""}`, related:"Related worksheets in our shop", resHome:"Resources",
+       pages:n=>`${n} page${n>1?"s":""}`, related:"Related worksheets in our shop", resHome:"Free Notes",
        helpTitle:s=>`Need more help with ${s}?`, helpText:"Our tutors can walk your child through these topics 1-to-1.", request:"Request a Tutor",
        required:"Please fill in all required fields.",
        totmBadge:"Tutor of the Month", requestTutor:n=>`Request ${n}`, viewPoster:"Tap the poster to enlarge it",
@@ -1409,10 +1276,10 @@ const UI = {
        amount:"Amount", payee:"Payee", email:"Email", paid:"I've paid — submit my order", sending:"Submitting…", back:"← Back",
        thanksTitle:"Thank you! We've received your order.", thanksText:e=>`Once we've confirmed your payment, we'll email your worksheets to ${e}. Questions? WhatsApp us at 9388 8700.`,
        orderFail:"We couldn't submit your order online. Please send it to us on WhatsApp instead — it's already filled in.", sendWA:"Send order on WhatsApp", backShop:"Back to shop",
-       titles:{ home:"Home Tuition Singapore | Find a Home Tutor", about:"About Our Home Tuition Agency", tutors:"Find Home Tutors by Level & Subject", totm:"Tutor of the Month", shop:"Shop", product:"Shop", cart:"Cart", checkout:"Payment", thanks:"Thank you", feedback:"Parent's Feedback", faq:"FAQ", contact:"Contact", resources:"Resources" } },
+       titles:{ home:"Home Tuition Singapore | Find a Home Tutor", about:"About Our Home Tuition Agency", tutors:"Find Home Tutors by Level & Subject", totm:"Tutor of the Month", shop:"Shop", product:"Shop", cart:"Cart", checkout:"Payment", thanks:"Thank you", feedback:"Feedback from Parents", faq:"FAQ", contact:"Contact", resources:"Free Study Notes" } },
   zh:{ papers:n=>`${n} 份`, view:"查看 →", resources:n=>`${n} 份资料`, soon:"即将推出",
        step1:"第一步", chooseSubject:"选择科目", step2:"第二步", chooseLevel:s=>`${s}：选择年级`, notes:l=>`${l}笔记`,
-       pages:n=>`共 ${n} 页`, related:"商店相关练习", resHome:"学习资源",
+       pages:n=>`共 ${n} 页`, related:"商店相关练习", resHome:"免费笔记",
        helpTitle:s=>`需要更多${s}辅导？`, helpText:"我们的老师可以一对一为您的孩子讲解这些课题。", request:"寻找补习老师",
        required:"请填写所有必填项。",
        totmBadge:"本月优秀老师", requestTutor:n=>`预约${n}`, viewPoster:"点击海报即可放大",
@@ -1432,7 +1299,7 @@ const UI = {
        titles:{ home:"新加坡家教补习 | 寻找家教老师", about:"关于我们", tutors:"按年级和科目寻找家教老师", totm:"本月优秀老师", shop:"商店", product:"商店", cart:"购物车", checkout:"付款", thanks:"谢谢", feedback:"家长反馈", faq:"常见问题", contact:"联系我们", resources:"学习资源" } },
   ms:{ papers:n=>`${n} kertas`, view:"Lihat →", resources:n=>`${n} sumber`, soon:"Akan datang",
        step1:"Langkah 1", chooseSubject:"Pilih subjek", step2:"Langkah 2", chooseLevel:s=>`${s}: pilih tahap`, notes:l=>`Nota ${l}`,
-       pages:n=>`${n} halaman`, related:"Lembaran kerja berkaitan di kedai kami", resHome:"Sumber",
+       pages:n=>`${n} halaman`, related:"Lembaran kerja berkaitan di kedai kami", resHome:"Nota Percuma",
        helpTitle:s=>`Perlukan bantuan lanjut dengan ${s}?`, helpText:"Tutor kami boleh membimbing anak anda dalam topik ini secara 1-ke-1.", request:"Dapatkan Tutor",
        required:"Sila isi semua ruangan wajib.",
        totmBadge:"Tutor Bulan Ini", requestTutor:n=>`Dapatkan ${n}`, viewPoster:"Ketik poster untuk membesarkannya",
@@ -1452,7 +1319,7 @@ const UI = {
        titles:{ home:"Tuisyen di Rumah Singapura | Cari Tutor", about:"Tentang Kami", tutors:"Cari Tutor mengikut Peringkat & Subjek", totm:"Tutor Bulan Ini", shop:"Kedai", product:"Kedai", cart:"Troli", checkout:"Pembayaran", thanks:"Terima kasih", feedback:"Maklum Balas Ibu Bapa", faq:"Soalan Lazim", contact:"Hubungi", resources:"Sumber" } },
   ta:{ papers:n=>`${n} தாள்கள்`, view:"பார்க்க →", resources:n=>`${n} வளங்கள்`, soon:"விரைவில்",
        step1:"படி 1", chooseSubject:"பாடத்தைத் தேர்ந்தெடுங்கள்", step2:"படி 2", chooseLevel:s=>`${s}: நிலையைத் தேர்ந்தெடுங்கள்`, notes:l=>`${l} குறிப்புகள்`,
-       pages:n=>`${n} பக்கங்கள்`, related:"எங்கள் கடையில் தொடர்புடைய பயிற்சித் தாள்கள்", resHome:"வளங்கள்",
+       pages:n=>`${n} பக்கங்கள்`, related:"எங்கள் கடையில் தொடர்புடைய பயிற்சித் தாள்கள்", resHome:"இலவசக் குறிப்புகள்",
        helpTitle:s=>`${s} பாடத்தில் மேலும் உதவி தேவையா?`, helpText:"எங்கள் ஆசிரியர்கள் இந்தத் தலைப்புகளை உங்கள் பிள்ளைக்கு ஒருவருக்கு ஒருவர் முறையில் கற்றுத்தர முடியும்.", request:"ஆசிரியரைக் கோருங்கள்",
        required:"கட்டாயப் புலங்கள் அனைத்தையும் நிரப்பவும்.",
        totmBadge:"இம்மாத ஆசிரியர்", requestTutor:n=>`${n}-ஐக் கோருங்கள்`, viewPoster:"சுவரொட்டியைப் பெரிதாக்க அதைத் தட்டுங்கள்",
@@ -1518,7 +1385,7 @@ function applyLang() {
   $$("[data-lang]").forEach(el => { el.hidden = !el.dataset.lang.split(/\s+/).includes(LANG); });
   $("#langSel").value = LANG;
   $("#langCode").textContent = LANGS[LANG].code;
-  renderCatalog(); renderFAQ(); renderTotm(); renderHomeTotm(); updateCartBadge();
+  renderFAQ(); renderHomeTotm();
   route(true);
   checkNav();
   if (document.fonts) document.fonts.ready.then(checkNav);
@@ -1578,255 +1445,8 @@ function toast(html) {
   clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
 }
 
-/* ---------- Shop catalogue ---------- */
-const findProduct = slug => PRODUCTS.find(p => p.slug === slug);
-function productCard(p) {
-  return `<a class="product" href="#product/${p.slug}">
-    <div class="pimg"><img src="${p.img}" alt="${esc(p.name)}" loading="lazy"></div>
-    <div class="pbody"><span class="ribbon">${esc(p.ribbon)}</span><span class="pname">${esc(p.name)}</span>
-      <div class="pfoot"><span class="price">${money(p.price)}</span><span class="view">${t().view}</span></div></div>
-  </a>`;
-}
-function renderCatalog() {
-  const html = Object.keys(GROUPS).filter(g => PRODUCTS.some(p => p.group === g)).map(g => {
-    const items = PRODUCTS.filter(p => p.group === g), info = GROUPS[g];
-    const head = `<span class="ico" aria-hidden="true">${esc(info.ico)}</span>
-      <span>${esc(tr(info.name))}<span class="sub">${esc(tr(info.sub))}</span></span>
-      <span class="count">${t().papers(items.length)}</span>`;
-    return accItem(head, `<div class="products">${items.map(productCard).join("")}</div>`);
-  }).join("");
-  $$("[data-catalog]").forEach(el => el.innerHTML = html);
-}
-
-/* ---------- Cart ---------- */
-let CART = store.get("tt-cart", []).filter(s => findProduct(s));
-const saveCart = () => { store.set("tt-cart", CART); updateCartBadge(); };
-const cartItems = () => CART.map(findProduct).filter(Boolean);
-const cartTotal = () => Math.round(cartItems().reduce((s, p) => s + p.price, 0) * 100) / 100;
-function updateCartBadge() {
-  const b = $("#cartCount"); b.textContent = CART.length; b.hidden = CART.length === 0;
-  $("#cartBtn").setAttribute("aria-label", `${t().cart} (${t().items(CART.length)})`);
-}
-function addToCart(slug, quiet) {
-  if (!CART.includes(slug)) { CART.push(slug); saveCart(); }
-  if (!quiet) toast(`✓ ${esc(t().added)} · <a href="#cart">${esc(t().viewCart)} →</a>`);
-}
-function removeFromCart(slug) { CART = CART.filter(s => s !== slug); saveCart(); renderCart(); }
-
-/* ---------- Order (kept until it is submitted) ---------- */
-let ORDER = store.get("tt-order", null);
-const saveOrder = () => store.set("tt-order", ORDER);
-function newRef() {
-  const d = new Date(), abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  let r = ""; for (let i = 0; i < 4; i++) r += abc[Math.floor(Math.random() * abc.length)];
-  return `TT${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}-${r}`;
-}
-
-/* ---------- PayNow QR (SGQR / EMVCo format) ---------- */
-function crc16(s) {
-  let c = 0xFFFF;
-  for (let i = 0; i < s.length; i++) { c ^= s.charCodeAt(i) << 8; for (let j = 0; j < 8; j++) c = (c & 0x8000) ? ((c << 1) ^ 0x1021) & 0xFFFF : (c << 1) & 0xFFFF; }
-  return c.toString(16).toUpperCase().padStart(4, "0");
-}
-function paynowPayload(amount, ref) {
-  const f = (id, v) => id + String(v.length).padStart(2, "0") + v;
-  const exp = new Date(Date.now() + 30 * 864e5);
-  const expiry = `${exp.getFullYear()}${String(exp.getMonth() + 1).padStart(2, "0")}${String(exp.getDate()).padStart(2, "0")}`;
-  const acct = f("00", "SG.PAYNOW") + f("01", "2") + f("02", PAYNOW.uen) + f("03", "0") + f("04", expiry);
-  const s = f("00", "01") + f("01", "12") + f("26", acct) + f("52", "0000") + f("53", "702") +
-            f("54", String(Math.round(amount * 100) / 100)) + f("58", "SG") + f("59", PAYNOW.name) + f("60", "Singapore") + f("62", f("01", ref)) + "6304";
-  return s + crc16(s);
-}
-function paynowImage(amount, ref) {
-  const qr = qrcode(0, "M"); qr.addData(paynowPayload(amount, ref)); qr.make();
-  const n = qr.getModuleCount(), cell = 8, pad = 4 * cell, w = n * cell + pad * 2, foot = 92;
-  const c = document.createElement("canvas"); c.width = w; c.height = w + foot;
-  const g = c.getContext("2d");
-  g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
-  g.fillStyle = "#111";
-  for (let r = 0; r < n; r++) for (let col = 0; col < n; col++) if (qr.isDark(r, col)) g.fillRect(pad + col * cell, pad + r * cell, cell, cell);
-  g.fillStyle = "#7b2283"; g.fillRect(0, w, c.width, foot);
-  g.fillStyle = "#fff"; g.textAlign = "center";
-  g.font = "bold 26px sans-serif"; g.fillText(`PayNow · ${PAYNOW.name}`, c.width / 2, w + 38);
-  g.font = "600 22px sans-serif"; g.fillText(`${money(amount)} · Ref ${ref}`, c.width / 2, w + 72);
-  return c.toDataURL("image/png");
-}
-
-/* ---------- Shop pages: product, cart, payment, thank-you ---------- */
-const stepper = i => `<div class="stepper">${t().stepper.map((s, k) => `<span class="${k === i ? "on" : k < i ? "done" : ""}"><b>${k < i ? "✓" : k + 1}</b>${esc(s)}</span>`).join("")}</div>`;
+/* ---------- Breadcrumbs (Free Notes) ---------- */
 const crumbs = parts => `<nav class="crumbs" aria-label="Breadcrumb">${parts.map((p, i) => i < parts.length - 1 ? `<a href="${p[1]}">${esc(p[0])}</a><span class="sep">/</span>` : `<span>${esc(p[0])}</span>`).join("")}</nav>`;
-
-function renderProduct(slug) {
-  const p = findProduct(slug), root = $("#productRoot"), u = t();
-  if (!p) { location.hash = "shop"; return; }
-  const inCart = CART.includes(p.slug);
-  const more = PRODUCTS.filter(x => x.group === p.group && x.slug !== p.slug);
-  root.innerHTML = crumbs([[u.shop, "#shop"], [tr(GROUPS[p.group].name), "#shop"], [p.name]]) + `
-    <div class="pp">
-      <div class="pp-img"><img src="${p.img}" alt="${esc(p.name)}"></div>
-      <div>
-        <span class="ribbon">${esc(p.ribbon)}</span>
-        <h1>${esc(p.name)}</h1>
-        <div class="bigprice">${money(p.price)}</div>
-        <div class="digital"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>${esc(u.digital)}</div>
-        <div class="btn-row">
-          <button class="btn ${inCart ? "btn-outline" : "btn-blue"}" id="addBtn" type="button">${esc(inCart ? u.inCart : u.addToCart)}</button>
-          <button class="btn btn-gold" id="buyBtn" type="button">${esc(u.buyNow)}</button>
-        </div>
-        <div class="info-card"><h3>${esc(u.descTitle)}</h3><p class="muted" style="margin:0">${esc(tr(p.desc))}</p></div>
-        <div class="info-card"><h3>${esc(u.howTitle)}</h3><ol class="how">${u.how.map(s => `<li>${esc(s)}</li>`).join("")}</ol></div>
-      </div>
-    </div>
-    ${more.length ? `<div class="related"><h3>${esc(tr(GROUPS[p.group].name))}</h3><div class="products">${more.map(productCard).join("")}</div></div>` : ""}`;
-  $("#addBtn").addEventListener("click", () => { addToCart(p.slug); renderProduct(p.slug); });
-  $("#buyBtn").addEventListener("click", () => { addToCart(p.slug, true); location.hash = "cart"; });
-}
-
-function renderCart() {
-  const root = $("#cartRoot"), u = t(), items = cartItems();
-  if (!items.length) {
-    root.innerHTML = `<div class="panel empty">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
-      <h2>${esc(u.emptyCart)}</h2><a class="btn btn-blue" href="#shop">${esc(u.browse)}</a></div>`;
-    return;
-  }
-  const o = ORDER || {};
-  root.innerHTML = stepper(0) + `
-    <div class="co">
-      <div class="panel">
-        <h2>${esc(u.cart)} · ${esc(u.items(items.length))}</h2>
-        ${items.map(p => `<div class="line-item">
-          <img src="${p.img}" alt="">
-          <div class="nm"><a href="#product/${p.slug}" style="text-decoration:none">${esc(p.name)}</a><small>${esc(p.ribbon)}</small>
-            <button class="rm" type="button" data-rm="${p.slug}">${esc(u.remove)}</button></div>
-          <div class="pr">${money(p.price)}</div></div>`).join("")}
-        <div class="sum-row total"><span>${esc(u.total)}</span><span>${money(cartTotal())}</span></div>
-      </div>
-      <form class="panel" id="detailsForm" novalidate>
-        <h2>${esc(u.yourDetails)}</h2>
-        <div class="form-stack">
-          <label class="f">${esc(u.nameLabel)} <em class="req">*</em><input name="name" required autocomplete="name" value="${esc(o.name || "")}"></label>
-          <label class="f">${esc(u.emailLabel)} <em class="req">*</em><input name="email" type="email" required autocomplete="email" value="${esc(o.email || "")}"><span class="field-hint">${esc(u.emailHint)}</span></label>
-          <label class="f">${esc(u.phoneOpt)}<input name="phone" inputmode="tel" autocomplete="tel" value="${esc(o.phone || "")}"></label>
-        </div>
-        <p class="err" id="detailsErr" hidden></p>
-        <button class="btn btn-gold" type="submit" style="width:100%;margin-top:18px">${esc(u.toPayment)} →</button>
-      </form>
-    </div>`;
-  $$("[data-rm]", root).forEach(b => b.addEventListener("click", () => removeFromCart(b.dataset.rm)));
-  $("#detailsForm").addEventListener("submit", e => {
-    e.preventDefault();
-    const f = e.target, d = Object.fromEntries(new FormData(f)), err = $("#detailsErr");
-    const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(d.email).trim());
-    const bad = [];
-    if (!String(d.name).trim()) bad.push("name");
-    if (!okEmail) bad.push("email");
-    $$("input", f).forEach(i => i.style.borderColor = bad.includes(i.name) ? "#d33" : "");
-    if (bad.length) { err.textContent = bad.includes("email") && String(d.email).trim() ? u.badEmail : u.required; err.hidden = false; return; }
-    const sameCart = ORDER && ORDER.cart && ORDER.cart.join() === CART.join();
-    ORDER = { ref: sameCart ? ORDER.ref : newRef(), cart: [...CART], total: cartTotal(),
-              name: d.name.trim(), email: d.email.trim(), phone: String(d.phone || "").trim() };
-    saveOrder();
-    startStripe(ORDER, f.querySelector('button[type="submit"]'));
-  });
-}
-
-/* Pay by Stripe (PayNow & cards) with automatic download delivery.
-   If Stripe isn't set up yet, or a worksheet has no file uploaded, fall back to the manual PayNow QR step. */
-async function startStripe(o, btn) {
-  const label = btn ? btn.textContent : "";
-  if (btn) { btn.disabled = true; btn.textContent = t().sending; }
-  try {
-    const res = await fetch("/api/checkout", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ items: o.cart, email: o.email, name: o.name, phone: o.phone, ref: o.ref }) });
-    if (res.ok) { const j = await res.json(); if (j.url) { location.href = j.url; return; } }
-  } catch (e) { /* network / not configured */ }
-  if (btn) { btn.disabled = false; btn.textContent = label; }
-  location.hash = "checkout";
-}
-function orderLines(o) {
-  const w = waT();
-  return [w.order, "", `${w.ref}: ${o.ref}`, `${w.items}:`, ...o.cart.map(s => `• ${findProduct(s).name} (${money(findProduct(s).price)})`),
-          `${w.total}: ${money(o.total)}`, `${w.name}: ${o.name}`, `${w.email}: ${o.email}`, o.phone ? `${w.phone}: ${o.phone}` : ""].filter(x => x !== "").join("\n");
-}
-function renderCheckout() {
-  const root = $("#checkoutRoot"), u = t();
-  if (!ORDER || !CART.length || ORDER.cart.join() !== CART.join()) { location.hash = "cart"; return; }
-  const o = ORDER, img = paynowImage(o.total, o.ref);
-  root.innerHTML = stepper(2) + `
-    <div class="co">
-      <div class="panel">
-        <h2>${esc(u.payTitle)}</h2>
-        <p class="muted">${esc(u.payIntro)}</p>
-        <div class="pay">
-          <div class="qr-box"><img src="${img}" alt="PayNow QR code, ${money(o.total)}, ${esc(PAYNOW.name)}">
-            <a class="btn btn-outline" style="width:100%;margin-top:12px;padding:10px 14px" href="${img}" download="TutorTrustSG-PayNow-${o.ref}.png">${esc(u.saveQR)}</a></div>
-          <div>
-            <ol class="steps-list">${u.paySteps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>
-            <dl class="kv">
-              <dt>${esc(u.amount)}</dt><dd>${money(o.total)}</dd>
-              <dt>${esc(u.payee)}</dt><dd>${esc(PAYNOW.name)}</dd>
-              <dt>${esc(u.reference)}</dt><dd>${esc(o.ref)} <button class="copy-btn" type="button" data-copy="${esc(o.ref)}">${esc(u.copy)}</button></dd>
-            </dl>
-            <p class="notice">${esc(u.onPhone)}</p>
-          </div>
-        </div>
-        <div class="manual">
-          <b>${esc(u.orTransfer)}</b>
-          <div class="uen">UEN <span>${esc(PAYNOW.uen)}</span> <button class="copy-btn" type="button" data-copy="${esc(PAYNOW.uen)}">${esc(u.copy)}</button></div>
-          <small class="muted">${esc(u.refHint)}</small>
-        </div>
-      </div>
-      <div class="panel">
-        <h2>${esc(u.summary)}</h2>
-        ${o.cart.map(findProduct).map(p => `<div class="line-item"><img src="${p.img}" alt=""><div class="nm">${esc(p.name)}</div><div class="pr">${money(p.price)}</div></div>`).join("")}
-        <div class="sum-row total"><span>${esc(u.total)}</span><span>${money(o.total)}</span></div>
-        <dl class="kv"><dt>${esc(u.nameLabel)}</dt><dd>${esc(o.name)}</dd><dt>${esc(u.email)}</dt><dd style="overflow-wrap:anywhere">${esc(o.email)}</dd></dl>
-        <button class="btn btn-gold" id="paidBtn" type="button" style="width:100%">${esc(u.paid)}</button>
-        <div id="orderFail" hidden>
-          <p class="err" style="margin-top:12px">${esc(u.orderFail)}</p>
-          <a class="btn btn-wa" style="width:100%" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent(orderLines(o))}">${WA_ICON}${esc(u.sendWA)}</a>
-        </div>
-        <a class="back-link" href="#cart">${esc(u.back)}</a>
-      </div>
-    </div>`;
-  $$("[data-copy]", root).forEach(b => b.addEventListener("click", () => {
-    const done = () => { b.textContent = u.copied; setTimeout(() => b.textContent = u.copy, 1600); };
-    if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.copy).then(done, done); else done();
-  }));
-  $("#paidBtn").addEventListener("click", submitOrder);
-}
-async function submitOrder() {
-  const btn = $("#paidBtn"), u = t(), o = ORDER;
-  btn.disabled = true; btn.textContent = u.sending;
-  const data = { "form-name": "order", "bot-field": "", ref: o.ref, name: o.name, email: o.email, phone: o.phone,
-                 items: o.cart.map(s => `${findProduct(s).name} (${money(findProduct(s).price)})`).join("\n"), total: money(o.total), language: LANG };
-  let ok = false;
-  try {
-    const res = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(data).toString() });
-    ok = res.ok;
-  } catch (e) { ok = false; }
-  if (ok) {
-    store.set("tt-last", { ref: o.ref, email: o.email, total: o.total });
-    CART = []; saveCart(); ORDER = null; saveOrder();
-    location.hash = "thanks";
-  } else {
-    btn.disabled = false; btn.textContent = u.paid;
-    $("#orderFail").hidden = false;
-  }
-}
-const GOOGLE_REVIEW = "https://search.google.com/local/writereview?placeid=ChIJZQJrL3y89KARL-YLi-YmYbQ";
-function renderThanks() {
-  const last = store.get("tt-last", null), u = t();
-  $("#thanksRoot").innerHTML = `<div class="panel thanks">
-    <div class="tick"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
-    <h2>${esc(u.thanksTitle)}</h2>
-    ${last ? `<p class="muted">${esc(u.thanksText(last.email))}</p>
-      <dl class="kv" style="max-width:320px;margin:20px auto"><dt>${esc(u.reference)}</dt><dd>${esc(last.ref)}</dd><dt>${esc(u.total)}</dt><dd>${money(last.total)}</dd></dl>` : ""}
-    <div class="btn-row" style="justify-content:center"><a class="btn btn-blue" href="#shop">${esc(u.backShop)}</a>
-      <a class="btn btn-wa" href="https://wa.me/${WHATSAPP}" target="_blank" rel="noopener">${WA_ICON}WhatsApp</a></div>
-    <p class="muted" style="margin-top:18px"><a href="${GOOGLE_REVIEW}" target="_blank" rel="noopener">${esc({zh:"在 Google 上评价我们 ★",ms:"Tulis ulasan Google ★",ta:"Google மதிப்புரை எழுதுங்கள் ★"}[LANG] || "Enjoyed our service? Leave us a Google review ★")}</a></p></div>`;
-}
 
 /* ---------- Tutor of the Month ---------- */
 function tutorWA(tm) {
@@ -1834,30 +1454,9 @@ function tutorWA(tm) {
   const name = LANG === "zh" ? tm.name.zh : tm.name.en;
   return `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(waT().tutor(name, subj))}`;
 }
-function renderTotm() {
-  const u = t();
-  $("#totmList").innerHTML = TUTORS_OF_MONTH.map((tm, i) => `
-    <article class="totm-card">
-      <button class="totm-poster" type="button" data-i="${i}" aria-label="${esc(tr(tm.name))}"><img src="${tm.img}" alt="${esc(tr(tm.name))} – ${esc(u.totmBadge)}" loading="lazy"></button>
-      <div>
-        <span class="badge-gold">★ ${esc(u.totmBadge)}</span>
-        <h2>${esc(tr(tm.name))}</h2>
-        <div class="chips">${tm.subjects.map(s => `<span>${esc(tr(s))}</span>`).join("")}</div>
-        <blockquote class="totm-quote">“${esc(tr(tm.quote))}”</blockquote>
-        <div class="btn-row">
-          <a class="btn btn-wa" href="${tutorWA(tm)}" target="_blank" rel="noopener">${WA_ICON}${esc(u.requestTutor(tr(tm.name)))}</a>
-        </div>
-        <p class="muted" style="font-size:.85rem;margin:14px 0 0">${esc(u.viewPoster)}</p>
-      </div>
-    </article>`).join("");
-}
-$("#totmList").addEventListener("click", e => {
-  const b = e.target.closest(".totm-poster");
-  if (b) openLB(TUTORS_OF_MONTH.map(x => x.img), +b.dataset.i);
-});
 function renderHomeTotm() {
   $("#homeTotm").innerHTML = TUTORS_OF_MONTH.map(tm => `
-    <a class="totm-person" href="tutor-of-the-month/"><img src="${tm.avatar}" alt=""><span><b>${esc(tr(tm.name))}</b><small>${tm.subjects.map(s => esc(tr(s))).join(" · ")}</small></span></a>`).join("");
+    <a class="totm-person" href="tutors/#star-tutors"><img src="${tm.avatar}" alt=""><span><b>${esc(tr(tm.name))}</b><small>${tm.subjects.map(s => esc(tr(s))).join(" · ")}</small></span></a>`).join("");
 }
 
 /* ---------- FAQ ---------- */
@@ -1984,7 +1583,6 @@ function renderResources(subId, lvlId, artSlug) {
     return;
   }
   if (!art) {
-    const related = sub.shopGroup ? PRODUCTS.filter(p => p.group === sub.shopGroup) : [];
     root.innerHTML = crumbs([[u.resHome, "#resources"], [tr(sub.name), `#resources/${sub.id}`], [tr(lvl.name)]]) +
       `<div class="section-head"><span class="eyebrow">${esc(tr(sub.name))} · ${esc(tr(lvl.sub))}</span><h2>${esc(u.notes(tr(lvl.name)))}</h2></div>
       <div class="art-list">${lvl.articles.map(a => `
@@ -1992,8 +1590,7 @@ function renderResources(subId, lvlId, artSlug) {
           <span class="thumb"><img src="${a.pages[0]}" alt="" loading="lazy"></span>
           <span><b>${esc(a.title)}</b><span class="d">${esc(a.desc || tr(a.tag))} · ${esc(u.pages(a.pages.length))}</span></span>
           <span class="go">${ARROW}</span>
-        </a>`).join("")}</div>
-      ${related.length ? `<div class="related"><h3>${esc(u.related)}</h3><div class="products">${related.map(productCard).join("")}</div></div>` : ""}`;
+        </a>`).join("")}</div>`;
     return;
   }
   root.innerHTML = crumbs([[u.resHome, "#resources"], [tr(sub.name), `#resources/${sub.id}`], [tr(lvl.name), `#resources/${sub.id}/${lvl.id}`], [art.title]]) +
@@ -2146,23 +1743,20 @@ $("#tutorDirRoot").addEventListener("click", e => { const b = e.target.closest("
 $("#tutorModal").addEventListener("click", e => { if (e.target.id === "tutorModal") e.target.close(); });
 
 /* ---------- Router ---------- */
-const PAGES = ["home", "about", "tutors", "totm", "shop", "product", "cart", "checkout", "thanks", "feedback", "faq", "contact", "resources"];
-const NAV_OF = { product: "shop", cart: "shop", checkout: "shop", thanks: "shop" };
+const PAGES = ["home", "about", "tutors", "feedback", "faq", "contact", "resources"];
+const NAV_OF = {};
 let currentPage = null;
 function route(langOnly) {
   const parts = (location.hash.replace(/^#\/?/, "") || "home").split("/");
-  const MOVED = { about: "about/", faq: "faq/", contact: "contact/", totm: "tutor-of-the-month/" };
-  if (MOVED[parts[0]]) { location.replace(MOVED[parts[0]] + (location.protocol === "file:" ? "index.html" : "")); return; }
+  const MOVED = { about: "about/", faq: "faq/", contact: "contact/", blog: "blog/", totm: "tutors/#star-tutors",
+    shop: "resources/", product: "resources/", cart: "resources/", checkout: "resources/", thanks: "resources/" };
+  if (MOVED[parts[0]]) { const [to, frag] = MOVED[parts[0]].split("#"); location.replace(to + (location.protocol === "file:" ? "index.html" : "") + (frag ? "#" + frag : "")); return; }
   const page = PAGES.includes(parts[0]) ? parts[0] : "home";
   $$("[data-page]").forEach(s => s.classList.toggle("show", s.dataset.page === page));
   $$("[data-nav]").forEach(a => a.classList.toggle("active", a.dataset.nav === (NAV_OF[page] || page)));
   if (page === "resources") renderResources(parts[1], parts[2], parts[3]);
   if (page === "tutors") renderTutorDir(parts[1], parts[2]);
   const tm = $("#tutorModal"); if (tm && tm.open) tm.close();
-  if (page === "product") renderProduct(parts[1]);
-  if (page === "cart") renderCart();
-  if (page === "checkout") renderCheckout();
-  if (page === "thanks") renderThanks();
   document.title = t().titles[page] + " | Tutor Trust SG";
   if (langOnly === true) return;
   const changed = page !== currentPage;
@@ -2210,7 +1804,7 @@ $("#miniForm").addEventListener("submit", e => {
 
 /* ---------- Opened from your computer (not the live site): make folder links open their index.html ---------- */
 if (location.protocol === "file:") {
-  $$('a[href^="subjects/"], a[href^="tuition-rates/"], a[href^="about/"], a[href^="faq/"], a[href^="contact/"], a[href^="tutors/"], a[href^="resources/"], a[href^="shop/"], a[href^="tutor-of-the-month/"]').forEach(a => { const h = a.getAttribute("href"); if (/\/$/.test(h)) a.setAttribute("href", h + "index.html"); });
+  $$('a[href^="subjects/"], a[href^="tuition-rates/"], a[href^="about/"], a[href^="faq/"], a[href^="contact/"], a[href^="tutors/"], a[href^="resources/"], a[href^="blog/"]').forEach(a => { const h = a.getAttribute("href"); if (/\/$/.test(h)) a.setAttribute("href", h + "index.html"); });
 }
 
 /* ---------- Start ---------- */
