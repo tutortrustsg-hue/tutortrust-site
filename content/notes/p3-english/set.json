@@ -1,0 +1,10 @@
+{
+  "order": 13.3, "group": "Primary", "subject": "penglish", "level": "primary", "short": "P3 English", "color": "#0f766e", "icon": "📖",
+  "fullPdf": true, "subjectLink": ["subjects/primary/english/", "Primary English tuition"], "educationalLevel": "Primary 3", "about": "English Language",
+  "title": "Primary 3 English Notes",
+  "seo_title": "P3 English Notes: Grammar, Comprehension & Composition | Tutor Trust SG",
+  "description": "Free Primary 3 English notes for Singapore: tenses, subject-verb agreement, punctuation and direct speech, vocabulary cloze, comprehension, composition and oral.",
+  "intro": "Free Primary 3 English notes for Singapore, the year when grammar, comprehension and composition become more demanding. Each topic has key ideas, examples, learning points, common mistakes and practice with answers.",
+  "order_note": "Start with the area your child loses most marks in. Short, regular practice works best.",
+  "pdf_t1": "Primary 3 English", "pdf_t2": "Notes and Practice", "pdf_sub": "Grammar, vocabulary, comprehension, composition and oral · Learning points, common mistakes and practice with answers"
+}

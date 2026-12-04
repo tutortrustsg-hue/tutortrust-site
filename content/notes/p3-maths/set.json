@@ -1,0 +1,10 @@
+{
+  "order": 10, "group": "Primary", "subject": "pmath", "level": "primary", "short": "P3 Maths", "color": "#db2777", "icon": "🔢",
+  "fullPdf": true, "subjectLink": ["subjects/primary/maths/", "Primary Maths tuition"], "educationalLevel": "Primary 3", "about": "Mathematics",
+  "title": "Primary 3 Maths Topical Notes",
+  "seo_title": "P3 Maths Notes: Free Topical Notes & Practice | Tutor Trust SG",
+  "description": "Free Primary 3 Maths notes for Singapore: numbers to 10 000, the four operations, fractions, measurement, money, time, area and perimeter, angles and bar graphs.",
+  "intro": "Free topic-by-topic notes for Primary 3 Mathematics in Singapore, the year when word problems and bar models really take off. Each topic has key ideas, worked examples, learning points, common mistakes and practice with answers.",
+  "order_note": "Schools teach these topics in different orders, so start with the one your child is learning now.",
+  "pdf_t1": "Primary 3 Maths", "pdf_t2": "Topical Notes", "pdf_sub": "Key ideas, worked examples, bar models, learning points, common mistakes and practice questions with answers"
+}

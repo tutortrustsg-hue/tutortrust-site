@@ -1,0 +1,10 @@
+{
+  "order": 13.1, "group": "Primary", "subject": "penglish", "level": "primary", "short": "P1 English", "color": "#be185d", "icon": "📖",
+  "fullPdf": true, "subjectLink": ["subjects/primary/english/", "Primary English tuition"], "educationalLevel": "Primary 1", "about": "English Language",
+  "title": "Primary 1 English Notes",
+  "seo_title": "P1 English Notes: Phonics, Grammar & Reading | Tutor Trust SG",
+  "description": "Free Primary 1 English notes for Singapore: phonics and spelling, nouns and articles, verbs, reading for meaning, sentence writing and show-and-tell, with answers.",
+  "intro": "Free Primary 1 English notes for Singapore, written so parents can help at home. Each topic has key ideas, examples, learning points, common mistakes and short practice with answers.",
+  "order_note": "Little and often works best: 10 to 15 minutes a day of reading together makes a big difference.",
+  "pdf_t1": "Primary 1 English", "pdf_t2": "Notes and Practice", "pdf_sub": "Phonics, grammar, reading, writing and speaking · Key ideas, learning points, common mistakes and practice with answers"
+}

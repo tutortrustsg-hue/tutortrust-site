@@ -786,7 +786,7 @@ const ngBlock = (depth, filter, title, lead, heads = true) => `<div class="notes
       </div>`;
 // Notes finder: tap a stage → a subject → a level. Every link is in the HTML (works without JS and for Google);
 // the small script only hides what the parent hasn't picked yet.
-const NF_GROUPS = [["Primary", "Primary", "P4–P6", "pri"], ["Secondary", "Secondary", "Sec 1–4 · IP", "sec"], ["Junior College", "JC", "JC1–JC2", "jc"]];
+const NF_GROUPS = [["Primary", "Primary", "P1–P6", "pri"], ["Secondary", "Secondary", "Sec 1–4 · IP", "sec"], ["Junior College", "JC", "JC1–JC2", "jc"]];
 const nfSlug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 function notesFinder(depth, groups) {
   const gs = NF_GROUPS.filter(([g]) => groups.includes(g) && NOTE_SETS.some(s => s.group === g));

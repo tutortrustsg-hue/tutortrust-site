@@ -1,0 +1,10 @@
+{
+  "order": 9, "group": "Primary", "subject": "pmath", "level": "primary", "short": "P2 Maths", "color": "#7c3aed", "icon": "🔢",
+  "fullPdf": true, "subjectLink": ["subjects/primary/maths/", "Primary Maths tuition"], "educationalLevel": "Primary 2", "about": "Mathematics",
+  "title": "Primary 2 Maths Topical Notes",
+  "seo_title": "P2 Maths Notes: Free Topical Notes & Practice | Tutor Trust SG",
+  "description": "Free Primary 2 Maths notes for Singapore: numbers to 1000, addition and subtraction, times tables, fractions, length, mass, volume, money, time and graphs, with answers.",
+  "intro": "Free topic-by-topic notes for Primary 2 Mathematics in Singapore. Each topic has the key ideas, worked examples with bar models, learning points, common mistakes and practice questions with answers.",
+  "order_note": "Schools teach these topics in different orders, so start with the one your child is learning now.",
+  "pdf_t1": "Primary 2 Maths", "pdf_t2": "Topical Notes", "pdf_sub": "Key ideas, worked examples, learning points, common mistakes and practice questions with answers"
+}

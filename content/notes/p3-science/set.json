@@ -1,0 +1,10 @@
+{
+  "order": 16.5, "group": "Primary", "subject": "pscience", "level": "primary", "short": "P3 Science", "color": "#16a34a", "icon": "🌱",
+  "fullPdf": true, "subjectLink": ["subjects/primary/science/", "Primary Science tuition"], "educationalLevel": "Primary 3", "about": "Science",
+  "title": "Primary 3 Science Topical Notes",
+  "seo_title": "P3 Science Notes: Free Topical Notes & Practice | Tutor Trust SG",
+  "description": "Free Primary 3 Science notes for Singapore: living and non-living things, classifying animals and plants, fungi and bacteria, materials, magnets and fair tests.",
+  "intro": "Free topic-by-topic notes for Primary 3 Science in Singapore, the first year of Science in primary school. Each topic has key ideas, worked examples, learning points, common mistakes and practice questions with answers.",
+  "order_note": "Science answers need key words. Learn the key terms in each topic and use them in full sentences.",
+  "pdf_t1": "Primary 3 Science", "pdf_t2": "Topical Notes", "pdf_sub": "Diversity, materials, magnets and science skills · Key ideas, learning points, common mistakes and practice with answers"
+}

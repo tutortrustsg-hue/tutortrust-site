@@ -15,6 +15,69 @@ logo_url: https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,fit=crop/m
 media_folder: images/uploads
 public_folder: /images/uploads
 collections:
+- name: notes_p1_maths
+  label: "Free Notes – P1 Maths"
+  label_singular: "P1 Maths topic"
+  folder: content/notes/p1-maths
+  create: true
+  extension: md
+  format: frontmatter
+  slug: '{{slug}}'
+  summary: '{{order}}. {{title}}'
+  sortable_fields: [order, title]
+  description: "Each topic appears at tutortrust.sg/resources/p1-maths/<topic>/. Don't rename a published topic's file, so its web address stays the same. After editing, ask for the PDFs to be regenerated."
+  fields:
+  - {label: Title, name: title, widget: string}
+  - {label: Google description, name: description, widget: text, hint: "1–2 sentences, about 150 characters."}
+  - {label: Google title (optional), name: seo_title, widget: string, required: false}
+  - {label: Short summary (shown in the topic list), name: short, widget: string, required: false}
+  - {label: Icon (optional), name: icon, widget: string, required: false}
+  - {label: Topic number, name: order, widget: number, value_type: int}
+  - {label: Publish date, name: date, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false}
+  - {label: Last updated (optional), name: updated, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false, required: false}
+  - {label: Notes, name: body, widget: markdown}
+- name: notes_p2_maths
+  label: "Free Notes – P2 Maths"
+  label_singular: "P2 Maths topic"
+  folder: content/notes/p2-maths
+  create: true
+  extension: md
+  format: frontmatter
+  slug: '{{slug}}'
+  summary: '{{order}}. {{title}}'
+  sortable_fields: [order, title]
+  description: "Each topic appears at tutortrust.sg/resources/p2-maths/<topic>/. Don't rename a published topic's file, so its web address stays the same. After editing, ask for the PDFs to be regenerated."
+  fields:
+  - {label: Title, name: title, widget: string}
+  - {label: Google description, name: description, widget: text, hint: "1–2 sentences, about 150 characters."}
+  - {label: Google title (optional), name: seo_title, widget: string, required: false}
+  - {label: Short summary (shown in the topic list), name: short, widget: string, required: false}
+  - {label: Icon (optional), name: icon, widget: string, required: false}
+  - {label: Topic number, name: order, widget: number, value_type: int}
+  - {label: Publish date, name: date, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false}
+  - {label: Last updated (optional), name: updated, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false, required: false}
+  - {label: Notes, name: body, widget: markdown}
+- name: notes_p3_maths
+  label: "Free Notes – P3 Maths"
+  label_singular: "P3 Maths topic"
+  folder: content/notes/p3-maths
+  create: true
+  extension: md
+  format: frontmatter
+  slug: '{{slug}}'
+  summary: '{{order}}. {{title}}'
+  sortable_fields: [order, title]
+  description: "Each topic appears at tutortrust.sg/resources/p3-maths/<topic>/. Don't rename a published topic's file, so its web address stays the same. After editing, ask for the PDFs to be regenerated."
+  fields:
+  - {label: Title, name: title, widget: string}
+  - {label: Google description, name: description, widget: text, hint: "1–2 sentences, about 150 characters."}
+  - {label: Google title (optional), name: seo_title, widget: string, required: false}
+  - {label: Short summary (shown in the topic list), name: short, widget: string, required: false}
+  - {label: Icon (optional), name: icon, widget: string, required: false}
+  - {label: Topic number, name: order, widget: number, value_type: int}
+  - {label: Publish date, name: date, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false}
+  - {label: Last updated (optional), name: updated, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false, required: false}
+  - {label: Notes, name: body, widget: markdown}
 - name: notes_p4_maths
   label: "Free Notes – P4 Maths"
   label_singular: "P4 Maths topic"
@@ -78,6 +141,69 @@ collections:
   - {label: Publish date, name: date, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false}
   - {label: Last updated (optional), name: updated, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false, required: false}
   - {label: Notes, name: body, widget: markdown}
+- name: notes_p1_english
+  label: "Free Notes – P1 English"
+  label_singular: "P1 English topic"
+  folder: content/notes/p1-english
+  create: true
+  extension: md
+  format: frontmatter
+  slug: '{{slug}}'
+  summary: '{{order}}. {{title}}'
+  sortable_fields: [order, title]
+  description: "Each topic appears at tutortrust.sg/resources/p1-english/<topic>/. Don't rename a published topic's file, so its web address stays the same. After editing, ask for the PDFs to be regenerated."
+  fields:
+  - {label: Title, name: title, widget: string}
+  - {label: Google description, name: description, widget: text, hint: "1–2 sentences, about 150 characters."}
+  - {label: Google title (optional), name: seo_title, widget: string, required: false}
+  - {label: Short summary (shown in the topic list), name: short, widget: string, required: false}
+  - {label: Icon (optional), name: icon, widget: string, required: false}
+  - {label: Topic number, name: order, widget: number, value_type: int}
+  - {label: Publish date, name: date, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false}
+  - {label: Last updated (optional), name: updated, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false, required: false}
+  - {label: Notes, name: body, widget: markdown}
+- name: notes_p2_english
+  label: "Free Notes – P2 English"
+  label_singular: "P2 English topic"
+  folder: content/notes/p2-english
+  create: true
+  extension: md
+  format: frontmatter
+  slug: '{{slug}}'
+  summary: '{{order}}. {{title}}'
+  sortable_fields: [order, title]
+  description: "Each topic appears at tutortrust.sg/resources/p2-english/<topic>/. Don't rename a published topic's file, so its web address stays the same. After editing, ask for the PDFs to be regenerated."
+  fields:
+  - {label: Title, name: title, widget: string}
+  - {label: Google description, name: description, widget: text, hint: "1–2 sentences, about 150 characters."}
+  - {label: Google title (optional), name: seo_title, widget: string, required: false}
+  - {label: Short summary (shown in the topic list), name: short, widget: string, required: false}
+  - {label: Icon (optional), name: icon, widget: string, required: false}
+  - {label: Topic number, name: order, widget: number, value_type: int}
+  - {label: Publish date, name: date, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false}
+  - {label: Last updated (optional), name: updated, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false, required: false}
+  - {label: Notes, name: body, widget: markdown}
+- name: notes_p3_english
+  label: "Free Notes – P3 English"
+  label_singular: "P3 English topic"
+  folder: content/notes/p3-english
+  create: true
+  extension: md
+  format: frontmatter
+  slug: '{{slug}}'
+  summary: '{{order}}. {{title}}'
+  sortable_fields: [order, title]
+  description: "Each topic appears at tutortrust.sg/resources/p3-english/<topic>/. Don't rename a published topic's file, so its web address stays the same. After editing, ask for the PDFs to be regenerated."
+  fields:
+  - {label: Title, name: title, widget: string}
+  - {label: Google description, name: description, widget: text, hint: "1–2 sentences, about 150 characters."}
+  - {label: Google title (optional), name: seo_title, widget: string, required: false}
+  - {label: Short summary (shown in the topic list), name: short, widget: string, required: false}
+  - {label: Icon (optional), name: icon, widget: string, required: false}
+  - {label: Topic number, name: order, widget: number, value_type: int}
+  - {label: Publish date, name: date, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false}
+  - {label: Last updated (optional), name: updated, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false, required: false}
+  - {label: Notes, name: body, widget: markdown}
 - name: notes_p4_english
   label: "Free Notes – P4 English"
   label_singular: "P4 English topic"
@@ -131,6 +257,27 @@ collections:
   summary: '{{order}}. {{title}}'
   sortable_fields: [order, title]
   description: "Each topic appears at tutortrust.sg/resources/p6-english/<topic>/. Don't rename a published topic's file, so its web address stays the same. After editing, ask for the PDFs to be regenerated."
+  fields:
+  - {label: Title, name: title, widget: string}
+  - {label: Google description, name: description, widget: text, hint: "1–2 sentences, about 150 characters."}
+  - {label: Google title (optional), name: seo_title, widget: string, required: false}
+  - {label: Short summary (shown in the topic list), name: short, widget: string, required: false}
+  - {label: Icon (optional), name: icon, widget: string, required: false}
+  - {label: Topic number, name: order, widget: number, value_type: int}
+  - {label: Publish date, name: date, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false}
+  - {label: Last updated (optional), name: updated, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false, required: false}
+  - {label: Notes, name: body, widget: markdown}
+- name: notes_p3_science
+  label: "Free Notes – P3 Science"
+  label_singular: "P3 Science topic"
+  folder: content/notes/p3-science
+  create: true
+  extension: md
+  format: frontmatter
+  slug: '{{slug}}'
+  summary: '{{order}}. {{title}}'
+  sortable_fields: [order, title]
+  description: "Each topic appears at tutortrust.sg/resources/p3-science/<topic>/. Don't rename a published topic's file, so its web address stays the same. After editing, ask for the PDFs to be regenerated."
   fields:
   - {label: Title, name: title, widget: string}
   - {label: Google description, name: description, widget: text, hint: "1–2 sentences, about 150 characters."}
@@ -456,6 +603,69 @@ collections:
   - {label: Publish date, name: date, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false}
   - {label: Last updated (optional), name: updated, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false, required: false}
   - {label: Notes, name: body, widget: markdown}
+- name: notes_p1_chinese
+  label: "Free Notes – P1 Chinese 华文"
+  label_singular: "P1 Chinese 华文 topic"
+  folder: content/notes/p1-chinese
+  create: true
+  extension: md
+  format: frontmatter
+  slug: '{{slug}}'
+  summary: '{{order}}. {{title}}'
+  sortable_fields: [order, title]
+  description: "Each topic appears at tutortrust.sg/resources/p1-chinese/<topic>/. Don't rename a published topic's file, so its web address stays the same. After editing, ask for the PDFs to be regenerated."
+  fields:
+  - {label: Title, name: title, widget: string}
+  - {label: Google description, name: description, widget: text, hint: "1–2 sentences, about 150 characters."}
+  - {label: Google title (optional), name: seo_title, widget: string, required: false}
+  - {label: Short summary (shown in the topic list), name: short, widget: string, required: false}
+  - {label: Icon (optional), name: icon, widget: string, required: false}
+  - {label: Topic number, name: order, widget: number, value_type: int}
+  - {label: Publish date, name: date, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false}
+  - {label: Last updated (optional), name: updated, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false, required: false}
+  - {label: Notes, name: body, widget: markdown}
+- name: notes_p2_chinese
+  label: "Free Notes – P2 Chinese 华文"
+  label_singular: "P2 Chinese 华文 topic"
+  folder: content/notes/p2-chinese
+  create: true
+  extension: md
+  format: frontmatter
+  slug: '{{slug}}'
+  summary: '{{order}}. {{title}}'
+  sortable_fields: [order, title]
+  description: "Each topic appears at tutortrust.sg/resources/p2-chinese/<topic>/. Don't rename a published topic's file, so its web address stays the same. After editing, ask for the PDFs to be regenerated."
+  fields:
+  - {label: Title, name: title, widget: string}
+  - {label: Google description, name: description, widget: text, hint: "1–2 sentences, about 150 characters."}
+  - {label: Google title (optional), name: seo_title, widget: string, required: false}
+  - {label: Short summary (shown in the topic list), name: short, widget: string, required: false}
+  - {label: Icon (optional), name: icon, widget: string, required: false}
+  - {label: Topic number, name: order, widget: number, value_type: int}
+  - {label: Publish date, name: date, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false}
+  - {label: Last updated (optional), name: updated, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false, required: false}
+  - {label: Notes, name: body, widget: markdown}
+- name: notes_p3_chinese
+  label: "Free Notes – P3 Chinese 华文"
+  label_singular: "P3 Chinese 华文 topic"
+  folder: content/notes/p3-chinese
+  create: true
+  extension: md
+  format: frontmatter
+  slug: '{{slug}}'
+  summary: '{{order}}. {{title}}'
+  sortable_fields: [order, title]
+  description: "Each topic appears at tutortrust.sg/resources/p3-chinese/<topic>/. Don't rename a published topic's file, so its web address stays the same. After editing, ask for the PDFs to be regenerated."
+  fields:
+  - {label: Title, name: title, widget: string}
+  - {label: Google description, name: description, widget: text, hint: "1–2 sentences, about 150 characters."}
+  - {label: Google title (optional), name: seo_title, widget: string, required: false}
+  - {label: Short summary (shown in the topic list), name: short, widget: string, required: false}
+  - {label: Icon (optional), name: icon, widget: string, required: false}
+  - {label: Topic number, name: order, widget: number, value_type: int}
+  - {label: Publish date, name: date, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false}
+  - {label: Last updated (optional), name: updated, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false, required: false}
+  - {label: Notes, name: body, widget: markdown}
 - name: notes_p4_chinese
   label: "Free Notes – P4 Chinese 华文"
   label_singular: "P4 Chinese 华文 topic"
@@ -519,6 +729,69 @@ collections:
   - {label: Publish date, name: date, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false}
   - {label: Last updated (optional), name: updated, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false, required: false}
   - {label: Notes, name: body, widget: markdown}
+- name: notes_p1_malay
+  label: "Free Notes – P1 Malay (Bahasa Melayu)"
+  label_singular: "P1 Malay (Bahasa Melayu) topic"
+  folder: content/notes/p1-malay
+  create: true
+  extension: md
+  format: frontmatter
+  slug: '{{slug}}'
+  summary: '{{order}}. {{title}}'
+  sortable_fields: [order, title]
+  description: "Each topic appears at tutortrust.sg/resources/p1-malay/<topic>/. Don't rename a published topic's file, so its web address stays the same. After editing, ask for the PDFs to be regenerated."
+  fields:
+  - {label: Title, name: title, widget: string}
+  - {label: Google description, name: description, widget: text, hint: "1–2 sentences, about 150 characters."}
+  - {label: Google title (optional), name: seo_title, widget: string, required: false}
+  - {label: Short summary (shown in the topic list), name: short, widget: string, required: false}
+  - {label: Icon (optional), name: icon, widget: string, required: false}
+  - {label: Topic number, name: order, widget: number, value_type: int}
+  - {label: Publish date, name: date, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false}
+  - {label: Last updated (optional), name: updated, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false, required: false}
+  - {label: Notes, name: body, widget: markdown}
+- name: notes_p2_malay
+  label: "Free Notes – P2 Malay (Bahasa Melayu)"
+  label_singular: "P2 Malay (Bahasa Melayu) topic"
+  folder: content/notes/p2-malay
+  create: true
+  extension: md
+  format: frontmatter
+  slug: '{{slug}}'
+  summary: '{{order}}. {{title}}'
+  sortable_fields: [order, title]
+  description: "Each topic appears at tutortrust.sg/resources/p2-malay/<topic>/. Don't rename a published topic's file, so its web address stays the same. After editing, ask for the PDFs to be regenerated."
+  fields:
+  - {label: Title, name: title, widget: string}
+  - {label: Google description, name: description, widget: text, hint: "1–2 sentences, about 150 characters."}
+  - {label: Google title (optional), name: seo_title, widget: string, required: false}
+  - {label: Short summary (shown in the topic list), name: short, widget: string, required: false}
+  - {label: Icon (optional), name: icon, widget: string, required: false}
+  - {label: Topic number, name: order, widget: number, value_type: int}
+  - {label: Publish date, name: date, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false}
+  - {label: Last updated (optional), name: updated, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false, required: false}
+  - {label: Notes, name: body, widget: markdown}
+- name: notes_p3_malay
+  label: "Free Notes – P3 Malay (Bahasa Melayu)"
+  label_singular: "P3 Malay (Bahasa Melayu) topic"
+  folder: content/notes/p3-malay
+  create: true
+  extension: md
+  format: frontmatter
+  slug: '{{slug}}'
+  summary: '{{order}}. {{title}}'
+  sortable_fields: [order, title]
+  description: "Each topic appears at tutortrust.sg/resources/p3-malay/<topic>/. Don't rename a published topic's file, so its web address stays the same. After editing, ask for the PDFs to be regenerated."
+  fields:
+  - {label: Title, name: title, widget: string}
+  - {label: Google description, name: description, widget: text, hint: "1–2 sentences, about 150 characters."}
+  - {label: Google title (optional), name: seo_title, widget: string, required: false}
+  - {label: Short summary (shown in the topic list), name: short, widget: string, required: false}
+  - {label: Icon (optional), name: icon, widget: string, required: false}
+  - {label: Topic number, name: order, widget: number, value_type: int}
+  - {label: Publish date, name: date, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false}
+  - {label: Last updated (optional), name: updated, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false, required: false}
+  - {label: Notes, name: body, widget: markdown}
 - name: notes_p4_malay
   label: "Free Notes – P4 Malay (Bahasa Melayu)"
   label_singular: "P4 Malay (Bahasa Melayu) topic"
@@ -572,6 +845,69 @@ collections:
   summary: '{{order}}. {{title}}'
   sortable_fields: [order, title]
   description: "Each topic appears at tutortrust.sg/resources/p6-malay/<topic>/. Don't rename a published topic's file, so its web address stays the same. After editing, ask for the PDFs to be regenerated."
+  fields:
+  - {label: Title, name: title, widget: string}
+  - {label: Google description, name: description, widget: text, hint: "1–2 sentences, about 150 characters."}
+  - {label: Google title (optional), name: seo_title, widget: string, required: false}
+  - {label: Short summary (shown in the topic list), name: short, widget: string, required: false}
+  - {label: Icon (optional), name: icon, widget: string, required: false}
+  - {label: Topic number, name: order, widget: number, value_type: int}
+  - {label: Publish date, name: date, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false}
+  - {label: Last updated (optional), name: updated, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false, required: false}
+  - {label: Notes, name: body, widget: markdown}
+- name: notes_p1_tamil
+  label: "Free Notes – P1 Tamil தமிழ்"
+  label_singular: "P1 Tamil தமிழ் topic"
+  folder: content/notes/p1-tamil
+  create: true
+  extension: md
+  format: frontmatter
+  slug: '{{slug}}'
+  summary: '{{order}}. {{title}}'
+  sortable_fields: [order, title]
+  description: "Each topic appears at tutortrust.sg/resources/p1-tamil/<topic>/. Don't rename a published topic's file, so its web address stays the same. After editing, ask for the PDFs to be regenerated."
+  fields:
+  - {label: Title, name: title, widget: string}
+  - {label: Google description, name: description, widget: text, hint: "1–2 sentences, about 150 characters."}
+  - {label: Google title (optional), name: seo_title, widget: string, required: false}
+  - {label: Short summary (shown in the topic list), name: short, widget: string, required: false}
+  - {label: Icon (optional), name: icon, widget: string, required: false}
+  - {label: Topic number, name: order, widget: number, value_type: int}
+  - {label: Publish date, name: date, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false}
+  - {label: Last updated (optional), name: updated, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false, required: false}
+  - {label: Notes, name: body, widget: markdown}
+- name: notes_p2_tamil
+  label: "Free Notes – P2 Tamil தமிழ்"
+  label_singular: "P2 Tamil தமிழ் topic"
+  folder: content/notes/p2-tamil
+  create: true
+  extension: md
+  format: frontmatter
+  slug: '{{slug}}'
+  summary: '{{order}}. {{title}}'
+  sortable_fields: [order, title]
+  description: "Each topic appears at tutortrust.sg/resources/p2-tamil/<topic>/. Don't rename a published topic's file, so its web address stays the same. After editing, ask for the PDFs to be regenerated."
+  fields:
+  - {label: Title, name: title, widget: string}
+  - {label: Google description, name: description, widget: text, hint: "1–2 sentences, about 150 characters."}
+  - {label: Google title (optional), name: seo_title, widget: string, required: false}
+  - {label: Short summary (shown in the topic list), name: short, widget: string, required: false}
+  - {label: Icon (optional), name: icon, widget: string, required: false}
+  - {label: Topic number, name: order, widget: number, value_type: int}
+  - {label: Publish date, name: date, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false}
+  - {label: Last updated (optional), name: updated, widget: datetime, format: YYYY-MM-DD, date_format: D MMM YYYY, time_format: false, required: false}
+  - {label: Notes, name: body, widget: markdown}
+- name: notes_p3_tamil
+  label: "Free Notes – P3 Tamil தமிழ்"
+  label_singular: "P3 Tamil தமிழ் topic"
+  folder: content/notes/p3-tamil
+  create: true
+  extension: md
+  format: frontmatter
+  slug: '{{slug}}'
+  summary: '{{order}}. {{title}}'
+  sortable_fields: [order, title]
+  description: "Each topic appears at tutortrust.sg/resources/p3-tamil/<topic>/. Don't rename a published topic's file, so its web address stays the same. After editing, ask for the PDFs to be regenerated."
   fields:
   - {label: Title, name: title, widget: string}
   - {label: Google description, name: description, widget: text, hint: "1–2 sentences, about 150 characters."}

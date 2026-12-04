@@ -70,7 +70,7 @@ body.pdf.compact{font-size:9.2pt}
 def doc(color, cover, inner, end, compact=False):
     return f'''<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="{BASE}/assets/site.css"><style>{CSS}{COMPACT_CSS if compact else ""}</style></head>
 <body class="pdf{' compact' if compact else ''}" style="--c:{color}">{cover}{inner}{end}
-<script>document.querySelectorAll('.nb').forEach(n => {{ if (n.getBoundingClientRect().height > {PAGE_H_PX}) n.classList.add('big'); }});</script></body></html>'''
+<script>document.querySelectorAll('.nb').forEach(n => {{ if (n.getBoundingClientRect().height > {PAGE_H_PX} * 0.45) n.classList.add('big'); }});</script></body></html>'''
 def topic_html(t, label, i, n):
     return f'''<section class="topic"><div class="thead" style="--c:{t["color"]}">{t["ico"]}<div><small>{label} · Topic {i+1} of {n}</small><h2>{t["title"]}</h2><p>{t["short"]}</p></div></div>
 <p class="online" style="--c:{t["color"]}">Online version with more free notes: <a href="{t["url"]}">{t["url"].replace("https://","")}</a></p>
