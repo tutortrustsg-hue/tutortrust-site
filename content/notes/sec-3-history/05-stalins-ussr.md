@@ -1,6 +1,6 @@
 ---
 title: "Stalin's USSR"
-seo_title: "Sec 3 History: Stalin's Rise and Rule, Five-Year Plans and the Purges"
+seo_title: "Sec 3 History: Stalin's USSR, Five-Year Plans and Purges"
 description: "Free Secondary 3 History notes on Stalin's USSR: how Stalin rose to power, collectivisation, the Five-Year Plans, the purges, and propaganda."
 short: "Rise to power, collectivisation, Five-Year Plans, purges"
 icon: "☭"

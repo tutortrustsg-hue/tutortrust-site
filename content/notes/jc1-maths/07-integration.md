@@ -1,6 +1,6 @@
 ---
 title: "Integration"
-seo_title: "JC1 Maths: Integration, Substitution, By Parts and Area Under a Curve"
+seo_title: "JC1 Maths: Integration, Substitution, By Parts and Area"
 description: "Free JC1 H1 and H2 Maths notes on integration: standard integrals, definite integrals, area under a curve, and (H2) integration by substitution and by parts."
 short: "Standard integrals, area, substitution, by parts"
 icon: "∫"

@@ -1,6 +1,6 @@
 ---
 title: "Scarcity, Choice and the PPC"
-seo_title: "JC1 Economics: Scarcity, Opportunity Cost and the Production Possibility Curve"
+seo_title: "JC1 Economics: Scarcity, Opportunity Cost and the PPC"
 description: "Free JC1 H1 and H2 Economics notes on the central problem: scarcity, choice, opportunity cost, the production possibility curve and decision-making by economic agents."
 short: "Scarcity, opportunity cost, PPC"
 icon: "⚖"

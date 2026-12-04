@@ -1,6 +1,6 @@
 ---
 title: "Energetics: Photosynthesis and Respiration"
-seo_title: "JC2 Biology: Photosynthesis, Calvin Cycle, Glycolysis, Krebs Cycle"
+seo_title: "JC2 Biology: Photosynthesis, Calvin Cycle, Glycolysis, Krebs"
 description: "Free JC2 H1 and H2 Biology notes on energetics: ATP, the light-dependent reactions and Calvin cycle, and the stages of aerobic respiration (glycolysis, link reaction, Krebs cycle, oxidative phosphorylation)."
 short: "ATP, photosynthesis stages, respiration stages"
 icon: "⚡"

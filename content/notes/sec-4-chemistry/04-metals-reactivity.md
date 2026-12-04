@@ -1,6 +1,6 @@
 ---
 title: "Metals and the Reactivity Series"
-seo_title: "Sec 4 Chemistry: Reactivity Series, Extraction of Metals and Rusting"
+seo_title: "Sec 4 Chemistry: Reactivity Series, Extraction and Rusting"
 description: "Free Secondary 4 Chemistry notes on metals: the reactivity series, displacement reactions, extraction of iron in the blast furnace, alloys and rust prevention."
 short: "Reactivity series, displacement, extraction, rusting"
 icon: "🔩"

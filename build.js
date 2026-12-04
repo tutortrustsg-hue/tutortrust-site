@@ -230,12 +230,12 @@ function applyWording(html, relPath) {
     html = html.slice(0, ts) + tag + (item.en === undefined ? html.slice(te, end) : val(item.en)) + html.slice(end);
   }
   if (data.seo_title) {
-    const t = esc(data.seo_title);
+    const t = esc(clampTitle(data.seo_title));
     html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${t}</title>`)
       .replace(/(<meta property="og:title" content=")[^"]*"/, `$1${t}"`).replace(/(<meta name="twitter:title" content=")[^"]*"/, `$1${t}"`);
   }
   if (data.seo_description) {
-    const d = esc(data.seo_description);
+    const d = esc(clampDesc(data.seo_description));
     html = html.replace(/(<meta name="description" content=")[^"]*"/, `$1${d}"`)
       .replace(/(<meta property="og:description" content=")[^"]*"/, `$1${d}"`).replace(/(<meta name="twitter:description" content=")[^"]*"/, `$1${d}"`);
   }
@@ -250,7 +250,16 @@ function finish(html, depth, cmsEntry) {   // editor hooks + award badge in the 
 
 /* ------------------------------------------------------------------ shared bits */
 const SHELL = read("templates/shell.html");
+// Keep titles and descriptions within what search results display (≈65 / 158 characters)
+function clampDesc(d) {
+  d = String(d || "").replace(/\s+/g, " ").trim(); if (d.length <= 158) return d;
+  const cut = d.slice(0, 158), dot = cut.lastIndexOf(". ");
+  if (dot >= 100) return cut.slice(0, dot + 1);
+  return cut.slice(0, cut.lastIndexOf(" ")).replace(/[\s,;:–—-]+$/, "") + "…";
+}
+const clampTitle = t => (t.length > 65 && t.endsWith(" | Tutor Trust SG")) ? t.slice(0, -17) : t;
 function page({ depth, nav, title, desc, url, lds = [], main, cms, ogType = "website", ogImage = OG, extraHead = "", noindex = false }) {
+  title = clampTitle(title); desc = clampDesc(desc);
   let s = SHELL;
   if (depth !== 1) s = s.replace(/\b(href|src)="\.\.\//g, `$1="${up(depth)}`);
   s = s.replace(' aria-current="page" class="active"', "");
@@ -706,19 +715,69 @@ for (const ns of NOTE_SETS) {
   });
 }
 
-// Point each subject page at its free notes, and tell search engines that each PDF's main page is the web version
-const pdfHeaders = [];
-for (const ns of NOTE_SETS) {
-  const f = path.join(OUT, ns.subjectLink[0], "index.html");
-  if (exists(path.join("dist", ns.subjectLink[0], "index.html")) || fs.existsSync(f)) {
-    let h = fs.readFileSync(f, "utf8");
-    const depth = ns.subjectLink[0].split("/").filter(Boolean).length;
-    const promo = `<div class="notes-promo" style="--c:${ns.color}">${tile(ns.icon, ns.color, "nt-ico")}<div><b>Free ${esc(ns.short)} notes</b><small>${ns.topics.length} topics with worked examples and practice questions${ns.hasPdf || ns.topics.some(t => t.pdf) ? ", plus free PDF downloads" : ""}.</small></div><a class="btn btn-outline" href="${up(depth)}resources/${ns.id}/">Open the notes →</a></div>`;
-    if (!h.includes(`resources/${ns.id}/"`)) {
-      h = h.includes('<div class="meet-tutors">') ? h.replace('<div class="meet-tutors">', promo + '\n      <div class="meet-tutors">') : h.replace("</main>", `<div class="wrap">${promo}</div>\n</main>`);
-      fs.writeFileSync(f, h);
-    }
+// Free notes as a subject × level grid: on the Subjects page, each level page and each subject page
+const NG_SUBJ = { pmath: "Maths", penglish: "English", pscience: "Science", pchinese: "Chinese", pmalay: "Malay", ptamil: "Tamil", emath: "E-Maths", amath: "A-Maths",
+  english: "English", history: "History", gp: "General Paper", jcmaths: "Maths", jcphysics: "Physics", jcchemistry: "Chemistry", jcbiology: "Biology", jceconomics: "Economics", jchistory: "History" };
+const NG_ORDER = ["Maths", "E-Maths", "A-Maths", "English", "General Paper", "Science", "Physics", "Chemistry", "Biology", "Economics", "History", "Chinese", "Malay", "Tamil"];
+const ngRow = ns => ns.subject === "science" ? (((ns.about || "").match(/Physics|Chemistry|Biology/) || ["Science"])[0]) : (NG_SUBJ[ns.subject] || ns.about);
+function ngLevel(ns) {
+  let m;
+  if ((m = ns.id.match(/^p(\d)-/))) return "P" + m[1];
+  if ((m = ns.id.match(/^sec-(\d)-/))) return "Sec " + m[1];
+  if ((m = ns.id.match(/^jc(\d)-/))) return "JC" + m[1];
+  if (ns.id === "a-maths") return "Sec 3–4";
+  if (ns.id === "general-paper") return "JC1–2";
+  if (/cheat/.test(ns.id)) return "Cheat sheets";
+  return ns.short;
+}
+function notesGrid(depth, filter, heads = true) {
+  const sets = NOTE_SETS.filter(filter);
+  return ["Primary", "Secondary", "Junior College"].filter(g => sets.some(s => s.group === g)).map(g => {
+    const gs = sets.filter(s => s.group === g);
+    const rows = [...new Set(gs.map(ngRow))].sort((a, b) => NG_ORDER.indexOf(a) - NG_ORDER.indexOf(b));
+    return `${heads ? `<h3 class="ng-group">${g}</h3>` : ""}<div class="ng-table">${rows.map(r => {
+      const rs = gs.filter(s => ngRow(s) === r), link = rs[0].subjectLink[0];
+      return `<div class="ng-row"><a class="ng-subj" href="${up(depth)}${link}">${esc(r)}</a><div class="ng-chips">${rs.map(s => `<a class="ng-chip" style="--c:${s.color}" href="${up(depth)}resources/${s.id}/"><b>${esc(ngLevel(s))}</b><small>${s.topics.length} topics</small></a>`).join("")}</div></div>`;
+    }).join("")}</div>`;
+  }).join("\n");
+}
+const ngBlock = (depth, filter, title, lead, heads = true) => `<div class="notes-grid">
+        <h2><span class="h-ico">${nsvg("book", 20)}</span>${title}</h2>
+        <p class="ng-lead">${lead}</p>
+        ${notesGrid(depth, filter, heads)}
+        <a class="side-more" href="${up(depth)}resources/">All free notes →</a>
+      </div>`;
+{
+  const f = path.join(OUT, "subjects/index.html");
+  let h = fs.readFileSync(f, "utf8");
+  h = h.replace("<!--NOTES_GRID-->", `<section class="section" id="free-notes"><div class="wrap">
+    <div class="section-head"><span class="eyebrow">Free notes</span><h2>Free notes by level and subject</h2><p class="lead">Pick a subject, then your child's level. Every topic has a free PDF.</p></div>
+    ${notesGrid(1, () => true)}
+    <p style="margin-top:18px"><a class="btn btn-outline" href="../resources/">Browse all free notes →</a></p>
+  </div></section>`);
+  fs.writeFileSync(f, h);
+  for (const [lvl, g] of [["primary", "Primary"], ["secondary", "Secondary"], ["jc", "Junior College"]]) {
+    const lf = path.join(OUT, `subjects/${lvl}/index.html`); if (!fs.existsSync(lf)) continue;
+    let lh = fs.readFileSync(lf, "utf8");
+    const sec = `<section class="section white"><div class="wrap">${ngBlock(2, s => s.group === g, `Free ${g === "Junior College" ? "JC" : g} notes`, "Pick a subject, then a level. Free topical notes with PDF downloads.", false)}</div></section>
+  `;
+    const at = lh.indexOf('<section class="section white" id="faq">');
+    lh = at > 0 ? lh.slice(0, at) + sec + lh.slice(at) : lh.replace("</main>", sec + "</main>");
+    fs.writeFileSync(lf, lh);
   }
+}
+const pdfHeaders = [];
+for (const link of [...new Set(NOTE_SETS.map(ns => ns.subjectLink[0]))]) {
+  const f = path.join(OUT, link, "index.html"); if (!fs.existsSync(f)) continue;
+  let h = fs.readFileSync(f, "utf8");
+  const depth = link.split("/").filter(Boolean).length, mine = NOTE_SETS.filter(ns => ns.subjectLink[0] === link);
+  const multi = new Set(mine.map(ngRow)).size > 1;
+  const block = ngBlock(depth, ns => ns.subjectLink[0] === link, "Free notes for this subject",
+    multi ? "Pick a subject, then a level. Each topic has worked examples, practice questions and a free PDF." : "Pick a level. Each topic has worked examples, practice questions and a free PDF.", false);
+  h = h.includes('<div class="meet-tutors">') ? h.replace('<div class="meet-tutors">', block + '\n      <div class="meet-tutors">') : h.includes('<div class="subj-reading">') ? h.replace('<div class="subj-reading">', block + '\n      <div class="subj-reading">') : h.replace("</main>", `<div class="wrap">${block}</div>\n</main>`);
+  fs.writeFileSync(f, h);
+}
+for (const ns of NOTE_SETS) {
   if (ns.hasPdf) pdfHeaders.push(`/${ns.pdf}\n  Link: <${BASE}/resources/${ns.id}/>; rel="canonical"`);
   for (const t of ns.topics) if (t.pdf) pdfHeaders.push(`/${t.pdf}\n  Link: <${BASE}/resources/${ns.id}/${t.slug}/>; rel="canonical"`);
 }
@@ -924,7 +983,7 @@ fs.writeFileSync(path.join(OUT, "llms.txt"), `# Tutor Trust SG
 - [Request a tutor](${BASE}/contact/): share level, subject, location and budget to receive tutor profiles
 - [Our tutors](${BASE}/tutors/): profiles of tutors, including Star Tutors
 ${TUTORS.map(t => `- [${t.name}](${BASE}/tutors/${t.url_name}/): ${t.headline}`).join("\n")}
-- [Subjects](${BASE}/subjects/): Primary, Secondary, JC, IB and IGCSE subjects we cover
+- [Subjects](${BASE}/subjects/): Kindergarten (phonics, English, maths, Mother Tongue, P1 readiness), Primary, Secondary, JC, IB and IGCSE subjects we cover
 - [FAQ](${BASE}/faq/)
 - [About Tutor Trust SG](${BASE}/about/)
 

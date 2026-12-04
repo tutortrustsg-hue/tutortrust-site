@@ -1,6 +1,6 @@
 ---
 title: "Solutions and Solubility"
-seo_title: "Sec 1 Science: Solutions, Solubility and Factors Affecting Dissolving"
+seo_title: "Sec 1 Science: Solutions, Solubility and Rate of Dissolving"
 description: "Free Secondary 1 Science notes on solutions: solute, solvent, saturated solutions, solubility, and factors affecting the rate of dissolving."
 short: "Solute and solvent, saturated solutions, rate of dissolving"
 icon: "🥤"

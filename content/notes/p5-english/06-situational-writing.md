@@ -1,6 +1,6 @@
 ---
 title: "Situational Writing: The PAC Method"
-seo_title: "P5 English: Situational Writing with PAC (Purpose, Audience, Context)"
+seo_title: "P5 English: Situational Writing with the PAC Method"
 description: "Free Primary 5 English notes on situational writing: using Purpose, Audience and Context, including every required point, choosing the right tone, and a sample email."
 short: "Purpose, audience, context, covering every point"
 icon: "✉"

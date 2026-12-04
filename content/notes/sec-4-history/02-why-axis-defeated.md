@@ -1,6 +1,6 @@
 ---
 title: "Why Germany and Japan Were Defeated"
-seo_title: "Sec 4 History: Reasons for the Defeat of Germany and Japan in WWII"
+seo_title: "Sec 4 History: Why Germany and Japan Lost WWII"
 description: "Free Secondary 4 History notes on why the Axis powers lost WWII: Allied resources, key turning points, strategic mistakes, and the atomic bombs."
 short: "Allied strengths, Axis mistakes, turning points"
 icon: "🏳"

@@ -1,6 +1,6 @@
 ---
 title: "International Trade and Globalisation"
-seo_title: "JC2 Economics: Comparative Advantage, Protectionism and Globalisation"
+seo_title: "JC2 Economics: Comparative Advantage, Trade and Globalisation"
 description: "Free JC2 H1 and H2 Economics notes on trade: absolute and comparative advantage with a worked example, gains from trade, protectionism, and the costs and benefits of globalisation for Singapore."
 short: "Comparative advantage, protectionism, globalisation"
 icon: "🚢"

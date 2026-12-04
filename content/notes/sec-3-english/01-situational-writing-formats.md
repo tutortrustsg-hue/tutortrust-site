@@ -1,6 +1,6 @@
 ---
 title: "Situational Writing Formats: Email, Letter, Speech, Report, Proposal"
-seo_title: "Sec 3 English: Situational Writing Formats (Email, Speech, Report)"
+seo_title: "Sec 3 English: Situational Writing Formats"
 description: "Free Sec 3 English notes on situational writing formats: formal emails and letters, speeches, reports and proposals, with structures and original examples."
 short: "Formal email and letter, speech, report and proposal formats"
 icon: "✉"

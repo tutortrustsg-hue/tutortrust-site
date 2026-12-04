@@ -1,6 +1,6 @@
 ---
 title: "Inter-State Tensions in Southeast Asia"
-seo_title: "JC2 History: Konfrontasi, the Cambodian Conflict and Regional Tensions"
+seo_title: "JC2 History: Konfrontasi, Cambodia and Regional Tensions"
 description: "Free JC2 H1 and H2 History notes on inter-state tensions in Southeast Asia: Konfrontasi (1963–1966), Vietnam's invasion of Cambodia (1978), territorial disputes, and how they were managed."
 short: "Konfrontasi, the Cambodian conflict, causes and management"
 icon: "⚔"

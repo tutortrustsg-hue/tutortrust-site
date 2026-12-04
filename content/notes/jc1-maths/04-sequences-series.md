@@ -1,6 +1,6 @@
 ---
 title: "Sequences and Series (H2 only)"
-seo_title: "JC1 H2 Maths: Arithmetic and Geometric Progressions, Sigma Notation"
+seo_title: "JC1 H2 Maths: AP, GP and Sigma Notation"
 description: "Free JC1 H2 Maths notes on sequences and series: arithmetic and geometric progressions, sum to infinity, sigma notation and the method of differences."
 short: "AP, GP, sum to infinity, sigma notation"
 icon: "Σ"

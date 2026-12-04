@@ -1,6 +1,6 @@
 ---
 title: "History Skills: Cause, Consequence and Source Questions"
-seo_title: "Sec 2 History Skills: Cause and Consequence, Source-Based Questions"
+seo_title: "Sec 2 History: Cause, Consequence and Source Questions"
 description: "Free Secondary 2 History notes on historical skills: explaining causes and consequences, comparing sources, and answering basic source-based questions."
 short: "Causes and consequences, comparing sources"
 icon: "🧠"

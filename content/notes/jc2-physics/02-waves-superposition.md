@@ -1,6 +1,6 @@
 ---
 title: "Waves and Superposition"
-seo_title: "JC2 Physics: Interference, Diffraction, Double Slit and Stationary Waves"
+seo_title: "JC2 Physics: Interference, Diffraction and Stationary Waves"
 description: "Free JC2 H1 and H2 Physics notes on waves and superposition: intensity, polarisation, stationary waves, two-source interference, the double-slit formula and diffraction gratings."
 short: "Stationary waves, interference, double slit, gratings"
 icon: "🌊"

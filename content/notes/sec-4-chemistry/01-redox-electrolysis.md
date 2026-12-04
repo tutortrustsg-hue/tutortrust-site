@@ -1,6 +1,6 @@
 ---
 title: "Redox and Electrolysis"
-seo_title: "Sec 4 Chemistry: Redox Reactions, Oxidation States and Electrolysis"
+seo_title: "Sec 4 Chemistry: Redox, Oxidation States and Electrolysis"
 description: "Free Secondary 4 Chemistry notes on redox (oxidation and reduction in terms of oxygen, electrons and oxidation state) and electrolysis of molten and aqueous compounds."
 short: "OIL RIG, oxidation states, electrolysis products"
 icon: "⚡"

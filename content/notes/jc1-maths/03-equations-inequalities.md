@@ -1,6 +1,6 @@
 ---
 title: "Equations and Inequalities"
-seo_title: "JC1 Maths: Solving Inequalities, Rational and Modulus Inequalities"
+seo_title: "JC1 Maths: Quadratic, Rational and Modulus Inequalities"
 description: "Free JC1 H1 and H2 Maths notes on equations and inequalities: quadratic and rational inequalities, the sign-test method, modulus inequalities and systems of linear equations."
 short: "Quadratic, rational and modulus inequalities"
 icon: "≤"

@@ -1,6 +1,6 @@
 ---
 title: "Structured Essay Questions (SEQ) Skills"
-seo_title: "Sec 3 History SEQ Skills: Explain and 'How Far Do You Agree' Answers"
+seo_title: "Sec 3 History SEQ Skills: Explain and 'How Far' Answers"
 description: "Free Secondary 3 History notes on structured essay questions: writing explanation paragraphs (PEEL) and balanced 'How far do you agree' answers with a clear judgement."
 short: "PEEL paragraphs, balanced arguments, judgement"
 icon: "✍"

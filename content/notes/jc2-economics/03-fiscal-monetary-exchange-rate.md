@@ -1,6 +1,6 @@
 ---
 title: "Fiscal, Monetary and Exchange-Rate Policy"
-seo_title: "JC2 Economics: Fiscal Policy, Monetary Policy and Singapore's Exchange Rate Policy"
+seo_title: "JC2 Economics: Fiscal, Monetary and Exchange Rate Policy"
 description: "Free JC2 H1 and H2 Economics notes on demand-management policies: fiscal policy, interest-rate policy, and Singapore's exchange-rate-centred monetary policy managed by MAS."
 short: "Fiscal policy, interest rates, Singapore's S$NEER policy"
 icon: "🏦"

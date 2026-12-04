@@ -1,6 +1,6 @@
 ---
 title: "Forces, Moments and Equilibrium"
-seo_title: "JC1 Physics: Moments, Couples, Equilibrium, Upthrust and Hooke's Law"
+seo_title: "JC1 Physics: Moments, Equilibrium, Upthrust and Hooke's Law"
 description: "Free JC1 H1 and H2 Physics notes on forces: types of force, Hooke's law, upthrust, moments and couples, conditions for equilibrium and vector triangles."
 short: "Hooke's law, upthrust, moments, equilibrium"
 icon: "⚖"

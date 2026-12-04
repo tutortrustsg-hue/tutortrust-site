@@ -1,6 +1,6 @@
 ---
 title: "Nuclear Physics"
-seo_title: "JC2 Physics: Radioactive Decay, Half-Life, Mass Defect and Binding Energy"
+seo_title: "JC2 Physics: Radioactive Decay, Half-Life, Binding Energy"
 description: "Free JC2 H1 and H2 Physics notes on nuclear physics: alpha, beta and gamma decay, nuclear equations, half-life and activity, mass defect, binding energy, fission and fusion."
 short: "Decay, half-life, activity, binding energy"
 icon: "☢"

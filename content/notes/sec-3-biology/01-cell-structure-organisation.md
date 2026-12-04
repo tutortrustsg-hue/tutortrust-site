@@ -1,6 +1,6 @@
 ---
 title: "Cell Structure and Organisation"
-seo_title: "Sec 3 Biology: Cell Organelles, Specialised Cells and Organisation"
+seo_title: "Sec 3 Biology: Organelles, Specialised Cells, Organisation"
 description: "Free Secondary 3 Biology notes on cell structure: organelles and their functions (including ER, Golgi body, ribosomes), specialised cells, and levels of organisation."
 short: "Organelles, specialised cells, levels of organisation"
 icon: "🔬"

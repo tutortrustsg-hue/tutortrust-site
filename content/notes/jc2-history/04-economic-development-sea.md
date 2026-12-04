@@ -1,6 +1,6 @@
 ---
 title: "Economic Development in Southeast Asia"
-seo_title: "JC2 History: Economic Development in Southeast Asia and the 1997 Crisis"
+seo_title: "JC2 History: SEA Economic Development and the 1997 Crisis"
 description: "Free JC2 H1 and H2 History notes on economic development in Southeast Asia: import substitution, export-oriented industrialisation, the role of the state and foreign investment, and the 1997 Asian Financial Crisis."
 short: "ISI vs EOI, role of the state, 1997 crisis"
 icon: "📈"

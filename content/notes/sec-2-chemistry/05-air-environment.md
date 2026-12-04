@@ -1,6 +1,6 @@
 ---
 title: "Air and the Environment"
-seo_title: "Sec 2 Science: Composition of Air, Pollution and the Greenhouse Effect"
+seo_title: "Sec 2 Science: Air, Pollution and the Greenhouse Effect"
 description: "Free Secondary 2 Science notes on air: its composition, common pollutants and their effects, the greenhouse effect, and ways to reduce pollution."
 short: "Composition of air, pollutants, greenhouse effect"
 icon: "🌫"

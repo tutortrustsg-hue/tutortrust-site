@@ -1,6 +1,6 @@
 ---
 title: "Reproduction in Plants"
-seo_title: "P5 Science: Pollination, Fertilisation, Seed Dispersal and Germination"
+seo_title: "P5 Science: Pollination, Seed Dispersal and Germination"
 description: "Free Primary 5 Science notes on plant reproduction: flower parts, pollination, fertilisation, fruit and seed formation, seed dispersal methods and germination conditions."
 short: "Flower parts, pollination, dispersal, germination"
 icon: "🌸"

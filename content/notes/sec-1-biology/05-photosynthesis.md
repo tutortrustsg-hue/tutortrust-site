@@ -1,6 +1,6 @@
 ---
 title: "Nutrition in Plants: Photosynthesis"
-seo_title: "Sec 1 Science: Photosynthesis Equation, Leaf Structure and Factors"
+seo_title: "Sec 1 Science: Photosynthesis, Leaf Structure and Factors"
 description: "Free Secondary 1 Science notes on photosynthesis: the word equation, how leaves are adapted, testing a leaf for starch, and factors affecting the rate."
 short: "Word equation, leaf adaptations, starch test, factors"
 icon: "🍃"

@@ -1,6 +1,6 @@
 ---
 title: "Differentiation and Its Applications"
-seo_title: "A-Maths: Differentiation Rules, Tangents, Stationary Points, Rates"
+seo_title: "A-Maths: Differentiation, Tangents, Stationary Points, Rates"
 description: "Free A-Maths notes on differentiation: power, chain, product and quotient rules, derivatives of trig, exponential and log functions, tangents, stationary points and rates of change."
 short: "Rules of differentiation, tangents and normals, maxima and minima, rates"
 icon: "d/dx"

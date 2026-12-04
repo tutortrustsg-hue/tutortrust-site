@@ -1,6 +1,6 @@
 ---
 title: "Organic Chemistry II: Halogenoalkanes, Alcohols and Carbonyls"
-seo_title: "JC2 Chemistry: Halogenoalkanes, Alcohol Oxidation and Carbonyl Tests"
+seo_title: "JC2 Chemistry: Halogenoalkanes, Alcohols and Carbonyl Tests"
 description: "Free JC2 H1 and H2 Chemistry notes on halogenoalkanes (nucleophilic substitution, SN1 vs SN2), alcohols (oxidation, elimination) and carbonyl compounds (tests for aldehydes and ketones)."
 short: "Nucleophilic substitution, oxidation, carbonyl tests"
 icon: "⚗"

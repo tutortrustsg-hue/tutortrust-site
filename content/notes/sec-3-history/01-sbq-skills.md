@@ -1,6 +1,6 @@
 ---
 title: "Source-Based Questions (SBQ) Skills"
-seo_title: "Sec 3 History SBQ Skills: Inference, Purpose, Comparison, Reliability"
+seo_title: "Sec 3 History SBQ Skills: Inference, Purpose, Reliability"
 description: "Free Secondary 3 History notes on source-based case study skills: inference, purpose, comparison, reliability, surprise and assertion questions, with answer frameworks."
 short: "Inference, purpose, comparison, reliability, assertion"
 icon: "🔍"

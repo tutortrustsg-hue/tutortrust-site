@@ -1,6 +1,6 @@
 ---
 title: "Plant Transport System and Respiration"
-seo_title: "P5 Science: Plant Transport (Water-carrying and Food-carrying Tubes)"
+seo_title: "P5 Science: Plant Transport System and Respiration"
 description: "Free Primary 5 Science notes on the plant transport system: water-carrying and food-carrying tubes, ringing experiments, and respiration and gas exchange in plants."
 short: "Water-carrying and food-carrying tubes, ringing, respiration"
 icon: "🌳"

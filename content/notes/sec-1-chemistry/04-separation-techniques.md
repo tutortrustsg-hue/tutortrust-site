@@ -1,6 +1,6 @@
 ---
 title: "Separation Techniques"
-seo_title: "Sec 1 Science: Filtration, Evaporation, Distillation, Chromatography"
+seo_title: "Sec 1 Science: Separation Techniques and Chromatography"
 description: "Free Secondary 1 Science notes on separating mixtures: magnetic separation, filtration, evaporation, crystallisation, distillation and paper chromatography."
 short: "Filtration, crystallisation, distillation, chromatography"
 icon: "🧫"

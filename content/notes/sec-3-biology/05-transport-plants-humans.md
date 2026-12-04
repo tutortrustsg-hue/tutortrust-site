@@ -1,6 +1,6 @@
 ---
 title: "Transport in Flowering Plants and Humans"
-seo_title: "Sec 3 Biology: Xylem, Phloem, Transpiration, Heart and Blood Vessels"
+seo_title: "Sec 3 Biology: Transport in Plants and Humans"
 description: "Free Secondary 3 Biology notes on transport: xylem and phloem, transpiration and its factors, the human heart, double circulation and blood vessels."
 short: "Xylem, phloem, transpiration, heart, blood vessels"
 icon: "🫀"

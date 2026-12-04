@@ -1,6 +1,6 @@
 ---
 title: "Reaction Kinetics"
-seo_title: "JC1 Chemistry: Rate Equations, Order of Reaction, Half-Life, Catalysts"
+seo_title: "JC1 Chemistry: Rate Equations, Orders, Half-Life and Catalysts"
 description: "Free JC1 H1 and H2 Chemistry notes on reaction kinetics: rate, the Boltzmann distribution, catalysts, and (H2) rate equations, orders of reaction, half-life and mechanisms."
 short: "Boltzmann distribution, rate equations, half-life"
 icon: "⏱"

@@ -1,6 +1,6 @@
 ---
 title: "Transition Elements (H2 only)"
-seo_title: "JC2 H2 Chemistry: Transition Metals, Complexes, Colour and Catalysis"
+seo_title: "JC2 H2 Chemistry: Transition Metals, Complexes and Catalysis"
 description: "Free JC2 H2 Chemistry notes on transition elements: variable oxidation states, complex ions and ligands, why complexes are coloured, ligand exchange, and catalytic properties."
 short: "Oxidation states, complexes, colour, catalysis"
 icon: "🎨"

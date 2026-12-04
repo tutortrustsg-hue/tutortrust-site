@@ -1,6 +1,6 @@
 ---
 title: "Organisms, the Environment and Climate Change"
-seo_title: "JC2 Biology: Ecosystems, Biodiversity and the Impact of Climate Change"
+seo_title: "JC2 Biology: Ecosystems, Biodiversity and Climate Change"
 description: "Free JC2 H1 and H2 Biology notes on organisms and the environment: energy flow, carbon cycling, the causes of climate change and its effects on organisms, and conservation."
 short: "Energy flow, carbon cycle, climate change effects"
 icon: "🌡"

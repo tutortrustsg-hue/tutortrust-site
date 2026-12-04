@@ -1,6 +1,6 @@
 ---
 title: "Firms and Market Structures"
-seo_title: "JC1 Economics: Costs, Revenue, Profit Maximisation, Market Structures"
+seo_title: "JC1 Economics: Costs, Revenue, Profit and Market Structures"
 description: "Free JC1 H1 and H2 Economics notes on firms: costs and revenue, profit maximisation (MC = MR), economies of scale, and comparing perfect competition, monopolistic competition, oligopoly and monopoly."
 short: "Costs, MC = MR, economies of scale, market structures"
 icon: "🏢"

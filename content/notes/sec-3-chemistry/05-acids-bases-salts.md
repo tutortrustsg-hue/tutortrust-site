@@ -1,6 +1,6 @@
 ---
 title: "Acids, Bases and Salts"
-seo_title: "Sec 3 Chemistry: Acids, Bases, Salt Preparation and Solubility Rules"
+seo_title: "Sec 3 Chemistry: Acids, Bases, Salts and Solubility Rules"
 description: "Free Secondary 3 Chemistry notes on acids, bases and salts: properties, strong vs weak acids, types of oxides, solubility rules and methods of salt preparation."
 short: "Properties, oxides, solubility rules, salt preparation"
 icon: "🧂"

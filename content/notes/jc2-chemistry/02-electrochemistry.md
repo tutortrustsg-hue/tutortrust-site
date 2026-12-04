@@ -1,6 +1,6 @@
 ---
 title: "Electrochemistry (H2 only)"
-seo_title: "JC2 H2 Chemistry: Electrode Potentials, Cells and Electrolysis Calculations"
+seo_title: "JC2 H2 Chemistry: Electrode Potentials, Cells and Electrolysis"
 description: "Free JC2 H2 Chemistry notes on electrochemistry: standard electrode potentials, cell e.m.f., predicting feasibility, ΔG = −nFE, and Faraday's laws in electrolysis."
 short: "E° values, cell e.m.f., feasibility, Faraday calculations"
 icon: "🔋"

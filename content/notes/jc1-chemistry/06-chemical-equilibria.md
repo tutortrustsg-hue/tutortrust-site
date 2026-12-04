@@ -1,6 +1,6 @@
 ---
 title: "Chemical Equilibria"
-seo_title: "JC1 Chemistry: Dynamic Equilibrium, Kc, Kp and Le Chatelier's Principle"
+seo_title: "JC1 Chemistry: Equilibrium, Kc, Kp and Le Chatelier's Principle"
 description: "Free JC1 H1 and H2 Chemistry notes on chemical equilibria: dynamic equilibrium, Le Chatelier's principle, Kc calculations with ICE tables, and Kp (H2)."
 short: "Dynamic equilibrium, Le Chatelier, Kc, ICE tables"
 icon: "⇌"

@@ -1,6 +1,6 @@
 ---
 title: "Respiration and Gas Exchange"
-seo_title: "Sec 4 Biology: Aerobic and Anaerobic Respiration, Gas Exchange in Lungs"
+seo_title: "Sec 4 Biology: Respiration and Gas Exchange"
 description: "Free Secondary 4 Biology notes on respiration and gas exchange: aerobic and anaerobic respiration, oxygen debt, the alveoli and the effects of smoking."
 short: "Aerobic vs anaerobic, alveoli, smoking"
 icon: "🫁"

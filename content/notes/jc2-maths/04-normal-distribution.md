@@ -1,6 +1,6 @@
 ---
 title: "The Normal Distribution"
-seo_title: "JC2 Maths: Normal Distribution, Standardisation and Sums of Normals"
+seo_title: "JC2 Maths: Normal Distribution, Standardising and Sums"
 description: "Free JC2 H1 and H2 Maths notes on the normal distribution: standardising, finding probabilities and unknown parameters, and linear combinations of normal variables."
 short: "Standardising, inverse problems, sums of normals"
 icon: "🔔"

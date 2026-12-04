@@ -1,6 +1,6 @@
 ---
 title: "A-Level History Revision Strategy"
-seo_title: "JC2 History: A-Level Revision Strategy for Essays and Source Questions"
+seo_title: "JC2 History: A-Level Revision for Essays and Source Questions"
 description: "Free JC2 H1 and H2 History notes on revision: building theme-based evidence banks, practising essays and source questions under time, and common examiner expectations."
 short: "Evidence banks, timed practice, final checklist"
 icon: "✅"

@@ -1,6 +1,6 @@
 ---
 title: "Differentiation and Its Applications"
-seo_title: "JC1 Maths: Differentiation Rules, Stationary Points, Rates of Change"
+seo_title: "JC1 Maths: Differentiation, Stationary Points, Rates of Change"
 description: "Free JC1 H1 and H2 Maths notes on differentiation: standard derivatives, chain, product and quotient rules, stationary points, tangents and normals, and connected rates of change."
 short: "Rules, stationary points, tangents, rates of change"
 icon: "d"

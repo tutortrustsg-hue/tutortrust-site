@@ -1,6 +1,6 @@
 ---
 title: "Energy Changes in Reactions"
-seo_title: "Sec 4 Chemistry: Exothermic and Endothermic Reactions, Bond Energies"
+seo_title: "Sec 4 Chemistry: Exothermic, Endothermic and Bond Energies"
 description: "Free Secondary 4 Chemistry notes on energy changes: exothermic and endothermic reactions, energy profile diagrams, activation energy and bond energy calculations."
 short: "Exo/endothermic, energy profiles, bond energies"
 icon: "🔥"

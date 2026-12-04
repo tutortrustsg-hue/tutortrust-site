@@ -1,6 +1,6 @@
 ---
 title: "Circles"
-seo_title: "P6 Maths: Circumference and Area of Circles, Semicircles, Quadrants"
+seo_title: "P6 Maths: Circles, Semicircles and Quadrants"
 description: "Free Primary 6 Maths notes on circles: radius and diameter, circumference, area, semicircles, quadrants and composite figures, using π = 3.14 or 22/7."
 short: "Circumference, area, semicircles, quadrants, composite figures"
 icon: "◯"

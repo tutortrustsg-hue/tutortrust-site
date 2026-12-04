@@ -1,6 +1,6 @@
 ---
 title: "Measurement and Uncertainties"
-seo_title: "JC1 Physics: SI Units, Homogeneity and Propagation of Uncertainties"
+seo_title: "JC1 Physics: SI Units, Homogeneity and Uncertainties"
 description: "Free JC1 H1 and H2 Physics notes on measurement: SI base units, homogeneity of equations, systematic and random errors, accuracy and precision, and combining uncertainties."
 short: "SI units, homogeneity, errors, combining uncertainties"
 icon: "📏"

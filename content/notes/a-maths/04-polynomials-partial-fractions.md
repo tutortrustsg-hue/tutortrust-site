@@ -1,6 +1,6 @@
 ---
 title: "Polynomials and Partial Fractions"
-seo_title: "A-Maths: Remainder and Factor Theorems, Cubic Equations, Partial Fractions"
+seo_title: "A-Maths: Remainder & Factor Theorems, Cubics, Partial Fractions"
 description: "Free A-Maths notes on polynomial identities, the remainder and factor theorems, solving cubic equations, and partial fractions, with worked examples."
 short: "Remainder and factor theorems, cubic equations, partial fractions"
 icon: "P(x)"

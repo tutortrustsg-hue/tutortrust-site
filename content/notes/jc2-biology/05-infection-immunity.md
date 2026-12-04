@@ -1,6 +1,6 @@
 ---
 title: "Infection and Immunity"
-seo_title: "JC2 Biology: Innate and Adaptive Immunity, Antibodies and Vaccination"
+seo_title: "JC2 Biology: Immunity, Antibodies and Vaccination"
 description: "Free JC2 H1 and H2 Biology notes on immunity: innate defences, adaptive immunity (B and T cells), antibody structure, primary and secondary responses, and how vaccination works."
 short: "Innate vs adaptive, antibodies, vaccination"
 icon: "🛡"

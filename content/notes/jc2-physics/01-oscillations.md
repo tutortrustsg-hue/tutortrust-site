@@ -1,6 +1,6 @@
 ---
 title: "Oscillations and Simple Harmonic Motion"
-seo_title: "JC2 Physics: Simple Harmonic Motion, Energy, Damping and Resonance"
+seo_title: "JC2 Physics: SHM, Energy, Damping and Resonance"
 description: "Free JC2 H1 and H2 Physics notes on oscillations: the defining equation of SHM, displacement, velocity and acceleration, energy in SHM, damping and resonance."
 short: "SHM equations, energy, damping, resonance"
 icon: "〰"

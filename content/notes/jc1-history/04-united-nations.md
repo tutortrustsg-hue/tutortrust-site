@@ -1,6 +1,6 @@
 ---
 title: "The United Nations and Peacekeeping"
-seo_title: "JC1 History: The United Nations, Security Council and Peacekeeping"
+seo_title: "JC1 History: The UN, Security Council and Peacekeeping"
 description: "Free JC1 H1 and H2 History notes on the United Nations: its founding, structure, the Security Council veto, peacekeeping, and evaluating its effectiveness."
 short: "Founding, Security Council, peacekeeping, effectiveness"
 icon: "🕊"

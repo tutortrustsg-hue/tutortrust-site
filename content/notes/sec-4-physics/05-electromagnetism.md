@@ -1,6 +1,6 @@
 ---
 title: "Magnetism and Electromagnetism"
-seo_title: "Sec 4 Physics: Magnetic Fields, Electromagnets, Motors and Induction"
+seo_title: "Sec 4 Physics: Magnetism, Electromagnets, Motors, Induction"
 description: "Free Secondary 4 Physics notes on magnetism and electromagnetism: magnetic fields, the field around a current, electromagnets, the motor effect and electromagnetic induction."
 short: "Fields, electromagnets, motor effect, induction"
 icon: "🧲"

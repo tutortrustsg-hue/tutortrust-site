@@ -1,6 +1,6 @@
 ---
 title: "Angles, Triangles and 4-Sided Figures"
-seo_title: "P5 Maths: Angles, Triangles, Parallelograms, Rhombus and Trapezium"
+seo_title: "P5 Maths: Angles, Triangles and 4-Sided Figures"
 description: "Free Primary 5 Maths notes on angle properties: angles on a straight line, at a point, vertically opposite angles, triangles, parallelograms, rhombuses and trapeziums."
 short: "Angle rules, triangles, parallelogram, rhombus, trapezium"
 icon: "△"

@@ -1,6 +1,6 @@
 ---
 title: "Grammar: Tricky Rules for P5"
-seo_title: "P5 English Grammar: Tricky Rules, Question Tags and Relative Pronouns"
+seo_title: "P5 English Grammar: Question Tags and Relative Pronouns"
 description: "Free Primary 5 English notes on tricky grammar: question tags, relative pronouns, conditionals, collective nouns and 'neither…nor', with practice."
 short: "Question tags, relative pronouns, conditionals, collective nouns"
 icon: "⚙"

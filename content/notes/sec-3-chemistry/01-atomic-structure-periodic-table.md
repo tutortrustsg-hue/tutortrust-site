@@ -1,6 +1,6 @@
 ---
 title: "Atomic Structure and the Periodic Table"
-seo_title: "Sec 3 Chemistry: Atomic Structure, Isotopes and the Periodic Table"
+seo_title: "Sec 3 Chemistry: Atoms, Isotopes and the Periodic Table"
 description: "Free Secondary 3 Chemistry notes on atomic structure, isotopes, electronic configuration, and trends in Groups 1, 17 and 18 of the Periodic Table."
 short: "Isotopes, electronic configuration, group trends"
 icon: "⚛"

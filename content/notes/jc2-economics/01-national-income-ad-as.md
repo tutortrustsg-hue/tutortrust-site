@@ -1,6 +1,6 @@
 ---
 title: "National Income, AD/AS and the Multiplier"
-seo_title: "JC2 Economics: Aggregate Demand, Aggregate Supply and the Multiplier"
+seo_title: "JC2 Economics: AD/AS and the Multiplier"
 description: "Free JC2 H1 and H2 Economics notes on macroeconomics: the circular flow, components of aggregate demand, aggregate supply, macroeconomic equilibrium and the multiplier with calculations."
 short: "AD components, AS, equilibrium, multiplier"
 icon: "📊"

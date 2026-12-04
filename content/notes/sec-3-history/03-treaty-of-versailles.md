@@ -1,6 +1,6 @@
 ---
 title: "The Treaty of Versailles (1919)"
-seo_title: "Sec 3 History: The Treaty of Versailles, Terms and Impact on Germany"
+seo_title: "Sec 3 History: Treaty of Versailles, Terms and Impact"
 description: "Free Secondary 3 History notes on the Treaty of Versailles: aims of the Big Three, the main terms, German reactions, and how fair the treaty was."
 short: "The Big Three, terms, German reactions, fairness"
 icon: "📜"

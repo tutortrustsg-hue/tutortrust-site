@@ -1,6 +1,6 @@
 ---
 title: "Current Electricity"
-seo_title: "Sec 4 Physics: Charge, Current, Resistance, Power and Electricity Cost"
+seo_title: "Sec 4 Physics: Current, Resistance, Power and Electricity Cost"
 description: "Free Secondary 4 Physics notes on current electricity: Q = It, V = IR, resistors in series and parallel, electrical power P = VI, and calculating the cost of electricity."
 short: "Q = It, V = IR, series and parallel, P = VI, cost"
 icon: "🔌"

@@ -1,6 +1,6 @@
 ---
 title: "Biological Molecules and Enzymes"
-seo_title: "Sec 3 Biology: Carbohydrates, Proteins, Fats, Food Tests and Enzymes"
+seo_title: "Sec 3 Biology: Biological Molecules, Food Tests, Enzymes"
 description: "Free Secondary 3 Biology notes on biological molecules (carbohydrates, proteins, fats), food tests, and enzymes: the lock-and-key model, temperature and pH effects."
 short: "Food molecules, food tests, enzymes"
 icon: "🧪"

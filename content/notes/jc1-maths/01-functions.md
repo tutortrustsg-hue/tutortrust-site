@@ -1,6 +1,6 @@
 ---
 title: "Functions"
-seo_title: "JC1 Maths: Functions, Domain, Range, Inverse and Composite Functions"
+seo_title: "JC1 Maths: Functions, Domain, Range, Inverse and Composite"
 description: "Free JC1 H1 and H2 Maths notes on functions: domain and range, one-one functions, inverse functions and composite functions, with worked examples."
 short: "Domain, range, inverse and composite functions"
 icon: "ƒ"

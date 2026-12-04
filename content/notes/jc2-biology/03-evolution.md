@@ -1,6 +1,6 @@
 ---
 title: "Evolution and Natural Selection"
-seo_title: "JC2 Biology: Natural Selection, Evidence for Evolution and Speciation"
+seo_title: "JC2 Biology: Natural Selection, Evolution and Speciation"
 description: "Free JC2 H1 and H2 Biology notes on evolution: natural selection, types of selection, evidence for evolution, and allopatric and sympatric speciation."
 short: "Natural selection, evidence, speciation"
 icon: "🦕"

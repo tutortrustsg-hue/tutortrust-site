@@ -1,6 +1,6 @@
 ---
 title: "Organic Chemistry III: Carboxylic Acids, Derivatives and Nitrogen Compounds"
-seo_title: "JC2 Chemistry: Carboxylic Acids, Esters, Acyl Chlorides, Amines, Amino Acids"
+seo_title: "JC2 Chemistry: Acids, Esters, Acyl Chlorides, Amines"
 description: "Free JC2 H1 and H2 Chemistry notes on carboxylic acids and derivatives (esters, acyl chlorides, amides) and nitrogen compounds (amines, basicity, amino acids and proteins)."
 short: "Acids, esters, acyl chlorides, amines, amino acids"
 icon: "🧬"

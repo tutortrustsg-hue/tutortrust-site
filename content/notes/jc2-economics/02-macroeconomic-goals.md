@@ -1,6 +1,6 @@
 ---
 title: "Macroeconomic Goals"
-seo_title: "JC2 Economics: Growth, Unemployment, Inflation and Balance of Payments"
+seo_title: "JC2 Economics: Growth, Unemployment, Inflation and BOP"
 description: "Free JC2 H1 and H2 Economics notes on macroeconomic goals: sustainable growth, low unemployment, stable prices and a healthy balance of payments, with measures, causes and conflicts."
 short: "Growth, unemployment, inflation, BOP, conflicts"
 icon: "🎯"

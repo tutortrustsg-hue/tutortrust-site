@@ -1,6 +1,6 @@
 ---
 title: "Cell Structure, Prokaryotes and Viruses"
-seo_title: "JC1 Biology: Cell Organelles, Prokaryotes vs Eukaryotes and Viruses"
+seo_title: "JC1 Biology: Organelles, Prokaryotes, Eukaryotes and Viruses"
 description: "Free JC1 H1 and H2 Biology notes on cell structure: eukaryotic organelles, prokaryotic cells, viruses, and the endomembrane system."
 short: "Organelles, prokaryotes vs eukaryotes, viruses"
 icon: "🔬"

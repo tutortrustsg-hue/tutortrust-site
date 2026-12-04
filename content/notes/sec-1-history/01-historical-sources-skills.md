@@ -1,6 +1,6 @@
 ---
 title: "Historical Sources and Skills"
-seo_title: "Sec 1 History: Primary and Secondary Sources, Inference and Reliability"
+seo_title: "Sec 1 History: Sources, Inference and Reliability"
 description: "Free Secondary 1 History notes on historical skills: primary and secondary sources, making inferences, checking reliability and usefulness, with examples."
 short: "Primary vs secondary sources, inference, reliability"
 icon: "🔍"

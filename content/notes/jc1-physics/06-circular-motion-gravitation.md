@@ -1,6 +1,6 @@
 ---
 title: "Circular Motion and Gravitation (H2 only)"
-seo_title: "JC1 H2 Physics: Circular Motion, Centripetal Force and Gravitational Fields"
+seo_title: "JC1 H2 Physics: Circular Motion and Gravitational Fields"
 description: "Free JC1 H2 Physics notes on circular motion and gravitation: angular velocity, centripetal acceleration and force, Newton's law of gravitation, field strength and geostationary orbits."
 short: "Centripetal force, gravitation, orbits"
 icon: "🪐"

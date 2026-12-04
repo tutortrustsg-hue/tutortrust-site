@@ -1,6 +1,6 @@
 ---
 title: "Organic Chemistry"
-seo_title: "Sec 4 Chemistry: Alkanes, Alkenes, Alcohols, Carboxylic Acids, Polymers"
+seo_title: "Sec 4 Chemistry: Organic Chemistry and Polymers"
 description: "Free Secondary 4 Chemistry notes on organic chemistry: homologous series, alkanes, alkenes, alcohols, carboxylic acids, esters, cracking and polymers."
 short: "Homologous series, key reactions, polymers"
 icon: "🛢"

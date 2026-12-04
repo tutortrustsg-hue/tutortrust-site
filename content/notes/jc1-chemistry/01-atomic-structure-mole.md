@@ -1,6 +1,6 @@
 ---
 title: "Atomic Structure and the Mole Concept"
-seo_title: "JC1 Chemistry: Electronic Configuration, Ionisation Energy and Moles"
+seo_title: "JC1 Chemistry: Electron Configuration, Ionisation Energy, Moles"
 description: "Free JC1 H1 and H2 Chemistry notes on atomic structure (orbitals, electronic configuration, ionisation energy trends) and mole calculations including titrations."
 short: "Orbitals, ionisation energy, moles, titration"
 icon: "⚛"

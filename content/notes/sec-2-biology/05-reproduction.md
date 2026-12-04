@@ -1,6 +1,6 @@
 ---
 title: "Reproduction"
-seo_title: "Sec 2 Science: Sexual and Asexual Reproduction, Human Reproduction"
+seo_title: "Sec 2 Science: Sexual, Asexual and Human Reproduction"
 description: "Free Secondary 2 Science notes on reproduction: sexual vs asexual reproduction, the human reproductive system, fertilisation and the menstrual cycle basics."
 short: "Sexual vs asexual, human reproductive system"
 icon: "🌱"

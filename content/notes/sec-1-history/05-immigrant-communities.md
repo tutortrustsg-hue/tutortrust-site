@@ -1,6 +1,6 @@
 ---
 title: "Immigrant Communities in Colonial Singapore"
-seo_title: "Sec 1 History: Immigrants in Colonial Singapore, Push and Pull Factors"
+seo_title: "Sec 1 History: Immigrants in Colonial Singapore"
 description: "Free Secondary 1 History notes on immigration to colonial Singapore: push and pull factors, the main communities, the Town Plan, and life and challenges for immigrants."
 short: "Push and pull factors, communities, daily life"
 icon: "🧳"

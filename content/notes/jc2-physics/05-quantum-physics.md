@@ -1,6 +1,6 @@
 ---
 title: "Quantum Physics"
-seo_title: "JC2 Physics: Photoelectric Effect, Photons, Energy Levels, de Broglie"
+seo_title: "JC2 Physics: Photoelectric Effect, Energy Levels, de Broglie"
 description: "Free JC2 H1 and H2 Physics notes on quantum physics: photon energy, the photoelectric effect and work function, wave-particle duality, and atomic energy levels and line spectra."
 short: "Photons, photoelectric effect, energy levels"
 icon: "💡"
