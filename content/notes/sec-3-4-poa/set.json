@@ -1,0 +1,10 @@
+{
+  "order": 76, "group": "Secondary", "subject": "poa", "level": "secondary", "short": "Sec 3–4 POA", "color": "#0e7490", "icon": "🧾",
+  "fullPdf": true, "subjectLink": ["subjects/secondary/poa/", "POA tuition"], "educationalLevel": "Secondary 3 and 4", "about": "Principles of Accounts",
+  "title": "Principles of Accounts (POA) Notes (Sec 3–4)",
+  "seo_title": "POA Notes Sec 3–4: Free Principles of Accounts Notes | Tutor Trust SG",
+  "description": "Free POA notes for Sec 3 and 4: accounting equation, double entry, source documents, trial balance, financial statements, adjustments, bank reconciliation and ratios.",
+  "intro": "Free Principles of Accounts notes for Singapore students in Sec 3 and 4. Each topic has key ideas, fully worked numerical examples, learning points, common mistakes and practice with answers.",
+  "order_note": "POA builds step by step. Master double entry before moving on to financial statements and adjustments.",
+  "pdf_t1": "Principles of Accounts", "pdf_t2": "Sec 3–4 Notes", "pdf_sub": "Double entry, financial statements, adjustments, reconciliation and ratios · Worked examples and answers"
+}

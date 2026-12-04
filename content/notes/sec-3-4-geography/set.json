@@ -1,0 +1,11 @@
+{
+  "order": 63.2, "group": "Secondary", "subject": "geography", "level": "secondary", "short": "Sec 3–4 Geography", "color": "#115e59", "icon": "🌋",
+  "fullPdf": true, "subjectLink": ["subjects/secondary/humanities/", "Humanities tuition"], "educationalLevel": "Secondary 3 and 4", "about": "Geography",
+  "related": [["resources/sec-1-2-geography/", "Sec 1–2 Geography notes"]],
+  "title": "Upper Secondary Geography Notes (Sec 3–4)",
+  "seo_title": "Sec 3–4 Geography Notes: Free O-Level/SEC Notes | Tutor Trust SG",
+  "description": "Free upper secondary Geography notes for Sec 3 and 4: tectonics, weather and climate, coasts, tourism, food and geographical skills, with exam-style practice and answers.",
+  "intro": "Free upper secondary Geography notes for Singapore students preparing for O-Level or SEC Geography (pure or combined humanities). Each topic has key ideas, case studies, learning points, common mistakes and exam-style practice with answers.",
+  "order_note": "Check your school's scheme of work, since topics vary between pure and elective Geography. Learn one case study well for each topic.",
+  "pdf_t1": "Sec 3–4 Geography", "pdf_t2": "Topical Notes", "pdf_sub": "Tectonics, weather and climate, coasts, tourism, food, skills · Exam-style practice with answers"
+}

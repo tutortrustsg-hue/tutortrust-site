@@ -1,0 +1,25 @@
+{
+ "order": 76.2,
+ "group": "Secondary",
+ "subject": "schinese",
+ "level": "secondary",
+ "lang": "zh-SG",
+ "short": "Sec 3–4 Chinese 华文",
+ "color": "#991b1b",
+ "icon": "华",
+ "fullPdf": true,
+ "subjectLink": [
+  "subjects/secondary/mother-tongue/",
+  "Mother Tongue tuition"
+ ],
+ "educationalLevel": "Secondary 3 and 4",
+ "about": "Chinese Language",
+ "title": "Sec 3–4 Chinese Notes 中三中四华文笔记",
+ "seo_title": "Sec 3–4 Chinese Notes 中三中四华文 | Tutor Trust SG",
+ "description": "Free Sec 3–4 Chinese notes (中三中四华文): narrative and argumentative essays, email writing, comprehension, oral and vocabulary for O-Level/SEC Chinese, explained in English.",
+ "intro": "Free secondary Chinese notes for Singapore students, explained in English with Chinese examples so students and parents can follow. Useful for O-Level and SEC Chinese Language (G3/G2) preparation. Each topic has key ideas, model examples, learning points, common mistakes and practice with answers. 本笔记以英文讲解，并附上华文例句。",
+ "order_note": "Read Chinese news or stories for 15 minutes a day, and keep a notebook of good words and phrases (好词好句).",
+ "pdf_t1": "Sec 3–4 Chinese",
+ "pdf_t2": "华文笔记",
+ "pdf_sub": "记叙文, 议论文, 电邮, 阅读理解, 口试, 词汇 · English explanations with Chinese examples"
+}

@@ -1,0 +1,11 @@
+{
+  "order": 63.1, "group": "Secondary", "subject": "geography", "level": "secondary", "short": "Sec 1–2 Geography", "color": "#0f766e", "icon": "🗺️",
+  "fullPdf": true, "subjectLink": ["subjects/secondary/humanities/", "Humanities tuition"], "educationalLevel": "Secondary 1 and 2", "about": "Geography",
+  "related": [["resources/sec-3-4-geography/", "Sec 3–4 Geography notes"]],
+  "title": "Lower Secondary Geography Notes (Sec 1–2)",
+  "seo_title": "Sec 1–2 Geography Notes: Free Lower Sec Notes | Tutor Trust SG",
+  "description": "Free lower secondary Geography notes for Sec 1 and 2: map skills, water, housing, transport, weather and climate, and tropical rainforests, with practice and answers.",
+  "intro": "Free lower secondary Geography notes for Singapore students in Sec 1 and 2. Each topic has key ideas, Singapore examples, worked questions, learning points, common mistakes and practice with answers.",
+  "order_note": "Schools teach these topics in different orders and years, so start with the one your child is learning now.",
+  "pdf_t1": "Sec 1–2 Geography", "pdf_t2": "Topical Notes", "pdf_sub": "Map skills, water, housing, transport, weather and climate, rainforests · Practice with answers"
+}

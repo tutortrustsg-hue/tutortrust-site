@@ -1,0 +1,10 @@
+{
+  "order": 63.5, "group": "Secondary", "subject": "ss", "level": "secondary", "short": "Sec 3–4 Social Studies", "color": "#a16207", "icon": "🏛️",
+  "fullPdf": true, "subjectLink": ["subjects/secondary/humanities/", "Social Studies tuition"], "educationalLevel": "Secondary 3 and 4", "about": "Social Studies",
+  "title": "Social Studies Notes (Sec 3–4)",
+  "seo_title": "Sec 3–4 Social Studies Notes: SBCS and SRQ Skills | Tutor Trust SG",
+  "description": "Free upper secondary Social Studies notes: citizenship and governance, diversity, globalisation, source-based case study skills and structured-response questions.",
+  "intro": "Free Social Studies notes for Singapore students in Sec 3 and 4 (Combined Humanities). The first three topics cover the key issues; the last three teach the exam skills, with model answers. Each topic has key ideas, learning points, common mistakes and practice with suggested answers.",
+  "order_note": "Learn the content for the three issues, then practise the SBCS and SRQ skills every week.",
+  "pdf_t1": "Sec 3–4 Social Studies", "pdf_t2": "Notes and Skills", "pdf_sub": "Governance, diversity, globalisation, SBCS and SRQ skills · Practice with suggested answers"
+}

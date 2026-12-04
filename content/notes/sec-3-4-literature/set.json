@@ -1,0 +1,11 @@
+{
+  "order": 36, "group": "Secondary", "subject": "literature", "level": "secondary", "short": "Sec 3–4 Literature", "color": "#831843", "icon": "📜",
+  "fullPdf": true, "subjectLink": ["subjects/secondary/humanities/", "Literature tuition"], "educationalLevel": "Secondary 3 and 4", "about": "Literature in English",
+  "related": [["resources/sec-1-2-literature/", "Sec 1–2 Literature notes"]],
+  "title": "Upper Secondary Literature Notes (Sec 3–4)",
+  "seo_title": "Sec 3–4 Literature Notes: Unseen Poetry, Prose, Essays | Tutor Trust SG",
+  "description": "Free upper secondary Literature in English notes for Sec 3 and 4: unseen poetry and prose, set-text essays, drama, using quotations and planning essays.",
+  "intro": "Free upper secondary Literature notes for Singapore students preparing for O-Level or SEC Literature (pure or combined humanities). Examples use public-domain texts and original passages. Each topic has key ideas, worked examples, learning points, common mistakes and practice with suggested answers.",
+  "order_note": "Apply these skills to your own set texts. Learn short, flexible quotations rather than long passages.",
+  "pdf_t1": "Sec 3–4 Literature", "pdf_t2": "Notes and Practice", "pdf_sub": "Unseen poetry and prose, essays, drama, quotations · Practice with suggested answers"
+}

@@ -1,0 +1,11 @@
+{
+  "order": 35, "group": "Secondary", "subject": "literature", "level": "secondary", "short": "Sec 1–2 Literature", "color": "#9d174d", "icon": "📜",
+  "fullPdf": true, "subjectLink": ["subjects/secondary/humanities/", "Literature tuition"], "educationalLevel": "Secondary 1 and 2", "about": "Literature in English",
+  "related": [["resources/sec-3-4-literature/", "Sec 3–4 Literature notes"]],
+  "title": "Lower Secondary Literature Notes (Sec 1–2)",
+  "seo_title": "Sec 1–2 Literature Notes: Poetry, Prose, Drama | Tutor Trust SG",
+  "description": "Free lower secondary Literature in English notes for Sec 1 and 2: imagery, sound and structure in poetry, character and setting in prose, drama and writing answers.",
+  "intro": "Free lower secondary Literature notes for Singapore students in Sec 1 and 2. Examples use public-domain classics and short original passages. Each topic has key ideas, worked examples, learning points, common mistakes and practice with suggested answers.",
+  "order_note": "Read widely, and practise writing one analytical paragraph a week.",
+  "pdf_t1": "Sec 1–2 Literature", "pdf_t2": "Notes and Practice", "pdf_sub": "Poetry, prose, drama and answer writing · Practice with suggested answers"
+}

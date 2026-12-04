@@ -1,0 +1,25 @@
+{
+ "order": 76.1,
+ "group": "Secondary",
+ "subject": "schinese",
+ "level": "secondary",
+ "lang": "zh-SG",
+ "short": "Sec 1–2 Chinese 华文",
+ "color": "#b91c1c",
+ "icon": "华",
+ "fullPdf": true,
+ "subjectLink": [
+  "subjects/secondary/mother-tongue/",
+  "Mother Tongue tuition"
+ ],
+ "educationalLevel": "Secondary 1 and 2",
+ "about": "Chinese Language",
+ "title": "Sec 1–2 Chinese Notes 中一中二华文笔记",
+ "seo_title": "Sec 1–2 Chinese Notes 中一中二华文 | Tutor Trust SG",
+ "description": "Free Sec 1–2 Chinese notes (中一中二华文): idioms, rhetorical devices, narrative writing, email writing, comprehension and oral, explained in English with Chinese examples.",
+ "intro": "Free secondary Chinese notes for Singapore students, explained in English with Chinese examples so students and parents can follow. Each topic has key ideas, model examples, learning points, common mistakes and practice with answers. 本笔记以英文讲解，并附上华文例句。",
+ "order_note": "Read Chinese news or stories for 15 minutes a day, and keep a notebook of good words and phrases (好词好句).",
+ "pdf_t1": "Sec 1–2 Chinese",
+ "pdf_t2": "华文笔记",
+ "pdf_sub": "成语, 修辞, 记叙文, 电邮, 阅读理解, 口语交际 · English explanations with Chinese examples"
+}
