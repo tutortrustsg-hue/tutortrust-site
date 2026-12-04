@@ -90,3 +90,11 @@ Global supply chains have certainly made countries vulnerable to disruptions far
 3. Should countries put their own interests before global cooperation?
 
 <details class="note-ans"><summary>Planning guidance</summary><ol><li>Consider supply-chain fragility and inequality against the benefits of trade. Judge whether the answer is "rebalancing" rather than retreating.</li><li>Weigh global influences against active efforts to keep local heritage alive. Consider whether cultures mix rather than disappear.</li><li>Global problems (climate, pandemics) need cooperation, but governments answer to their own people. Argue that cooperation often serves national interest too.</li></ol></details>
+
+## Model essays on this theme
+
+Read a full model essay, with an essay plan and the mistakes to avoid:
+
+- [“Globalisation has benefited the rich more than the poor.” Discuss.](/resources/gp-model-essays/globalisation-rich-vs-poor/)
+- [“Globalisation is a threat to local culture.” How far do you agree?](/resources/gp-model-essays/globalisation-and-local-culture/)
+- [“Countries should put their own interests before global cooperation.” Discuss.](/resources/gp-model-essays/national-interest-vs-cooperation/)

@@ -92,3 +92,11 @@ It is true that a small country's own emissions make little difference to global
 3. Is enough being done to tackle climate change in your society?
 
 <details class="note-ans"><summary>Planning guidance</summary><ol><li>Question the trade-off itself: green growth is possible, but transitions have short-term costs. Consider who bears them.</li><li>Rich countries and individuals have higher emissions and more resources, but everyone shares the impacts and the solutions.</li><li>Evaluate Singapore's carbon tax, Green Plan targets and constraints. Judge whether the pace and ambition are enough.</li></ol></details>
+
+## Model essays on this theme
+
+Read a full model essay, with an essay plan and the mistakes to avoid:
+
+- [“Individuals can do little to tackle climate change.” Discuss.](/resources/gp-model-essays/individuals-and-climate-change/)
+- [“Developed countries should bear the main burden of tackling climate change.” How far do you agree?](/resources/gp-model-essays/who-should-pay-for-climate-action/)
+- [“Economic growth and environmental protection cannot go hand in hand.” Discuss.](/resources/gp-model-essays/growth-vs-environment/)

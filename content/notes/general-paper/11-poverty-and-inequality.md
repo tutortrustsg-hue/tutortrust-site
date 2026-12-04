@@ -90,3 +90,11 @@ Critics argue that cash handouts can reduce the motivation to work, especially w
 3. How far is meritocracy fair in your society?
 
 <details class="note-ans"><summary>Planning guidance</summary><ol><li>Some inequality rewards effort and innovation, but extreme gaps harm mobility and cohesion. Judge the level, not just the existence, of inequality.</li><li>Consider fairness and need against incentives and the risk of wealth leaving the country. Look at how taxes are spent.</li><li>Merit rewards ability and effort, but advantages from family background affect who succeeds. Consider support schemes and their limits.</li></ol></details>
+
+## Model essays on this theme
+
+Read a full model essay, with an essay plan and the mistakes to avoid:
+
+- [“Poverty is the responsibility of individuals, not society.” Discuss.](/resources/gp-model-essays/who-is-responsible-for-poverty/)
+- [“Meritocracy is the fairest way to reward people.” How far do you agree?](/resources/gp-model-essays/is-meritocracy-fair/)
+- [“Simply giving money to the poor does little to solve poverty.” Discuss.](/resources/gp-model-essays/does-giving-money-solve-poverty/)

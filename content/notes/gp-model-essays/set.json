@@ -1,0 +1,29 @@
+{
+  "order": 42,
+  "group": "Junior College",
+  "subject": "gp",
+  "level": "jc",
+  "short": "GP Model Essays",
+  "color": "#17784a",
+  "icon": "svg:pencil",
+  "item_label": "Essay",
+  "fullPdf": false,
+  "subjectLink": [
+    "subjects/jc/general-paper/",
+    "GP tuition"
+  ],
+  "related": [
+    ["resources/general-paper/", "GP notes by topic"],
+    ["resources/general-paper/paper-1-essay-skills/", "Paper 1 essay skills"]
+  ],
+  "educationalLevel": "Junior College (A-Level)",
+  "about": "General Paper",
+  "title": "GP Model Essays: 42 Sample Essays by Theme",
+  "seo_title": "42 GP Model Essays by Theme (Free) | Tutor Trust SG",
+  "description": "42 free JC General Paper model essays across 14 themes, each with an essay plan, why it works and common mistakes. Original essays by Tutor Trust SG tutors.",
+  "intro": "Original model essays for JC General Paper, 3 for each of 14 themes. Every essay shows a clear stand, balanced arguments, Singapore and global examples, and a strong conclusion, followed by an essay plan, why it works and the mistakes to avoid.",
+  "order_note": "Read the essay first, then study the plan and \"why it works\". Then try the related questions at the end on your own.",
+  "pdf_t1": "JC General Paper",
+  "pdf_t2": "Model Essays",
+  "pdf_sub": "Original sample essays by theme · Essay plans, why they work, common mistakes"
+}

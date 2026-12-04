@@ -90,3 +90,11 @@ Listening to the majority gives decisions legitimacy, because people are more li
 3. Is it important for young people to be interested in politics?
 
 <details class="note-ans"><summary>Planning guidance</summary><ol><li>Consider accountability, rights and peaceful change of leaders against slow decisions, polarisation and short-term thinking. Judge by how well systems protect rights and deliver results.</li><li>Use the "harm to others" test. Examples: public health rules, hate speech limits and data privacy.</li><li>Policies affect the young for longest; participation builds democracy. Also consider other forms of civic action besides politics.</li></ol></details>
+
+## Model essays on this theme
+
+Read a full model essay, with an essay plan and the mistakes to avoid:
+
+- [“Democracy is the best form of government.” How far do you agree?](/resources/gp-model-essays/is-democracy-the-best-system/)
+- [“Young people should have a greater say in politics.” Discuss.](/resources/gp-model-essays/young-people-in-politics/)
+- [“Governments should not interfere in people's personal lives.” Discuss.](/resources/gp-model-essays/government-and-personal-lives/)

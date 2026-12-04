@@ -90,3 +90,11 @@ The pressure to win has clearly harmed some athletes and the integrity of sport.
 3. How far is the pursuit of winning damaging sport?
 
 <details class="note-ans"><summary>Planning guidance</summary><ol><li>Consider national pride and inspiring youth against opportunity costs. Argue for balancing elite funding with sport for all.</li><li>Use examples of unity (national celebrations) and division (rivalries, racism in stadiums). Judge by context.</li><li>Weigh excellence and motivation against doping, injuries and pressure. Consider the role of rules and education.</li></ol></details>
+
+## Model essays on this theme
+
+Read a full model essay, with an essay plan and the mistakes to avoid:
+
+- [“Professional sportspeople are paid far too much.” Discuss.](/resources/gp-model-essays/are-athletes-paid-too-much/)
+- [“Governments should spend money on sport for everyone, not on elite athletes.” How far do you agree?](/resources/gp-model-essays/sport-for-all-or-elite-sport/)
+- [“Sport and politics should never mix.” Discuss.](/resources/gp-model-essays/should-sport-and-politics-mix/)

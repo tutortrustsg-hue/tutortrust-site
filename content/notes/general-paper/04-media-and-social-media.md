@@ -91,3 +91,11 @@ Some state control is justified when online content causes real harm to others. 
 3. How far are social media companies responsible for the content on their platforms?
 
 <details class="note-ans"><summary>Planning guidance</summary><ol><li>Weigh protection from harm (misinformation, extremism) against free expression and the risk of abuse of power. Consider accountability and transparency.</li><li>Compare entertainment-driven content with serious journalism. Judge by type of outlet and audience habits.</li><li>Consider platform algorithms and profits against user choice and free speech. Look at the shared responsibility of platforms, governments and users.</li></ol></details>
+
+## Model essays on this theme
+
+Read a full model essay, with an essay plan and the mistakes to avoid:
+
+- [“The media today does more to misinform than to inform.” Discuss.](/resources/gp-model-essays/media-misinform-or-inform/)
+- [“Social media companies should be held responsible for what users post.” How far do you agree?](/resources/gp-model-essays/social-media-responsibility/)
+- [“Traditional news media no longer matters in the age of social media.” Discuss.](/resources/gp-model-essays/traditional-news-still-matters/)

@@ -608,7 +608,12 @@ const NOTE_SETS = (exists("content/notes") ? fs.readdirSync(path.join(ROOT, "con
     topics: s.topics.map(t => { const pdf = `downloads/${s.id}/${t.slug}.pdf`; return { ...t, pdf: exists(pdf) ? pdf : "" }; }) }));
 const fileSize = f => { try { const b = fs.statSync(path.join(ROOT, f)).size; return b > 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.round(b / 1024) + " KB"; } catch (e) { return ""; } };
 const tile = (icon, color, cls = "nt-ico") => `<span class="${cls}${String(icon || "").length > 3 && !String(icon).startsWith("svg:") ? " ico-sm" : ""}" style="--c:${color}">${String(icon || "").startsWith("svg:") ? nsvg(icon.slice(4), 22) : esc(icon || "•")}</span>`;
-const topicGrid = (ns, d, base) => `<ol class="topic-grid">${ns.topics.map((t, i) => `<li style="--c:${t.color}"><a href="${base}${t.slug}/">${tile(t.icon || String(i + 1), t.color)}<span><small class="tg-n">Topic ${i + 1}</small><b>${esc(t.title)}</b>${t.short ? `<small>${esc(t.short)}</small>` : ""}</span></a></li>`).join("")}</ol>`;
+const topicGrid = (ns, d, base) => {
+  const li = (t, i) => `<li style="--c:${t.color}"><a href="${base}${t.slug}/">${tile(t.icon || String(i + 1), t.color)}<span><small class="tg-n">${esc(ns.item_label || "Topic")} ${i + 1}</small><b>${esc(t.title)}</b>${t.short ? `<small>${esc(t.short)}</small>` : ""}</span></a></li>`;
+  if (!ns.topics.some(t => t.theme)) return `<ol class="topic-grid">${ns.topics.map(li).join("")}</ol>`;
+  const themes = [...new Set(ns.topics.map(t => t.theme || "Other"))];
+  return themes.map(th => `<h3 class="tg-theme" id="${slugify(th)}">${esc(th)}</h3><ol class="topic-grid">${ns.topics.map((t, i) => [t, i]).filter(([t]) => (t.theme || "Other") === th).map(([t, i]) => li(t, i)).join("")}</ol>`).join("\n");
+};
 const pdfSize = ns => { try { return (fs.statSync(path.join(ROOT, ns.pdf)).size / 1048576).toFixed(1) + " MB"; } catch (e) { return ""; } };
 const pdfCard = (ns, d) => ns.hasPdf ? `<div class="dl-card" style="--c:${ns.color}"><span class="dl-ico">${nsvg("download", 26)}</span>
       <div><b>Download the full ${esc(ns.short)} notes (PDF)</b><small>All ${ns.topics.length} topics in one printable file${pdfSize(ns) ? ` · ${pdfSize(ns)}` : ""} · free, no sign-up</small></div>
@@ -620,7 +625,7 @@ const pdfList = (ns, d) => ns.topics.some(t => t.pdf) ? `<div class="pdf-list" i
 // colour-coded boxes for note sections, chosen from the heading text
 const NB_KINDS = [[/^(key ideas|key concepts|key terms|key issues|the big picture|what the examiners|the format|how .* is assessed)/i, "key", "bulb"],
   [/common mistakes|pitfalls|traps/i, "warn", "alert"], [/try these|practice|questions to plan|questions to try/i, "try", "check"],
-  [/tips|habits|how to score|checklist/i, "tip", "star"], [/arguments for|benefits|in favour/i, "pro", "plus"],
+  [/tips|habits|how to score|checklist|learning points|why this essay works|key takeaways/i, "tip", "star"], [/arguments for|benefits|in favour/i, "pro", "plus"],
   [/arguments against|concerns|risks|criticisms|costs/i, "con", "minus"], [/examples|evidence|case stud|singapore/i, "eg", "globe"]];
 function decorateNotes(html) {
   const parts = html.split(/(?=<h2 )/);
@@ -684,14 +689,14 @@ for (const ns of NOTE_SETS) {
     main: `<section class="page-hero notes-hero" style="--c:${ns.color}"><div class="wrap">
     ${crumbs(2, [["Free Notes", "resources/"], [ns.short]])}
     <div class="nh-row">${tile(ns.icon, ns.color, "nh-ico")}<div>
-    <span class="eyebrow">Free study notes · ${n} topics</span>
+    <span class="eyebrow">Free study notes · ${n} ${ns.item_label ? ns.item_label.toLowerCase() + "s" : "topics"}</span>
     <h1>${esc(ns.title)}</h1></div></div>
     <p>${esc(ns.intro)}</p>
     ${(ns.related || []).length ? `<p class="nh-related">${ns.related.map(([u, l]) => `<a href="../../${u}">${esc(l)} →</a>`).join(" ")}</p>` : ""}
     ${ns.hasPdf ? `<p class="nh-cta"><a class="btn btn-gold" href="../../${ns.pdf}" download>${nsvg("download", 18)} Download all notes (PDF)</a></p>` : ns.topics.some(t => t.pdf) ? `<p class="nh-cta"><a class="btn btn-gold" href="#pdf-downloads">${nsvg("download", 18)} Free PDF for every topic</a></p>` : ""}
   </div></section>
   <section class="section"><div class="wrap">
-    <div class="section-head"><span class="eyebrow">${n} topics</span><h2>Choose a topic</h2>
+    <div class="section-head"><span class="eyebrow">${n} ${ns.item_label ? ns.item_label.toLowerCase() + "s" : "topics"}</span><h2>Choose ${ns.item_label ? "an " + ns.item_label.toLowerCase() : "a topic"}</h2>
       <p class="lead">${esc(ns.order)}</p></div>
     ${topicGrid(ns, 2, "")}
     ${pdfCard(ns, 2)}
@@ -725,7 +730,7 @@ for (const ns of NOTE_SETS) {
       main: `<section class="page-hero notes-hero" style="--c:${t.color}"><div class="wrap">
     ${crumbs(d, [["Free Notes", "resources/"], [ns.short, `resources/${ns.id}/`], [t.title]])}
     <div class="nh-row">${tile(t.icon || String(i + 1), t.color, "nh-ico")}<div>
-    <span class="eyebrow">${esc(ns.short)} · Topic ${i + 1} of ${n}</span>
+    <span class="eyebrow">${esc(ns.short)} · ${esc(ns.item_label || "Topic")} ${i + 1} of ${n}</span>
     <h1>${esc(t.title)}</h1></div></div>
     ${t.short ? `<p>${esc(t.short)}</p>` : ""}
     <p class="article-meta">Free notes by Tutor Trust SG tutors · Updated <time datetime="${t.updated || t.date}">${fmtDate(t.updated || t.date)}</time>${t.pdf ? ` · <a href="${up(d)}${t.pdf}" download>Download this topic (PDF)</a>` : ""}${ns.hasPdf ? ` · <a href="${up(d)}${ns.pdf}" download>All ${n} topics (PDF)</a>` : ""}</p>
@@ -759,6 +764,7 @@ function ngLevel(ns) {
   if (ns.id === "a-maths") return "Sec 3–4";
   if (ns.id === "general-paper") return "JC1–2";
   if (/cheat/.test(ns.id)) return "Cheat sheets";
+  if (/model-essays/.test(ns.id)) return "Model essays";
   return ns.short;
 }
 function notesGrid(depth, filter, heads = true) {

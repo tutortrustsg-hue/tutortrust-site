@@ -89,3 +89,11 @@ An ageing population does bring real pressures. With about 1 in 4 Singapore citi
 3. How far should governments control what people eat and drink?
 
 <details class="note-ans"><summary>Planning guidance</summary><ol><li>Weigh fairness and access against cost, overuse and sustainability. Consider co-payment models.</li><li>Consider rising costs and caregiving needs against older people's experience, work and volunteering. Judge by how well society adapts.</li><li>Weigh public health benefits (sugar labels, smoking limits) against freedom of choice. Use the "harm to others" and "information vs control" ideas.</li></ol></details>
+
+## Model essays on this theme
+
+Read a full model essay, with an essay plan and the mistakes to avoid:
+
+- [“An ageing population is a burden on society.” Discuss.](/resources/gp-model-essays/is-an-ageing-population-a-burden/)
+- [“Individuals, not the state, should be responsible for their own health.” How far do you agree?](/resources/gp-model-essays/who-is-responsible-for-health/)
+- [“Mental health is still not taken seriously enough.” Discuss.](/resources/gp-model-essays/is-mental-health-taken-seriously/)

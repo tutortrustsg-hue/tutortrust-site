@@ -90,3 +90,11 @@ Many people argue that AI art lacks the human intention and experience that give
 3. Can art created by artificial intelligence be considered real art?
 
 <details class="note-ans"><summary>Planning guidance</summary><ol><li>Consider the arts' role in well-being and morale in hard times, against urgent needs. Judge whether some arts spending is essential.</li><li>Weigh free expression against harm in a multicultural society. Consider context, intent and audience.</li><li>Discuss creativity, intention and human experience against new forms of creativity. Consider copyright and fairness to human artists.</li></ol></details>
+
+## Model essays on this theme
+
+Read a full model essay, with an essay plan and the mistakes to avoid:
+
+- [“The arts are a luxury that society cannot afford.” Discuss.](/resources/gp-model-essays/are-the-arts-a-luxury/)
+- [“Art created by artificial intelligence is not real art.” How far do you agree?](/resources/gp-model-essays/can-ai-art-be-real-art/)
+- [“Museums have lost their relevance in the digital age.” Discuss.](/resources/gp-model-essays/are-museums-still-relevant/)

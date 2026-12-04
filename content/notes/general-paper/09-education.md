@@ -89,3 +89,11 @@ Examinations are fair in one important sense: every candidate answers the same q
 3. Will technology make teachers less important?
 
 <details class="note-ans"><summary>Planning guidance</summary><ol><li>Weigh jobs and the economy against character, citizenship and personal growth. Argue that good education does both.</li><li>Consider meritocracy and support schemes against the advantages of wealthier families. Judge how well policies narrow the gap.</li><li>Technology can personalise learning, but teachers motivate, guide and care. Consider what AI can and cannot replace.</li></ol></details>
+
+## Model essays on this theme
+
+Read a full model essay, with an essay plan and the mistakes to avoid:
+
+- [“Examinations do more harm than good.” Discuss.](/resources/gp-model-essays/do-exams-do-more-harm-than-good/)
+- [“The main purpose of education is to prepare young people for work.” How far do you agree?](/resources/gp-model-essays/is-education-mainly-for-work/)
+- [“Technology will soon make teachers unnecessary.” How far do you agree?](/resources/gp-model-essays/will-technology-replace-teachers/)

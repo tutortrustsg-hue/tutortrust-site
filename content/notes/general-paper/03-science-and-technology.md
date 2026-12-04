@@ -94,3 +94,11 @@ Admittedly, technology can reduce our freedom when the data it collects is misus
 3. Is the loss of privacy a fair price for greater convenience?
 
 <details class="note-ans"><summary>Planning guidance</summary><ol><li>Compare problems solved (health, communication) with problems created (misinformation, job loss). Judge whether problems come from technology itself or from how it is used.</li><li>Weigh academic freedom and unexpected discoveries against ethical limits (human subjects, dual-use research).</li><li>Consider consent, how data is used, and who benefits. Argue that the price is fair only with transparency and strong safeguards.</li></ol></details>
+
+## Model essays on this theme
+
+Read a full model essay, with an essay plan and the mistakes to avoid:
+
+- [“Artificial intelligence does more harm than good to workers.” Discuss.](/resources/gp-model-essays/ai-harm-or-help-to-workers/)
+- [“Scientists should be free to pursue any research they choose.” How far do you agree?](/resources/gp-model-essays/limits-to-scientific-research/)
+- [“Technology has made people more isolated, not less.” Discuss.](/resources/gp-model-essays/technology-and-loneliness/)
