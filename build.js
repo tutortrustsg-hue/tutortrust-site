@@ -320,7 +320,7 @@ const awardBlock = (d, tone = "") => `<div class="section${tone ? " " + tone : "
           <h2 data-zh="入选新加坡 8 大最佳教育顾问" data-ms="Antara 8 Perunding Pendidikan Terbaik di Singapura" data-ta="சிங்கப்பூரின் 8 சிறந்த கல்வி ஆலோசகர்களில் ஒன்று">Named one of the 8 Best Educational Consultants in Singapore</h2>
           <p data-zh="Tutor Trust SG 入选独立评选的 ${AWARD.year} 年新加坡 8 大最佳教育顾问。感谢每一位信任我们的家长和老师。" data-ms="Tutor Trust SG telah dinamakan antara 8 Perunding Pendidikan Terbaik di Singapura bagi ${AWARD.year} dalam penarafan bebas. Terima kasih kepada semua ibu bapa dan tutor yang mempercayai kami." data-ta="${AWARD.year} ஆம் ஆண்டுக்கான சுயாதீன தரவரிசையில், சிங்கப்பூரின் 8 சிறந்த கல்வி ஆலோசகர்களில் ஒன்றாக Tutor Trust SG தேர்ந்தெடுக்கப்பட்டுள்ளது. எங்களை நம்பும் பெற்றோருக்கும் ஆசிரியர்களுக்கும் நன்றி.">In an independent ${AWARD.year} ranking, Tutor Trust SG was named one of the 8 Best Educational Consultants in Singapore. Thank you to every parent and tutor who trusts us.</p>
           <p class="award-nom" style="display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:7px 14px;border-radius:999px;background:#fff6d6;border:1px solid #f2d77a;color:#6b4e00;font-size:.88rem;font-weight:700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="7"/><path d="M8.21 13.89 7 23l5-3 5 3-1.21-9.12"/></svg><span data-zh="获提名：SME Excellence Business Award 2027/2028" data-ms="Dicalonkan: SME Excellence Business Award 2027/2028" data-ta="பரிந்துரைக்கப்பட்டது: SME Excellence Business Award 2027/2028">Nominee, SME Excellence Business Award 2027/2028</span></p><br>
-          <a class="side-more" href="https://www.google.com/search?q=Tutor+Trust+SG&ludocid=12997712771185108527" target="_blank" rel="noopener" data-zh="查看家长的 Google 评价 →" data-ms="Baca ulasan Google ibu bapa →" data-ta="பெற்றோரின் Google மதிப்புரைகளைப் படியுங்கள் →">Read what parents say on Google →</a>
+          <a class="side-more" href="https://share.google/VXIH0IJYfTiaG0pti" target="_blank" rel="noopener" data-zh="查看家长的 Google 评价 →" data-ms="Baca ulasan Google ibu bapa →" data-ta="பெற்றோரின் Google மதிப்புரைகளைப் படியுங்கள் →">Read what parents say on Google →</a>
         </div>
       </div>
     </div>
@@ -753,12 +753,14 @@ for (const ns of NOTE_SETS) {
 
 // Free notes as a subject × level grid: on the Subjects page, each level page and each subject page
 const NG_SUBJ = { pmath: "Maths", penglish: "English", pscience: "Science", pchinese: "Chinese", pmalay: "Malay", ptamil: "Tamil", emath: "E-Maths", amath: "A-Maths",
-  english: "English", history: "History", gp: "General Paper", jcmaths: "Maths", jcphysics: "Physics", jcchemistry: "Chemistry", jcbiology: "Biology", jceconomics: "Economics", jchistory: "History" };
-const NG_ORDER = ["Maths", "E-Maths", "A-Maths", "English", "General Paper", "Science", "Physics", "Chemistry", "Biology", "Economics", "History", "Chinese", "Malay", "Tamil"];
+  english: "English", history: "History", gp: "General Paper", jcmaths: "Maths", jcphysics: "Physics", jcchemistry: "Chemistry", jcbiology: "Biology", jceconomics: "Economics", jchistory: "History",
+  schinese: "Chinese", smalay: "Malay", stamil: "Tamil", geography: "Geography", literature: "Literature", ss: "Social Studies", poa: "POA", jcgeography: "Geography", jcliterature: "Literature" };
+const NG_ORDER = ["Maths", "E-Maths", "A-Maths", "English", "General Paper", "Literature", "Science", "Physics", "Chemistry", "Biology", "Economics", "POA", "History", "Geography", "Social Studies", "Chinese", "Malay", "Tamil"];
 const ngRow = ns => ns.subject === "science" ? (((ns.about || "").match(/Physics|Chemistry|Biology/) || ["Science"])[0]) : (NG_SUBJ[ns.subject] || ns.about);
 function ngLevel(ns) {
   let m;
   if ((m = ns.id.match(/^p(\d)-/))) return "P" + m[1];
+  if ((m = ns.id.match(/^sec-(\d)-(\d)-/))) return `Sec ${m[1]}–${m[2]}`;
   if ((m = ns.id.match(/^sec-(\d)-/))) return "Sec " + m[1];
   if ((m = ns.id.match(/^jc(\d)-/))) return "JC" + m[1];
   if (ns.id === "a-maths") return "Sec 3–4";
@@ -1056,7 +1058,7 @@ ${urls.map(u => `  <url><loc>${BASE}${u.url}</loc><lastmod>${u.lastmod}</lastmod
 // llms.txt: a plain-text guide to the site for AI assistants (ChatGPT, Claude, Perplexity)
 fs.writeFileSync(path.join(OUT, "llms.txt"), `# Tutor Trust SG
 
-> Tutor Trust SG (https://tutortrust.sg) is a Singapore home tuition agency. It matches families with vetted 1-to-1 home and online tutors for Preschool, Primary (PSLE), Secondary (O-Level/SEC), JC (A-Level), IB and IGCSE. Matching is free for parents: no agency fees and no deposits. Tutor profiles are usually sent within 24 hours. Contact: WhatsApp +65 9388 8700, tutortrustsg@gmail.com.
+> Tutor Trust SG (https://tutortrust.sg) is a Singapore home tuition agency. It matches families with vetted 1-to-1 home and online tutors for Preschool, Primary (PSLE), Secondary (O-Level/SEC), JC (A-Level), IB and IGCSE. Matching is free for parents: no agency fees and no deposits. Tutor profiles are usually sent within 24 hours. Contact: WhatsApp +65 9388 8700, tutortrustsg@gmail.com. Its database has over 35,000 tutors in Singapore, it has matched over 10,000 students, and over 95% of its students achieved a 2-grade improvement.
 
 ## Costs and budget
 - [Home Tuition Budget Calculator](${BASE}/tuition-budget-calculator/): free calculator showing which tutors a monthly budget covers, with monthly costs by level and tutor type
