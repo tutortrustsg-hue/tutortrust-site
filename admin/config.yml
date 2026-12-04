@@ -1745,6 +1745,17 @@ collections:
         name: strip
         widget: boolean
         default: false
+  - label: Instagram feed (Home and About pages)
+    name: instagram
+    file: content/settings/instagram.json
+    description: Shows your latest Instagram posts on the Home and About pages. Posts load only when a visitor scrolls to that section, so they never slow the page down or change what Google indexes. Paste the JSON feed link from Behold (behold.so) below. Leave it blank to show just a "Follow us" banner.
+    fields:
+    - {label: Show the Instagram section, name: enabled, widget: boolean, default: true}
+    - {label: Instagram username (without @), name: username, widget: string, default: tutortrustsg}
+    - {label: Behold JSON feed link, name: feed_url, widget: string, required: false, hint: "e.g. https://feeds.behold.so/AbC123xyz. Leave blank to show only the Follow banner."}
+    - {label: Number of posts to show, name: count, widget: number, value_type: int, min: 3, max: 12, default: 6}
+    - {label: Heading, name: title, widget: string}
+    - {label: Short line under the heading, name: lead, widget: string}
   - label: Redirects (when a page address changes)
     name: redirects
     file: content/settings/redirects.json

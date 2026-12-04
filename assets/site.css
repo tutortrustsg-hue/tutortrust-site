@@ -1036,3 +1036,40 @@ header.site.compact .nav-tools .btn{display:none}
 @media (max-width:640px){.glance{grid-template-columns:1fr}}
 .believe{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.believe .card{padding:18px}.believe h3{margin:0 0 6px;font-size:1.05rem}.believe p{margin:0;color:var(--muted,#5b6475)}
 @media (max-width:760px){.believe{grid-template-columns:1fr}}
+/* Notes finder: level → subject → year */
+.nf{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+.nf-step{display:flex;align-items:center;gap:10px;font-weight:800;font-size:.95rem;margin:0 0 10px}
+.nf-n{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-size:.82rem;flex:none}
+.nf-tabs,.nf-subjects,.nf-hint,.nf-step{display:none}
+.nf-js .nf-tabs,.nf-js .nf-step{display:flex}
+.nf-js .nf-subjects{display:grid}
+.nf-js .nf-hint{display:block}
+.nf-tabs{gap:8px;margin-bottom:20px;flex-wrap:wrap}
+.nf-tabs button{flex:1 1 0;min-width:96px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:11px 10px;border:1.5px solid var(--line);border-radius:14px;background:var(--bg,#f6f8fc);font:inherit;color:var(--ink);cursor:pointer;transition:.15s}
+.nf-tabs button b{font-size:1rem}.nf-tabs button small{font-size:.75rem;color:var(--muted)}
+.nf-tabs button[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.nf-tabs button[aria-selected="true"] small{color:#dfe7fb}
+.nf-gh{margin:18px 0 8px;font-size:1.05rem;text-transform:uppercase;letter-spacing:.02em;color:var(--muted)}
+.nf-panel:first-of-type .nf-gh{margin-top:0}
+.nf-js .nf-gh{display:none}
+.nf-js .nf-panel[data-nf-off]{display:none}
+.nf-subjects{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin-bottom:20px}
+.nf-subjects button{display:flex;align-items:center;gap:8px;padding:9px 12px 9px 9px;text-align:left;border:1.5px solid color-mix(in srgb,var(--c) 28%,#fff);border-radius:14px;background:color-mix(in srgb,var(--c) 7%,#fff);font:inherit;color:var(--ink);cursor:pointer;transition:.15s}
+.nf-subjects button b{font-size:.95rem;flex:1}.nf-subjects button small{font-size:.74rem;color:var(--muted)}
+.nf-subjects button:hover{border-color:var(--c)}
+.nf-subjects button[aria-expanded="true"]{background:var(--c);border-color:var(--c);color:#fff}
+.nf-subjects button[aria-expanded="true"] small{color:rgba(255,255,255,.85)}
+.nf-ico{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#fff;font-size:.9rem;line-height:1;color:var(--c);font-weight:800}
+.nf-hint{margin:0;padding:16px;border:1.5px dashed var(--line);border-radius:14px;color:var(--muted);text-align:center;font-size:.92rem}
+.nf-js .picked .nf-hint{display:none}
+.nf-levels{padding:14px 0;border-top:1px solid var(--line)}
+.nf-levels h4{margin:0 0 8px;font-size:1rem}
+.nf-levels .nf-chips{display:flex;flex-wrap:wrap;gap:10px}
+.nf-levels .ng-chip{min-width:120px;padding:10px 14px}
+.nf-levels .ng-chip b{font-size:1.05rem}
+.nf-tuition{display:inline-block;margin-top:10px;font-size:.88rem;font-weight:700;color:var(--blue)}
+.nf-js .nf-levels{display:none;border-top:0;padding:4px 0 0}
+.nf-js .nf-levels.on{display:block;animation:nfIn .2s ease}
+@keyframes nfIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.nf-foot{margin-top:16px;color:var(--muted);font-size:.92rem}
+@media (max-width:640px){.nf{padding:16px;border-radius:16px}.nf-subjects{grid-template-columns:1fr 1fr}.nf-subjects button small{display:none}.nf-tabs button{min-width:0;padding:10px 6px}.nf-levels .ng-chip{min-width:calc(50% - 5px);box-sizing:border-box}}

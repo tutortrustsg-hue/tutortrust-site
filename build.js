@@ -187,7 +187,7 @@ function postCardHTML(p, d) {
         ${p.cover ? `<img src="${rel(p.cover, d)}" alt="${esc(p.cover_alt || p.title)}" loading="lazy">` : ""}
         <div class="pc-body"><span class="pc-cat">${esc(p.category || "Article")}</span><h3>${esc(p.title)}</h3><p>${esc(p.description || "")}</p><time datetime="${p.date}">${fmtDate(p.date)}</time></div></a>`;
 }
-const READ_CATS = { primary: ["PSLE"], secondary: ["Secondary & SEC"], jc: ["JC & A-Level"], "ib-igcse": ["IB & IGCSE"] };
+const READ_CATS = { primary: ["PSLE"], secondary: ["Secondary & SEC"], ip: ["Secondary & SEC", "JC & A-Level"], jc: ["JC & A-Level"], "ib-igcse": ["IB & IGCSE"] };
 function relatedReading(level, d, keep = () => true) {
   const pri = [...(READ_CATS[level] || []), "Choosing a tutor", "Tuition rates & fees", "Study tips"];
   const rank = p => { const i = pri.indexOf(p.category); return i < 0 ? 99 : i; };
@@ -380,12 +380,42 @@ function homeData(html) {
   const c = html.indexOf("const TUTORS_OF_MONTH = ["), e = html.indexOf("\n];", c) + 3;
   return html.slice(0, c) + "const TUTORS_OF_MONTH = " + JSON.stringify(tm).replace(/<\//g, "<\\/") + ";" + html.slice(e);
 }
+// Instagram: a static "Follow" banner in the HTML; when a feed URL is set, the latest posts are fetched only once the
+// section scrolls into view, into fixed-size squares (no layout shift, no third-party script, nothing added to the indexed text).
+const IG = Object.assign({ enabled: true, username: "tutortrustsg", feed_url: "", count: 6, title: "Fresh from our Instagram", lead: "" }, readJSON("content/settings/instagram.json"));
+const IG_SVG = s => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>`;
+const IG_CSS = ".ig-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}.ig-head>div{flex:1 1 260px}.ig-head h2{margin:0 0 4px}.ig-head p{margin:0;color:var(--muted)}.ig-badge{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;color:#fff;background:linear-gradient(45deg,#f9a825,#e1306c 45%,#833ab4);flex:none}.ig-follow{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(45deg,#f9a825,#e1306c 45%,#833ab4);color:#fff}.ig-follow:hover{filter:brightness(1.05)}.ig-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}.ig-ph,.ig-post{position:relative;display:block;aspect-ratio:1/1;border-radius:14px;overflow:hidden;background:var(--line)}.ig-ph{background:linear-gradient(90deg,#eef1f7 25%,#f6f8fc 50%,#eef1f7 75%);background-size:200% 100%;animation:igSh 1.4s infinite linear}@keyframes igSh{to{background-position:-200% 0}}.ig-post img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}.ig-post:hover img{transform:scale(1.04)}.ig-play::after,.ig-multi::after{content:\"\";position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.45) no-repeat center/12px}.ig-play::after{background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M7 4v16l13-8z'/%3E%3C/svg%3E\")}.ig-multi::after{background-image:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4'%3E%3Crect x='7' y='7' width='14' height='14' rx='2'/%3E%3Cpath d='M3 17V5a2 2 0 0 1 2-2h12'/%3E%3C/svg%3E\")}@media (max-width:900px){.ig-grid{grid-template-columns:repeat(3,1fr)}}@media (max-width:640px){.ig-grid{gap:6px}.ig-ph,.ig-post{border-radius:10px}.ig-follow{width:100%;justify-content:center}}";
+function igBlock(cls = "") {
+  if (!IG.enabled) return "";
+  const u = String(IG.username || "tutortrustsg").replace(/^@/, ""), prof = `https://www.instagram.com/${encodeURIComponent(u)}/`;
+  const n = Math.max(3, Math.min(12, +IG.count || 6)), feed = /^https:\/\/[^\s"<>]+$/.test(IG.feed_url || "") ? IG.feed_url : "";
+  return `<style>${IG_CSS}</style><div class="section ${cls} ig-sec" id="instagram">
+    <div class="wrap">
+      <div class="ig-head">
+        <span class="ig-badge">${IG_SVG(26)}</span>
+        <div><h2>${esc(IG.title || "Fresh from our Instagram")}</h2>${IG.lead ? `<p>${esc(IG.lead)}</p>` : ""}</div>
+        <a class="btn ig-follow" href="${prof}" target="_blank" rel="noopener">${IG_SVG(18)}<span>Follow @${esc(u)}</span></a>
+      </div>
+      ${feed ? `<div class="ig-grid" data-ig-feed="${esc(feed)}" data-ig-count="${n}" data-ig-user="${esc(u)}" aria-label="Latest Instagram posts" aria-busy="true">${'<span class="ig-ph"></span>'.repeat(n)}</div>
+      <script>(function(){var g=document.querySelector("[data-ig-feed]");if(!g)return;var done=0;
+function esc(t){return String(t||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function load(){if(done)return;done=1;fetch(g.dataset.igFeed).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+var ps=(d.posts||d||[]).slice(0,+g.dataset.igCount);if(!ps.length)throw 0;
+g.innerHTML=ps.map(function(p){var s=p.sizes||{},m=(s.medium&&s.medium.mediaUrl)||(s.small&&s.small.mediaUrl)||p.thumbnailUrl||p.mediaUrl;if(!m)return"";
+var cap=(p.altText||p.prunedCaption||p.caption||"").replace(/\\s+/g," ").trim(),alt=cap?cap.slice(0,120):"Instagram post by @"+g.dataset.igUser;
+return'<a class="ig-post" href="'+esc(p.permalink)+'" target="_blank" rel="noopener"><img src="'+esc(m)+'" alt="'+esc(alt)+'" loading="lazy" decoding="async" width="400" height="400">'+(p.mediaType==="VIDEO"?'<span class="ig-play" aria-hidden="true"></span>':p.mediaType==="CAROUSEL_ALBUM"?'<span class="ig-multi" aria-hidden="true"></span>':"")+'</a>'}).join("");g.removeAttribute("aria-busy")
+}).catch(function(){g.remove()})}
+if("IntersectionObserver"in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();load()}},{rootMargin:"400px"});o.observe(g)}else load()})();</script>` : ""}
+    </div>
+  </div>`;
+}
 for (const r of handPages) {
   const depth = r.split("/").length - 1;
   let h = applyWording(fs.readFileSync(path.join(OUT, r), "utf8"), r);
   if (r === "index.html") h = homeData(h);
   if (h.includes("<!--AWARD-->")) h = h.replace("<!--AWARD-->", awardBlock(depth, r === "index.html" ? "" : "white"));
   if (h.includes("<!--MEET_TUTORS-->")) h = h.replace("<!--MEET_TUTORS-->", meetTutors(r) + "\n      " + relatedReading(r.split("/")[1], depth));
+  if (h.includes("<!--INSTAGRAM-->")) h = h.replace("<!--INSTAGRAM-->", igBlock(r === "index.html" ? "white" : ""));
   if (h.includes("<!--LATEST_POSTS-->")) h = h.replace("<!--LATEST_POSTS-->", POSTS.length ? `<div class="section">
     <div class="wrap">
       <div class="section-head"><span class="eyebrow">Blog</span><h2>Latest articles for parents</h2>
@@ -747,21 +777,67 @@ const ngBlock = (depth, filter, title, lead, heads = true) => `<div class="notes
         ${notesGrid(depth, filter, heads)}
         <a class="side-more" href="${up(depth)}resources/">All free notes →</a>
       </div>`;
+// Notes finder: tap a stage → a subject → a level. Every link is in the HTML (works without JS and for Google);
+// the small script only hides what the parent hasn't picked yet.
+const NF_GROUPS = [["Primary", "Primary", "P4–P6", "pri"], ["Secondary", "Secondary", "Sec 1–4 · IP", "sec"], ["Junior College", "JC", "JC1–JC2", "jc"]];
+const nfSlug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+function notesFinder(depth, groups) {
+  const gs = NF_GROUPS.filter(([g]) => groups.includes(g) && NOTE_SETS.some(s => s.group === g));
+  const tabs = gs.length > 1 ? `<div class="nf-step"><span class="nf-n">1</span>Choose a level</div>
+      <div class="nf-tabs" role="tablist" aria-label="School level">${gs.map(([g, short, range, k], i) => `<button type="button" role="tab" id="nft-${k}" aria-controls="nfp-${k}" aria-selected="${i === 0}" data-nf-tab="${k}"><b>${esc(short)}</b><small>${esc(range)}</small></button>`).join("")}</div>` : "";
+  const n0 = gs.length > 1 ? 1 : 0;
+  const panels = gs.map(([g, short, , k], gi) => {
+    const sets = NOTE_SETS.filter(s => s.group === g);
+    const rows = [...new Set(sets.map(ngRow))].sort((a, b) => NG_ORDER.indexOf(a) - NG_ORDER.indexOf(b));
+    const subj = rows.map(r => ({ r, id: `nf-${k}-${nfSlug(r)}`, rs: sets.filter(s => ngRow(s) === r) }));
+    return `<div class="nf-panel" id="nfp-${k}" data-nf-panel="${k}"${gs.length > 1 ? ` role="tabpanel" aria-labelledby="nft-${k}"` : ""}${gi ? " data-nf-off" : ""}>
+        <h3 class="nf-gh">${esc(g)}</h3>
+        <div class="nf-step"><span class="nf-n">${n0 + 1}</span>Choose a subject</div>
+        <div class="nf-subjects">${subj.map(({ r, id, rs }) => `<button type="button" data-nf-subj="${id}" aria-controls="${id}" aria-expanded="false" style="--c:${rs[0].color}"><span class="nf-ico">${esc(rs[0].icon || "📘")}</span><b>${esc(r)}</b><small>${rs.length} ${rs.length > 1 ? "levels" : "level"}</small></button>`).join("")}</div>
+        <div class="nf-step nf-step3"><span class="nf-n">${n0 + 2}</span>Choose the level</div>
+        <p class="nf-hint">Tap a subject above to see its notes.</p>
+        ${subj.map(({ r, id, rs }) => `<div class="nf-levels" id="${id}" data-nf-levels>
+          <h4>${esc(short === "JC" ? "JC " + r : short + " " + r)} notes</h4>
+          <div class="nf-chips">${rs.map(s => `<a class="ng-chip" style="--c:${s.color}" href="${up(depth)}resources/${s.id}/"><b>${esc(ngLevel(s))}</b><small>${s.topics.length} topics · free PDF</small></a>`).join("")}</div>
+          <a class="nf-tuition" href="${up(depth)}${rs[0].subjectLink[0]}">Need a ${esc(short === "JC" ? "JC " + r : short + " " + r)} tutor? →</a>
+        </div>`).join("")}
+      </div>`;
+  }).join("\n      ");
+  return `<div class="nf" data-nf>
+      ${tabs}
+      ${panels}
+    </div>`;
+}
+const NF_SCRIPT = `<script>(function(){document.querySelectorAll("[data-nf]").forEach(function(nf){nf.classList.add("nf-js");
+var tabs=nf.querySelectorAll("[data-nf-tab]"),panels=nf.querySelectorAll("[data-nf-panel]");
+function show(k){tabs.forEach(function(t){t.setAttribute("aria-selected",t.dataset.nfTab===k)});panels.forEach(function(p){p.toggleAttribute("data-nf-off",p.dataset.nfPanel!==k)})}
+tabs.forEach(function(t){t.addEventListener("click",function(){show(t.dataset.nfTab)})});
+nf.querySelectorAll("[data-nf-subj]").forEach(function(b){b.addEventListener("click",function(){var p=b.closest("[data-nf-panel]");
+p.querySelectorAll("[data-nf-subj]").forEach(function(o){o.setAttribute("aria-expanded",o===b)});
+p.querySelectorAll("[data-nf-levels]").forEach(function(l){l.classList.toggle("on",l.id===b.getAttribute("aria-controls"))});
+p.classList.add("picked");var l=document.getElementById(b.getAttribute("aria-controls"));
+if(l&&l.getBoundingClientRect().bottom>innerHeight)l.scrollIntoView({behavior:"smooth",block:"nearest"})})})})})();</script>`;
 {
   const f = path.join(OUT, "subjects/index.html");
   let h = fs.readFileSync(f, "utf8");
   h = h.replace("<!--NOTES_GRID-->", `<section class="section" id="free-notes"><div class="wrap">
-    <div class="section-head"><span class="eyebrow">Free notes</span><h2>Free notes by level and subject</h2><p class="lead">Pick a subject, then your child's level. Every topic has a free PDF.</p></div>
-    ${notesGrid(1, () => true)}
-    <p style="margin-top:18px"><a class="btn btn-outline" href="../resources/">Browse all free notes →</a></p>
-  </div></section>`);
+    <div class="section-head"><span class="eyebrow">Free notes</span><h2>Find free notes in 3 taps</h2><p class="lead">Pick a level, a subject, then your child's year. Every topic has a free PDF.</p></div>
+    ${notesFinder(1, ["Primary", "Secondary", "Junior College"])}
+    <p class="nf-foot">IP student? Use the Secondary notes for Years 1–4 and the JC notes for Years 5–6. <a href="../resources/">Browse all free notes →</a></p>
+  </div></section>${NF_SCRIPT}`);
   fs.writeFileSync(f, h);
-  for (const [lvl, g] of [["primary", "Primary"], ["secondary", "Secondary"], ["jc", "Junior College"]]) {
+  for (const [lvl, gl, label, lead] of [["primary", ["Primary"], "Primary"], ["secondary", ["Secondary"], "Secondary"], ["jc", ["Junior College"], "JC"],
+      ["ip", ["Secondary", "Junior College"], "IP", "Years 1–4: use the Secondary notes. Years 5–6: use the JC notes. Pick a level, a subject, then the year."]]) {
     const lf = path.join(OUT, `subjects/${lvl}/index.html`); if (!fs.existsSync(lf)) continue;
     let lh = fs.readFileSync(lf, "utf8");
-    const sec = `<section class="section white"><div class="wrap">${ngBlock(2, s => s.group === g, `Free ${g === "Junior College" ? "JC" : g} notes`, "Pick a subject, then a level. Free topical notes with PDF downloads.", false)}</div></section>
+    const sec = `<section class="section white" id="free-notes"><div class="wrap"><div class="notes-grid">
+        <h2><span class="h-ico">${nsvg("book", 20)}</span>Free ${label} notes</h2>
+        <p class="ng-lead">${lead || "Pick a subject, then a level. Free topical notes with PDF downloads."}</p>
+        ${notesFinder(2, gl)}
+        <a class="side-more" href="../../resources/">All free notes →</a>
+      </div></div></section>${NF_SCRIPT}
   `;
-    const at = lh.indexOf('<section class="section white" id="faq">');
+    let at = lh.indexOf('<section class="section white" id="faq">'); if (at < 0) at = lh.indexOf('<section class="section" id="faq">');
     lh = at > 0 ? lh.slice(0, at) + sec + lh.slice(at) : lh.replace("</main>", sec + "</main>");
     fs.writeFileSync(lf, lh);
   }
@@ -983,7 +1059,7 @@ fs.writeFileSync(path.join(OUT, "llms.txt"), `# Tutor Trust SG
 - [Request a tutor](${BASE}/contact/): share level, subject, location and budget to receive tutor profiles
 - [Our tutors](${BASE}/tutors/): profiles of tutors, including Star Tutors
 ${TUTORS.map(t => `- [${t.name}](${BASE}/tutors/${t.url_name}/): ${t.headline}`).join("\n")}
-- [Subjects](${BASE}/subjects/): Kindergarten (phonics, English, maths, Mother Tongue, P1 readiness), Primary, Secondary, JC, IB and IGCSE subjects we cover
+- [Subjects](${BASE}/subjects/): Kindergarten (phonics, English, maths, Mother Tongue, P1 readiness), Primary, Secondary, Integrated Programme (IP Years 1–4), JC, IB and IGCSE subjects we cover
 - [FAQ](${BASE}/faq/)
 - [About Tutor Trust SG](${BASE}/about/)
 

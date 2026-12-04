@@ -212,7 +212,7 @@
     "en": "Tuition for every level"
   },
   "p_013": {
-    "en": "<a href=\"subjects/primary/\">Primary &amp; PSLE tuition</a>, <a href=\"subjects/secondary/\">Secondary &amp; O-Level tuition</a>, <a href=\"subjects/jc/\">JC &amp; A-Level tuition</a> and <a href=\"subjects/ib-igcse/\">IB &amp; IGCSE tuition</a>, from kindergarten to pre-university."
+    "en": "<a href=\"subjects/kindergarten/\">Kindergarten &amp; phonics tuition</a>, <a href=\"subjects/primary/\">Primary &amp; PSLE tuition</a>, <a href=\"subjects/secondary/\">Secondary &amp; O-Level tuition</a>, <a href=\"subjects/ip/\">Integrated Programme (IP) tuition</a>, <a href=\"subjects/jc/\">JC &amp; A-Level tuition</a> and <a href=\"subjects/ib-igcse/\">IB &amp; IGCSE tuition</a>."
   },
   "h3_009": {
     "en": "Popular subjects"
@@ -228,5 +228,23 @@
   },
   "p_016": {
     "en": "<a class=\"btn btn-gold\" href=\"contact/\">Request a home tutor</a><a class=\"btn btn-outline\" href=\"tutors/\">Meet our tutors</a><a class=\"btn btn-outline\" href=\"about/\">About us</a>"
+  },
+  "h3_011": {
+    "en": "Kindergarten & Preschool",
+    "zh": "幼儿园与学前",
+    "ms": "Tadika & Prasekolah",
+    "ta": "மழலையர் பள்ளி & முன்பள்ளி"
+  },
+  "p_017": {
+    "en": "Nursery · K1–K2 · Phonics · P1 readiness"
+  },
+  "h3_012": {
+    "en": "Integrated Programme (IP)",
+    "zh": "直通车课程 (IP)",
+    "ms": "Program Bersepadu (IP)",
+    "ta": "ஒருங்கிணைந்த திட்டம் (IP)"
+  },
+  "p_018": {
+    "en": "IP Years 1–4 · Maths · Sciences · English"
   }
 }
