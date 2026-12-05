@@ -1,0 +1,267 @@
+{
+"ANG MO KIO": [
+"Ang Mo Kio MRT",
+"Lentor MRT",
+"Mayflower MRT",
+"Yio Chu Kang MRT"
+],
+"BEDOK": [
+"Siglap MRT",
+"Bayshore MRT",
+"Bedok North MRT",
+"Tanah Merah MRT",
+"Bedok Reservoir MRT",
+"Bedok MRT",
+"Kaki Bukit MRT",
+"Kembangan MRT"
+],
+"BISHAN": [
+"Bright Hill MRT",
+"Upper Thomson MRT",
+"Bishan MRT",
+"Marymount MRT"
+],
+"BUKIT BATOK": [
+"Bukit Gombak MRT",
+"Hume MRT",
+"Bukit Batok MRT"
+],
+"BUKIT MERAH": [
+"Redhill MRT",
+"Tiong Bahru MRT",
+"Harbourfront MRT",
+"Outram Park MRT",
+"Keppel MRT",
+"Cantonment MRT",
+"Havelock MRT",
+"Labrador Park MRT",
+"Telok Blangah MRT"
+],
+"BUKIT PANJANG": [
+"Bukit Panjang MRT",
+"Hillview MRT",
+"Cashew MRT",
+"Senja LRT",
+"Petir LRT",
+"Pending LRT",
+"Bangkit LRT",
+"Fajar LRT",
+"Segar LRT",
+"Jelapang LRT"
+],
+"BUKIT TIMAH": [
+"Holland Village MRT",
+"Beauty World MRT",
+"King Albert Park MRT",
+"Sixth Avenue MRT",
+"Tan Kah Kee MRT",
+"Farrer Road MRT"
+],
+"CHANGI": [
+"Changi Airport MRT"
+],
+"CHOA CHU KANG": [
+"Choa Chu Kang MRT",
+"Yew Tee MRT",
+"South View LRT",
+"Keat Hong LRT",
+"Teck Whye LRT",
+"Phoenix LRT"
+],
+"CLEMENTI": [
+"Clementi MRT"
+],
+"DOWNTOWN CORE": [
+"City Hall MRT",
+"Promenade MRT",
+"Bugis MRT",
+"Tanjong Pagar MRT",
+"Raffles Place MRT",
+"Shenton Way MRT",
+"Marina Bay MRT",
+"Prince Edward Road MRT",
+"Downtown MRT",
+"Nicoll Highway MRT",
+"Esplanade MRT",
+"Bayfront MRT"
+],
+"GEYLANG": [
+"Aljunied MRT",
+"Ubi MRT",
+"Mattar MRT",
+"Paya Lebar MRT",
+"Eunos MRT",
+"Macpherson MRT",
+"Mountbatten MRT",
+"Dakota MRT"
+],
+"HOUGANG": [
+"Hougang MRT",
+"Kovan MRT"
+],
+"JURONG EAST": [
+"Jurong East MRT",
+"Chinese Garden MRT"
+],
+"JURONG WEST": [
+"Lakeside MRT",
+"Boon Lay MRT",
+"Pioneer MRT"
+],
+"KALLANG": [
+"Tanjong Rhu MRT",
+"Lavender MRT",
+"Kallang MRT",
+"Bendemeer MRT",
+"Boon Keng MRT",
+"Stadium MRT",
+"Geylang Bahru MRT"
+],
+"MARINA SOUTH": [
+"Gardens By The Bay MRT"
+],
+"MARINE PARADE": [
+"Marine Parade MRT",
+"Marine Terrace MRT",
+"Tanjong Katong MRT",
+"Katong Park MRT"
+],
+"MUSEUM": [
+"Dhoby Ghaut MRT",
+"Bras Basah MRT"
+],
+"NEWTON": [
+"Newton MRT"
+],
+"NOVENA": [
+"Novena MRT"
+],
+"ORCHARD": [
+"Somerset MRT",
+"Orchard MRT",
+"Orchard Boulevard MRT"
+],
+"OUTRAM": [
+"Maxwell MRT",
+"Telok Ayer MRT",
+"Chinatown MRT"
+],
+"PASIR RIS": [
+"Pasir Ris MRT"
+],
+"PIONEER": [
+"Joo Koon MRT"
+],
+"PUNGGOL": [
+"Punggol MRT",
+"Punggol Coast MRT",
+"Sumang LRT",
+"Soo Teck LRT",
+"Damai LRT",
+"Oasis LRT",
+"Kadaloor LRT",
+"Meridian LRT",
+"Cove LRT",
+"Samudera LRT",
+"Teck Lee LRT",
+"Sam Kee LRT",
+"Riviera LRT",
+"Coral Edge LRT",
+"Punggol Point LRT",
+"Nibong LRT"
+],
+"QUEENSTOWN": [
+"Queenstown MRT",
+"Commonwealth MRT",
+"One-North MRT",
+"Dover MRT",
+"Kent Ridge MRT",
+"Buona Vista MRT",
+"Haw Par Villa MRT",
+"Pasir Panjang MRT"
+],
+"ROCHOR": [
+"Little India MRT",
+"Farrer Park MRT",
+"Jalan Besar MRT",
+"Rochor MRT",
+"Bencoolen MRT"
+],
+"SEMBAWANG": [
+"Sembawang MRT",
+"Canberra MRT"
+],
+"SENGKANG": [
+"Sengkang MRT",
+"Buangkok MRT",
+"Cheng Lim LRT",
+"Thanggam LRT",
+"Kupang LRT",
+"Fernvale LRT",
+"Farmway LRT",
+"Layar LRT",
+"Compassvale LRT",
+"Tongkang LRT",
+"Renjong LRT",
+"Ranggung LRT",
+"Kangkar LRT",
+"Bakau LRT",
+"Rumbia LRT"
+],
+"SERANGOON": [
+"Serangoon MRT",
+"Lorong Chuan MRT"
+],
+"SINGAPORE RIVER": [
+"Fort Canning MRT",
+"Clarke Quay MRT",
+"Great World MRT"
+],
+"STRAITS VIEW": [
+"Marina South MRT",
+"Marina South Pier MRT"
+],
+"SUNGEI KADUT": [
+"Kranji MRT"
+],
+"TAMPINES": [
+"Tampines MRT",
+"Upper Changi MRT",
+"Tampines East MRT",
+"Tampines West MRT",
+"Expo MRT",
+"Simei MRT"
+],
+"TANGLIN": [
+"Botanic Gardens MRT",
+"Napier MRT",
+"Stevens MRT"
+],
+"TOA PAYOH": [
+"Toa Payoh MRT",
+"Tai Seng MRT",
+"Potong Pasir MRT",
+"Caldecott MRT",
+"Bartley MRT",
+"Braddell MRT",
+"Woodleigh MRT"
+],
+"TUAS": [
+"Gul Circle MRT",
+"Tuas Crescent MRT",
+"Tuas West Road MRT",
+"Tuas Link MRT"
+],
+"WOODLANDS": [
+"Woodlands North MRT",
+"Woodlands MRT",
+"Woodlands South MRT",
+"Admiralty MRT",
+"Marsiling MRT"
+],
+"YISHUN": [
+"Yishun MRT",
+"Khatib MRT",
+"Springleaf MRT"
+]
+}

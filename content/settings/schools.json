@@ -89,6 +89,33 @@
       "logo": "/images/schools/mit-crest.png",
       "wordmark": "/images/schools/mit.png",
       "strip": true
+    },
+    {
+      "id": "ri",
+      "abbr": "RI",
+      "name": "Raffles Institution",
+      "color": "#005e3a",
+      "logo": "/images/schools/ri-crest.png",
+      "wordmark": "/images/schools/ri.png",
+      "strip": true
+    },
+    {
+      "id": "njc",
+      "abbr": "NJC",
+      "name": "National Junior College",
+      "color": "#341c78",
+      "logo": "/images/schools/njc-crest.png",
+      "wordmark": "/images/schools/njc.png",
+      "strip": true
+    },
+    {
+      "id": "vjc",
+      "abbr": "VJC",
+      "name": "Victoria Junior College",
+      "color": "#c8102e",
+      "logo": "/images/schools/vjc-crest.png",
+      "wordmark": "/images/schools/vjc.png",
+      "strip": true
     }
   ]
 }

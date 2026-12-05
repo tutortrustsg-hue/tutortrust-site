@@ -940,6 +940,7 @@ header.site.compact .nav-tools .btn{display:none}
   <div class="section" id="tutorDir">
     <div class="wrap" id="tutorDirRoot"></div>
   </div>
+  <!--LOC_MAP-->
   <div class="section">
     <div class="wrap">
       <div class="stats">
@@ -1806,14 +1807,14 @@ var waTag = function (url) {
     if (u.hostname !== "wa.me") return url;
     var t = u.searchParams.get("text") || "Hi Tutor Trust SG, I'd like to find a tutor for my child.";
     if (t.indexOf("(Sent from tutortrust.sg") >= 0) return url;
-    t += "\n\n(Sent from tutortrust.sg" + location.pathname + (location.hash || "") + ")";
+    t += "\n\n(Sent from tutortrust.sg" + location.pathname + (location.hash || "") + (window.ttSrcNote ? window.ttSrcNote() : "") + ")";
     return u.origin + u.pathname + "?text=" + encodeURIComponent(t);
   } catch (e) { return url; }
 };
 ["click", "auxclick"].forEach(function (ev) {
   document.addEventListener(ev, function (e) { var a = e.target.closest && e.target.closest('a[href*="wa.me/"]'); if (a) a.href = waTag(a.href); }, true);
 });
-function sendWA(lines) { window.open(waTag(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines.filter(Boolean).join("\n"))}`), "_blank", "noopener"); }
+function sendWA(lines) { if (window.ttLead) window.ttLead("whatsapp-form"); window.open(waTag(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines.filter(Boolean).join("\n"))}`), "_blank", "noopener"); }
 const sep = () => LANG === "zh" ? "：" : ": ";
 const contactForm = $("#contactForm");
 if (contactForm) {

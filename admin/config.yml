@@ -2113,6 +2113,26 @@ collections:
     - {label: Number of posts to show, name: count, widget: number, value_type: int, min: 3, max: 12, default: 6}
     - {label: Heading, name: title, widget: string}
     - {label: Short line under the heading, name: lead, widget: string}
+  - label: Tutors by location (map numbers)
+    name: locations
+    file: content/settings/locations.json
+    description: The estimated number of tutors shown for each town on the Tutors by location map and town pages. The first numbers were worked out from each town's share of Singapore's population. Replace any number with a real count from your tutor database whenever you have one.
+    fields:
+    - {label: Total tutors in database, name: total_tutors, widget: number, value_type: int}
+    - label: Towns
+      name: areas
+      widget: list
+      summary: "{{fields.name}}: {{fields.tutors}}"
+      fields:
+      - {label: Town (must match the map name), name: name, widget: string}
+      - {label: Estimated tutors, name: tutors, widget: number, value_type: int}
+      - {label: Show this town, name: show, widget: boolean, default: true}
+  - label: Google Analytics (lead tracking)
+    name: analytics
+    file: content/settings/analytics.json
+    description: Paste your Google Analytics 4 Measurement ID to turn on analytics. Every WhatsApp, phone and email click is then recorded as a "generate_lead" event with the visitor's landing page and source (Google, Bing, ChatGPT, Perplexity and so on). Leave blank to keep analytics off.
+    fields:
+    - {label: GA4 Measurement ID, name: ga4_measurement_id, widget: string, required: false, hint: "Looks like G-XXXXXXXXXX. Found in Google Analytics → Admin → Data streams."}
   - label: Redirects (when a page address changes)
     name: redirects
     file: content/settings/redirects.json

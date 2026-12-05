@@ -1,0 +1,166 @@
+{
+  "_note": "Estimated number of tutors in the Tutor Trust SG database who live in or near each town. First estimate: 35,000 tutors shared by each town's share of Singapore's resident population (GHS 2025). Replace any number with a real count from your tutor database whenever you have one.",
+  "total_tutors": 35000,
+  "areas": [
+    {
+      "name": "Tampines",
+      "tutors": 2410,
+      "show": true
+    },
+    {
+      "name": "Bedok",
+      "tutors": 2280,
+      "show": true
+    },
+    {
+      "name": "Sengkang",
+      "tutors": 2230,
+      "show": true
+    },
+    {
+      "name": "Woodlands",
+      "tutors": 2120,
+      "show": true
+    },
+    {
+      "name": "Jurong West",
+      "tutors": 2110,
+      "show": true
+    },
+    {
+      "name": "Yishun",
+      "tutors": 1900,
+      "show": true
+    },
+    {
+      "name": "Hougang",
+      "tutors": 1890,
+      "show": true
+    },
+    {
+      "name": "Punggol",
+      "tutors": 1700,
+      "show": true
+    },
+    {
+      "name": "Choa Chu Kang",
+      "tutors": 1560,
+      "show": true
+    },
+    {
+      "name": "Bukit Batok",
+      "tutors": 1380,
+      "show": true
+    },
+    {
+      "name": "Ang Mo Kio",
+      "tutors": 1320,
+      "show": true
+    },
+    {
+      "name": "Bukit Merah",
+      "tutors": 1220,
+      "show": true
+    },
+    {
+      "name": "Pasir Ris",
+      "tutors": 1200,
+      "show": true
+    },
+    {
+      "name": "Toa Payoh",
+      "tutors": 1180,
+      "show": true
+    },
+    {
+      "name": "Bukit Panjang",
+      "tutors": 1140,
+      "show": true
+    },
+    {
+      "name": "Geylang",
+      "tutors": 980,
+      "show": true
+    },
+    {
+      "name": "Serangoon",
+      "tutors": 970,
+      "show": true
+    },
+    {
+      "name": "Sembawang",
+      "tutors": 940,
+      "show": true
+    },
+    {
+      "name": "Clementi",
+      "tutors": 870,
+      "show": true
+    },
+    {
+      "name": "Kallang",
+      "tutors": 850,
+      "show": true
+    },
+    {
+      "name": "Queenstown",
+      "tutors": 840,
+      "show": true
+    },
+    {
+      "name": "Bishan",
+      "tutors": 730,
+      "show": true
+    },
+    {
+      "name": "Bukit Timah",
+      "tutors": 720,
+      "show": true
+    },
+    {
+      "name": "Jurong East",
+      "tutors": 610,
+      "show": true
+    },
+    {
+      "name": "Novena",
+      "tutors": 440,
+      "show": true
+    },
+    {
+      "name": "Marine Parade",
+      "tutors": 400,
+      "show": true
+    },
+    {
+      "name": "Tanglin",
+      "tutors": 210,
+      "show": true
+    },
+    {
+      "name": "Tengah",
+      "tutors": 190,
+      "show": true
+    },
+    {
+      "name": "Outram",
+      "tutors": 140,
+      "show": true
+    },
+    {
+      "name": "Rochor",
+      "tutors": 110,
+      "show": true
+    },
+    {
+      "name": "River Valley",
+      "tutors": 110,
+      "show": true
+    },
+    {
+      "name": "Newton",
+      "tutors": 80,
+      "show": true
+    }
+  ]
+}

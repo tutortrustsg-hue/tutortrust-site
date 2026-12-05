@@ -1,0 +1,624 @@
+{
+ "ANG MO KIO": {
+  "primary": [
+   "Anderson Primary School",
+   "Ang Mo Kio Primary School",
+   "CHIJ St. Nicholas Girls' School",
+   "Jing Shan Primary School",
+   "Mayflower Primary School",
+   "Teck Ghee Primary School",
+   "Townsville Primary School"
+  ],
+  "secondary": [
+   "Anderson Secondary School",
+   "Ang Mo Kio Secondary School",
+   "CHIJ St. Nicholas Girls' School",
+   "Deyi Secondary School",
+   "Mayflower Secondary School",
+   "Presbyterian High School",
+   "Yio Chu Kang Secondary School"
+  ],
+  "jc": [],
+  "ip": [
+   "CHIJ St. Nicholas Girls' School"
+  ]
+ },
+ "BEDOK": {
+  "primary": [
+   "Bedok Green Primary School",
+   "CHIJ (Katong) Primary",
+   "Damai Primary School",
+   "Fengshan Primary School",
+   "Opera Estate Primary School",
+   "Red Swastika School",
+   "St. Anthony's Canossian Primary School",
+   "St. Stephen's School",
+   "Telok Kurau Primary School",
+   "Temasek Primary School",
+   "Yu Neng Primary School"
+  ],
+  "secondary": [
+   "Anglican High School",
+   "Bedok Green Secondary School",
+   "Bedok South Secondary School",
+   "Bedok View Secondary School",
+   "Damai Secondary School",
+   "St. Anthony's Canossian Secondary School",
+   "St. Patrick's School",
+   "Temasek Secondary School",
+   "Victoria School"
+  ],
+  "jc": [
+   "Victoria Junior College"
+  ],
+  "ip": [
+   "Victoria Junior College",
+   "Victoria School"
+  ]
+ },
+ "BISHAN": {
+  "primary": [
+   "Ai Tong School",
+   "Catholic High School",
+   "Kuo Chuan Presbyterian Primary School"
+  ],
+  "secondary": [
+   "Catholic High School",
+   "Guangyang Secondary School",
+   "Kuo Chuan Presbyterian Secondary School",
+   "Peirce Secondary School",
+   "Raffles Institution",
+   "Whitley Secondary School"
+  ],
+  "jc": [
+   "Eunoia Junior College",
+   "Raffles Institution"
+  ],
+  "ip": [
+   "Catholic High School",
+   "Eunoia Junior College",
+   "Raffles Institution"
+  ]
+ },
+ "BUKIT BATOK": {
+  "primary": [
+   "Bukit View Primary School",
+   "Dazhong Primary School",
+   "Keming Primary School",
+   "Lianhua Primary School",
+   "Princess Elizabeth Primary School",
+   "St. Anthony's Primary School"
+  ],
+  "secondary": [
+   "Bukit Batok Secondary School",
+   "Bukit View Secondary School",
+   "Dunearn Secondary School",
+   "Hillgrove Secondary School",
+   "Swiss Cottage Secondary School"
+  ],
+  "jc": [
+   "Millennia Institute"
+  ],
+  "ip": []
+ },
+ "BUKIT MERAH": {
+  "primary": [
+   "Alexandra Primary School",
+   "Blangah Rise Primary School",
+   "Cantonment Primary School",
+   "CHIJ (Kellock)",
+   "Gan Eng Seng Primary School",
+   "Radin Mas Primary School",
+   "Zhangde Primary School"
+  ],
+  "secondary": [
+   "Bukit Merah Secondary School",
+   "CHIJ St. Theresa's Convent",
+   "Crescent Girls' School",
+   "Gan Eng Seng School"
+  ],
+  "jc": [],
+  "ip": []
+ },
+ "BUKIT PANJANG": {
+  "primary": [
+   "Beacon Primary School",
+   "Bukit Panjang Primary School",
+   "CHIJ Our Lady Queen of Peace",
+   "Greenridge Primary School",
+   "West Spring Primary School",
+   "West View Primary School",
+   "Zhenghua Primary School"
+  ],
+  "secondary": [
+   "Assumption English School",
+   "Assumption Pathway School",
+   "Greenridge Secondary School",
+   "West Spring Secondary School",
+   "Zhenghua Secondary School"
+  ],
+  "jc": [],
+  "ip": []
+ },
+ "BUKIT TIMAH": {
+  "primary": [
+   "Bukit Timah Primary School",
+   "Henry Park Primary School",
+   "Methodist Girls' School (Primary)",
+   "Nanyang Primary School",
+   "Pei Hwa Presbyterian Primary School",
+   "Raffles Girls' Primary School"
+  ],
+  "secondary": [
+   "Hwa Chong Institution",
+   "Methodist Girls' School (Secondary)",
+   "Nanyang Girls' High School",
+   "National Junior College",
+   "St. Margaret's School (Secondary)"
+  ],
+  "jc": [
+   "Hwa Chong Institution",
+   "National Junior College"
+  ],
+  "ip": [
+   "Hwa Chong Institution",
+   "Methodist Girls' School (Secondary)",
+   "Nanyang Girls' High School",
+   "National Junior College"
+  ]
+ },
+ "CENTRAL": {
+  "primary": [
+   "Anglo-Chinese School (Junior)",
+   "River Valley Primary School",
+   "St. Margaret's School (Primary)"
+  ],
+  "secondary": [
+   "School of the Arts, Singapore"
+  ],
+  "jc": [
+   "School of the Arts, Singapore"
+  ],
+  "ip": []
+ },
+ "CHOA CHU KANG": {
+  "primary": [
+   "Chua Chu Kang Primary School",
+   "Concord Primary School",
+   "De La Salle School",
+   "Kranji Primary School",
+   "South View Primary School",
+   "Teck Whye Primary School",
+   "Unity Primary School",
+   "Yew Tee Primary School"
+  ],
+  "secondary": [
+   "Bukit Panjang Govt. High School",
+   "Chua Chu Kang Secondary School",
+   "Kranji Secondary School",
+   "Regent Secondary School",
+   "Unity Secondary School"
+  ],
+  "jc": [
+   "Jurong Pioneer Junior College"
+  ],
+  "ip": []
+ },
+ "CLEMENTI": {
+  "primary": [
+   "Clementi Primary School",
+   "Nan Hua Primary School",
+   "Pei Tong Primary School",
+   "Qifa Primary School"
+  ],
+  "secondary": [
+   "Clementi Town Secondary School",
+   "Kent Ridge Secondary School",
+   "Nan Hua High School",
+   "NUS High School of Mathematics and Science",
+   "School of Science and Technology, Singapore"
+  ],
+  "jc": [
+   "NUS High School of Mathematics and Science"
+  ],
+  "ip": [
+   "NUS High School of Mathematics and Science"
+  ]
+ },
+ "GEYLANG": {
+  "primary": [
+   "Canossa Catholic Primary School",
+   "Geylang Methodist School (Primary)",
+   "Haig Girls' School",
+   "Kong Hwa School",
+   "Maha Bodhi School"
+  ],
+  "secondary": [
+   "Broadrick Secondary School",
+   "Geylang Methodist School (Secondary)",
+   "Manjusri Secondary School"
+  ],
+  "jc": [],
+  "ip": []
+ },
+ "HOUGANG": {
+  "primary": [
+   "CHIJ Our Lady of the Nativity",
+   "Holy Innocents' Primary School",
+   "Hougang Primary School",
+   "Montfort Junior School",
+   "Paya Lebar Methodist Girls' School (Primary)",
+   "Punggol Primary School",
+   "Xinghua Primary School",
+   "Xinmin Primary School",
+   "Yio Chu Kang Primary School"
+  ],
+  "secondary": [
+   "Bowen Secondary School",
+   "Holy Innocents' High School",
+   "Hougang Secondary School",
+   "Montfort Secondary School",
+   "Paya Lebar Methodist Girls' School (Secondary)",
+   "Serangoon Secondary School",
+   "Xinmin Secondary School",
+   "Yuying Secondary School"
+  ],
+  "jc": [
+   "Anderson Serangoon Junior College"
+  ],
+  "ip": []
+ },
+ "JURONG EAST": {
+  "primary": [
+   "Fuhua Primary School",
+   "Jurong Primary School",
+   "Yuhua Primary School"
+  ],
+  "secondary": [
+   "Commonwealth Secondary School",
+   "Crest Secondary School",
+   "Jurongville Secondary School"
+  ],
+  "jc": [],
+  "ip": []
+ },
+ "JURONG WEST": {
+  "primary": [
+   "Boon Lay Garden Primary School",
+   "Corporation Primary School",
+   "Frontier Primary School",
+   "Jurong West Primary School",
+   "Lakeside Primary School",
+   "Rulang Primary School",
+   "Shuqun Primary School",
+   "West Grove Primary School",
+   "Westwood Primary School",
+   "Xingnan Primary School"
+  ],
+  "secondary": [
+   "Boon Lay Secondary School",
+   "Fuhua Secondary School",
+   "Hua Yi Secondary School",
+   "Jurong Secondary School",
+   "Jurong West Secondary School",
+   "Juying Secondary School",
+   "River Valley High School",
+   "Westwood Secondary School",
+   "Yuan Ching Secondary School",
+   "Yuhua Secondary School"
+  ],
+  "jc": [
+   "River Valley High School"
+  ],
+  "ip": [
+   "River Valley High School"
+  ]
+ },
+ "KALLANG": {
+  "primary": [
+   "Bendemeer Primary School",
+   "Farrer Park Primary School",
+   "Hong Wen School"
+  ],
+  "secondary": [
+   "Bendemeer Secondary School",
+   "Dunman High School",
+   "Northlight School"
+  ],
+  "jc": [
+   "Dunman High School"
+  ],
+  "ip": [
+   "Dunman High School"
+  ]
+ },
+ "MARINE PARADE": {
+  "primary": [
+   "Ngee Ann Primary School",
+   "Tanjong Katong Primary School",
+   "Tao Nan School"
+  ],
+  "secondary": [
+   "CHIJ Katong Convent",
+   "Chung Cheng High School (Main)",
+   "Tanjong Katong Girls' School",
+   "Tanjong Katong Secondary School"
+  ],
+  "jc": [],
+  "ip": []
+ },
+ "NOVENA": {
+  "primary": [
+   "Anglo-Chinese School (Primary)",
+   "Singapore Chinese Girls' Primary School",
+   "St. Joseph's Institution Junior"
+  ],
+  "secondary": [
+   "Anglo-Chinese School (Barker Road)",
+   "Singapore Chinese Girls' School",
+   "St. Joseph's Institution"
+  ],
+  "jc": [
+   "Catholic Junior College",
+   "St. Joseph's Institution"
+  ],
+  "ip": [
+   "Singapore Chinese Girls' School",
+   "St. Joseph's Institution"
+  ]
+ },
+ "PASIR RIS": {
+  "primary": [
+   "Casuarina Primary School",
+   "Elias Park Primary School",
+   "Meridian Primary School",
+   "Park View Primary School",
+   "Pasir Ris Primary School",
+   "White Sands Primary School"
+  ],
+  "secondary": [
+   "Hai Sing Catholic School",
+   "Loyang View Secondary School",
+   "Meridian Secondary School",
+   "Pasir Ris Crest Secondary School"
+  ],
+  "jc": [
+   "Tampines Meridian Junior College"
+  ],
+  "ip": []
+ },
+ "PUNGGOL": {
+  "primary": [
+   "Edgefield Primary School",
+   "Greendale Primary School",
+   "Horizon Primary School",
+   "Mee Toh School",
+   "Northshore Primary School",
+   "Oasis Primary School",
+   "Punggol Cove Primary School",
+   "Punggol Green Primary School",
+   "Punggol View Primary School",
+   "Valour Primary School",
+   "Waterway Primary School"
+  ],
+  "secondary": [
+   "Edgefield Secondary School",
+   "Greendale Secondary School",
+   "Punggol Secondary School",
+   "Yusof Ishak Secondary School"
+  ],
+  "jc": [],
+  "ip": []
+ },
+ "QUEENSTOWN": {
+  "primary": [
+   "Fairfield Methodist School (Primary)",
+   "New Town Primary School",
+   "Queenstown Primary School"
+  ],
+  "secondary": [
+   "Anglo-Chinese School (Independent)",
+   "Fairfield Methodist School (Secondary)",
+   "New Town Secondary School",
+   "Queenstown Secondary School",
+   "Queensway Secondary School"
+  ],
+  "jc": [
+   "Anglo-Chinese Junior College",
+   "Anglo-Chinese School (Independent)"
+  ],
+  "ip": [
+   "Anglo-Chinese School (Independent)"
+  ]
+ },
+ "SEMBAWANG": {
+  "primary": [
+   "Canberra Primary School",
+   "Endeavour Primary School",
+   "Northoaks Primary School",
+   "Sembawang Primary School",
+   "Wellington Primary School"
+  ],
+  "secondary": [
+   "Canberra Secondary School",
+   "Sembawang Secondary School"
+  ],
+  "jc": [],
+  "ip": []
+ },
+ "SENGKANG": {
+  "primary": [
+   "Anchor Green Primary School",
+   "Compassvale Primary School",
+   "Fern Green Primary School",
+   "Fernvale Primary School",
+   "Nan Chiau Primary School",
+   "North Spring Primary School",
+   "North Vista Primary School",
+   "Palm View Primary School",
+   "Rivervale Primary School",
+   "Seng Kang Primary School",
+   "Sengkang Green Primary School",
+   "Springdale Primary School"
+  ],
+  "secondary": [
+   "CHIJ St. Joseph's Convent",
+   "Compassvale Secondary School",
+   "Nan Chiau High School",
+   "North Vista Secondary School",
+   "Outram Secondary School",
+   "Pei Hwa Secondary School",
+   "Seng Kang Secondary School"
+  ],
+  "jc": [],
+  "ip": []
+ },
+ "SERANGOON": {
+  "primary": [
+   "CHIJ Our Lady of Good Counsel",
+   "Rosyth School",
+   "St. Gabriel's Primary School",
+   "Yangzheng Primary School",
+   "Zhonghua Primary School"
+  ],
+  "secondary": [
+   "Peicai Secondary School",
+   "Serangoon Garden Secondary School",
+   "St. Gabriel's Secondary School",
+   "Zhonghua Secondary School"
+  ],
+  "jc": [
+   "Nanyang Junior College"
+  ],
+  "ip": []
+ },
+ "TAMPINES": {
+  "primary": [
+   "Angsana Primary School",
+   "Changkat Primary School",
+   "Chongzheng Primary School",
+   "East Spring Primary School",
+   "Gongshang Primary School",
+   "Junyuan Primary School",
+   "Poi Ching School",
+   "St. Hilda's Primary School",
+   "Tampines North Primary School",
+   "Tampines Primary School",
+   "Yumin Primary School"
+  ],
+  "secondary": [
+   "Changkat Changi Secondary School",
+   "Dunman Secondary School",
+   "East Spring Secondary School",
+   "Junyuan Secondary School",
+   "Ngee Ann Secondary School",
+   "Pasir Ris Secondary School",
+   "Springfield Secondary School",
+   "St. Hilda's Secondary School",
+   "Tampines Secondary School",
+   "Temasek Junior College"
+  ],
+  "jc": [
+   "Temasek Junior College"
+  ],
+  "ip": [
+   "Temasek Junior College"
+  ]
+ },
+ "TENGAH": {
+  "primary": [
+   "Pioneer Primary School"
+  ],
+  "secondary": [],
+  "jc": [],
+  "ip": []
+ },
+ "TOA PAYOH": {
+  "primary": [
+   "Cedar Primary School",
+   "CHIJ Primary (Toa Payoh)",
+   "First Toa Payoh Primary School",
+   "Kheng Cheng School",
+   "Maris Stella High School",
+   "Marymount Convent School",
+   "Pei Chun Public School",
+   "St. Andrew's School (Junior)"
+  ],
+  "secondary": [
+   "Bartley Secondary School",
+   "Beatty Secondary School",
+   "Cedar Girls' Secondary School",
+   "CHIJ Secondary (Toa Payoh)",
+   "Maris Stella High School",
+   "Raffles Girls' School (Secondary)",
+   "St. Andrew's School (Secondary)"
+  ],
+  "jc": [
+   "St. Andrew's Junior College"
+  ],
+  "ip": [
+   "Cedar Girls' Secondary School",
+   "Raffles Girls' School (Secondary)"
+  ]
+ },
+ "WOODLANDS": {
+  "primary": [
+   "Admiralty Primary School",
+   "Evergreen Primary School",
+   "Fuchun Primary School",
+   "Greenwood Primary School",
+   "Innova Primary School",
+   "Marsiling Primary School",
+   "Qihua Primary School",
+   "Riverside Primary School",
+   "Si Ling Primary School",
+   "Woodgrove Primary School",
+   "Woodlands Primary School",
+   "Woodlands Ring Primary School"
+  ],
+  "secondary": [
+   "Admiralty Secondary School",
+   "Christ Church Secondary School",
+   "Evergreen Secondary School",
+   "Marsiling Secondary School",
+   "Riverside Secondary School",
+   "Singapore Sports School",
+   "Spectra Secondary School",
+   "Woodgrove Secondary School",
+   "Woodlands Ring Secondary School",
+   "Woodlands Secondary School"
+  ],
+  "jc": [
+   "Singapore Sports School"
+  ],
+  "ip": []
+ },
+ "YISHUN": {
+  "primary": [
+   "Ahmad Ibrahim Primary School",
+   "Chongfu School",
+   "Huamin Primary School",
+   "Jiemin Primary School",
+   "Naval Base Primary School",
+   "North View Primary School",
+   "Northland Primary School",
+   "Peiying Primary School",
+   "Xishan Primary School",
+   "Yishun Primary School"
+  ],
+  "secondary": [
+   "Ahmad Ibrahim Secondary School",
+   "Chung Cheng High School (Yishun)",
+   "Naval Base Secondary School",
+   "Northbrooks Secondary School",
+   "Northland Secondary School",
+   "Orchid Park Secondary School",
+   "Yishun Secondary School",
+   "Yishun Town Secondary School"
+  ],
+  "jc": [
+   "Yishun Innova Junior College"
+  ],
+  "ip": []
+ }
+}

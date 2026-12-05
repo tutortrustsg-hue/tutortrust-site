@@ -9,7 +9,7 @@
       if (u.hostname !== "wa.me") return url;
       var t = u.searchParams.get("text") || "Hi Tutor Trust SG, I'd like to find a tutor for my child.";
       if (t.indexOf("(Sent from tutortrust.sg") >= 0) return url;
-      t += "\n\n(Sent from tutortrust.sg" + location.pathname + (location.hash || "") + ")";
+      t += "\n\n(Sent from tutortrust.sg" + location.pathname + (location.hash || "") + (window.ttSrcNote ? window.ttSrcNote() : "") + ")";
       return u.origin + u.pathname + "?text=" + encodeURIComponent(t);
     } catch (e) { return url; }
   };
@@ -80,7 +80,7 @@
     var zh = LANG === "zh";
     var lines = zh ? ["您好 Tutor Trust SG，我想申请补习老师。", "", "姓名：" + d.name, "电话号码：" + d.phone, "科目和年级：" + d.subject]
                    : ["Hi Tutor Trust SG, I'd like to request a tutor.", "", "Name: " + d.name, "Contact no.: " + d.phone, "Subject & level: " + d.subject];
-    window.open(waTag("https://wa.me/6593888700?text=" + encodeURIComponent(lines.join("\n"))), "_blank", "noopener");
+    (window.ttLead && window.ttLead("whatsapp-form", mini)), window.open(waTag("https://wa.me/6593888700?text=" + encodeURIComponent(lines.join("\n"))), "_blank", "noopener");
   });
 
   /* Contact page request form → WhatsApp */
@@ -110,6 +110,7 @@
       msg.style.display = "none";
       var lines = [w.hello, "", w.name + sep + d.name, w.phone + sep + d.phone, w.subject + sep + d.subject, w.loc + sep + w.locs[cf.loc.value],
                    online ? "" : w.region + sep + d.region, d.budget ? w.budget + sep + "$" + d.budget + w.perHour : ""];
+      if (window.ttLead) window.ttLead("whatsapp-form", cf);
       window.open(waTag("https://wa.me/6593888700?text=" + encodeURIComponent(lines.filter(Boolean).join("\n"))), "_blank", "noopener");
     });
   }
@@ -173,7 +174,7 @@
       $("#bcOut").innerHTML = head + '<p class="bc-cap"><span>Your budget covers up to</span><b>' + $$m(cap) + "<small>/hr</small></b><span>" +
         perMonth + " hours of lessons a month (" + wk * 4 + " lessons × " + hrs + " hr)</span></p><ul class=\"bc-list\">" + rows + "</ul>" +
         (tip ? '<p class="bc-tip">' + tip + "</p>" : "") +
-        '<a class="btn btn-wa" href="https://wa.me/6593888700?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener">Get tutor options on WhatsApp</a>';
+        '<a class="btn btn-wa" href="https://wa.me/6593888700?text=' + encodeURIComponent(msg) + '" target="_blank" rel="noopener" data-cta="calculator-result">Get tutor options on WhatsApp</a>';
     };
     ["#bcBudget", "#bcLevel", "#bcHours", "#bcWeekly"].forEach(function (id) { $(id).addEventListener("input", calc); $(id).addEventListener("change", calc); });
     var chips = $$(".bc-chips button"), markChip = function () { chips.forEach(function (c) { c.setAttribute("aria-pressed", String(+c.dataset.budget === +$("#bcBudget").value)); }); };
