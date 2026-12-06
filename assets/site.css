@@ -1007,7 +1007,7 @@ header.site.compact .nav-tools .btn{display:none}
 .nh-related{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}.nh-related a{display:inline-block;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);color:inherit;font-weight:700;font-size:.9rem;text-decoration:none}.nh-related a:hover{background:rgba(255,255,255,.28)}
 
 /* Free notes grid: subject rows × level chips */
-.notes-grid{margin:30px 0}.notes-grid h2{display:flex;align-items:center;gap:10px}.ng-lead{color:var(--muted,#5b6475);margin:0 0 12px}
+.ng-block{margin:34px 0}.ng-block h2{display:flex;align-items:center;gap:10px}.ng-lead{color:var(--muted,#5b6475);margin:0 0 12px}
 .ng-group{margin:22px 0 10px;font-size:1.05rem;letter-spacing:.02em;text-transform:uppercase;color:var(--muted,#5b6475)}
 .ng-table{border:1px solid var(--line,#e3e8f2);border-radius:16px;overflow:hidden;background:#fff}
 .ng-row{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--line,#e3e8f2)}.ng-row:first-child{border-top:0}
@@ -1088,3 +1088,9 @@ header.site.compact .nav-tools .btn{display:none}
 .syl-table th,.syl-table td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}.syl-table th{width:38%;color:var(--ink);font-weight:700}
 .syl-note{font-size:.85rem;color:var(--muted);margin:8px 0 0}.syl-src{font-size:.82rem;color:var(--muted);margin:16px 0 0;line-height:1.5}
 @media (max-width:640px){.syl{padding:18px 16px}.syl-table th{width:44%}}
+
+/* free-notes table inside subject pages (narrow column) */
+.ng-block .ng-row{grid-template-columns:110px 1fr}
+.ng-block .ng-chip{min-width:86px}
+@media (max-width:640px){.ng-block .ng-row{grid-template-columns:1fr}}
+.ng-block>.side-more{display:inline-block;margin-top:12px}

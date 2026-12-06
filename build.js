@@ -828,7 +828,7 @@ function notesGrid(depth, filter, heads = true) {
     }).join("")}</div>`;
   }).join("\n");
 }
-const ngBlock = (depth, filter, title, lead, heads = true) => `<div class="notes-grid">
+const ngBlock = (depth, filter, title, lead, heads = true) => `<div class="ng-block" id="free-notes">
         <h2><span class="h-ico">${nsvg("book", 20)}</span>${title}</h2>
         <p class="ng-lead">${lead}</p>
         ${notesGrid(depth, filter, heads)}
@@ -887,7 +887,7 @@ if(l&&l.getBoundingClientRect().bottom>innerHeight)l.scrollIntoView({behavior:"s
       ["ip", ["Secondary", "Junior College"], "IP", "Years 1–4: use the Secondary notes. Years 5–6: use the JC notes. Pick a level, a subject, then the year."]]) {
     const lf = path.join(OUT, `subjects/${lvl}/index.html`); if (!fs.existsSync(lf)) continue;
     let lh = fs.readFileSync(lf, "utf8");
-    const sec = `<section class="section white" id="free-notes"><div class="wrap"><div class="notes-grid">
+    const sec = `<section class="section white" id="free-notes"><div class="wrap"><div class="ng-block" style="margin:0">
         <h2><span class="h-ico">${nsvg("book", 20)}</span>Free ${label} notes</h2>
         <p class="ng-lead">${lead || "Pick a subject, then a level. Free topical notes with PDF downloads."}</p>
         ${notesFinder(2, gl)}
@@ -905,7 +905,9 @@ for (const link of [...new Set(NOTE_SETS.map(ns => ns.subjectLink[0]))]) {
   let h = fs.readFileSync(f, "utf8");
   const depth = link.split("/").filter(Boolean).length, mine = NOTE_SETS.filter(ns => ns.subjectLink[0] === link);
   const multi = new Set(mine.map(ngRow)).size > 1;
-  const block = ngBlock(depth, ns => ns.subjectLink[0] === link, "Free notes for this subject",
+  const grpShort = { Primary: "Primary", Secondary: "Secondary", "Junior College": "JC" }[mine[0].group] || "";
+  const slugName = link.split("/").filter(Boolean).pop().replace(/^h2-/, "H2 ").replace(/-/g, " ").replace(/\b([a-z])/g, c => c.toUpperCase()).replace("Sciences", "Science");
+  const block = ngBlock(depth, ns => ns.subjectLink[0] === link, `Free ${grpShort} ${multi ? slugName : ngRow(mine[0])} notes`.replace(/\s+/g, " "),
     multi ? "Pick a subject, then a level. Each topic has worked examples, practice questions and a free PDF." : "Pick a level. Each topic has worked examples, practice questions and a free PDF.", false);
   h = h.includes('<div class="meet-tutors">') ? h.replace('<div class="meet-tutors">', block + '\n      <div class="meet-tutors">') : h.includes('<div class="subj-reading">') ? h.replace('<div class="subj-reading">', block + '\n      <div class="subj-reading">') : h.replace("</main>", `<div class="wrap">${block}</div>\n</main>`);
   fs.writeFileSync(f, h);
