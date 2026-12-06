@@ -100,12 +100,12 @@
       "strip": true
     },
     {
-      "id": "njc",
-      "abbr": "NJC",
-      "name": "National Junior College",
-      "color": "#341c78",
-      "logo": "/images/schools/njc-crest.png",
-      "wordmark": "/images/schools/njc.png",
+      "id": "ajc",
+      "abbr": "AJC",
+      "name": "Anderson Junior College",
+      "color": "#250858",
+      "logo": "/images/schools/ajc-crest.png",
+      "wordmark": "/images/schools/ajc.png",
       "strip": true
     },
     {

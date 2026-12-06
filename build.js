@@ -307,7 +307,7 @@ const schoolStrip = (d, tone = "") => {
       <div class="section-head center"><span class="eyebrow" data-zh="我们的老师来自" data-ms="Tutor kami dari" data-ta="எங்கள் ஆசிரியர்கள் பயின்ற இடங்கள்">Where our tutors studied</span>
         <h2 data-zh="来自顶尖大学和名校的老师" data-ms="Tutor dari universiti dan sekolah terkemuka" data-ta="முன்னணிப் பல்கலைக்கழகங்கள், பள்ளிகளைச் சேர்ந்த ஆசிரியர்கள்">Tutors from leading universities and schools</h2></div>
       <div class="logo-marquee" style="--n:${list.length}">
-        <ul class="logo-strip">${list.map(s => `<li><img src="${rel(s.wordmark, d)}"${dims(s.wordmark)} alt="${esc(s.name)}" title="${esc(s.name)}" decoding="async" fetchpriority="low"></li>`).join("")}${list.map(s => `<li aria-hidden="true"><img src="${rel(s.wordmark, d)}"${dims(s.wordmark)} alt="" decoding="async" fetchpriority="low"></li>`).join("")}</ul>
+        <ul class="logo-strip">${list.map(s => `<li><img src="${rel(s.wordmark, d)}"${dims(s.wordmark)} alt="${esc(s.name)} logo" title="${esc(s.name)}" decoding="async" fetchpriority="low"></li>`).join("")}${list.map(s => `<li aria-hidden="true"><img src="${rel(s.wordmark, d)}"${dims(s.wordmark)} alt="${esc(s.name)} logo" decoding="async" fetchpriority="low"></li>`).join("")}</ul>
       </div>
       <p class="logo-more" data-zh="……以及新加坡和海外的更多大学和名校" data-ms="…dan banyak lagi universiti serta sekolah terkemuka di Singapura dan luar negara" data-ta="…மேலும் சிங்கப்பூர் மற்றும் வெளிநாடுகளில் உள்ள பல பல்கலைக்கழகங்கள்">…and many more universities and top schools in Singapore and overseas</p>
     </div>
@@ -533,7 +533,7 @@ const starTutors = TOTM.length ? `<div class="section white star-tutors" id="sta
       <div class="tm2-grid">${totmCur.map(totmCard).join("")}
       </div>${totmPast.length ? `
       <div class="tm2-past"><h3>Past Tutors of the Month</h3><div class="tm2-past-grid">${totmPast.map(totmMini).join("")}</div></div>` : ""}
-      <dialog class="poster-dlg" id="posterDlg"><button type="button" class="lb-btn lb-close" aria-label="Close">×</button><img alt=""></dialog>
+      <dialog class="poster-dlg" id="posterDlg"><button type="button" class="lb-btn lb-close" aria-label="Close">×</button><img alt="Enlarged poster"></dialog>
     </div>
   </div>` : "";
 // "Helpful reading" on tutor profiles: articles for the level the tutor teaches most
