@@ -1,0 +1,364 @@
+{
+  "_note": "Syllabus summaries shown on each subject page (section 'What the MOE syllabus covers'). Checked against SEAB/MOE documents in December 2026. Update the codes each year from seab.gov.sg.",
+  "updated": "December 2026",
+  "sources": {
+    "psle26": ["SEAB: PSLE formats examined in 2026", "https://www.seab.gov.sg/psle/psle-formats-examined-in-2026/"],
+    "psle_fmt": ["Primary 6 assessment formats 2026 (Evergreen Primary School)", "https://evergreenpri.moe.edu.sg/files/Assessment%20Plan%20and%20Format/2026%20Term%203/2026_Term_3_P6_Assessment_Format.pdf"],
+    "psci": ["SEAB: PSLE Science syllabus 2026 (0009)", "https://isomer-user-content.by.gov.sg/334/24bb2fea-a0e0-4aaf-9a11-ae1ef1b8840e/0009_y26_sy.pdf"],
+    "psci_themes": ["Primary Science themes (Hougang Primary School)", "https://www.hougangpri.moe.edu.sg/hgp-experience/total-curriculum/science/"],
+    "pmath": ["MOE 2021 Primary Mathematics Syllabus P1 to P6", "https://chuachukangpri.moe.edu.sg/files/2021_Primary_Mathematics_Syllabus_P1_to_P6.pdf"],
+    "smath": ["MOE Secondary Mathematics Syllabuses (Express / N(A))", "https://www.moe.gov.sg/-/media/files/secondary/syllabuses/maths/2020-express_na-maths_syllabuses.ashx"],
+    "sec": ["SEAB: 2027 SEC G3 syllabuses for school candidates", "https://www.seab.gov.sg/secondary-education-certificate-sec/g3-syllabuses-for-school-candidates-2027/"],
+    "sechome": ["SEAB: Singapore-Cambridge Secondary Education Certificate (SEC)", "https://www.seab.gov.sg/secondary-education-certificate-sec/"],
+    "olevel": ["SEAB: 2026 GCE O-Level syllabuses examined", "https://www.seab.gov.sg/gce-o-level/o-level-syllabuses-examined-for-school-candidates-2026/"],
+    "alevel": ["SEAB: 2026 GCE A-Level syllabuses examined", "https://www.seab.gov.sg/gce-a-level/a-level-syllabuses-examined-for-school-candidates-2026/"],
+    "alevel27": ["SEAB: 2027 GCE A-Level syllabuses examined", "https://www.seab.gov.sg/gce-a-level/a-level-syllabuses-examined-for-school-candidates-2027/"],
+    "h2math": ["MOE Pre-University H2 Mathematics syllabus", "https://WWW.MOE.GOV.SG/-/media/files/post-secondary/syllabuses/maths/2024-pre-university-h2-mathematics.pdf"],
+    "nel": ["MOE Nurturing Early Learners (NEL): learning areas", "https://www.nel.moe.edu.sg/nurturing-early-learners/learning-areas"],
+    "nelecda": ["ECDA: Nurturing Early Learners (NEL) Framework", "https://www.ecda.gov.sg/growatbeanstalk/article/nurturing-early-learners-%28nel%29-framework"],
+    "ibdp": ["IB: Diploma Programme", "https://www.ibo.org/programmes/diploma-programme/"],
+    "ibmyp": ["IB: Middle Years Programme", "https://www.ibo.org/programmes/middle-years-programme/"],
+    "ibpyp": ["IB: Primary Years Programme", "https://www.ibo.org/programmes/primary-years-programme/"],
+    "igcse": ["Cambridge International: Cambridge IGCSE", "https://www.cambridgeinternational.org/programmes-and-qualifications/cambridge-upper-secondary/cambridge-igcse/"]
+  },
+  "pages": {
+    "subjects/kindergarten/english/": {
+      "framework": "MOE Nurturing Early Learners (NEL) Framework",
+      "summary": "Preschool English in Singapore follows the Language and Literacy learning area of MOE's Nurturing Early Learners (NEL) Framework. There is no exam: children build listening, speaking, early reading and early writing skills through play, stories and talk, so they start Primary 1 ready to learn.",
+      "areas": [
+        {"h": "Language and Literacy (NEL)", "items": ["Listening for information and enjoyment", "Speaking to express needs, ideas and feelings", "Reading: phonological awareness, letter–sound links and simple texts", "Writing: drawing, mark-making, letters and simple words"]},
+        {"h": "How our tutors use it", "items": ["Shared reading of picture books", "Phonics games and sight words", "Show-and-tell and simple retelling", "Pencil grip and letter formation"]}
+      ],
+      "format": [["Assessment", "No national exam at preschool. Teachers observe progress through activities and portfolios."]],
+      "sources": ["nel", "nelecda"]
+    },
+    "subjects/kindergarten/phonics/": {
+      "framework": "MOE Nurturing Early Learners (NEL) Framework",
+      "summary": "Phonics is part of the Language and Literacy learning area in MOE's Nurturing Early Learners (NEL) Framework. Children learn that letters stand for sounds, blend sounds to read simple words and segment words to spell them, which is the base for reading in Primary 1.",
+      "areas": [
+        {"h": "Language and Literacy (NEL)", "items": ["Phonological awareness: rhyme, syllables and first sounds", "Letter–sound correspondence for all 26 letters", "Blending sounds to read CVC words (e.g. c-a-t)", "Segmenting words to spell them", "Common digraphs such as sh, ch and th", "Reading simple sentences and early readers"]}
+      ],
+      "format": [["Assessment", "No national exam at preschool. Progress is observed through reading and play activities."]],
+      "sources": ["nel", "nelecda"]
+    },
+    "subjects/kindergarten/maths/": {
+      "framework": "MOE Nurturing Early Learners (NEL) Framework",
+      "summary": "Preschool maths follows the Numeracy learning area of MOE's Nurturing Early Learners (NEL) Framework. Children explore numbers, shapes, patterns and simple measurement through hands-on play, which prepares them for the Primary 1 Mathematics syllabus.",
+      "areas": [
+        {"h": "Numeracy (NEL)", "items": ["Counting and recognising numbers", "Comparing and ordering quantities", "Simple addition and subtraction through stories and objects", "Recognising and sorting 2D and 3D shapes", "Spotting and extending patterns", "Comparing length, mass and capacity"]}
+      ],
+      "format": [["Assessment", "No national exam at preschool. Teachers observe progress through activities."]],
+      "sources": ["nel", "nelecda"]
+    },
+    "subjects/kindergarten/mother-tongue/": {
+      "framework": "MOE Nurturing Early Learners (NEL) Framework",
+      "summary": "Preschool Chinese, Malay and Tamil follow the Language and Literacy (Mother Tongue Language) learning area of MOE's Nurturing Early Learners (NEL) Framework. The focus is on enjoying the language: listening, speaking, rhymes, songs and stories, with early reading and writing.",
+      "areas": [
+        {"h": "Language and Literacy: Mother Tongue (NEL)", "items": ["Listening to stories, songs and rhymes", "Speaking in simple sentences about daily life", "Recognising common characters or words", "Early writing: strokes, characters or letters", "Building interest in the language and culture"]}
+      ],
+      "format": [["Assessment", "No national exam at preschool."]],
+      "sources": ["nel", "nelecda"]
+    },
+    "subjects/kindergarten/p1-readiness/": {
+      "framework": "MOE Nurturing Early Learners (NEL) Framework and the Primary 1 curriculum",
+      "summary": "Primary 1 readiness lessons bridge MOE's Nurturing Early Learners (NEL) Framework and the start of the Primary 1 English, Mathematics and Mother Tongue syllabuses. The NEL learning areas are Aesthetics and Creative Expression; Discovery of the World; Health, Safety and Motor Skills Development; Language and Literacy; and Numeracy.",
+      "areas": [
+        {"h": "NEL learning areas", "items": ["Aesthetics and Creative Expression", "Discovery of the World", "Health, Safety and Motor Skills Development", "Language and Literacy (English and Mother Tongue)", "Numeracy"]},
+        {"h": "What Primary 1 starts with", "items": ["English: phonics, reading and simple sentences", "Mathematics: whole numbers to 100, addition and subtraction, shapes, length, time and picture graphs", "Mother Tongue: listening, speaking and early reading", "Routines: working independently, following instructions"]}
+      ],
+      "format": [["Assessment", "No exam. Primary 1 and 2 have no weighted assessments or exams."]],
+      "sources": ["nel", "pmath"]
+    },
+    "subjects/primary/english/": {
+      "exam": "PSLE English Language (subject code 0001)",
+      "summary": "Primary English follows the MOE English Language syllabus, which develops six areas: listening and viewing, reading and viewing, speaking and representing, writing and representing, grammar, and vocabulary. At the end of Primary 6, students sit the PSLE English Language exam (code 0001), made up of Writing, Language Use and Comprehension, Listening Comprehension and Oral.",
+      "areas": [
+        {"h": "Areas of language learning", "items": ["Listening and viewing", "Reading and viewing", "Speaking and representing", "Writing and representing", "Grammar", "Vocabulary"]},
+        {"h": "PSLE skills our tutors drill", "items": ["Situational and continuous writing", "Grammar, vocabulary and comprehension cloze", "Editing for spelling and grammar", "Synthesis and transformation", "Open-ended comprehension", "Reading aloud and stimulus-based conversation"]}
+      ],
+      "format": [
+        ["Paper 1: Writing", "Situational writing (14 marks) and continuous writing (36 marks); 50 marks, 1 h 10 min"],
+        ["Paper 2: Language Use and Comprehension", "Booklet A (multiple choice) and Booklet B; 90 marks, 1 h 50 min"],
+        ["Paper 3: Listening Comprehension", "20 marks, about 35 min"],
+        ["Paper 4: Oral", "Reading aloud (15 marks) and stimulus-based conversation (25 marks); 40 marks"]
+      ],
+      "formatNote": "Standard English, 200 marks in total, as used in 2026 Primary 6 papers that follow the PSLE format.",
+      "sources": ["psle26", "psle_fmt"]
+    },
+    "subjects/primary/maths/": {
+      "exam": "PSLE Mathematics",
+      "summary": "Primary Mathematics follows MOE's 2021 Primary Mathematics Syllabus, organised into three content strands: Number and Algebra, Measurement and Geometry, and Statistics. At the end of Primary 6, students sit the PSLE Mathematics exam: Paper 1 without a calculator and Paper 2 with a calculator, 100 marks in total.",
+      "areas": [
+        {"h": "Number and Algebra", "items": ["Whole numbers (to 10 million by P5)", "Factors and multiples (P4)", "Fractions (P2–P6) and decimals (P4–P5)", "Percentage (P5–P6) and rate (P5)", "Ratio (P6)", "Algebra (P6)", "Money (P1–P3)"]},
+        {"h": "Measurement and Geometry", "items": ["Length, mass, volume and time (P1–P3)", "Area and perimeter (P3–P4)", "Area of triangle and volume of cube and cuboid (P5)", "Area and circumference of circle (P6)", "Angles, perpendicular and parallel lines, symmetry and nets", "Triangles and special quadrilaterals (P5–P6)"]},
+        {"h": "Statistics", "items": ["Picture graphs and bar graphs (P1–P3)", "Tables, line graphs and pie charts (P4)", "Average of a set of data (P6)"]}
+      ],
+      "format": [
+        ["Paper 1 (no calculator)", "10 one-mark and 8 two-mark multiple-choice questions, 12 short-answer questions; 50 marks, 1 h 10 min"],
+        ["Paper 2 (calculator allowed)", "5 short-answer and 10 structured questions (3–5 marks each); 50 marks, 1 h 20 min"]
+      ],
+      "formatNote": "Standard Mathematics, 100 marks in total, as used in 2026 Primary 6 papers that follow the PSLE format.",
+      "sources": ["pmath", "psle_fmt"]
+    },
+    "subjects/primary/science/": {
+      "exam": "PSLE Science (subject code 0009)",
+      "summary": "Primary Science (from Primary 3) follows MOE's primary science syllabus, built around five themes: Diversity, Cycles, Systems, Energy and Interactions. The PSLE Science exam (code 0009) is one 1 h 45 min paper: 30 multiple-choice questions worth 60 marks and 10–11 structured questions worth 40 marks.",
+      "areas": [
+        {"h": "Diversity", "items": ["Living and non-living things", "Classifying plants, animals, fungi and bacteria", "Materials and their properties"]},
+        {"h": "Cycles", "items": ["Life cycles of plants and animals", "Reproduction in plants and humans", "Matter and the water cycle"]},
+        {"h": "Systems", "items": ["Plant and human body systems", "Cells", "Electrical systems and circuits"]},
+        {"h": "Energy", "items": ["Light and heat", "Photosynthesis", "Energy forms and conversion"]},
+        {"h": "Interactions", "items": ["Magnets and forces", "Interactions within the environment", "Food chains and webs, adaptations, and people and the environment"]}
+      ],
+      "format": [
+        ["Booklet A", "30 multiple-choice questions, 2 marks each; 60 marks"],
+        ["Booklet B", "10–11 structured questions worth 2–5 marks each; 40 marks"],
+        ["Duration", "1 h 45 min, 100 marks in total"]
+      ],
+      "formatNote": "Standard Science format for the 2026 PSLE.",
+      "sources": ["psci", "psci_themes"]
+    },
+    "subjects/primary/mother-tongue/": {
+      "exam": "PSLE Chinese, Malay or Tamil (Standard, Foundation and Higher)",
+      "summary": "Primary Chinese, Malay and Tamil follow MOE's Mother Tongue Language syllabuses, which build listening, speaking, reading, writing and spoken and written interaction. At the PSLE, Standard Mother Tongue has four papers: Composition, Language Use and Comprehension, Listening Comprehension and an Oral with reading aloud and a video stimulus-based conversation.",
+      "areas": [
+        {"h": "Skills developed", "items": ["Listening comprehension", "Speaking and oral interaction", "Reading and comprehension", "Writing: compositions and functional writing", "Vocabulary and language use", "Culture and values"]}
+      ],
+      "format": [
+        ["Paper 1: Composition", "Topic or picture composition; 40 marks, 50 min"],
+        ["Paper 2: Language Use and Comprehension", "Multiple choice, cloze and comprehension; 90 marks, 1 h 40 min"],
+        ["Paper 3: Listening Comprehension", "20 marks, about 35 min"],
+        ["Paper 4: Oral", "Reading aloud (20 marks) and video stimulus-based conversation (30 marks); 50 marks"]
+      ],
+      "formatNote": "Standard Mother Tongue Language, 200 marks in total, as used in 2026 Primary 6 papers that follow the PSLE format. Higher Mother Tongue has a composition paper and a language and comprehension paper (100 marks).",
+      "sources": ["psle26", "psle_fmt"]
+    },
+    "subjects/secondary/english/": {
+      "exam": "SEC English Language (G3: K300). Last O-Level was 1184 in 2026.",
+      "summary": "Secondary English follows the MOE English Language syllabus. From 2027, Secondary 4 students sit the Singapore-Cambridge Secondary Education Certificate (SEC) instead of the O- and N-Levels; English Language at G3 is syllabus K300. The exam covers Writing, Comprehension, Listening and Oral.",
+      "areas": [
+        {"h": "Areas of language learning", "items": ["Listening and viewing", "Reading and viewing", "Speaking and representing", "Writing and representing", "Grammar", "Vocabulary"]},
+        {"h": "Exam skills our tutors drill", "items": ["Editing", "Situational writing (emails, letters, reports, speeches)", "Continuous writing (narrative, expository, argumentative)", "Visual text comprehension", "Reading comprehension and summary", "Listening and oral (planned response and spoken interaction)"]}
+      ],
+      "format": [
+        ["Paper 1: Writing", "Editing, situational writing and continuous writing"],
+        ["Paper 2: Comprehension", "Visual text and reading comprehension, including summary"],
+        ["Paper 3: Listening", "Listening comprehension"],
+        ["Paper 4: Oral", "Planned response and spoken interaction"]
+      ],
+      "sources": ["sec", "olevel"]
+    },
+    "subjects/secondary/e-maths/": {
+      "exam": "SEC Mathematics (G3: K310). Last O-Level was 4052 in 2026.",
+      "summary": "Secondary Mathematics (E-Maths) follows MOE's secondary Mathematics syllabus in three strands: Number and Algebra, Geometry and Measurement, and Statistics and Probability. From 2027 the national exam is the SEC; Mathematics at G3 is syllabus K310 (the last O-Level Mathematics syllabus was 4052).",
+      "areas": [
+        {"h": "Number and Algebra", "items": ["Numbers and their operations", "Ratio and proportion", "Percentage", "Rate and speed", "Algebraic expressions and formulae", "Functions and graphs", "Equations and inequalities", "Set language and notation"]},
+        {"h": "Geometry and Measurement", "items": ["Angles, triangles and polygons", "Congruence and similarity", "Properties of circles", "Pythagoras' theorem and trigonometry", "Mensuration", "Coordinate geometry", "Vectors in two dimensions"]},
+        {"h": "Statistics and Probability", "items": ["Data handling and analysis", "Probability"]}
+      ],
+      "format": [["Written papers", "Two written papers; calculators are allowed"]],
+      "sources": ["smath", "sec", "olevel"]
+    },
+    "subjects/secondary/a-maths/": {
+      "exam": "SEC Additional Mathematics (G3: K341). Last O-Level was 4049 in 2026.",
+      "summary": "Additional Mathematics (A-Maths) is taken in Secondary 3 and 4 and builds the algebra and calculus needed for JC H2 Mathematics. It covers Algebra, Geometry and Trigonometry, and Calculus. From 2027 the national exam is the SEC; Additional Mathematics at G3 is syllabus K341 (the last O-Level syllabus was 4049).",
+      "areas": [
+        {"h": "Algebra", "items": ["Quadratic functions", "Equations and inequalities", "Surds", "Polynomials and partial fractions", "Binomial expansions", "Exponential and logarithmic functions"]},
+        {"h": "Geometry and Trigonometry", "items": ["Trigonometric functions, identities and equations", "Coordinate geometry in two dimensions", "Proofs in plane geometry"]},
+        {"h": "Calculus", "items": ["Differentiation and its applications", "Integration and its applications"]}
+      ],
+      "format": [["Written papers", "Two written papers; calculators are allowed"]],
+      "sources": ["sec", "olevel"]
+    },
+    "subjects/secondary/sciences/": {
+      "exam": "SEC Physics K323, Chemistry K324, Biology K325, Science combinations K326–K328 (G3). Last O-Levels: 6091, 6092, 6093, 5086–5088.",
+      "summary": "Lower Secondary Science builds a base in physics, chemistry and biology. From Secondary 3, students take pure sciences (Physics, Chemistry, Biology) or a combined Science subject. From 2027 the national exam is the SEC: at G3, Physics is K323, Chemistry K324, Biology K325, and the combined Science subjects are K326 (Physics, Chemistry), K327 (Physics, Biology) and K328 (Chemistry, Biology).",
+      "areas": [
+        {"h": "Physics", "items": ["Measurement, kinematics and dynamics", "Turning effect of forces and pressure", "Energy, work and power", "Thermal physics", "Waves, light and the electromagnetic spectrum", "Electricity, D.C. circuits and practical electricity", "Magnetism and electromagnetism", "Radioactivity"]},
+        {"h": "Chemistry", "items": ["Experimental chemistry", "Atomic structure and chemical bonding", "Chemical calculations (the mole)", "Acids, bases and salts", "Qualitative analysis", "Redox, electrolysis and the reactivity series", "Periodic table and metals", "Energy changes and rate of reaction", "Air, atmosphere and organic chemistry"]},
+        {"h": "Biology", "items": ["Cells and movement of substances", "Biological molecules and enzymes", "Nutrition in humans and plants", "Transport in plants and humans", "Respiration", "Coordination and response", "Reproduction and inheritance", "Molecular genetics", "Organisms and their environment"]}
+      ],
+      "format": [["Components", "Multiple-choice, structured and free-response questions, plus practical assessment"]],
+      "sources": ["sec", "olevel"]
+    },
+    "subjects/secondary/humanities/": {
+      "exam": "SEC Humanities K335–K337, Geography K329, History K330, Literature in English K331 (G3). Last O-Levels: 2260–2262, 2279, 2174, 2065.",
+      "summary": "Upper Secondary students take Humanities, which combines Social Studies with an elective in Geography, History or Literature in English, and may also take a full (pure) Humanities subject. From 2027 the national exam is the SEC: at G3, Humanities with Social Studies is K335 (Geography), K336 (History) or K337 (Literature in English); pure Geography is K329, History K330 and Literature in English K331.",
+      "areas": [
+        {"h": "Social Studies", "items": ["Source-based case study skills", "Structured-response (essay) writing", "Citizenship and governance", "Living in a diverse society", "Singapore in a globalised world"]},
+        {"h": "History, Geography and Literature", "items": ["History: 20th-century world history and source analysis", "Geography: physical and human geography, and geographical investigations", "Literature: prose, poetry and drama, plus unseen texts"]}
+      ],
+      "format": [["Components", "Source-based and structured-response questions (Social Studies); essays, source analysis or data-response questions in the elective"]],
+      "sources": ["sec", "olevel"]
+    },
+    "subjects/secondary/mother-tongue/": {
+      "exam": "SEC Chinese K320, Higher Chinese K355, Malay K321, Higher Malay K356, Tamil K322, Higher Tamil K357 (G3). Last O-Levels: 1160, 1116, 1148, 1117, 1157, 1147.",
+      "summary": "Secondary Chinese, Malay and Tamil follow MOE's Mother Tongue Language syllabuses. From 2027 the national exam is the SEC: at G3, Chinese is K320, Higher Chinese K355, Malay K321, Higher Malay K356, Tamil K322 and Higher Tamil K357. Papers cover writing, comprehension, listening and oral.",
+      "areas": [
+        {"h": "Skills developed", "items": ["Composition and functional writing (e.g. emails)", "Reading comprehension", "Language use and vocabulary", "Listening comprehension", "Oral: reading aloud and conversation", "Culture and values"]}
+      ],
+      "format": [["Components", "Writing, comprehension, listening and oral"]],
+      "sources": ["sec", "olevel"]
+    },
+    "subjects/secondary/poa/": {
+      "exam": "SEC Principles of Accounts (Refined) K342 (G3). The O-Level syllabus 7087 had its last exam in 2026.",
+      "summary": "Principles of Accounts (POA) teaches how businesses record transactions and prepare financial statements. From 2027 the national exam is the SEC, where the subject is Principles of Accounts (Refined), syllabus K342 at G3. The O-Level syllabus 7087 had its last exam in 2026.",
+      "areas": [
+        {"h": "Key topic areas", "items": ["The accounting equation and double entry", "Source documents, journals and ledgers", "Trial balance and correcting errors", "Statement of financial performance and statement of financial position", "Adjustments: accruals, prepayments, depreciation and impairment of trade receivables", "Inventory and bank reconciliation", "Interpreting financial statements"]}
+      ],
+      "format": [["Components", "Written papers with structured and application questions"]],
+      "sources": ["sec", "olevel"]
+    },
+    "subjects/jc/general-paper/": {
+      "exam": "GCE A-Level H1 General Paper (8881)",
+      "summary": "JC General Paper (H1, syllabus 8881) tests argument and comprehension on current issues. Paper 1 is an essay chosen from a list of questions; Paper 2 is a comprehension paper on one or two passages, including a summary and an application question.",
+      "areas": [
+        {"h": "Content", "items": ["Contemporary issues: society, science and technology, media, politics, economics, environment, arts and culture", "Local and global examples", "Evaluating arguments and evidence"]},
+        {"h": "Skills our tutors drill", "items": ["Planning and writing argumentative essays", "Literal and inferential comprehension", "Summary writing", "The application question (AQ)"]}
+      ],
+      "format": [
+        ["Paper 1: Essay", "One essay from a choice of questions; 1 h 30 min, 50 marks"],
+        ["Paper 2: Comprehension", "Passage-based questions, summary and application question; 2 h, 50 marks"]
+      ],
+      "sources": ["alevel", "alevel27"]
+    },
+    "subjects/jc/h2-maths/": {
+      "exam": "GCE A-Level H2 Mathematics (9758) and H1 Mathematics (8865)",
+      "summary": "H2 Mathematics (syllabus 9758) has two parts: Pure Mathematics and Probability and Statistics, examined in two 3-hour papers. H1 Mathematics (8865) covers a smaller set of these topics in one paper.",
+      "areas": [
+        {"h": "Pure Mathematics", "items": ["Functions and graphs", "Sequences and series", "Vectors", "Introduction to complex numbers", "Calculus: differentiation, integration, Maclaurin series and differential equations"]},
+        {"h": "Probability and Statistics", "items": ["Probability and discrete random variables", "Binomial and normal distributions", "Sampling", "Hypothesis testing", "Correlation and linear regression"]}
+      ],
+      "format": [
+        ["Paper 1", "Pure Mathematics; 3 h, 100 marks (50%)"],
+        ["Paper 2", "Pure Mathematics (40 marks) and Probability and Statistics (60 marks); 3 h, 100 marks (50%)"]
+      ],
+      "sources": ["h2math", "alevel"]
+    },
+    "subjects/jc/h2-physics/": {
+      "exam": "GCE A-Level H2 Physics (9478, revised syllabus)",
+      "summary": "H2 Physics is examined under the revised syllabus 9478. It covers mechanics, thermal physics, oscillations and waves, electricity and magnetism, and modern physics, with written papers and a practical assessment.",
+      "areas": [
+        {"h": "Key topic areas", "items": ["Measurement, kinematics, dynamics and forces", "Work, energy and power", "Motion in a circle and gravitational fields", "Thermal physics", "Oscillations, waves and superposition", "Electric fields, current and D.C. circuits", "Electromagnetism, electromagnetic induction and alternating current", "Quantum and nuclear physics"]}
+      ],
+      "format": [["Components", "Written papers (multiple choice, structured and longer questions) and a practical assessment"]],
+      "sources": ["alevel", "alevel27"]
+    },
+    "subjects/jc/h2-chemistry/": {
+      "exam": "GCE A-Level H2 Chemistry (9476, revised syllabus)",
+      "summary": "H2 Chemistry is examined under the revised syllabus 9476 (the earlier syllabus 9729 had its last exam in 2026). It spans physical, inorganic and organic chemistry, with written papers and a practical assessment.",
+      "areas": [
+        {"h": "Physical chemistry", "items": ["Atoms, molecules and the mole", "Chemical bonding", "Gases", "Chemical energetics", "Reaction kinetics", "Chemical equilibria", "Acid–base equilibria", "Electrochemistry"]},
+        {"h": "Inorganic chemistry", "items": ["The Periodic Table", "Transition elements"]},
+        {"h": "Organic chemistry", "items": ["Isomerism and reaction mechanisms", "Hydrocarbons and halogen derivatives", "Hydroxy and carbonyl compounds", "Carboxylic acids and derivatives", "Nitrogen compounds"]}
+      ],
+      "format": [["Components", "Written papers (multiple choice, structured and free-response questions) and a practical assessment"]],
+      "sources": ["alevel", "alevel27"]
+    },
+    "subjects/jc/h2-biology/": {
+      "exam": "GCE A-Level H2 Biology (9477, revised syllabus)",
+      "summary": "H2 Biology is examined under the revised syllabus 9477 (the earlier syllabus 9744 had its last exam in 2026). It covers cells and biomolecules, genetics, energy and the body's systems, evolution, and infectious disease and the environment.",
+      "areas": [
+        {"h": "Key topic areas", "items": ["Cell structure and biomolecules", "Cell division", "DNA, gene expression and control", "Inheritance and genetics", "Photosynthesis and respiration", "Cell signalling", "Evolution and classification", "Immunity and infectious disease", "Climate change and its impact"]}
+      ],
+      "format": [["Components", "Written papers (multiple choice, structured and free-response questions) and a practical assessment"]],
+      "sources": ["alevel", "alevel27"]
+    },
+    "subjects/jc/h2-economics/": {
+      "exam": "GCE A-Level H2 Economics (9570) and H1 Economics (8843)",
+      "summary": "H2 Economics (syllabus 9570) is organised into three themes: the central economic problem, markets, and the national and international economy. It is assessed through case studies and essays; H1 Economics (8843) covers similar content in less depth.",
+      "areas": [
+        {"h": "Theme 1: The central economic problem", "items": ["Scarcity, choice and opportunity cost", "Decision-making by consumers, firms and governments"]},
+        {"h": "Theme 2: Markets", "items": ["Demand, supply and elasticity", "Firms and market structures", "Market failure and government intervention"]},
+        {"h": "Theme 3: The national and international economy", "items": ["Macroeconomic aims and indicators", "Economic growth, inflation and unemployment", "Fiscal, monetary and supply-side policies", "International trade, globalisation and exchange rates", "Singapore's economy and policies"]}
+      ],
+      "format": [["Components", "Case study questions and essay questions"]],
+      "sources": ["alevel", "alevel27"]
+    },
+    "subjects/jc/h2-humanities/": {
+      "exam": "GCE A-Level H2 History (9174), H2 Geography (9173), H2 Literature in English (9539)",
+      "summary": "JC Humanities at H2 includes History (9174), Geography (9173) and Literature in English (9539). History and Literature in English are e-examination subjects. Each subject is assessed mainly through essays and source- or text-based questions.",
+      "areas": [
+        {"h": "H2 History (9174)", "items": ["International history after 1945", "Southeast Asian history", "Source-based case study skills", "Essay writing and historical argument"]},
+        {"h": "H2 Geography (9173)", "items": ["Physical geography", "Human geography", "Data-response and essay questions"]},
+        {"h": "H2 Literature in English (9539)", "items": ["Poetry, prose and drama", "Unseen texts", "Critical essays"]}
+      ],
+      "format": [["Components", "Essays and source- or text-based questions; History and Literature in English are taken as e-examinations"]],
+      "sources": ["alevel", "alevel27"]
+    },
+    "subjects/ip/maths/": {
+      "framework": "School-based Integrated Programme curriculum",
+      "summary": "Integrated Programme (IP) students skip the SEC (formerly O-Level) exam and go straight to the A-Level or IB Diploma after six years. Each IP school designs its own Years 1–4 mathematics curriculum; it usually covers the content of secondary Mathematics and Additional Mathematics, and some schools start A-Level topics early.",
+      "areas": [
+        {"h": "Usually covered by Year 4", "items": ["Number and algebra (secondary Mathematics)", "Geometry, trigonometry and mensuration", "Statistics and probability", "Additional Mathematics algebra: surds, polynomials, exponentials and logarithms", "Differentiation and integration", "Early A-Level topics (varies by school)"]}
+      ],
+      "format": [["Assessment", "School-based tests and exams; the first national exam is the A-Level (H2 Mathematics 9758) or the IB Diploma"]],
+      "sources": ["alevel", "smath"]
+    },
+    "subjects/ip/sciences/": {
+      "framework": "School-based Integrated Programme curriculum",
+      "summary": "IP schools set their own Years 1–4 science curriculum leading to A-Level (or IB) sciences, so there is no SEC science exam. Topics usually go beyond the secondary Physics, Chemistry and Biology syllabuses, with more practical work and research.",
+      "areas": [
+        {"h": "Typical content", "items": ["Secondary Physics, Chemistry and Biology concepts", "Deeper treatment of some A-Level topics", "Practical skills and investigations", "Scientific writing and research projects"]}
+      ],
+      "format": [["Assessment", "School-based; the first national exams are A-Level H2 sciences (Physics 9478, Chemistry 9476, Biology 9477) or the IB Diploma"]],
+      "sources": ["alevel", "sec"]
+    },
+    "subjects/ip/english/": {
+      "framework": "School-based Integrated Programme curriculum",
+      "summary": "IP English and Literature are designed by each school and lead to JC General Paper (8881) or IB English. Students write more analytical and argumentative essays and read a wider range of literature than in the standard secondary course.",
+      "areas": [
+        {"h": "Typical content", "items": ["Argumentative and expository writing", "Comprehension and summary", "Literature: prose, poetry and drama", "Close reading and critical essays", "Oral presentations and discussion"]}
+      ],
+      "format": [["Assessment", "School-based; the first national exam is the A-Level (General Paper 8881) or the IB Diploma"]],
+      "sources": ["alevel"]
+    },
+    "subjects/ip/humanities/": {
+      "framework": "School-based Integrated Programme curriculum",
+      "summary": "IP History and Geography are designed by each school, with more emphasis on research, source analysis and extended essays than the standard secondary course. They lead to A-Level H2 History (9174) or Geography (9173), or IB humanities subjects.",
+      "areas": [
+        {"h": "Typical content", "items": ["Source analysis and historical argument", "World and Southeast Asian history", "Physical and human geography", "Fieldwork and geographical investigations", "Extended essays and research projects"]}
+      ],
+      "format": [["Assessment", "School-based; national exams at A-Level (H2 History 9174, H2 Geography 9173) or the IB Diploma"]],
+      "sources": ["alevel"]
+    },
+    "subjects/ip/mother-tongue/": {
+      "framework": "School-based Integrated Programme curriculum",
+      "summary": "Most IP students take Chinese, Malay or Tamil (often at Higher level) within their school's own programme. Some take the Mother Tongue exam at the end of Secondary 4, and the language continues at A-Level (for example H1 Chinese Language 8655) or in the IB Diploma.",
+      "areas": [
+        {"h": "Typical content", "items": ["Composition and functional writing", "Comprehension and language use", "Literature and culture", "Oral presentation and discussion"]}
+      ],
+      "format": [["Assessment", "School-based, with a Mother Tongue exam at Secondary 4 for many students, then A-Level (e.g. H1 Chinese Language 8655, H2 Chinese Language and Literature 9575) or IB"]],
+      "sources": ["alevel", "sec"]
+    },
+    "subjects/ib-igcse/ib-diploma/": {
+      "framework": "International Baccalaureate Diploma Programme (IBDP)",
+      "summary": "The IB Diploma is a two-year programme (usually Years 5–6 or ages 16–19). Students take six subjects, three at Higher Level (HL) and three at Standard Level (SL), plus the core: Theory of Knowledge, the Extended Essay and Creativity, Activity, Service (CAS). Each subject is graded 1–7, and up to 3 points come from the core, for a maximum of 45.",
+      "areas": [
+        {"h": "Subject groups", "items": ["Studies in language and literature", "Language acquisition", "Individuals and societies", "Sciences", "Mathematics: Analysis and Approaches or Applications and Interpretation", "The arts (or another subject)"]},
+        {"h": "The core", "items": ["Theory of Knowledge (TOK)", "Extended Essay (EE)", "Creativity, Activity, Service (CAS)"]}
+      ],
+      "format": [["Assessment", "Internal assessments (IAs) marked by teachers and moderated by the IB, plus final external exams"]],
+      "sources": ["ibdp"]
+    },
+    "subjects/ib-igcse/ib-myp-pyp/": {
+      "framework": "IB Middle Years Programme (MYP) and Primary Years Programme (PYP)",
+      "summary": "The IB MYP (Years 1–5, about ages 11–16) has eight subject groups assessed against criteria A–D, each marked out of 8 and converted to a final grade of 1–7. MYP students complete a Personal Project, and some schools offer MYP eAssessment in Year 5. The PYP (ages 3–12) is organised around six transdisciplinary themes and ends with the PYP Exhibition.",
+      "areas": [
+        {"h": "MYP subject groups", "items": ["Language and literature", "Language acquisition", "Individuals and societies", "Sciences", "Mathematics", "Arts", "Physical and health education", "Design"]},
+        {"h": "PYP transdisciplinary themes", "items": ["Who we are", "Where we are in place and time", "How we express ourselves", "How the world works", "How we organise ourselves", "Sharing the planet"]}
+      ],
+      "format": [["Assessment", "Criterion-based school assessment (criteria A–D); MYP Personal Project; optional MYP eAssessment in Year 5; PYP Exhibition"]],
+      "sources": ["ibmyp", "ibpyp"]
+    },
+    "subjects/ib-igcse/igcse/": {
+      "framework": "Cambridge IGCSE (Cambridge International)",
+      "summary": "Cambridge IGCSE is a two-year course for Years 10–11 (about ages 14–16) offered by many international schools in Singapore. Many subjects have Core and Extended tiers; grades run from A* to G (some subjects use 9–1). Common syllabuses include Mathematics 0580, Additional Mathematics 0606, Physics 0625, Chemistry 0620, Biology 0610 and First Language English 0500.",
+      "areas": [
+        {"h": "Popular IGCSE subjects", "items": ["Mathematics (0580) and Additional Mathematics (0606)", "Physics (0625), Chemistry (0620), Biology (0610)", "Combined or Co-ordinated Sciences", "First Language English (0500) and English as a Second Language", "Economics, Business Studies and Computer Science"]}
+      ],
+      "format": [["Assessment", "Written papers, often at Core or Extended tier, with practical or coursework components in some subjects"]],
+      "sources": ["igcse"]
+    }
+  }
+}

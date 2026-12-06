@@ -1645,7 +1645,7 @@ collections:
     widget: markdown
     hint: Use Heading 2 for main sections. Link to related subject pages where it helps.
 - name: tutors
-  label: Tutor profiles
+  label: Star Tutors (tutor profiles)
   label_singular: Tutor
   folder: content/tutors
   create: true
@@ -1864,14 +1864,14 @@ collections:
     time_format: false
     required: false
 - name: settings
-  label: Star Tutors, FAQ & settings
+  label: FAQ & settings
   editor:
     preview: false
   files:
-  - label: Star Tutors (Tutor of the Month, shown at the top of the Tutors page)
+  - label: Old Tutor of the Month list (no longer shown on the website)
     name: totm
     file: content/settings/totm.json
-    description: Add the new Tutor of the Month at the TOP of the list each month. Older ones stay on the archive page.
+    description: Tutor of the Month has been retired. Every tutor in the "Tutors" collection is now shown as a Star Tutor, so add or edit tutors there instead. This list is kept only as a record.
     fields:
     - label: Tutors of the Month (newest first)
       name: entries

@@ -375,7 +375,7 @@ header.site.compact .nav-tools .btn{display:none}
 .hero-img img{object-position:50% 38%}
 @media (max-width:860px){.hero-img{aspect-ratio:4/3.4}.hero-img img{object-position:50% 34%}}
 
-/* ===== Tutor of the Month ===== */
+/* ===== Star Tutors band ===== */
 .totm-band{background:linear-gradient(135deg,var(--blue) 0%,var(--blue-deep) 100%);color:#fff;border-radius:28px;padding:36px 40px;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;position:relative;overflow:hidden}
 .totm-band::after{content:"★";position:absolute;right:-10px;top:-40px;font-size:200px;line-height:1;color:rgba(242,183,5,.12);pointer-events:none}
 .totm-band .eyebrow{color:var(--gold)}
@@ -855,7 +855,7 @@ header.site.compact .nav-tools .btn{display:none}
         <article class="card feature">
           <div class="ph ph-full"><img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768/mxBrowOye3c8Qw2V/5-Aq2BggzJkkHw9JWP.jpg" alt="Teacher Wayne, Maths and Science Specialist at Tutor Trust SG" width="768" height="768" loading="lazy"></div>
           <div class="card-pad">
-            <span class="chip" data-zh="学习资源" data-ms="Sumber" data-ta="வளங்கள்">Resources</span>
+            <span class="chip" data-zh="免费笔记" data-ms="Nota Percuma" data-ta="இலவசக் குறிப்புகள்">Free Notes</span>
             <h3 data-zh="量身定制的资源" data-ms="Sumber Disesuaikan" data-ta="தனிப்பயனாக்கப்பட்ட வளங்கள்" data-cms="h3_006">Customised Resources</h3>
             <p data-zh="量身定制的资源，助其学业成功" data-ms="Sumber yang disesuaikan untuk membantu anak anda berjaya dalam pelajaran" data-ta="உங்கள் பிள்ளை கல்வியில் வெற்றிபெற உதவும் பிரத்யேக வளங்கள்" data-cms="p_008">Tailored resources to help your child succeed academically</p>
           </div>
@@ -881,8 +881,8 @@ header.site.compact .nav-tools .btn{display:none}
     <div class="wrap">
       <div class="totm-band">
         <div>
-          <span class="eyebrow" data-zh="本月优秀老师" data-ms="Tutor Bulan Ini" data-ta="இம்மாத ஆசிரியர்" data-cms="span_004">Tutor of the Month</span>
-          <h2 data-zh="认识本月优秀老师" data-ms="Kenali Tutor Bulan Ini" data-ta="இம்மாதச் சிறந்த ஆசிரியர்களைச் சந்தியுங்கள்" data-cms="h2_003">Meet our Tutors of the Month</h2>
+          <span class="eyebrow" data-zh="明星老师" data-ms="Tutor Bintang" data-ta="நட்சத்திர ஆசிரியர்கள்" data-cms="span_004">★ Star Tutors</span>
+          <h2 data-zh="认识我们的明星老师" data-ms="Kenali Tutor Bintang kami" data-ta="எங்கள் நட்சத்திர ஆசிரியர்களைச் சந்தியுங்கள்" data-cms="h2_003">Meet our Star Tutors</h2>
           <div class="totm-people" id="homeTotm"></div>
         </div>
         <a class="btn btn-gold" href="tutors/#star-tutors" data-zh="认识他们 →" data-ms="Kenali mereka →" data-ta="அவர்களைச் சந்தியுங்கள் →" data-cms="a_006">Meet them →</a>
@@ -1156,7 +1156,7 @@ const WHATSAPP = "6593888700";
 const Z = (p, w = 1024) => `https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=${w},fit=crop/mxBrowOye3c8Qw2V/${p}`;
 
 
-/* ---- Tutor of the Month (newest first). Put new posters in the images folder. ---- */
+/* ---- Star Tutors strip (filled from tutor profiles at build time) ---- */
 const TUTORS_OF_MONTH = [
   { id:"brenda", img:"images/tutor-brenda.jpg", avatar:"images/brenda-avatar.jpg",
     name:{ en:"Teacher Brenda", zh:"Brenda 老师", ms:"Cikgu Brenda", ta:"ஆசிரியர் Brenda" },
@@ -1291,7 +1291,7 @@ const UI = {
        pages:n=>`${n} page${n>1?"s":""}`, related:"Related worksheets in our shop", resHome:"Free Notes",
        helpTitle:s=>`Need more help with ${s}?`, helpText:"Our tutors can walk your child through these topics 1-to-1.", request:"Request a Tutor",
        required:"Please fill in all required fields.",
-       totmBadge:"Tutor of the Month", requestTutor:n=>`Request ${n}`, viewPoster:"Tap the poster to enlarge it",
+       totmBadge:"Star Tutor", requestTutor:n=>`Request ${n}`, viewPoster:"Tap the poster to enlarge it",
        addToCart:"Add to cart", inCart:"In cart ✓", buyNow:"Buy now", added:"Added to cart", viewCart:"View cart", shop:"Shop",
        cart:"Your cart", emptyCart:"Your cart is empty.", browse:"Browse worksheets", remove:"Remove", total:"Total", items:n=>`${n} item${n>1?"s":""}`,
        digital:"Digital worksheet · sent to your email", descTitle:"About this worksheet", howTitle:"How it works",
@@ -1305,7 +1305,7 @@ const UI = {
        amount:"Amount", payee:"Payee", email:"Email", paid:"I've paid — submit my order", sending:"Submitting…", back:"← Back",
        thanksTitle:"Thank you! We've received your order.", thanksText:e=>`Once we've confirmed your payment, we'll email your worksheets to ${e}. Questions? WhatsApp us at 9388 8700.`,
        orderFail:"We couldn't submit your order online. Please send it to us on WhatsApp instead — it's already filled in.", sendWA:"Send order on WhatsApp", backShop:"Back to shop",
-       titles:{ home:"Home Tuition Singapore | Find a Home Tutor", about:"About Our Home Tuition Agency", tutors:"Find Home Tutors by Level & Subject", totm:"Tutor of the Month", shop:"Shop", product:"Shop", cart:"Cart", checkout:"Payment", thanks:"Thank you", feedback:"Feedback from Parents", faq:"FAQ", contact:"Contact", resources:"Free Study Notes" } },
+       titles:{ home:"Home Tuition Singapore | Find a Home Tutor", about:"About Our Home Tuition Agency", tutors:"Find Home Tutors by Level & Subject", totm:"Star Tutors", shop:"Shop", product:"Shop", cart:"Cart", checkout:"Payment", thanks:"Thank you", feedback:"Feedback from Parents", faq:"FAQ", contact:"Contact", resources:"Free Study Notes" } },
   zh:{ papers:n=>`${n} 份`, view:"查看 →", resources:n=>`${n} 份资料`, soon:"即将推出",
        step1:"第一步", chooseSubject:"选择科目", step2:"第二步", chooseLevel:s=>`${s}：选择年级`, notes:l=>`${l}笔记`,
        pages:n=>`共 ${n} 页`, related:"商店相关练习", resHome:"免费笔记",
@@ -1477,7 +1477,7 @@ function toast(html) {
 /* ---------- Breadcrumbs (Free Notes) ---------- */
 const crumbs = parts => `<nav class="crumbs" aria-label="Breadcrumb">${parts.map((p, i) => i < parts.length - 1 ? `<a href="${p[1]}">${esc(p[0])}</a><span class="sep">/</span>` : `<span>${esc(p[0])}</span>`).join("")}</nav>`;
 
-/* ---------- Tutor of the Month ---------- */
+/* ---------- Star Tutors band ---------- */
 function tutorWA(tm) {
   const subj = tm.subjects.map(s => LANG === "zh" ? s.zh : s.en).join(LANG === "zh" ? "、" : ", ");
   const name = LANG === "zh" ? tm.name.zh : tm.name.en;
@@ -1485,7 +1485,7 @@ function tutorWA(tm) {
 }
 function renderHomeTotm() {
   $("#homeTotm").innerHTML = TUTORS_OF_MONTH.map(tm => `
-    <a class="totm-person" href="tutors/#star-tutors"><img src="${tm.avatar}" alt="${esc(tr(tm.name))}"><span><b>${esc(tr(tm.name))}</b><small>${tm.subjects.map(s => esc(tr(s))).join(" · ")}</small></span></a>`).join("");
+    <a class="totm-person" href="${tm.href || "tutors/#star-tutors"}"><img src="${tm.avatar}" alt="${esc(tr(tm.name))}, Star Tutor" width="52" height="52" loading="lazy"><span><b>${esc(tr(tm.name))}</b><small>${tm.subjects.map(s => esc(tr(s))).join(" · ")}</small></span></a>`).join("");
 }
 
 /* ---------- FAQ ---------- */
@@ -1730,8 +1730,8 @@ function renderTutorDir(lvId, subId) {
       <button class="tutor-card" type="button" data-tutor="${tu.id}" data-key="${lv.id}/${sub.id}">
         ${avatarHTML(tu)}
         <b class="tc-name">${esc(tu.name)}</b>
-        <span class="tc-meta">${esc(tr(DIR.category[tu.category]))} · ${esc(u.years(tu.years))}</span>
-        ${schoolHTML(tu) || `<span class="tc-qual">${esc(tu.qualification)}</span>`}
+        <span class="tc-meta">${[tr(DIR.category[tu.category]), tu.years ? u.years(tu.years) : ""].filter(Boolean).map(esc).join(" · ")}</span>
+        ${schoolHTML(tu) || (tu.qualification ? `<span class="tc-qual">${esc(tu.qualification)}</span>` : "")}
         <span class="tc-chips">${lv.subjects.filter(s => tu.teaches.includes(`${lv.id}/${s.id}`)).map(s => `<span>${esc(tr(s.name))}</span>`).join("")}</span>
         <span class="tc-go">${esc(u.viewProfile)} ${ARROW}</span>
       </button>`).join("")}</div>` + dirCallout(u.moreTitle, u.moreText)
@@ -1749,15 +1749,15 @@ function openTutor(id, key) {
     <div class="tm-head">${avatarHTML(tu)}
       <div><h2>${esc(tu.name)}</h2>
         ${tu.headline ? `<p class="tm-headline">${esc(tu.headline)}</p>` : ""}
-        <p class="tm-meta">${esc(tr(DIR.category[tu.category]))} · ${esc(u.years(tu.years))}</p>
+        <p class="tm-meta">${[tr(DIR.category[tu.category]), tu.years ? u.years(tu.years) : ""].filter(Boolean).map(esc).join(" · ")}</p>
         ${schoolHTML(tu)}
         <a class="btn btn-wa" href="${wa}" target="_blank" rel="noopener">${WA_ICON}${esc(u.request(tu.name))}</a></div></div>
     ${u.enNote ? `<p class="tm-note">${esc(u.enNote)}</p>` : ""}
     <dl class="tm-facts">
-      <div><dt>${esc(u.qual)}</dt><dd>${esc(tu.qualification)}</dd></div>
-      <div><dt>${esc(u.exp)}</dt><dd>${esc(u.years(tu.years))}</dd></div>
+      ${tu.qualification ? `<div><dt>${esc(u.qual)}</dt><dd>${esc(tu.qualification)}</dd></div>` : ""}
+      ${tu.years ? `<div><dt>${esc(u.exp)}</dt><dd>${esc(u.years(tu.years))}</dd></div>` : ""}
       <div><dt>${esc(u.teaches)}</dt><dd>${esc(tu.levels_text)}</dd></div>
-      <div><dt>${esc(u.loc)}</dt><dd>${tu.locations.map(esc).join(", ")}</dd></div>
+      ${tu.locations.length ? `<div><dt>${esc(u.loc)}</dt><dd>${tu.locations.map(esc).join(", ")}</dd></div>` : ""}
     </dl>
     <h3>${esc(u.about)}</h3><p>${esc(tu.about)}</p>
     ${tu.lessons.length ? `<h3>${esc(u.lessons)}</h3><ol class="tm-steps">${tu.lessons.map(([h, p]) => `<li><b>${esc(h)}</b><span>${(Array.isArray(p) ? p : [p]).map(esc).join("<br>")}</span></li>`).join("")}</ol>` : ""}

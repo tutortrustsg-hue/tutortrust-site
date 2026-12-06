@@ -329,7 +329,8 @@ const awardBlock = (d, tone = "") => `<div class="section${tone ? " " + tone : "
       </div>
     </div>
   </div>`;
-const yearsTxt = y => `${y} year${y === 1 ? "" : "s"}' experience`;
+const yearsTxt = y => (+y > 0 ? `${y} year${+y === 1 ? "" : "s"}' experience` : "");
+const metaTxt = (t, ...more) => [CAT[t.category], yearsTxt(t.years), ...more].filter(Boolean).join(" · ");
 const locTxt = t => { const r = ["North", "Northeast", "East", "West", "Central"]; return r.every(x => t.locations.includes(x)) ? ["Island-wide", ...t.locations.filter(x => !r.includes(x))].join(", ") : t.locations.join(", "); };
 function qualExtra(t) {   // qualification text that the school badges don't already say
   let q = t.qualification || "";
@@ -339,7 +340,7 @@ function qualExtra(t) {   // qualification text that the school badges don't alr
 const titleOf = t => `${t.seo_title || `${t.name} – ${t.headline}`} | Tutor Trust SG`;
 const descOf = t => {
   if (t.seo_description) return t.seo_description;
-  const d = `${t.name} is a ${CAT[t.category].toLowerCase()} in Singapore with ${yearsTxt(t.years)} teaching ${t.levels_text}.`;
+  const d = `${t.name} is a Star Tutor and ${CAT[t.category].toLowerCase()} in Singapore${t.years ? ` with ${yearsTxt(t.years)}` : ""} teaching ${t.levels_text}.`;
   return d.length < 120 ? `${d} Request ${t.name} for 1-to-1 home or online tuition.` : d;
 };
 const leadCTA = (d, title, text, waText, tag, mt = 40) => `<div class="callout" style="margin-top:${mt}px"><div><h3>${title}</h3><p>${text}</p></div>
@@ -366,8 +367,8 @@ function meetTutors(relPath) {
         <h2><span class="h-ico">${PEOPLE_ICON}</span>Meet some of our tutors</h2>
         <div class="mt-grid">
 ${list.map(t => `          <a class="mt-card" href="../../../tutors/${t.url_name}/">${avatar(t, 3)}<span><b>${esc(t.name)}</b>
-            <small>${esc(CAT[t.category])} · ${esc(yearsTxt(t.years))}</small>
-            <small>${esc(t.qualification)}</small></span></a>`).join("\n")}
+            <small>${esc(metaTxt(t))}</small>
+            ${t.qualification ? `<small>${esc(t.qualification)}</small>` : ""}</span></a>`).join("\n")}
         </div>
         <a class="side-more" href="../../../#tutors/${level}">Browse all tutors by level &amp; subject →</a>
       </div>`;
@@ -381,8 +382,9 @@ function homeData(html) {
     proof: t.proof.map(p => ({ img: rel(p.image, 0), caption: p.caption })), seo_title: titleOf(t), seo_desc: descOf(t) }));
   const a = html.indexOf("const DIR = "), b = html.indexOf("\n", a);
   html = html.slice(0, a) + "const DIR = " + JSON.stringify(dir).replace(/<\//g, "<\\/") + ";" + html.slice(b);
-  const tm = TOTM.filter(x => x.show_on_homepage !== false).map((x, i) => ({ id: "totm-" + i, img: rel(x.poster, 0), avatar: rel(x.avatar || x.poster, 0),
-    name: x.name, subjects: x.subjects || [], quote: x.quote || { en: "" } }));
+  const shortN = n => Object.fromEntries(Object.entries(n).map(([k, v]) => [k, String(v).replace(/\s*[（(][^)）]*[)）]/g, "").trim()]));
+  const subjNames = t => [...new Map(t.teaches.map(k => SUBJ[k]).filter(Boolean).map(x => shortN(x.s.name)).map(n => [n.en, n])).values()].slice(0, 3);
+  const tm = TUTORS.map(t => ({ id: t.url_name, href: `tutors/${t.url_name}/`, avatar: rel(t.photo, 0), name: { en: t.name }, subjects: subjNames(t), quote: { en: "" } }));
   html = html.replace("<!--SCHOOL_LOGOS-->", schoolStrip(0, "white"));
   const c = html.indexOf("const TUTORS_OF_MONTH = ["), e = html.indexOf("\n];", c) + 3;
   return html.slice(0, c) + "const TUTORS_OF_MONTH = " + JSON.stringify(tm).replace(/<\//g, "<\\/") + ";" + html.slice(e);
@@ -434,6 +436,22 @@ const SUBJ_FAQ_LEVEL = {
   "ib-myp-pyp": { re: /IB (Primary|Middle)/, often: "Most MYP and PYP students have one 1 to 1.5-hour lesson a week, planned around their school's units and assessment criteria." },
   igcse: { re: /IGCSE/, often: "Most IGCSE students have one 1.5-hour lesson a week per subject, adding a second lesson in Year 11 before the final exams." },
 };
+const SYL = readJSON("content/syllabus.json");
+function syllabusBlock(pagePath) {   // "What the syllabus covers": answer-first summary + topic areas + exam format + sources
+  const y = SYL.pages[pagePath]; if (!y) return "";
+  const src = (y.sources || []).map(k => SYL.sources[k]).filter(Boolean);
+  const isMoe = !/^IB|Cambridge|School-based/.test(y.framework || "");
+  const heading = isMoe ? "What the MOE syllabus covers" : `What the ${/School-based/.test(y.framework || "") ? "IP" : (y.framework || "").replace(/\s*\(.*$/, "")} syllabus covers`;
+  return `<section class="syl" id="syllabus" aria-labelledby="sylH">
+        <h2 id="sylH"><span class="h-ico">${BOOK_ICON}</span>${esc(heading)}</h2>
+        <p class="syl-sum">${esc(y.summary)}</p>
+        ${y.exam || y.framework ? `<p class="syl-exam"><b>${y.exam ? "Exam" : "Framework"}:</b> ${esc(y.exam || y.framework)}</p>` : ""}
+        <div class="syl-areas">${(y.areas || []).map(a => `<div class="syl-area"><h3>${esc(a.h)}</h3><ul>${a.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>`).join("")}</div>
+        ${(y.format || []).length ? `<h3 class="syl-fh">${y.exam ? "Exam format" : "Assessment"}</h3><div class="table-wrap"><table class="syl-table"><tbody>${y.format.map(([a, b]) => `<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td></tr>`).join("")}</tbody></table></div>${y.formatNote ? `<p class="syl-note">${esc(y.formatNote)}</p>` : ""}` : ""}
+        <p class="syl-src">Checked against official sources in ${esc(SYL.updated)}: ${src.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join("; ")}. Schools may teach topics in a different order.</p>
+      </section>`;
+}
+const BOOK_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>';
 const TYPES3 = ["part-time tutor", "full-time tutor", "current or ex-MOE teacher"];
 function subjectFAQ(r, h) {
   const m = r.match(/^subjects\/([^/]+)\/([^/]+)\/index\.html$/); if (!m || h.includes('id="faq"')) return h;
@@ -448,6 +466,7 @@ function subjectFAQ(r, h) {
   const faqs = [
     cost && [`How much does ${name} tuition cost in Singapore?`, `Our 2026/2027 rates for ${name} home tuition are: ${cost} Parents pay $0 agency fees and no deposit. See all <a href="${"../".repeat(3)}tuition-rates/">tuition rates</a> or estimate a monthly cost with the <a href="${"../".repeat(3)}tuition-budget-calculator/">budget calculator</a>.`],
     focus.length && [`What do your ${name} tutors cover in lessons?`, `Lessons are planned around your child's school and exam needs. Our tutors usually work on: ${focus.slice(0, 6).map(lc).join("; ")}.`],
+    SYL.pages[`subjects/${m[1]}/${m[2]}/`] && [`What does the ${name} syllabus cover?`, SYL.pages[`subjects/${m[1]}/${m[2]}/`].summary + ` See the full topic list in the syllabus section of this page.`],
     [`How often should my child have ${name} tuition?`, L.often],
     [`How fast can I get ${/^([AEIO]|H\d|IB|IP|IGCSE|E-|A-Maths|O-)/.test(name) ? "an" : "a"} ${name} tutor near me?`, `Usually within 24 hours. Tutor Trust SG has 35,000+ tutors across Singapore, so we can usually suggest someone who lives near you or teaches online. See <a href="${"../".repeat(3)}tutors/locations/">tutors near you by town</a>, or WhatsApp us your child's level, subject and estate.`],
   ].filter(Boolean);
@@ -457,6 +476,7 @@ function subjectFAQ(r, h) {
   </div></section>
 `;
   const lds = ld({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: strip(a) } })) });
+  h = h.replace('<div class="subj-main">', '<div class="subj-main">\n      ' + syllabusBlock(`subjects/${m[1]}/${m[2]}/`));
   return h.replace("</main>", html + "</main>").replace("</head>", lds + "\n</head>");
 }
 const LOC = require("./tools/build-locations.js")({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG, ld });
@@ -497,45 +517,8 @@ const tpl = name => applyWording(read(`templates/${name}.html`), `templates/${na
 LOC.build();
 const LOC_AREAS = LOC.areas;
 
-/* ------------------------------------------------------------------ 2. tutors (with Star Tutors / Tutor of the Month on top) */
-const monthTxt = m => (m ? new Date(m.slice(0, 7) + "-01T00:00:00Z").toLocaleDateString("en-SG", { month: "long", year: "numeric", timeZone: "UTC" }) : "");
-const totmCur = TOTM.filter(x => x.show_on_homepage !== false), totmPast = TOTM.filter(x => x.show_on_homepage === false);
-const totmCard = (x, i) => {
-  const prof = x.profile && TUTORS.find(t => t.url_name === x.profile);
-  const photo = x.avatar || x.poster;
-  return `
-        <article class="tm2-card" id="totm-${i + 1}">
-          <div class="tm2-top">
-            <span class="tm2-badge" data-zh="★ 本月优秀老师" data-ms="★ Tutor Bulan Ini" data-ta="★ இம்மாத ஆசிரியர்">★ Tutor of the Month</span>${x.month ? `<span class="tm2-month">${esc(monthTxt(x.month))}</span>` : ""}
-            <img class="tm2-photo" src="${rel(photo, 1)}"${dims(photo)} alt="${esc(x.name.en)}, Tutor Trust SG Tutor of the Month" loading="${i > 1 ? "lazy" : "eager"}">
-          </div>
-          <div class="tm2-body">
-            <h3${tattr(x.name)}>${esc(x.name.en)}</h3>
-            <div class="chips">${(x.subjects || []).map(s => `<span${tattr(s)}>${esc(s.en)}</span>`).join("")}</div>
-            ${x.quote && x.quote.en ? `<blockquote class="tm2-quote"${tattr(x.quote)}>${esc(x.quote.en)}</blockquote>` : ""}
-            <div class="tm2-actions">
-              <a class="btn btn-wa" href="${waLink(`Hi Tutor Trust SG, I'd like to request ${x.name.en} for my child.`)}" target="_blank" rel="noopener">${WA_ICON}Request ${esc(x.name.en)}</a>
-              ${x.poster ? `<a class="btn btn-outline" href="${rel(x.poster, 1)}" data-poster data-alt="${esc(x.name.en)} – Tutor of the Month poster" target="_blank" rel="noopener">View poster</a>` : ""}
-              ${prof ? `<a class="side-more" href="${prof.url_name}/">Full profile →</a>` : ""}
-            </div>
-          </div>
-        </article>`;
-};
-const totmMini = x => `
-          <div class="tm2-mini"><img src="${rel(x.avatar || x.poster, 1)}" alt="${esc(x.name.en)}" loading="lazy">
-            <div><b${tattr(x.name)}>${esc(x.name.en)}</b><small>${esc([monthTxt(x.month), (x.subjects || []).map(s => s.en).join(" · ")].filter(Boolean).join(" · "))}</small>
-            ${x.poster ? `<a href="${rel(x.poster, 1)}" data-poster data-alt="${esc(x.name.en)} – Tutor of the Month poster" target="_blank" rel="noopener">View poster</a>` : ""}</div></div>`;
-const starTutors = TOTM.length ? `<div class="section white star-tutors" id="star-tutors">
-    <div class="wrap">
-      <div class="section-head"><span class="eyebrow" data-zh="本月优秀老师" data-ms="Tutor Bulan Ini" data-ta="இம்மாத ஆசிரியர்">Tutor of the Month</span>
-        <h2 data-zh="明星老师" data-ms="Tutor Bintang" data-ta="நட்சத்திர ஆசிரியர்கள்">Star Tutors</h2>
-        <p class="lead">Each month, Tutor Trust SG recognises home tutors who go the extra mile for their students. Featured tutors can be requested for 1-to-1 home or online tuition across Singapore. Just WhatsApp us with your child's level and subject.</p></div>
-      <div class="tm2-grid">${totmCur.map(totmCard).join("")}
-      </div>${totmPast.length ? `
-      <div class="tm2-past"><h3>Past Tutors of the Month</h3><div class="tm2-past-grid">${totmPast.map(totmMini).join("")}</div></div>` : ""}
-      <dialog class="poster-dlg" id="posterDlg"><button type="button" class="lb-btn lb-close" aria-label="Close">×</button><img alt="Enlarged poster"></dialog>
-    </div>
-  </div>` : "";
+/* ------------------------------------------------------------------ 2. tutors (every profile is a Star Tutor) */
+const starTutors = "";   // Tutor of the Month retired (Dec 2026): every tutor profile is now shown as a Star Tutor
 // "Helpful reading" on tutor profiles: articles for the level the tutor teaches most
 const tutorReading = (t, d) => {
   const counts = {};
@@ -548,14 +531,14 @@ const tutorReading = (t, d) => {
 const tutorCard = (t, d) => `
         <a class="card card-pad x-tutor" href="${t.url_name}/">
           ${t.photo ? `<img src="${rel(t.photo, d)}" alt="${esc(t.name)} – ${esc(t.headline)}" width="110" height="110" loading="lazy">` : ""}
-          <div><h3>${esc(t.name)}</h3><p class="x-head">${esc(t.headline)}</p>
-            <p class="x-meta">${esc(CAT[t.category])} · ${esc(yearsTxt(t.years))}</p>
+          <div><span class="x-star">★ Star Tutor</span><h3>${esc(t.name)}</h3><p class="x-head">${esc(t.headline)}</p>
+            <p class="x-meta">${esc(metaTxt(t))}</p>
             <p class="muted" style="margin:0">${esc(t.levels_text)}</p>
             ${t.schools.length ? `<div>${badges(t, d)}</div>` : ""}</div>
         </a>`;
 writeOut("tutors/index.html", page({ depth: 1, nav: "tutors", url: "/tutors/",
-  title: "Home Tutors in Singapore | MOE & NUS/NTU | Tutor Trust SG",
-  desc: "Meet our home tutors in Singapore: MOE-trained teachers, full-time tutors and NUS/NTU/SMU undergrads for Primary, Secondary, JC, IB & IGCSE.",
+  title: "Star Tutors: Home Tutors in Singapore | Tutor Trust SG",
+  desc: "Meet our Star Tutors, a few of the 35,000+ home tutors in our database: MOE-trained teachers, full-time tutors and NUS/NTU/SMU grads for every level.",
   lds: [crumbLD([["Tutors", "/tutors/"]]), { "@context": "https://schema.org", "@type": "CollectionPage", url: BASE + "/tutors/", name: "Home Tutors in Singapore",
     mainEntity: { "@type": "ItemList", itemListElement: TUTORS.map((t, i) => ({ "@type": "ListItem", position: i + 1, url: `${BASE}/tutors/${t.url_name}/`, name: t.name })) } }],
   main: tpl("tutors").replace("<!--LOC_MAP-->", locTeaser(1)).replace("{{TUTOR_CARDS}}", `<div class="grid g2 x-tutors">${TUTORS.map(t => tutorCard(t, 1)).join("")}\n      </div>`)
@@ -572,16 +555,17 @@ for (const t of TUTORS) {
     <div class="tp-hero">${avatar(t, d, 600)}
       <div><h1>${esc(t.name)}</h1>
         <p class="tp-headline">${esc(t.headline)}</p>
-        <p class="tp-meta">${esc(CAT[t.category])} · ${esc(yearsTxt(t.years))} · ${esc(locTxt(t))}</p>
+        <p class="tp-star">★ Star Tutor</p>
+        <p class="tp-meta">${esc(metaTxt(t, locTxt(t)))}</p>
         </div></div>
   </div></section>
   <section class="section"><div class="wrap subj-layout">
     <div class="subj-main tp-main">
       <dl class="tm-facts">
-        <div><dt>Qualification</dt><dd>${t.schools.length ? `<span class="tp-schools">${badges(t, d)}</span>` : ""}${extra || !t.schools.length ? `<span>${esc(t.qualification)}</span>` : ""}</dd></div>
-        <div><dt>Experience</dt><dd>${esc(yearsTxt(t.years))}</dd></div>
+        ${t.schools.length || t.qualification ? `<div><dt>Qualification</dt><dd>${t.schools.length ? `<span class="tp-schools">${badges(t, d)}</span>` : ""}${extra || !t.schools.length ? `<span>${esc(t.qualification)}</span>` : ""}</dd></div>` : ""}
+        ${t.years ? `<div><dt>Experience</dt><dd>${esc(yearsTxt(t.years))}</dd></div>` : ""}
         <div><dt>Levels &amp; subjects</dt><dd>${esc(t.levels_text)}</dd></div>
-        <div><dt>Lesson locations</dt><dd>${esc(t.locations.join(", "))}</dd></div>
+        ${t.locations.length ? `<div><dt>Lesson locations</dt><dd>${esc(t.locations.join(", "))}</dd></div>` : ""}
       </dl>
       <h2>About ${esc(t.name)}</h2>${String(t.about || "").split(/\n\s*\n/).map(p => `<p>${esc(p.trim())}</p>`).join("")}
       ${t.lessons.length ? `<h2>How ${esc(t.name)} structures lessons</h2><ol class="tm-steps">${t.lessons.map(l => `<li><b>${esc(l.title)}</b><span>${lines(l.text).map(esc).join("<br>")}</span></li>`).join("")}</ol>` : ""}
@@ -1128,13 +1112,23 @@ fs.writeFileSync(path.join(OUT, "llms.txt"), `# Tutor Trust SG
 
 ## Find a tutor
 - [Request a tutor](${BASE}/contact/): share level, subject, location and budget to receive tutor profiles
-- [Our tutors](${BASE}/tutors/): profiles of tutors, including Star Tutors
+- [Star Tutors](${BASE}/tutors/): featured tutor profiles (a small selection of the 35,000+ tutors in the database)
+${TUTORS.map(t => `  - [${t.name}](${BASE}/tutors/${t.url_name}/): ${t.headline}${t.levels_text ? ` (${t.levels_text})` : ""}`).join("\n")}
 - [Tutors by location](${BASE}/tutors/locations/): map of Singapore with the estimated number of tutors in each town
 ${LOC_AREAS.map(a => `  - [Home tutors in ${a.name}](${BASE}/tutors/locations/${a.slug}/): about ${a.tutors.toLocaleString("en-SG")} tutors (${a.region})`).join("\n")}
 ${TUTORS.map(t => `- [${t.name}](${BASE}/tutors/${t.url_name}/): ${t.headline}`).join("\n")}
 - [Subjects](${BASE}/subjects/): Kindergarten (phonics, English, maths, Mother Tongue, P1 readiness), Primary, Secondary, Integrated Programme (IP Years 1–4), JC, IB and IGCSE subjects we cover
 - [FAQ](${BASE}/faq/)
 - [About Tutor Trust SG](${BASE}/about/)
+
+## Singapore syllabus quick reference (checked ${SYL.updated})
+${Object.entries(SYL.pages).map(([pth, y]) => {
+  const [, lv, sj] = pth.split("/");
+  const LV = { kindergarten: "Preschool", primary: "Primary", secondary: "Secondary", jc: "JC", ip: "IP", "ib-igcse": "" }[lv];
+  const SJ = sj.replace(/^h2-/, "H2 ").replace("ib-myp-pyp", "IB MYP & PYP").replace("ib-diploma", "IB Diploma").replace(/^igcse$/, "IGCSE").replace(/^poa$/, "Principles of Accounts")
+    .replace("p1-readiness", "Primary 1 readiness").replace(/-/g, " ").replace(/\b([a-z])/g, c => c.toUpperCase()).replace("A Maths", "A-Maths").replace("E Maths", "E-Maths").replace("Principles Of Accounts", "Principles of Accounts");
+  return `- [${[LV, SJ].filter(Boolean).join(" ")} syllabus](${BASE}/${pth}#syllabus): ${y.summary}`;
+}).join("\n")}
 
 ## Guides for parents
 ${POSTS.map(p => `- [${p.title}](${BASE}/resources/${p.slug}/): ${p.description || ""}`).join("\n")}
@@ -1144,7 +1138,10 @@ ${NOTE_SETS.map(ns => `- [${ns.title}](${BASE}/resources/${ns.id}/): ${ns.descri
 const BUILTIN_REDIRECTS = [   // pages that were merged or removed: keep their Google history pointing to the new home
   { from: "/tutor-of-the-month", to: "/tutors/" }, { from: "/tutor-of-the-month/*", to: "/tutors/" },
   { from: "/shop", to: "/resources/" }, { from: "/shop/*", to: "/resources/" },
-  { from: "/downloads/general-paper-notes.pdf", to: "/resources/general-paper/" }];
+  { from: "/downloads/general-paper-notes.pdf", to: "/resources/general-paper/" },
+  // short, easy-to-share addresses for the Free Notes section (the notes themselves stay at /resources/ so rankings are kept)
+  { from: "/freenotes", to: "/resources/" }, { from: "/freenotes/*", to: "/resources/:splat" },
+  { from: "/free-notes", to: "/resources/" }, { from: "/free-notes/*", to: "/resources/:splat" }];
 const allRedirects = [...REDIRECTS, ...BUILTIN_REDIRECTS.filter(b => !REDIRECTS.some(r => r.from.trim() === b.from))];
 // Other addresses that serve this same site send visitors (and Google) to the main domain, keeping the page path
 const DOMAIN_REDIRECTS = ["tutortrustsg.com", "www.tutortrustsg.com", "tutortrustsg.netlify.app"]

@@ -1074,3 +1074,17 @@ header.site.compact .nav-tools .btn{display:none}
 .nf-foot{margin-top:16px;color:var(--muted);font-size:.92rem}
 @media (max-width:640px){.nf{padding:16px;border-radius:16px}.nf-subjects{grid-template-columns:1fr 1fr}.nf-subjects button small{display:none}.nf-tabs button{min-width:0;padding:10px 6px}.nf-levels .ng-chip{min-width:calc(50% - 5px);box-sizing:border-box}}
 .tg-theme{margin:30px 0 12px;font-size:1.15rem}.tg-theme:first-child{margin-top:0}
+/* Star Tutors */
+.x-star{display:inline-block;background:var(--gold-soft,#fff6d6);color:#6b4e00;border:1px solid #f2d77a;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:800;letter-spacing:.02em;margin:0 0 6px}
+.tp-star{display:inline-block;background:var(--gold,#f2b705);color:#2a1d00;border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:800;margin:0 0 10px}
+/* Syllabus at a glance (subject pages) */
+.syl{background:#fff;border:1px solid var(--line);border-radius:var(--radius,18px);padding:22px 24px;margin:0 0 34px;box-shadow:var(--shadow)}
+.syl h2{margin-top:0}.syl-sum{font-size:1.05rem;line-height:1.65;margin:0 0 12px}
+.syl-exam{background:var(--blue-soft);color:var(--blue-deep);border-radius:12px;padding:10px 14px;font-size:.95rem;margin:0 0 18px}
+.syl-areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:0 0 6px}
+.syl-area{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fbfcff}.syl-area h3{font-size:1rem;margin:0 0 8px;color:var(--blue-deep)}
+.syl-area ul{margin:0;padding-left:18px;font-size:.93rem;line-height:1.55}
+.syl-fh{font-size:1.05rem;margin:22px 0 10px}.syl-table{width:100%;border-collapse:collapse;font-size:.93rem}
+.syl-table th,.syl-table td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}.syl-table th{width:38%;color:var(--ink);font-weight:700}
+.syl-note{font-size:.85rem;color:var(--muted);margin:8px 0 0}.syl-src{font-size:.82rem;color:var(--muted);margin:16px 0 0;line-height:1.5}
+@media (max-width:640px){.syl{padding:18px 16px}.syl-table th{width:44%}}
