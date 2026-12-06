@@ -25,13 +25,14 @@
 <link rel="icon" href="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=96,fit=crop/mxBrowOye3c8Qw2V/blue-minimalist-building-logo-AMqnB4lvWQh2KGGb.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;800&family=Noto+Sans+Tamil:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;800&family=Noto+Sans+Tamil:wght@400;600;700;800&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{
   --blue:#1f3c88; --blue-deep:#142a66; --blue-soft:#eaf0fb; --blue-line:#cfdaf3;
   --gold:#f2b705; --gold-soft:#fff6d6;
   --ink:#121a33; --muted:#5a6479; --line:#e3e8f2;
-  --bg:#f6f8fc; --card:#ffffff; --wa:#1fa855;
+  --bg:#f6f8fc; --card:#ffffff; --wa:#15803d;
   --radius:18px; --radius-sm:12px;
   --shadow:0 1px 2px rgba(18,26,51,.05),0 8px 24px rgba(18,26,51,.06);
   --shadow-lg:0 2px 4px rgba(18,26,51,.06),0 18px 40px rgba(18,26,51,.10);
@@ -308,7 +309,7 @@ footer.site{background:#0f1c45;color:#c3cde6;padding:60px 0 24px}
 .foot-grid{display:grid;grid-template-columns:1.1fr .8fr .8fr 1.3fr;gap:36px}
 @media (max-width:960px){.foot-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.foot-grid{grid-template-columns:1fr}}
-footer h4{color:#fff;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:16px}
+footer h4,footer h2.fh{color:#fff;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:16px;line-height:1.3}
 footer a{text-decoration:none;color:#c3cde6}
 footer a:hover{color:var(--gold)}
 footer ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px}
@@ -871,7 +872,7 @@ header.site.compact .nav-tools .btn{display:none}
       </div>
       <div class="btn-row" style="justify-content:center;margin-top:32px">
         <a class="btn btn-blue" href="contact/" data-zh="咨询" data-ms="Hubungi" data-ta="தொடர்புக்கு" data-cms="a_003">Contact</a>
-        <a class="btn btn-outline" href="about/" data-zh="了解更多" data-ms="Ketahui Lanjut" data-ta="மேலும் அறிக" data-cms="a_004">Learn More</a>
+        <a class="btn btn-outline" href="about/" data-zh="关于 Tutor Trust SG" data-ms="Tentang Tutor Trust SG" data-ta="Tutor Trust SG பற்றி" data-cms="a_004">About Tutor Trust SG</a>
         <a class="btn btn-outline" href="tutors/" data-zh="探索家教老师" data-ms="Lihat Tutor Kami" data-ta="எங்கள் ஆசிரியர்களைப் பாருங்கள்" data-cms="a_005">Explore our Tutors</a>
       </div>
     </div>
@@ -900,7 +901,7 @@ header.site.compact .nav-tools .btn{display:none}
           <p data-cms="p_011">I am extremely satisfied with the tutors provided by Tutor Trust SG. They are highly qualified and have helped my child improve significantly in their studies.</p>
           <div class="who"><span>– Ms Lim (engaged for P6 Mathematics)</span><span class="stars" aria-label="5 stars">★★★★★</span></div>
         </div>
-        <a class="btn btn-blue" href="about/" data-zh="了解更多" data-ms="Ketahui Lanjut" data-ta="மேலும் அறிக" data-cms="a_007">Learn More</a>
+        <a class="btn btn-blue" href="about/" data-zh="进一步了解 Tutor Trust SG" data-ms="Lagi tentang Tutor Trust SG" data-ta="Tutor Trust SG பற்றி மேலும்" data-cms="a_007">More about Tutor Trust SG</a>
         <a class="text-link" href="#feedback" data-zh="查看更多家长反馈 →" data-ms="Baca lagi maklum balas ibu bapa →" data-ta="மேலும் பெற்றோர் கருத்துகளைப் படியுங்கள் →" data-cms="a_008">Read more parent feedback →</a>
       </div>
       <div class="img-stack">
@@ -1081,12 +1082,12 @@ header.site.compact .nav-tools .btn{display:none}
     <div class="foot-grid">
       <div>
         <span class="foot-logo"><img src="https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,fit=crop/mxBrowOye3c8Qw2V/blue-minimalist-building-logo-AMqnB4lvWQh2KGGb.png" alt="Tutor Trust SG"></span>
-        <h4 style="margin-bottom:8px" data-zh="关于我们" data-ms="Tentang Kami" data-ta="எங்களைப் பற்றி">About</h4>
+        <h2 class="fh" style="margin-bottom:8px" data-zh="关于我们" data-ms="Tentang Kami" data-ta="எங்களைப் பற்றி">About</h2>
         <p style="font-size:.95rem" data-zh="新加坡值得信赖的家教中介，为家庭配对教育部培训的教师和顶尖大学的老师。" data-ms="Agensi tuisyen di rumah yang dipercayai di Singapura, memadankan keluarga dengan guru terlatih MOE dan tutor universiti terkemuka." data-ta="MOE பயிற்சி பெற்ற ஆசிரியர்களையும் முன்னணிப் பல்கலைக்கழக ஆசிரியர்களையும் குடும்பங்களுடன் இணைக்கும் சிங்கப்பூரின் நம்பகமான வீட்டுத் தனிப்பயிற்சி முகவாண்மை.">Trusted home tuition agency in Singapore, matching families with MOE-trained teachers and top university tutors.</p>
         <div class="socials" data-socials></div>
       </div>
       <div>
-        <h4 data-zh="服务" data-ms="Perkhidmatan" data-ta="சேவைகள்">Services</h4>
+        <h2 class="fh" data-zh="服务" data-ms="Perkhidmatan" data-ta="சேவைகள்">Services</h2>
         <ul>
           <li><a href="subjects/" data-zh="科目" data-ms="Subjek" data-ta="பாடங்கள்">Subjects</a></li>
           <li><a href="tuition-rates/" data-zh="补习费用" data-ms="Kadar Tuisyen" data-ta="கட்டண விகிதங்கள்">Tuition Rates</a></li>
@@ -1098,7 +1099,7 @@ header.site.compact .nav-tools .btn{display:none}
         </ul>
       </div>
       <div>
-        <h4 data-zh="联系方式" data-ms="Hubungi" data-ta="தொடர்புக்கு">Contact</h4>
+        <h2 class="fh" data-zh="联系方式" data-ms="Hubungi" data-ta="தொடர்புக்கு">Contact</h2>
         <ul>
           <li><a href="mailto:tutortrustsg@gmail.com">tutortrustsg@gmail.com</a></li>
           <li><a href="https://wa.me/6593888700" target="_blank" rel="noopener">9388 8700</a></li>
@@ -1106,7 +1107,7 @@ header.site.compact .nav-tools .btn{display:none}
         </ul>
       </div>
       <div>
-        <h4 data-zh="快速申请" data-ms="Permintaan Pantas" data-ta="விரைவுக் கோரிக்கை">Quick Request</h4>
+        <h2 class="fh" data-zh="快速申请" data-ms="Permintaan Pantas" data-ta="விரைவுக் கோரிக்கை">Quick Request</h2>
         <form class="mini-form" id="miniForm" novalidate>
           <label class="sr-only" for="mName">Name</label><input id="mName" name="name" placeholder="Name*" data-zh-ph="姓名*" data-ms-ph="Nama*" data-ta-ph="பெயர்*" required>
           <label class="sr-only" for="mPhone">Contact no.</label><input id="mPhone" name="phone" placeholder="Contact no.*" data-zh-ph="电话号码*" data-ms-ph="No. telefon*" data-ta-ph="தொடர்பு எண்*" required inputmode="tel">

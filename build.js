@@ -57,6 +57,13 @@ function imgSize(p) {   // width/height of a local JPEG/PNG (for layout stabilit
   try {
     const b = fs.readFileSync(path.join(ROOT, p.replace(/^\//, "")));
     if (b[0] === 0x89 && b[1] === 0x50) return [b.readUInt32BE(16), b.readUInt32BE(20)];
+    if (b.toString("ascii", 0, 4) === "RIFF" && b.toString("ascii", 8, 12) === "WEBP") {
+      const c = b.toString("ascii", 12, 16);
+      if (c === "VP8X") return [1 + b.readUIntLE(24, 3), 1 + b.readUIntLE(27, 3)];
+      if (c === "VP8L") { const n = b.readUInt32LE(21); return [1 + (n & 0x3fff), 1 + ((n >> 14) & 0x3fff)]; }
+      if (c === "VP8 ") return [b.readUInt16LE(26) & 0x3fff, b.readUInt16LE(28) & 0x3fff];
+      return null;
+    }
     let i = 2;
     while (i < b.length) {
       if (b[i] !== 0xff) return null;
@@ -300,7 +307,8 @@ const avatar = (t, d, size) => `<span class="av" data-ini="${esc(initials(t.name
 const badge = (s, d) => `<span class="sch" style="--c:${esc(s.color || "#1f3c88")}" title="${esc(s.name)}">${s.logo ? `<img src="${rel(s.logo, d)}"${dims(s.logo)} alt="${esc(s.name)} logo">` : `<b>${esc(s.abbr)}</b>`}<span>${esc(s.name)}</span></span>`;
 const badges = (t, d) => t.schools.map(id => SCH[id]).filter(Boolean).map(s => badge(s, d)).join(" ");
 const schoolStrip = (d, tone = "") => {
-  const list = SCHOOLS.filter(s => s.strip && s.wordmark);
+  const webp = w => (/\.png$/.test(w) && fs.existsSync(path.join(ROOT, w.replace(/^\//, "").replace(/\.png$/, ".webp")))) ? w.replace(/\.png$/, ".webp") : w;
+  const list = SCHOOLS.filter(s => s.strip && s.wordmark).map(s => ({ ...s, wordmark: webp(s.wordmark) }));
   if (!list.length) return "";
   return `<div class="section${tone ? " " + tone : ""} schools-strip" id="our-tutors-schools">
     <div class="wrap">
@@ -405,7 +413,7 @@ function igBlock(cls = "") {
         <div><h2>${esc(IG.title || "Fresh from our Instagram")}</h2>${IG.lead ? `<p>${esc(IG.lead)}</p>` : ""}</div>
         <a class="btn ig-follow" href="${prof}" target="_blank" rel="noopener">${IG_SVG(18)}<span>Follow @${esc(u)}</span></a>
       </div>
-      ${feed ? `<div class="ig-grid" data-ig-feed="${esc(feed)}" data-ig-count="${n}" data-ig-user="${esc(u)}" aria-label="Latest Instagram posts" aria-busy="true">${'<span class="ig-ph"></span>'.repeat(n)}</div>
+      ${feed ? `<div class="ig-grid" data-ig-feed="${esc(feed)}" data-ig-count="${n}" data-ig-user="${esc(u)}" role="region" aria-label="Latest Instagram posts" aria-busy="true">${'<span class="ig-ph"></span>'.repeat(n)}</div>
       <script>(function(){var g=document.querySelector("[data-ig-feed]");if(!g)return;var done=0;
 function esc(t){return String(t||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function load(){if(done)return;done=1;fetch(g.dataset.igFeed).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
