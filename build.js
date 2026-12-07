@@ -297,6 +297,7 @@ const crumbs = (depth, items) => `<nav class="crumbs crumbs-light" aria-label="B
   items.map(([name, href]) => `<span class="sep">/</span>` + (href ? `<a href="${up(depth)}${href}">${esc(name)}</a>` : `<span aria-current="page">${esc(name)}</span>`)).join("") + `</nav>`;
 const crumbLD = items => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement":
   [["Home", "/"], ...items].map(([name, u], i) => ({ "@type": "ListItem", position: i + 1, name, item: BASE + u })) });
+const isoSG = d => (d && /^\d{4}-\d{2}-\d{2}$/.test(String(d)) ? `${d}T09:00:00+08:00` : d);
 const ORG = { "@type": "EducationalOrganization", "@id": BASE + "/#organization", name: "Tutor Trust SG", url: BASE + "/" };
 const WA_ICON = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.7-1.2-4.4-3.9-4.5-4-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>';
 const PEOPLE_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></svg>';
@@ -749,7 +750,7 @@ writeOut("blog/index.html", page({ depth: 1, nav: "blog", url: "/blog/",
   title: "Tuition Blog: Exam Guides & Study Tips | Tutor Trust SG",
   desc: "Exam guides, study tips and advice for Singapore parents, from PSLE and Secondary 1 posting to SEC, A-Levels and choosing a home tutor.",
   lds: [crumbLD([["Blog", "/blog/"]]), { "@context": "https://schema.org", "@type": "Blog", url: BASE + "/blog/", name: "Tutor Trust SG Blog", publisher: ORG,
-    blogPost: POSTS.slice(0, 20).map(p => ({ "@type": "BlogPosting", headline: p.title, url: `${BASE}/resources/${p.slug}/`, datePublished: p.date })) }],
+    blogPost: POSTS.slice(0, 20).map(p => ({ "@type": "BlogPosting", headline: p.title, url: `${BASE}/resources/${p.slug}/`, datePublished: isoSG(p.date) })) }],
   main: tpl("blog").replace("{{POSTS}}", POSTS.length ? `<div class="post-grid">${POSTS.map(p => postCard(p, 1)).join("")}</div>`
     : `<div class="post-empty">New articles are on the way. In the meantime, browse our <a href="../resources/">free notes</a>.</div>`) + `<section class="section white"><div class="wrap">${leadCTA(1, "Need a home tutor?", "Tell us your child's level and subject, and we'll send a free shortlist of suitable tutors, usually within 24 hours. $0 agency fees.", "Hi Tutor Trust SG, I read your blog and I'd like to find a tutor for my child.", "blog", 0)}</div></section>`,
   extraHead: RSS_LINK, cms: "collections/posts" }), ["templates/blog.html", ...POSTS.map(p => p._file)]);
@@ -817,7 +818,7 @@ for (const ns of NOTE_SETS) {
         name: `${ns.short}: ${t.title}`, description: t.description || "", url: BASE + url, inLanguage: ns.lang ? ["en-SG", ns.lang] : "en-SG", isAccessibleForFree: true,
         educationalLevel: ns.educationalLevel, learningResourceType: ["Study notes", "Worked examples", "Practice questions"], teaches: t.short || t.title,
         about: { "@type": "Thing", name: ns.about }, isPartOf: { "@type": "CollectionPage", name: ns.title, url: BASE + hubUrl },
-        datePublished: t.date, dateModified: t.updated || t.date, author: ORG, publisher: ORG }],
+        datePublished: isoSG(t.date), dateModified: isoSG(t.updated || t.date), author: ORG, publisher: ORG }],
       main: `<section class="page-hero notes-hero" style="--c:${t.color}"><div class="wrap">
     ${crumbs(d, [["Free Notes", "resources/"], [ns.short, `resources/${ns.id}/`], [t.title]])}
     <div class="nh-row">${tile(t.icon || String(i + 1), t.color, "nh-ico")}<div>
@@ -985,7 +986,7 @@ for (const p of POSTS) {
     ogImage: p.cover ? abs(p.cover) : OG,
     extraHead: RSS_LINK + `\n<meta property="article:published_time" content="${p.date}">${p.updated ? `\n<meta property="article:modified_time" content="${p.updated}">` : ""}`,
     lds: [crumbLD([["Blog", "/blog/"], [p.title, url]]), ...postFaqLD(p.body), { "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title,
-      description: p.description || "", datePublished: p.date, dateModified: p.updated || p.date, mainEntityOfPage: BASE + url,
+      description: p.description || "", datePublished: isoSG(p.date), dateModified: isoSG(p.updated || p.date), mainEntityOfPage: BASE + url,
       image: p.cover ? abs(p.cover) : OG, author: p.author && p.author !== "Tutor Trust SG" ? { "@type": "Person", name: p.author } : ORG,
       publisher: { ...ORG, logo: { "@type": "ImageObject", url: LOGO } } }],
     main, cms: `collections/posts/entries/${p.slug}` }), [p._file], p.updated || p.date);
