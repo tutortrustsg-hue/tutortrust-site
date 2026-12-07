@@ -316,7 +316,8 @@ const schoolStrip = (d, tone = "") => {
       <div class="section-head center"><span class="eyebrow" data-zh="我们的老师来自" data-ms="Tutor kami dari" data-ta="எங்கள் ஆசிரியர்கள் பயின்ற இடங்கள்">Where our tutors studied</span>
         <h2 data-zh="来自顶尖大学和名校的老师" data-ms="Tutor dari universiti dan sekolah terkemuka" data-ta="முன்னணிப் பல்கலைக்கழகங்கள், பள்ளிகளைச் சேர்ந்த ஆசிரியர்கள்">Tutors from leading universities and schools</h2></div>
       <div class="logo-marquee" style="--n:${list.length}">
-        <ul class="logo-strip">${list.map(s => `<li><img src="${rel(s.wordmark, d)}"${dims(s.wordmark)} alt="${esc(s.name)} logo" title="${esc(s.name)}" decoding="async" fetchpriority="low"></li>`).join("")}${list.map(s => `<li aria-hidden="true"><img src="${rel(s.wordmark, d)}"${dims(s.wordmark)} alt="${esc(s.name)} logo" decoding="async" fetchpriority="low"></li>`).join("")}</ul>
+        <ul class="logo-strip">${list.map(s => `<li><img src="${rel(s.wordmark, d)}"${dims(s.wordmark)} alt="${esc(s.name)} logo" title="${esc(s.name)}" decoding="async" fetchpriority="low"></li>`).join("")}</ul>
+        <script>(function(u){var h="";for(var i=0;i<u.children.length;i++)h+=u.children[i].outerHTML.replace('<li','<li aria-hidden="true"').replace(/ alt="[^"]*"/,' alt=""').replace(/ title="[^"]*"/,"");u.insertAdjacentHTML("beforeend",h)})(document.currentScript.previousElementSibling)</script>
       </div>
       <p class="logo-more" data-zh="……以及新加坡和海外的更多大学和名校" data-ms="…dan banyak lagi universiti serta sekolah terkemuka di Singapura dan luar negara" data-ta="…மேலும் சிங்கப்பூர் மற்றும் வெளிநாடுகளில் உள்ள பல பல்கலைக்கழகங்கள்">…and many more universities and top schools in Singapore and overseas</p>
     </div>
@@ -327,11 +328,12 @@ const AWARD = { url: "https://topsingapore.online/educational-consultant/", img:
 const awardBlock = (d, tone = "") => `<div class="section${tone ? " " + tone : ""} award-sec" id="award">
     <div class="wrap">
       <div class="award-card">
-        <span class="award-badge"><img src="${rel(AWARD.img, d)}"${dims(AWARD.img)} alt="Recommended Singapore ${AWARD.year}: Tutor Trust SG, ${esc(AWARD.name)}" loading="lazy"></span>
+        <a class="award-badge" href="${AWARD.url}" target="_blank" rel="noopener"><img src="${rel(AWARD.img, d)}"${dims(AWARD.img)} alt="Recommended Singapore ${AWARD.year}: Tutor Trust SG, ${esc(AWARD.name)}" loading="lazy"></a>
         <div>
           <span class="eyebrow" data-zh="${AWARD.year} 年度推荐" data-ms="Disyorkan ${AWARD.year}" data-ta="${AWARD.year} பரிந்துரை">Recommended ${AWARD.year}</span>
           <h2 data-zh="入选新加坡 8 大最佳教育顾问" data-ms="Antara 8 Perunding Pendidikan Terbaik di Singapura" data-ta="சிங்கப்பூரின் 8 சிறந்த கல்வி ஆலோசகர்களில் ஒன்று">Named one of the 8 Best Educational Consultants in Singapore</h2>
           <p data-zh="Tutor Trust SG 入选独立评选的 ${AWARD.year} 年新加坡 8 大最佳教育顾问。感谢每一位信任我们的家长和老师。" data-ms="Tutor Trust SG telah dinamakan antara 8 Perunding Pendidikan Terbaik di Singapura bagi ${AWARD.year} dalam penarafan bebas. Terima kasih kepada semua ibu bapa dan tutor yang mempercayai kami." data-ta="${AWARD.year} ஆம் ஆண்டுக்கான சுயாதீன தரவரிசையில், சிங்கப்பூரின் 8 சிறந்த கல்வி ஆலோசகர்களில் ஒன்றாக Tutor Trust SG தேர்ந்தெடுக்கப்பட்டுள்ளது. எங்களை நம்பும் பெற்றோருக்கும் ஆசிரியர்களுக்கும் நன்றி.">In an independent ${AWARD.year} ranking, Tutor Trust SG was named one of the 8 Best Educational Consultants in Singapore. Thank you to every parent and tutor who trusts us.</p>
+          <p class="award-src"><a href="${AWARD.url}" target="_blank" rel="noopener" data-zh="查看 ${AWARD.by} ${AWARD.year} 完整榜单 →" data-ms="Lihat senarai penuh ${AWARD.by} ${AWARD.year} →" data-ta="${AWARD.by} ${AWARD.year} முழுப் பட்டியலைப் பாருங்கள் →">See the full ${AWARD.year} list on ${AWARD.by} →</a></p>
           <p class="award-nom" style="display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:7px 14px;border-radius:999px;background:#fff6d6;border:1px solid #f2d77a;color:#6b4e00;font-size:.88rem;font-weight:700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="7"/><path d="M8.21 13.89 7 23l5-3 5 3-1.21-9.12"/></svg><span data-zh="获提名：SME Excellence Business Award 2027/2028" data-ms="Dicalonkan: SME Excellence Business Award 2027/2028" data-ta="பரிந்துரைக்கப்பட்டது: SME Excellence Business Award 2027/2028">Nominee, SME Excellence Business Award 2027/2028</span></p><br>
           <a class="side-more" href="https://share.google/VXIH0IJYfTiaG0pti" target="_blank" rel="noopener" data-zh="查看家长的 Google 评价 →" data-ms="Baca ulasan Google ibu bapa →" data-ta="பெற்றோரின் Google மதிப்புரைகளைப் படியுங்கள் →">Read what parents say on Google →</a>
         </div>
@@ -1159,6 +1161,14 @@ fs.writeFileSync(path.join(OUT, "llms.txt"), `# Tutor Trust SG
 
 > Tutor Trust SG (https://tutortrust.sg) is a Singapore home tuition agency. It matches families with vetted 1-to-1 home and online tutors for Preschool, Primary (PSLE), Secondary (O-Level/SEC), JC (A-Level), IB and IGCSE. Matching is free for parents: no agency fees and no deposits. Tutor profiles are usually sent within 24 hours. Contact: WhatsApp +65 9388 8700, tutortrustsg@gmail.com. Its database has over 35,000 tutors in Singapore, it has matched over 10,000 students, and over 95% of its students achieved a 2-grade improvement.
 
+## Key facts
+- Registered business in Singapore, UEN 53472477M (check on ACRA Bizfile: https://www.bizfile.gov.sg/)
+- Parents pay $0 agency fee and no deposit; the first payment is due only after the first lesson
+- Free replacement tutor if the first lesson is not the right fit
+- ${AWARD.year}: named one of "${AWARD.name}" by ${AWARD.by} (${AWARD.url})
+- 35,000+ tutors registered in the database, 10,000+ students matched, and over 95% of students improved by 2 grades (source: Tutor Trust SG's own records as of December 2026; grade improvement is based on results reported by parents and tutors)
+- Contact: WhatsApp +65 9388 8700, tutortrustsg@gmail.com
+
 ## Costs and budget
 - [Home Tuition Budget Calculator](${BASE}/tuition-budget-calculator/): free calculator showing which tutors a monthly budget covers, with monthly costs by level and tutor type
 - [Home Tuition Rates 2026/2027](${BASE}/tuition-rates/): hourly rates for part-time tutors, full-time tutors and current/ex-MOE teachers, by level
@@ -1169,7 +1179,6 @@ fs.writeFileSync(path.join(OUT, "llms.txt"), `# Tutor Trust SG
 ${TUTORS.map(t => `  - [${t.name}](${BASE}/tutors/${t.url_name}/): ${t.headline}${t.levels_text ? ` (${t.levels_text})` : ""}`).join("\n")}
 - [Tutors by location](${BASE}/tutors/locations/): map of Singapore with the estimated number of tutors in each town
 ${LOC_AREAS.map(a => `  - [Home tutors in ${a.name}](${BASE}/tutors/locations/${a.slug}/): about ${a.tutors.toLocaleString("en-SG")} tutors (${a.region})`).join("\n")}
-${TUTORS.map(t => `- [${t.name}](${BASE}/tutors/${t.url_name}/): ${t.headline}`).join("\n")}
 - [Subjects](${BASE}/subjects/): Kindergarten (phonics, English, maths, Mother Tongue, P1 readiness), Primary, Secondary, Integrated Programme (IP Years 1–4), JC, IB and IGCSE subjects we cover
 - [FAQ](${BASE}/faq/)
 - [About Tutor Trust SG](${BASE}/about/)
