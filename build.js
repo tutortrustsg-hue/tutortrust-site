@@ -487,12 +487,47 @@ function subjectFAQ(r, h) {
   h = h.replace('<div class="subj-main">', '<div class="subj-main">\n      ' + syllabusBlock(`subjects/${m[1]}/${m[2]}/`));
   return h.replace("</main>", html + "</main>").replace("</head>", lds + "\n</head>");
 }
+/* Homepage "answer block" for AEO: 2026/2027 rate summary (from the live rate table) + 4 FAQs with FAQPage schema */
+function homeAnswers(h) {
+  const t = applyWording(read("tuition-rates/index.html"), "tuition-rates/index.html");
+  const tbl = (t.match(/<table class="rate-table">[\s\S]*?<\/table>/) || [""])[0];
+  const st = x => x.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").trim();
+  const heads = [...((tbl.match(/<thead>([\s\S]*?)<\/thead>/) || ["", ""])[1]).matchAll(/<th[^>]*>([\s\S]*?)<\/th>/g)].map(m => st(m[1]));
+  const rows = [...tbl.matchAll(/<tr><th scope="row"[^>]*>([\s\S]*?)<\/th>([\s\S]*?)<\/tr>/g)].map(m => [st(m[1]), ...[...m[2].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map(c => st(c[1]))]);
+  if (!rows.length) return h;
+  const lo = Math.min(...rows.flatMap(r => r.slice(1).map(c => +(c.match(/\d+/) || [999])[0])));
+  const hi = Math.max(...rows.flatMap(r => r.slice(1).map(c => +((c.match(/\d+/g) || [0]).pop()))));
+  const faqs = [
+    ["How much does home tuition cost in Singapore in 2026/2027?", `Home tuition in Singapore costs about $${lo} to $${hi} an hour for the local syllabus, depending on the level and tutor type. For example, Upper Primary (PSLE) is ${rows.find(r => /PSLE/.test(r[0]))?.slice(1).join(", ") || ""} for a part-time tutor, full-time tutor and current or ex-MOE teacher. See the <a href="tuition-rates/">full 2026/2027 rate guide</a>.`],
+    ["Does Tutor Trust SG charge parents an agency fee?", "No. Parents pay $0 agency fees and no deposit. You only pay the tutor's hourly rate, and only after the first lesson is completed."],
+    ["How does Tutor Trust SG find a tutor for my child?", "Send us your child's level, subject, location and budget on WhatsApp. We shortlist vetted, background-checked tutors with their qualifications and experience, usually within 24 hours. You choose the tutor, and if the first lesson isn't the right fit, we arrange a replacement at no extra cost."],
+    ["Is Tutor Trust SG a registered business?", `Yes. Tutor Trust SG is registered in Singapore with UEN 53472477M, which you can check on ACRA's Bizfile. Read our guide on <a href="resources/how-to-choose-a-legitimate-tuition-agency-singapore/">how to check a tuition agency</a>.`],
+  ];
+  const css = `<style>.ha{padding:64px 0;background:#fff}.ha .ha-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;align-items:start}
+.ha table{width:100%;border-collapse:collapse;font-size:.92rem;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.ha th,.ha td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.ha thead th{background:var(--blue-soft);color:var(--blue-deep);font-size:.82rem}
+.ha tbody th{font-weight:700}.ha .ha-tw{overflow-x:auto}.ha .ha-note{font-size:.85rem;color:var(--muted);margin:10px 0 0}
+.ha details{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 10px;background:#fbfcff}.ha summary{font-weight:700;cursor:pointer;list-style-position:outside}
+.ha details p{margin:10px 0 0;line-height:1.6}@media (max-width:900px){.ha .ha-grid{grid-template-columns:1fr}}</style>`;
+  const block = `${css}<section class="ha" id="rates-summary" aria-labelledby="haH"><div class="wrap">
+    <div class="section-head" style="text-align:left;margin:0 0 22px"><span class="eyebrow">2026/2027 rates</span><h2 id="haH">2026/2027 Singapore Tuition Rates Summary</h2>
+      <p class="lead">Hourly home tuition rates for the local syllabus, by level and tutor type. $0 agency fee for parents.</p></div>
+    <div class="ha-grid">
+      <div><div class="ha-tw"><table><thead><tr>${heads.map(x => `<th scope="col">${esc(x)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+        <p class="ha-note">IB, IGCSE and other rates: <a href="tuition-rates/">full tuition rates guide</a> · <a href="tuition-budget-calculator/">monthly budget calculator</a></p></div>
+      <div><h3 style="margin:0 0 12px;font-size:1.15rem">Quick answers</h3>${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join("")}
+        <a class="btn btn-wa" href="${waLink("Hi Tutor Trust SG, I saw your tuition rates. I'd like tutor options for my child.\nLevel and subject: \nLocation: ")}" target="_blank" rel="noopener" data-cta="home-rates" style="margin-top:8px">${WA_ICON}<span>Get tutor options on WhatsApp</span></a></div>
+    </div></div></section>
+  `;
+  const ldf = ld({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: strip(a) } })) });
+  return h.replace("<!--INSTAGRAM-->", block + "<!--INSTAGRAM-->").replace("</head>", ldf + "\n</head>");
+}
 const LOC = require("./tools/build-locations.js")({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG, ld });
 const locTeaser = LOC.teaser;
 for (const r of handPages) {
   const depth = r.split("/").length - 1;
   let h = applyWording(fs.readFileSync(path.join(OUT, r), "utf8"), r);
-  if (r === "index.html") h = homeData(h);
+  if (r === "index.html") h = homeAnswers(homeData(h));
   h = subjectFAQ(r, h);
   if (r === "tuition-rates/index.html") {   // a clear next step right after each rate table
     let k = 0;
@@ -949,11 +984,18 @@ for (const p of POSTS) {
     title: p.seo_title || `${p.title} | Tutor Trust SG`, desc: p.description || strip(markdown(p.body)).slice(0, 155),
     ogImage: p.cover ? abs(p.cover) : OG,
     extraHead: RSS_LINK + `\n<meta property="article:published_time" content="${p.date}">${p.updated ? `\n<meta property="article:modified_time" content="${p.updated}">` : ""}`,
-    lds: [crumbLD([["Blog", "/blog/"], [p.title, url]]), { "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title,
+    lds: [crumbLD([["Blog", "/blog/"], [p.title, url]]), ...postFaqLD(p.body), { "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title,
       description: p.description || "", datePublished: p.date, dateModified: p.updated || p.date, mainEntityOfPage: BASE + url,
       image: p.cover ? abs(p.cover) : OG, author: p.author && p.author !== "Tutor Trust SG" ? { "@type": "Person", name: p.author } : ORG,
       publisher: { ...ORG, logo: { "@type": "ImageObject", url: LOGO } } }],
     main, cms: `collections/posts/entries/${p.slug}` }), [p._file], p.updated || p.date);
+}
+
+// "## Frequently asked questions" + "### Question" blocks in an article become FAQPage schema
+function postFaqLD(body) {
+  const m = body.match(/\n## (?:Frequently asked questions|FAQs?)\s*\n([\s\S]*?)(?=\n## |$)/i); if (!m) return [];
+  const qs = [...m[1].matchAll(/### (.+)\n([\s\S]*?)(?=\n### |$)/g)].map(x => [x[1].trim(), strip(markdown(x[2].trim()))]).filter(x => x[1]);
+  return qs.length ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: qs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }] : [];
 }
 
 /* ------------------------------------------------------------------ 5c. RSS feed for articles */
