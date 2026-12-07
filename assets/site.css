@@ -1095,3 +1095,9 @@ header.site.compact .nav-tools .btn{display:none}
 @media (max-width:640px){.ng-block .ng-row{grid-template-columns:1fr}}
 .ng-block>.side-more{display:inline-block;margin-top:12px}
 .ng-chip b{color:color-mix(in srgb,var(--c) 72%,#000)}
+
+/* phones: collapsed menu from the first paint (no layout jump when the script runs) */
+@media (max-width:759px){header.site .burger{display:block;margin-left:0}
+header.site .nav-links{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:#fff;border-bottom:1px solid var(--line);padding:10px 16px 18px;gap:2px;display:none;box-shadow:var(--shadow-lg);max-height:calc(100vh - 110px);overflow:auto}
+header.site .nav-links.open{display:flex}header.site .nav-links a{padding:12px 14px;font-size:1rem;white-space:normal}
+header.site .nav-tools{margin-left:auto}header.site .nav-tools .btn{display:none}}
