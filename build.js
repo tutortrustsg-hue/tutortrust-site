@@ -328,12 +328,12 @@ const AWARD = { url: "https://topsingapore.online/educational-consultant/", img:
 const awardBlock = (d, tone = "") => `<div class="section${tone ? " " + tone : ""} award-sec" id="award">
     <div class="wrap">
       <div class="award-card">
-        <a class="award-badge" href="${AWARD.url}" target="_blank" rel="noopener"><img src="${rel(AWARD.img, d)}"${dims(AWARD.img)} alt="Recommended Singapore ${AWARD.year}: Tutor Trust SG, ${esc(AWARD.name)}" loading="lazy"></a>
+        <span class="award-badge"><img src="${rel(AWARD.img, d)}"${dims(AWARD.img)} alt="Recommended Singapore ${AWARD.year}: Tutor Trust SG, ${esc(AWARD.name)}" loading="lazy"></span>
         <div>
           <span class="eyebrow" data-zh="${AWARD.year} 年度推荐" data-ms="Disyorkan ${AWARD.year}" data-ta="${AWARD.year} பரிந்துரை">Recommended ${AWARD.year}</span>
           <h2 data-zh="入选新加坡 8 大最佳教育顾问" data-ms="Antara 8 Perunding Pendidikan Terbaik di Singapura" data-ta="சிங்கப்பூரின் 8 சிறந்த கல்வி ஆலோசகர்களில் ஒன்று">Named one of the 8 Best Educational Consultants in Singapore</h2>
           <p data-zh="Tutor Trust SG 入选独立评选的 ${AWARD.year} 年新加坡 8 大最佳教育顾问。感谢每一位信任我们的家长和老师。" data-ms="Tutor Trust SG telah dinamakan antara 8 Perunding Pendidikan Terbaik di Singapura bagi ${AWARD.year} dalam penarafan bebas. Terima kasih kepada semua ibu bapa dan tutor yang mempercayai kami." data-ta="${AWARD.year} ஆம் ஆண்டுக்கான சுயாதீன தரவரிசையில், சிங்கப்பூரின் 8 சிறந்த கல்வி ஆலோசகர்களில் ஒன்றாக Tutor Trust SG தேர்ந்தெடுக்கப்பட்டுள்ளது. எங்களை நம்பும் பெற்றோருக்கும் ஆசிரியர்களுக்கும் நன்றி.">In an independent ${AWARD.year} ranking, Tutor Trust SG was named one of the 8 Best Educational Consultants in Singapore. Thank you to every parent and tutor who trusts us.</p>
-          <p class="award-src"><a href="${AWARD.url}" target="_blank" rel="noopener" data-zh="查看 ${AWARD.by} ${AWARD.year} 完整榜单 →" data-ms="Lihat senarai penuh ${AWARD.by} ${AWARD.year} →" data-ta="${AWARD.by} ${AWARD.year} முழுப் பட்டியலைப் பாருங்கள் →">See the full ${AWARD.year} list on ${AWARD.by} →</a></p>
+          <p class="award-src">Source: <cite><a href="${AWARD.url}" rel="noopener">${AWARD.by}, ${AWARD.year}</a></cite></p>
           <p class="award-nom" style="display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:7px 14px;border-radius:999px;background:#fff6d6;border:1px solid #f2d77a;color:#6b4e00;font-size:.88rem;font-weight:700"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="7"/><path d="M8.21 13.89 7 23l5-3 5 3-1.21-9.12"/></svg><span data-zh="获提名：SME Excellence Business Award 2027/2028" data-ms="Dicalonkan: SME Excellence Business Award 2027/2028" data-ta="பரிந்துரைக்கப்பட்டது: SME Excellence Business Award 2027/2028">Nominee, SME Excellence Business Award 2027/2028</span></p><br>
           <a class="side-more" href="https://share.google/VXIH0IJYfTiaG0pti" target="_blank" rel="noopener" data-zh="查看家长的 Google 评价 →" data-ms="Baca ulasan Google ibu bapa →" data-ta="பெற்றோரின் Google மதிப்புரைகளைப் படியுங்கள் →">Read what parents say on Google →</a>
         </div>
@@ -491,6 +491,16 @@ function subjectFAQ(r, h) {
   return h.replace("</main>", html + "</main>").replace("</head>", lds + "\n</head>");
 }
 /* Homepage "answer block" for AEO: 2026/2027 rate summary (from the live rate table) + 4 FAQs with FAQPage schema */
+const RATES_UPDATED = "2026-12-01";
+const TESTI = readJSON("content/settings/testimonials.json");
+const testiCards = () => `<div class="tgrid">${(TESTI.items || []).map(t => {
+  const tutor = [t.tutor, t.tutor_type && (t.tutor ? `(${t.tutor_type})` : t.tutor_type)].filter(Boolean).join(" ");
+  return `
+        <figure class="tcard"><div class="stars" aria-label="${+t.stars || 5} out of 5 stars">${"★".repeat(+t.stars || 5)}</div>
+          <blockquote>“${esc(t.quote)}”</blockquote>
+          <figcaption><b>${esc(t.parent)}</b><span>engaged for ${esc(t.engaged_for)}</span>${tutor ? `<span class="t-tutor">Tutor: ${esc(tutor)}</span>` : ""}</figcaption></figure>`;
+}).join("")}
+      </div>`;
 function homeAnswers(h) {
   const t = applyWording(read("tuition-rates/index.html"), "tuition-rates/index.html");
   const tbl = (t.match(/<table class="rate-table">[\s\S]*?<\/table>/) || [""])[0];
@@ -506,31 +516,39 @@ function homeAnswers(h) {
     ["How does Tutor Trust SG find a tutor for my child?", "Send us your child's level, subject, location and budget on WhatsApp. We shortlist vetted, background-checked tutors with their qualifications and experience, usually within 24 hours. You choose the tutor, and if the first lesson isn't the right fit, we arrange a replacement at no extra cost."],
     ["Is Tutor Trust SG a registered business?", `Yes. Tutor Trust SG is registered in Singapore with UEN 53472477M, which you can check on ACRA's Bizfile. Read our guide on <a href="resources/how-to-choose-a-legitimate-tuition-agency-singapore/">how to check a tuition agency</a>.`],
   ];
-  const css = `<style>.ha{padding:64px 0;background:#fff}.ha .ha-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;align-items:start}
+  const span = col => { const v = rows.flatMap(r => (r[col] || "").match(/\d+/g) || []).map(Number); return v.length ? `$${Math.min(...v)}–$${Math.max(...v)}` : ""; };
+  const typeName = x => x.replace(/\s*\/\s*/g, "/").toLowerCase().replace(/\bmoe\b/g, "MOE");
+  const haAnswer = `Home tuition in Singapore costs about $${lo}–$${hi} an hour in 2026/2027. ${heads.slice(1).map((x, k) => `${typeName(x)}s ${k ? "" : "charge "}${span(k + 1)}`).join(", ").replace(/, ([^,]*)$/, " and $1").replace(/^./, c => c.toUpperCase())} an hour, rising with the level. Parents pay $0 agency fee with Tutor Trust SG.`;
+  const unit = (txt) => { const v = (txt.match(/\d+/g) || []).map(Number); return v.length ? { "@type": "UnitPriceSpecification", priceCurrency: "SGD", minPrice: Math.min(...v), maxPrice: Math.max(...v), unitCode: "HUR", unitText: "hour" } : null; };
+  const offerLD = ld({ "@context": "https://schema.org", "@type": "Service", "@id": BASE + "/#home-tuition", name: "Home tuition in Singapore (2026/2027 rates)", serviceType: "Home tuition", provider: { "@id": BASE + "/#organization" }, areaServed: { "@type": "Country", name: "Singapore" },
+    url: BASE + "/tuition-rates/", offers: rows.flatMap(r => r.slice(1).map((c, k) => unit(c) && ({ "@type": "Offer", name: `${r[0]}: ${heads[k + 1]}`, priceSpecification: unit(c), url: BASE + "/tuition-rates/" })).filter(Boolean)) });
+  const css = `<style>.ha{padding:64px 0;background:#fff}.ha .ha-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:36px;align-items:start}
 .ha table{width:100%;border-collapse:collapse;font-size:.92rem;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
 .ha th,.ha td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.ha thead th{background:var(--blue-soft);color:var(--blue-deep);font-size:.82rem}
-.ha tbody th{font-weight:700}.ha .ha-tw{overflow-x:auto}.ha .ha-note{font-size:.85rem;color:var(--muted);margin:10px 0 0}
+.ha tbody th{font-weight:700;min-width:130px}.ha td{white-space:nowrap}.ha caption{caption-side:bottom;text-align:left;font-size:.82rem;color:var(--muted);padding:8px 2px 0}
+.ha .ha-answer{background:var(--blue-soft);border-radius:12px;padding:12px 16px;margin:0 0 16px;font-size:.98rem;line-height:1.55}
+@media (max-width:640px){.ha table{font-size:.84rem}.ha th,.ha td{padding:9px 7px}.ha tbody th{min-width:96px}.ha .hr{display:none}}.ha .ha-tw{overflow-x:auto}.ha .ha-note{font-size:.85rem;color:var(--muted);margin:10px 0 0}
 .ha details{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 10px;background:#fbfcff}.ha summary{font-weight:700;cursor:pointer;list-style-position:outside}
-.ha details p{margin:10px 0 0;line-height:1.6}@media (max-width:900px){.ha .ha-grid{grid-template-columns:1fr}}</style>`;
+.ha details p{margin:10px 0 0;line-height:1.6}@media (max-width:1060px){.ha .ha-grid{grid-template-columns:minmax(0,1fr)}}</style>`;
   const block = `${css}<section class="ha" id="rates-summary" aria-labelledby="haH"><div class="wrap">
     <div class="section-head" style="text-align:left;margin:0 0 22px"><span class="eyebrow">2026/2027 rates</span><h2 id="haH">2026/2027 Singapore Tuition Rates Summary</h2>
       <p class="lead">Hourly home tuition rates for the local syllabus, by level and tutor type. $0 agency fee for parents.</p></div>
     <div class="ha-grid">
-      <div><div class="ha-tw"><table><thead><tr>${heads.map(x => `<th scope="col">${esc(x)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+      <div><p class="ha-answer"><b>In short:</b> ${haAnswer}</p><div class="ha-tw"><table><caption>Hourly home tuition rates in Singapore for the 2026/2027 school year, in SGD per hour. Last updated <time datetime="${RATES_UPDATED}">${new Date(RATES_UPDATED + "T00:00:00Z").toLocaleDateString("en-SG", { month: "long", year: "numeric", timeZone: "UTC" })}</time>. Source: Tutor Trust SG.</caption><thead><tr>${heads.map(x => `<th scope="col">${esc(x)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map(c => `<td>${esc(c).replace(/\/hr$/, '<span class="hr">/hr</span>')}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
         <p class="ha-note">IB, IGCSE and other rates: <a href="tuition-rates/">full tuition rates guide</a> · <a href="tuition-budget-calculator/">monthly budget calculator</a></p></div>
       <div><h3 style="margin:0 0 12px;font-size:1.15rem">Quick answers</h3>${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join("")}
         <a class="btn btn-wa" href="${waLink("Hi Tutor Trust SG, I saw your tuition rates. I'd like tutor options for my child.\nLevel and subject: \nLocation: ")}" target="_blank" rel="noopener" data-cta="home-rates" style="margin-top:8px">${WA_ICON}<span>Get tutor options on WhatsApp</span></a></div>
     </div></div></section>
   `;
   const ldf = ld({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: strip(a) } })) });
-  return h.replace("<!--INSTAGRAM-->", block + "<!--INSTAGRAM-->").replace("</head>", ldf + "\n</head>");
+  return h.replace("<!--INSTAGRAM-->", block + "<!--INSTAGRAM-->").replace("</head>", ldf + "\n" + offerLD + "\n</head>");
 }
 const LOC = require("./tools/build-locations.js")({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG, ld });
 const locTeaser = LOC.teaser;
 for (const r of handPages) {
   const depth = r.split("/").length - 1;
   let h = applyWording(fs.readFileSync(path.join(OUT, r), "utf8"), r);
-  if (r === "index.html") h = homeAnswers(homeData(h));
+  if (r === "index.html") h = homeAnswers(homeData(h)).replace("<!--TESTIMONIALS-->", testiCards() + `\n      <p class="t-all"><a class="side-more" href="reviews/">All parent reviews on one page →</a></p>`);
   h = subjectFAQ(r, h);
   if (r === "tuition-rates/index.html") {   // a clear next step right after each rate table
     let k = 0;
@@ -649,6 +667,40 @@ const faqGroups = FAQ.map((g, i) => `<div class="faq-group" id="faq-${i}"><h2 cl
     const note = it.note && it.note.en ? `<p class="note"${tattr(it.note)}>${val(it.note.en)}</p>` : "";
     return `<details class="faq-d" id="${id}"><summary><span${tattr(it.q)}>${val(it.q.en)}</span><a class="faq-link" href="#${id}" aria-label="Link to this question">#</a></summary><div class="faq-a"><p${tattr(it.a)}>${val(it.a.en)}</p>${note}</div></details>`;
   }).join("") + `</div></div>`).join("");
+{ // Parent reviews page: the Feedback testimonials at their own address, so search engines and AI assistants can cite them
+  const items = TESTI.items || [];
+  const lvl = x => /^P\d|Primary/i.test(x) ? "Primary" : /^Sec|Secondary|O-Level/i.test(x) ? "Secondary" : /^JC|A-Level/i.test(x) ? "JC" : "Other";
+  const byLvl = items.reduce((a, t) => (a[lvl(t.engaged_for)] = (a[lvl(t.engaged_for)] || 0) + 1, a), {});
+  const lvlTxt = ["Primary", "Secondary", "JC"].filter(k => byLvl[k]).map(k => `${byLvl[k]} ${k === "JC" ? "JC" : k.toLowerCase()}`).join(", ");
+  const main = `<section><div class="page-hero"><div class="wrap">
+    ${crumbs(1, [["Parent reviews", null]])}
+    <span class="eyebrow">Parent reviews</span>
+    <h1>Tutor Trust SG Reviews: What Parents Say About Our Home Tutors</h1>
+    <p>Feedback from Singapore parents who found a home tutor through Tutor Trust SG, from Primary and PSLE to O-Levels and A-Levels.</p>
+  </div></div>
+  <div class="section"><div class="wrap">
+    <div class="card card-pad" style="margin:0 0 30px;max-width:880px">
+      <h2 style="font-size:1.25rem;margin:0 0 10px">Reviews at a glance</h2>
+      <ul style="margin:0;padding-left:20px;line-height:1.7">
+        <li><b>${items.length} parent testimonials</b> on this page (${lvlTxt} families), every one rated 5 out of 5.</li>
+        <li>What parents mention most: <b>how quickly a tutor was found</b>, <b>tutors who know the latest MOE syllabus</b>, and <b>clear grade improvements</b> (for example AL5 to AL2 in PSLE Science and C6 to A2 in O-Level E-Maths).</li>
+        <li>More independent reviews are on <a href="https://share.google/VXIH0IJYfTiaG0pti" target="_blank" rel="noopener">Tutor Trust SG's Google Business Profile</a>.</li>
+        <li>Tutor Trust SG is a registered Singapore business (UEN 53472477M). Parents pay $0 agency fee and nothing until after the first lesson.</li>
+      </ul>
+    </div>
+    ${testiCards()}
+    <div class="card card-pad" style="margin-top:10px;max-width:880px">
+      <h2 style="font-size:1.2rem;margin:0 0 8px">Looking for a tutor like these families?</h2>
+      <p style="margin:0 0 14px">Tell us your child's level, subject and location. We usually send a shortlist of vetted tutors within 24 hours. See our <a href="../tuition-rates/">2026/2027 tuition rates</a> and <a href="../resources/how-to-choose-a-legitimate-tuition-agency-singapore/">how to check a tuition agency</a>.</p>
+      <a class="btn btn-wa" href="${waLink("Hi Tutor Trust SG, I read your parent reviews. I'd like tutor options for my child.\nLevel and subject: \nLocation: ")}" target="_blank" rel="noopener" data-cta="reviews">${WA_ICON}<span>Get tutor options on WhatsApp</span></a>
+    </div>
+  </div></div></section>`;
+  writeOut("reviews/index.html", page({ depth: 1, nav: "feedback", url: "/reviews/",
+    title: "Tutor Trust SG Reviews: Parent Feedback on Home Tutors",
+    desc: `Read ${items.length} reviews from Singapore parents who found a home tutor through Tutor Trust SG, for PSLE, O-Level and A-Level subjects. $0 agency fee.`,
+    lds: [crumbLD([["Parent reviews", "/reviews/"]]), { "@context": "https://schema.org", "@type": "WebPage", "@id": BASE + "/reviews/", url: BASE + "/reviews/", name: "Tutor Trust SG reviews from parents", about: { "@id": BASE + "/#organization" }, inLanguage: "en-SG" }],
+    main, cms: "collections/settings/entries/testimonials" }), ["content/settings/testimonials.json"]);
+}
 writeOut("faq/index.html", page({ depth: 1, nav: "faq", url: "/faq/",
   title: "Home Tuition FAQ Singapore | Tutor Trust SG",
   desc: "Home tuition FAQs for Singapore parents: hourly and monthly rates, agency fees, trial lessons, tutor types and how to request a tutor.",
@@ -1180,6 +1232,7 @@ ${TUTORS.map(t => `  - [${t.name}](${BASE}/tutors/${t.url_name}/): ${t.headline}
 - [Tutors by location](${BASE}/tutors/locations/): map of Singapore with the estimated number of tutors in each town
 ${LOC_AREAS.map(a => `  - [Home tutors in ${a.name}](${BASE}/tutors/locations/${a.slug}/): about ${a.tutors.toLocaleString("en-SG")} tutors (${a.region})`).join("\n")}
 - [Subjects](${BASE}/subjects/): Kindergarten (phonics, English, maths, Mother Tongue, P1 readiness), Primary, Secondary, Integrated Programme (IP Years 1–4), JC, IB and IGCSE subjects we cover
+- [Parent reviews](${BASE}/reviews/): ${(TESTI.items || []).length} testimonials from parents, with the level and subject each family engaged a tutor for
 - [FAQ](${BASE}/faq/)
 - [About Tutor Trust SG](${BASE}/about/)
 

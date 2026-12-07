@@ -2127,6 +2127,23 @@ collections:
       - {label: Town (must match the map name), name: name, widget: string}
       - {label: Estimated tutors, name: tutors, widget: number, value_type: int}
       - {label: Show this town, name: show, widget: boolean, default: true}
+  - label: Parent feedback (testimonials)
+    name: testimonials
+    file: content/settings/testimonials.json
+    description: The parent testimonials on the Feedback section of the homepage and on the Parent reviews page (tutortrust.sg/reviews/). Add the tutor each family engaged in the Tutor box, for example "Mr Heng" and "Full-time tutor".
+    fields:
+    - {label: Heading, name: title, widget: string}
+    - label: Testimonials
+      name: items
+      widget: list
+      summary: "{{fields.parent}}: {{fields.engaged_for}}"
+      fields:
+      - {label: Parent name, name: parent, widget: string, hint: "e.g. Mr Tan"}
+      - {label: Engaged for (level and subject), name: engaged_for, widget: string, hint: "e.g. P5 Science"}
+      - {label: Tutor, name: tutor, widget: string, required: false, hint: "The tutor this family engaged, e.g. Mr Heng. Leave blank to hide."}
+      - {label: Tutor type, name: tutor_type, widget: select, required: false, options: ["", "Part-time tutor", "Full-time tutor", "Current MOE teacher", "Ex-MOE teacher"]}
+      - {label: Review, name: quote, widget: text}
+      - {label: Stars, name: stars, widget: number, value_type: int, min: 1, max: 5, default: 5}
   - label: Google Analytics (lead tracking)
     name: analytics
     file: content/settings/analytics.json
