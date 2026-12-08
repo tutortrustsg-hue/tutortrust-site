@@ -701,6 +701,60 @@ const faqGroups = FAQ.map((g, i) => `<div class="faq-group" id="faq-${i}"><h2 cl
     lds: [crumbLD([["Parent reviews", "/reviews/"]]), { "@context": "https://schema.org", "@type": "WebPage", "@id": BASE + "/reviews/", url: BASE + "/reviews/", name: "Tutor Trust SG reviews from parents", about: { "@id": BASE + "/#organization" }, inLanguage: "en-SG" }],
     main, cms: "collections/settings/entries/testimonials" }), ["content/settings/testimonials.json"]);
 }
+{ // Ad landing page (ChatGPT / Google ads): one screen, one action (WhatsApp). Ads can't link straight to WhatsApp, so they land here.
+  const waMsg = "Hi Tutor Trust SG, I'd like free tutor profiles for my child.\nLevel and subject: \nLocation (area/MRT): \nPreferred days/time: ";
+  const wa = (tag, label) => `<a class="btn btn-wa lp-wa" href="${waLink(waMsg)}" target="_blank" rel="noopener" data-cta="${tag}">${WA_ICON}<span>${label}</span></a>`;
+  const t3 = (TESTI.items || []).slice(0, 3);
+  const main = `<style>
+.lp-hero{background:linear-gradient(180deg,var(--blue-soft),#fff);padding:34px 0 26px}
+.lp-hero h1{font-size:clamp(1.7rem,4.6vw,2.6rem);line-height:1.15;margin:0 0 12px;max-width:760px}
+.lp-hero p.lead{font-size:1.08rem;max-width:640px;margin:0 0 20px;color:var(--ink-2,#334)}
+.lp-perks{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:10px;max-width:560px}
+.lp-perks li{display:flex;gap:10px;align-items:flex-start;font-size:1.05rem;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.lp-perks b{color:var(--blue)}.lp-tick{flex:none;width:22px;height:22px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:800}
+.lp-wa{font-size:1.1rem;padding:16px 26px}.lp-wa svg{width:22px;height:22px}
+.lp-note{font-size:.88rem;color:var(--muted);margin:10px 0 0}
+.lp-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:8px 0 0}
+.lp-steps div{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff}.lp-steps b{display:block;font-size:1.02rem;margin-bottom:4px}
+.lp-trust{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.92rem;color:var(--muted);margin:16px 0 0}
+.lp-sticky{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.06);z-index:50;display:none}
+.lp-sticky .btn{width:100%;justify-content:center}
+.wa-float{display:none!important}
+@media (max-width:759px){.lp-steps{grid-template-columns:1fr}.lp-sticky{display:block}body{padding-bottom:76px}.lp-hero{padding-top:20px}.lp-hero p.lead{font-size:1rem;margin-bottom:14px}.lp-perks li{padding:9px 12px;font-size:.98rem}.lp-hero .lp-wa{display:none}}
+</style>
+<section class="lp-hero"><div class="wrap">
+  <h1>Find a vetted home tutor in Singapore, with tutor profiles in 24 hours</h1>
+  <p class="lead">Tell us your child's level, subject and area on WhatsApp. We'll usually send a shortlist of suitable tutors, with their qualifications and experience, within 24 hours.</p>
+  <ul class="lp-perks">
+    <li><span class="lp-tick">✓</span><span><b>$0 agency fee</b> for parents</span></li>
+    <li><span class="lp-tick">✓</span><span><b>No hidden fees, no deposit</b>: you only pay the tutor's hourly rate, after the first lesson</span></li>
+    <li><span class="lp-tick">✓</span><span><b>Free tutor profiles in 24 hours</b>, and a free replacement if the first tutor isn't the right fit</span></li>
+  </ul>
+  ${wa("lp-hero", "Get free tutor profiles on WhatsApp")}
+  <p class="lp-note">Takes 1 minute. No obligation. Or call <a href="tel:+6593888700">9388 8700</a>.</p>
+  <div class="lp-trust"><span>✓ Registered business, UEN 53472477M</span><span>✓ Preschool to JC, IB and IGCSE</span><span>✓ Part-time, full-time and ex-MOE tutors</span></div>
+</div></section>
+<section class="section"><div class="wrap">
+  <h2 style="font-size:1.35rem;margin:0 0 6px">How it works</h2>
+  <div class="lp-steps">
+    <div><b>1. WhatsApp us</b>Your child's level, subject, area and preferred times.</div>
+    <div><b>2. Get tutor profiles</b>Usually within 24 hours, with each tutor's qualifications, experience and rate.</div>
+    <div><b>3. Choose and start</b>Pick your tutor. Pay only after the first lesson.</div>
+  </div>
+  <p style="margin:22px 0 0">Hourly rates start from <b>$25</b> (part-time tutors), <b>$50</b> (full-time tutors) and <b>$65</b> (current or ex-MOE teachers), depending on level. <a href="../tuition-rates/">See all 2026/2027 rates</a>.</p>
+</div></section>
+<section class="section" style="padding-top:0"><div class="wrap">
+  <h2 style="font-size:1.35rem;margin:0 0 14px">What parents say</h2>
+  <div class="tgrid">${t3.map(t => `<figure class="tcard"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“${esc(t.quote)}”</blockquote><figcaption><b>${esc(t.parent)}</b><span>engaged for ${esc(t.engaged_for)}</span></figcaption></figure>`).join("")}</div>
+  <div style="margin-top:8px">${wa("lp-bottom", "WhatsApp us for tutor profiles")}</div>
+  <p class="lp-note">Prefer to browse first? Visit <a href="../">tutortrust.sg</a>.</p>
+</div></section>
+<div class="lp-sticky">${wa("lp-sticky", "Get free tutor profiles on WhatsApp")}</div>`;
+  writeOut("get-a-tutor/index.html", page({ depth: 1, nav: "", url: "/get-a-tutor/", noindex: true,
+    title: "Get Free Tutor Profiles in 24 Hours | $0 Agency Fee | Tutor Trust SG",
+    desc: "Home tutors in Singapore from preschool to JC. $0 agency fee, no hidden fees, tutor profiles usually within 24 hours. WhatsApp Tutor Trust SG.",
+    main }), ["content/settings/testimonials.json"]);
+}
 writeOut("faq/index.html", page({ depth: 1, nav: "faq", url: "/faq/",
   title: "Home Tuition FAQ Singapore | Tutor Trust SG",
   desc: "Home tuition FAQs for Singapore parents: hourly and monthly rates, agency fees, trial lessons, tutor types and how to request a tutor.",
@@ -1198,7 +1252,7 @@ ${FAQS.map(([q, a]) => `        <details class="faq-d"><summary>${esc(q)}</summa
 }
 /* ------------------------------------------------------------------ 6. sitemap, redirects */
 const seen = new Set();
-const urls = outputs.filter(o => !o.url.startsWith("/admin") && !seen.has(o.url) && seen.add(o.url)).map(o => {
+const urls = outputs.filter(o => !o.url.startsWith("/admin") && o.url !== "/get-a-tutor/" && !seen.has(o.url) && seen.add(o.url)).map(o => {
   const git = gitDate(o.sources.filter(exists));
   const lastmod = [o.lastmod, git].filter(Boolean).sort().pop() || TODAY;
   return { url: o.url, lastmod };
