@@ -1,0 +1,126 @@
+{
+  "_note": "In-depth guide sections shown on selected subject pages (above the FAQ). Each section: heading, paragraphs (p) and/or bullet points (ul). 'faqs' are added to the page's FAQ and FAQPage schema. Edit in plain text.",
+  "subjects/jc/h2-chemistry/": {
+    "title": "JC H2 Chemistry tuition: a guide for JC1 and JC2 students",
+    "sections": [
+      {
+        "h": "Who H2 Chemistry tuition helps most",
+        "p": ["Most students who ask us for an H2 Chemistry tutor are in one of three situations. Some JC1 students find the jump from O-Level Chemistry harder than expected, especially the mole concept, chemical energetics and equilibria. Some do well in physical chemistry but lose marks in organic chemistry because there are many reactions and mechanisms to keep straight. And many JC2 students want structured, timed practice in the months before prelims and the A-Level exams."],
+        "ul": [
+          "JC1: building strong foundations before promotional exams",
+          "JC2: closing gaps topic by topic, then timed paper practice before prelims and A-Levels",
+          "Private candidates and students retaking H2 Chemistry"
+        ]
+      },
+      {
+        "h": "The new 9476 syllabus from 2027",
+        "p": ["The A-Level H2 Chemistry syllabus 9729 had its last exam in 2026. Students taking the A-Levels from 2027 sit the revised syllabus 9476, which still covers physical, inorganic and organic chemistry, with written papers and a practical assessment. Our tutors teach to the syllabus your child's school is using and use the school's own notes, tutorials and past papers, so lessons line up with what is taught in class."]
+      },
+      {
+        "h": "A typical H2 Chemistry tuition plan",
+        "ul": [
+          "First lesson: the tutor reviews recent tests and school tutorials to find the weakest topics",
+          "JC1: atoms and the mole, chemical bonding, gases, energetics, kinetics and equilibria, with the first organic topics",
+          "JC2: the rest of organic chemistry, acid–base equilibria, electrochemistry and transition elements",
+          "Before prelims and A-Levels: timed practice with past papers and school prelim papers, and practical skills for the practical assessment"
+        ]
+      },
+      {
+        "h": "Common H2 Chemistry mistakes our tutors fix",
+        "ul": [
+          "Mechanisms drawn without the correct curly arrows, lone pairs or partial charges",
+          "Mixing up energetics (how much energy) and kinetics (how fast) in explanations",
+          "Losing marks on calculations through units, significant figures or missing steps",
+          "Explaining properties without linking them back to structure and bonding",
+          "Memorising reactions without being able to apply them to unfamiliar compounds"
+        ]
+      }
+    ],
+    "faqs": [
+      ["When should my child start H2 Chemistry tuition?", "The best time is early in JC1, before topics like the mole concept, energetics and equilibria pile up. Many students also start after their JC1 promotional exams or in early JC2, to fix weak topics before prelims."],
+      ["Do your tutors teach the new H2 Chemistry 9476 syllabus?", "Yes. Our tutors follow the syllabus your child's school is using, including the revised 9476 syllabus examined from 2027, and work from the school's own notes and past papers."]
+    ]
+  },
+  "subjects/jc/h2-physics/": {
+    "title": "JC H2 Physics tuition: a guide for JC1 and JC2 students",
+    "sections": [
+      {
+        "h": "Who H2 Physics tuition helps most",
+        "p": ["H2 Physics moves quickly from familiar mechanics into fields, oscillations, electromagnetism and quantum physics, and many students who did well at O-Level find the maths and the written explanations harder. Tuition helps most when a student understands the lesson in class but struggles to apply it to new, unfamiliar questions under time pressure."],
+        "ul": [
+          "JC1: keeping up with mechanics, circular motion and gravitational fields before promotional exams",
+          "JC2: electromagnetism, electromagnetic induction, A.C. and quantum and nuclear physics, then timed practice",
+          "Students who lose marks on data-based questions or the practical assessment"
+        ]
+      },
+      {
+        "h": "The revised 9478 syllabus",
+        "p": ["H2 Physics is examined under the revised syllabus 9478. It covers measurement, mechanics, thermal physics, oscillations and waves, electricity and magnetism, and modern physics, with written papers and a practical assessment. Our tutors follow your child's school notes, tutorials and past papers, so lessons match what is taught in class."]
+      },
+      {
+        "h": "A typical H2 Physics tuition plan",
+        "ul": [
+          "First lesson: the tutor reviews recent tests to find weak topics and question types",
+          "Concepts first, then worked examples, then exam-style questions on each topic",
+          "Regular practice on graphs, data-based questions and explaining answers in words",
+          "Before prelims and A-Levels: timed practice with past papers and school prelim papers, plus planning questions for the practical assessment"
+        ]
+      },
+      {
+        "h": "Common H2 Physics mistakes our tutors fix",
+        "ul": [
+          "Incomplete free-body diagrams and sign errors with vectors",
+          "Using the right formula in the wrong situation, for example constant-acceleration equations when acceleration changes",
+          "Losing marks on units, significant figures and reading values from graphs",
+          "Explanations that describe what happens without naming the physics principle behind it",
+          "Running out of time on long structured questions"
+        ]
+      }
+    ],
+    "faqs": [
+      ["When should my child start H2 Physics tuition?", "Ideally early in JC1, while mechanics topics are being taught, because later topics build on them. Many students also start after JC1 promotional exams, or in early JC2 to prepare for prelims and the A-Levels."],
+      ["Do your tutors cover the H2 Physics practical?", "Yes. Tutors help with practical skills such as recording data, drawing graphs, analysing uncertainty and answering planning questions, alongside the written papers."]
+    ]
+  },
+  "subjects/primary/maths/": {
+    "title": "PSLE Maths tuition: a guide for parents",
+    "sections": [
+      {
+        "h": "What PSLE Maths tests",
+        "p": ["PSLE Mathematics has two papers: Paper 1 without a calculator and Paper 2 with a calculator, 100 marks in total. Paper 2 is mostly problem sums, where students must work out what the question is asking, choose a method and show clear working. This is where many students lose marks, and where 1-to-1 tuition helps most."]
+      },
+      {
+        "h": "When to start PSLE Maths tuition",
+        "ul": [
+          "Primary 3 to 4: if your child struggles with fractions, multiplication or word problems, fixing the basics early makes P5 and P6 much easier",
+          "Primary 5: the biggest jump in difficulty, with fractions, percentage, rate, area and volume and longer problem sums",
+          "Primary 6: ratio, algebra, circles and average, then timed practice with school prelim papers before the PSLE"
+        ]
+      },
+      {
+        "h": "How our tutors teach problem sums",
+        "p": ["Tutors teach the heuristics used in Singapore schools and help your child recognise which one fits each question."],
+        "ul": [
+          "Model drawing for fractions, ratio and before-and-after questions",
+          "Guess and check, working backwards and listing systematically",
+          "Breaking long questions into smaller steps and checking each answer makes sense",
+          "Showing working clearly so method marks are not lost"
+        ]
+      },
+      {
+        "h": "Common PSLE Maths mistakes our tutors fix",
+        "ul": [
+          "Careless errors in Paper 1, from rushing or skipping checks",
+          "Misreading what the question is asking, such as 'how many more' or 'what fraction of the remainder'",
+          "Missing or wrong units, and not converting between units",
+          "Running out of time on Paper 2 by spending too long on one question",
+          "Knowing a method but not recognising when to use it in an unfamiliar question"
+        ]
+      }
+    ],
+    "faqs": [
+      ["When should my child start PSLE Maths tuition?", "Many families start in Primary 4 or Primary 5, when problem sums get much harder. If your child is already struggling with fractions or word problems in Primary 3, starting earlier helps fix the basics before P5."],
+      ["Is PSLE Maths tuition at home better than a tuition centre?", "Home tuition gives your child the tutor's full attention on their own weak topics and question types. A tuition centre teaches a group at a fixed pace. Many families choose 1-to-1 tuition for Primary 5 and 6, when weaknesses in problem sums need targeted help."]
+    ]
+  }
+}

@@ -167,7 +167,7 @@ module.exports = function buildLocations(h) {
     ${crumbs(d, [["Tutors", "tutors/"], ["Tutors by location"]])}
     <span class="eyebrow">Island-wide home tuition</span>
     <h1>Find a home tutor near you in Singapore</h1>
-    <p class="lead">Tap your town on the map to see roughly how many Tutor Trust SG tutors live nearby, the schools they know and the MRT stations they use. Every town has 1-to-1 home tutors for Preschool, Primary, Secondary and JC.</p>
+    <p class="lead"><b>Looking for a tutor near you?</b> Tell us your estate or nearest MRT and we'll usually send profiles of tutors who live nearby within 24 hours, with $0 agency fee. Tap your town on the map to see roughly how many Tutor Trust SG tutors live nearby, the schools they know and the MRT stations they use. Every town has 1-to-1 home tutors for Preschool, Primary, Secondary and JC.</p>
     <ul class="loc-stats"><li><b>35,000+</b> tutors in ${AREAS.length} towns</li><li><b>${num(10000)}+</b> students matched</li><li><b>$0</b> agency fees for parents</li></ul>
   </div></section>
   <section class="section"><div class="wrap">
@@ -191,8 +191,8 @@ i.addEventListener("input",function(){var v=i.value.trim().toLowerCase(),k=0;c.f
 n.textContent=v?(k?k+" town"+(k>1?"s":"")+" found":"No match. WhatsApp us your address instead."):""})})();</script>
 `;
     writeOut("tutors/locations/index.html", page({ depth: d, nav: "locations", url,
-      title: "Home Tutors Near You: Find a Tutor by Town in Singapore | Tutor Trust SG",
-      desc: `Map of home tutors across Singapore: 35,000+ tutors in ${AREAS.length} towns, from Tampines and Sengkang to Bukit Timah. Find a 1-to-1 tutor near you.`,
+      title: "Tutor Near Me in Singapore: Find a Home Tutor by Town | Tutor Trust SG",
+      desc: `Looking for a tutor near you? 35,000+ home tutors across ${AREAS.length} Singapore towns, from Tampines to Jurong West. $0 agency fee, tutor profiles in 24 hours.`,
       lds: [crumbLD([["Tutors", "/tutors/"], ["Tutors by location", url]]), faqLD(faqs),
         { "@context": "https://schema.org", "@type": "CollectionPage", url: BASE + url, name: "Home tutors by location in Singapore", isPartOf: { "@id": BASE + "/#website" },
           mainEntity: { "@type": "ItemList", itemListElement: AREAS.map((a, i) => ({ "@type": "ListItem", position: i + 1, url: `${BASE}/tutors/locations/${a.slug}/`, name: `Home tutors in ${a.name}` })) } }],

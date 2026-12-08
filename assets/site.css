@@ -1111,3 +1111,4 @@ header.site .nav-tools{margin-left:auto}header.site .nav-tools .btn{display:none
 .town-chips{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}.town-chips a{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:.9rem;text-decoration:none;color:var(--ink)}.town-chips a:hover{border-color:var(--blue);color:var(--blue)}
 @media (max-width:640px){.ra-table{font-size:.84rem}.ra-table th,.ra-table td{padding:8px 6px}}
 .rate-ans .table-wrap{overflow-x:auto}
+#guide .guide-h{font-size:1.12rem;margin:26px 0 8px}#guide p{line-height:1.7;margin:0 0 10px}#guide .guide-ul{margin:0 0 8px;padding-left:20px;line-height:1.7}

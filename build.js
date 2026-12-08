@@ -496,6 +496,15 @@ function townLinks(name, subj) {
   </div></section>
 `;
 }
+const GUIDES = readJSON("content/subject-guides.json");
+function guideBlock(pg) {   // in-depth guide sections for selected subject pages (content/subject-guides.json)
+  const g = GUIDES[pg]; if (!g || !g.sections) return "";
+  return `<section class="section" id="guide"><div class="wrap narrow">
+    <div class="section-head"><span class="eyebrow">Guide</span><h2>${esc(g.title)}</h2></div>
+    ${g.sections.map(x => `<h3 class="guide-h">${esc(x.h)}</h3>${(x.p || []).map(t => `<p>${esc(t)}</p>`).join("")}${x.ul ? `<ul class="guide-ul">${x.ul.map(t => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}`).join("\n    ")}
+  </div></section>
+`;
+}
 function subjectFAQ(r, h) {
   const m = r.match(/^subjects\/([^/]+)\/([^/]+)\/index\.html$/); if (!m || h.includes('id="faq"')) return h;
   const L = SUBJ_FAQ_LEVEL[m[1] === "ib-igcse" ? m[2] : m[1]]; if (!L) return h;
@@ -512,8 +521,9 @@ function subjectFAQ(r, h) {
     SYL.pages[`subjects/${m[1]}/${m[2]}/`] && [`What does the ${name} syllabus cover?`, SYL.pages[`subjects/${m[1]}/${m[2]}/`].summary + ` See the full topic list in the syllabus section of this page.`],
     [`How often should my child have ${name} tuition?`, L.often],
     [`How fast can I get ${/^([AEIO]|H\d|IB|IP|IGCSE|E-|A-Maths|O-)/.test(name) ? "an" : "a"} ${name} tutor near me?`, `Usually within 24 hours. Tutor Trust SG has 35,000+ tutors across Singapore, so we can usually suggest someone who lives near you or teaches online. See <a href="${"../".repeat(3)}tutors/locations/">tutors near you by town</a>, or WhatsApp us your child's level, subject and estate.`],
+    ...((GUIDES[`subjects/${m[1]}/${m[2]}/`] || {}).faqs || []),
   ].filter(Boolean);
-  const html = `<section class="section white" id="faq"><div class="wrap narrow">
+  const html = guideBlock(`subjects/${m[1]}/${m[2]}/`) + `<section class="section white" id="faq"><div class="wrap narrow">
     <div class="section-head"><span class="eyebrow">FAQ</span><h2>${esc(name)} tuition: FAQs</h2></div>
     <div class="faq-list">${faqs.map(([q, a]) => `<details class="faq-d"><summary>${esc(q)}</summary><div class="faq-a"><p>${a}</p></div></details>`).join("")}</div>
   </div></section>
