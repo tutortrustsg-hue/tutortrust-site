@@ -15,3 +15,11 @@
   for = "/images/ads/*"
   [headers.values]
     Access-Control-Allow-Origin = "*"
+
+# Belt and braces against mixed content: browsers upgrade any http:// image, script or style to https://,
+# and HSTS tells browsers to always use https for this domain.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "upgrade-insecure-requests"
+    Strict-Transport-Security = "max-age=31536000"
