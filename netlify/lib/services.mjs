@@ -4,7 +4,7 @@ import { think } from "./ai.mjs";
 
 const env = k => (globalThis.Netlify?.env?.get?.(k) ?? process.env[k] ?? "");
 export const ENV_KEYS = ["BOT_ENABLED", "ANTHROPIC_API_KEY", "AI_MODEL", "WA_API_BASE", "WA_TOKEN", "WA_AUTH_HEADER", "WA_VERIFY_TOKEN",
-  "WA_APP_SECRET", "WA_WEBHOOK_KEY", "TG_BOT_TOKEN", "TG_CHANNEL", "TG_STAFF_CHAT", "TG_WEBHOOK_SECRET", "TG_APPLY_HANDLE", "WA_DISPLAY_NUMBER", "FIRST_CODE"];
+  "WA_APP_SECRET", "WA_WEBHOOK_KEY", "TG_BOT_TOKEN", "TG_CHANNEL", "TG_STAFF_CHAT", "TG_WEBHOOK_SECRET", "TG_APPLY_HANDLE", "WA_DISPLAY_NUMBER", "FIRST_CODE", "TEST_MODE", "TEST_USERS"];
 export const readEnv = () => Object.fromEntries(ENV_KEYS.map(k => [k, env(k)]));
 
 export function blobStore() {

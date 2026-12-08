@@ -8,7 +8,7 @@ import { formatPost, TUTOR_FORM, looksLikeFilledProfile, findCode } from "./form
 import { areaFromPostal } from "./areas.mjs";
 
 const HOUR = 3600e3;
-const fmtPhone = p => String(p).replace(/^65(\d{8})$/, "+65 $1");
+const fmtPhone = p => String(p).startsWith("tg") ? "Telegram test" : String(p).replace(/^65(\d{8})$/, "+65 $1");
 const esc = s => String(s ?? "").replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
 
 function staffKeyboard(id) {
