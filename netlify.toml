@@ -23,3 +23,8 @@
   [headers.values]
     Content-Security-Policy = "upgrade-insecure-requests"
     Strict-Transport-Security = "max-age=31536000"
+
+# WhatsApp assistant (server code in netlify/functions, never published as files)
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
