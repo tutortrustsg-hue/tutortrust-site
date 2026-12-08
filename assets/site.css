@@ -1103,3 +1103,11 @@ header.site.compact .nav-tools .btn{display:none}
 header.site .nav-links{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;background:#fff;border-bottom:1px solid var(--line);padding:10px 16px 18px;gap:2px;display:none;box-shadow:var(--shadow-lg);max-height:calc(100vh - 110px);overflow:auto}
 header.site .nav-links.open{display:flex}header.site .nav-links a{padding:12px 14px;font-size:1rem;white-space:normal}
 header.site .nav-tools{margin-left:auto}header.site .nav-tools .btn{display:none}}
+
+.rate-ans{background:var(--blue-soft);border-radius:16px;padding:18px 20px;margin:0 0 28px}.rate-ans h2{font-size:1.2rem;margin:0 0 8px}
+.rate-ans .ra-short{margin:0 0 12px;line-height:1.6}.ra-table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;font-size:.93rem}
+.ra-table th,.ra-table td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}.ra-table td{white-space:nowrap}.ra-table thead th{background:#fff;font-size:.82rem;color:var(--muted)}
+.ra-table caption{caption-side:bottom;text-align:left;font-size:.8rem;color:var(--muted);padding:6px 2px 0}.rate-ans .ra-more{margin:10px 0 0;font-size:.9rem}
+.town-chips{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}.town-chips a{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:.9rem;text-decoration:none;color:var(--ink)}.town-chips a:hover{border-color:var(--blue);color:var(--blue)}
+@media (max-width:640px){.ra-table{font-size:.84rem}.ra-table th,.ra-table td{padding:8px 6px}}
+.rate-ans .table-wrap{overflow-x:auto}
