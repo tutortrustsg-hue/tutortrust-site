@@ -876,15 +876,16 @@ const faqGroups = FAQ.map((g, i) => `<div class="faq-group" id="faq-${i}"><h2 cl
     </div>
   </div></div></section>
 <style>.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}.rr-table{width:100%;border-collapse:collapse;font-size:.93rem;margin:6px 0 4px}.rr-table th,.rr-table td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}.rr-table td{white-space:nowrap}.rr-table thead th{font-size:.82rem;color:var(--muted)}.rr-table caption{caption-side:bottom;text-align:left;font-size:.8rem;color:var(--muted);padding:6px 2px 14px}@media (max-width:640px){.rr-table{font-size:.82rem}.rr-table th,.rr-table td{padding:8px 6px}}</style>`;
+  const DS_ORG = { "@type": "Organization", "@id": BASE + "/#organization", name: "Tutor Trust SG", url: BASE + "/", logo: LOGO, contactPoint: { "@type": "ContactPoint", contactType: "customer service", telephone: "+65 9388 8700", email: "tutortrustsg@gmail.com" }, sameAs: ["https://www.facebook.com/sgtutortrust/", "https://www.instagram.com/tutortrustsg", "https://www.linkedin.com/company/103348508/"] };
   const dataset = { "@context": "https://schema.org", "@type": "Dataset", "@id": BASE + url + "#dataset", name: "Singapore Home Tuition Rates 2027",
     description: "Hourly, monthly and yearly cost of 1-to-1 home tuition in Singapore for the 2026/2027 school year, by level (preschool to JC, IB and IGCSE) and tutor type (part-time tutor, full-time tutor, current or ex-MOE teacher). Published by Tutor Trust SG.",
-    url: BASE + url, creator: { "@id": BASE + "/#organization" }, publisher: { "@id": BASE + "/#organization" }, license: "https://creativecommons.org/licenses/by/4.0/", isAccessibleForFree: true,
+    url: BASE + url, creator: DS_ORG, publisher: DS_ORG, license: "https://creativecommons.org/licenses/by/4.0/", isAccessibleForFree: true,
     temporalCoverage: "2026-12/2027-12", spatialCoverage: { "@type": "Place", name: "Singapore" }, dateModified: RATES_UPDATED, inLanguage: "en-SG",
     keywords: ["home tuition rates Singapore", "tuition cost Singapore 2027", "PSLE tuition cost", "JC tuition rates", "tutor rates Singapore"],
     variableMeasured: ["Hourly rate (SGD)", "Monthly cost (SGD)", "School-year cost (SGD)"],
     distribution: [{ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: BASE + "/" + CSV }] };
   const faqLD = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
-  const article = { "@context": "https://schema.org", "@type": "Report", headline: "Singapore Home Tuition Rates Report 2027", url: BASE + url, datePublished: isoSG("2026-12-08"), dateModified: isoSG("2026-12-08"), author: { "@id": BASE + "/#organization" }, publisher: { "@id": BASE + "/#organization" }, about: { "@id": BASE + url + "#dataset" } };
+  const article = { "@context": "https://schema.org", "@type": "Report", headline: "Singapore Home Tuition Rates Report 2027", url: BASE + url, datePublished: isoSG("2026-12-08"), dateModified: isoSG("2026-12-08"), author: DS_ORG, publisher: DS_ORG, about: { "@id": BASE + url + "#dataset" } };
   writeOut("tuition-rates/2027-report/index.html", page({ depth: 2, nav: "rates", url,
     title: "Singapore Home Tuition Rates 2027: Report & Data | Tutor Trust SG",
     desc: `How much home tuition costs in Singapore in 2027: ${money(lo)}–${money(hi)} an hour, plus monthly and yearly costs by level and tutor type. Free data download.`,
