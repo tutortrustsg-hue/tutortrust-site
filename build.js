@@ -251,8 +251,11 @@ function applyWording(html, relPath) {
 const GA4 = (() => { try { const id = String(readJSON("content/settings/analytics.json").ga4_measurement_id || "").trim(); return /^G-[A-Z0-9]{4,}$/.test(id) ? id : ""; } catch (e) { return ""; } })();
 const GA4_TAG = GA4 ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA4}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","${GA4}");</script>\n` : "";
+// OpenAI (ChatGPT ads) measurement pixel: counts WhatsApp / phone / email taps as "lead_created" conversions (fired from assets/track.js)
+const OAI_PIXEL = (() => { try { const id = String(readJSON("content/settings/analytics.json").openai_pixel_id || "").trim(); return /^[A-Za-z0-9_-]{8,64}$/.test(id) ? id : ""; } catch (e) { return ""; } })();
+const OAI_TAG = OAI_PIXEL ? `<script>(function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var js=d.createElement(s);js.async=true;js.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(js,f)})(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:"${OAI_PIXEL}"});</script>\n` : "";
 function finish(html, depth, cmsEntry) {   // editor hooks + award badge in the footer of every page
-  html = html.replace("</head>", `${GA4_TAG}<meta name="cms-entry" content="${cmsEntry}">\n</head>`);
+  html = html.replace("</head>", `${GA4_TAG}${OAI_TAG}<meta name="cms-entry" content="${cmsEntry}">\n</head>`);
   html = html.replace("</body>", `<script src="${up(depth)}assets/track.js" defer></script>\n</body>`);
   // Footer: link the budget calculator next to Tuition Rates on every page
   html = html.replace(/(<li><a href="([^"]*)tuition-rates\/" data-zh="补习费用"[^>]*>Tuition Rates<\/a><\/li>)/, `$1\n          <li><a href="$2tuition-budget-calculator/">Budget Calculator</a></li>`);

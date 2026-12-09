@@ -2150,6 +2150,7 @@ collections:
     description: Paste your Google Analytics 4 Measurement ID to turn on analytics. Every WhatsApp, phone and email click is then recorded as a "generate_lead" event with the visitor's landing page and source (Google, Bing, ChatGPT, Perplexity and so on). Leave blank to keep analytics off.
     fields:
     - {label: GA4 Measurement ID, name: ga4_measurement_id, widget: string, required: false, hint: "Looks like G-XXXXXXXXXX. Found in Google Analytics → Admin → Data streams."}
+    - {label: ChatGPT ads (OpenAI) Pixel ID, name: openai_pixel_id, widget: string, required: false, hint: "From OpenAI Ads Manager → Conversions → Data sources. Leave blank to turn the ChatGPT ads pixel off."}
   - label: Redirects (when a page address changes)
     name: redirects
     file: content/settings/redirects.json

@@ -42,6 +42,12 @@
     if (typeof window.gtag === "function") {
       window.gtag("event", "generate_lead", { lead_channel: kind, landing_page: src.l, traffic_source: src.s, cta: data.cta });
     }
+    // ChatGPT ads conversion (OpenAI pixel). One per channel per visit, so double taps don't count twice.
+    if (typeof window.oaiq === "function") {
+      var k = "tt-oai-" + kind;
+      var done = false; try { done = sessionStorage.getItem(k) === "1"; sessionStorage.setItem(k, "1"); } catch (e) {}
+      if (!done) window.oaiq("measure", "lead_created", { type: "customer_action" });
+    }
   }
   window.ttLead = lead;
   document.addEventListener("click", function (e) {
