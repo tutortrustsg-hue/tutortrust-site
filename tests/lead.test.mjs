@@ -1,5 +1,6 @@
 // Lead capture: valid enquiry, honeypot, invalid payload, duplicate id, webhook failure.
 import assert from "node:assert/strict";
+import { createHmac } from "node:crypto";
 import { handleLead } from "../netlify/lib/leads.mjs";
 
 function memStore() {
@@ -50,7 +51,7 @@ await ok("valid lead is stored once and forwarded", async () => {
   const deps = {
     store,
     env: { LEADS_WEBHOOK_URL: "https://hooks.example/sheet", LEADS_WEBHOOK_SECRET: "sek" },
-    fetchImpl: async (url, init) => { hooks.push({ url, headers: init.headers, body: JSON.parse(init.body) }); return { ok: true }; },
+    fetchImpl: async (url, init) => { hooks.push({ url, headers: init.headers, body: JSON.parse(init.body), rawBody: init.body }); return { ok: true }; },
     now: () => new Date("2026-12-11T15:00:01.000Z"),
   };
   const res = await handleLead(req(valid), deps);
@@ -75,6 +76,9 @@ await ok("valid lead is stored once and forwarded", async () => {
   assert.equal(hooks.length, 1);
   assert.equal(hooks[0].url, "https://hooks.example/sheet");
   assert.equal(hooks[0].headers["x-leads-secret"], "sek");
+  const ts = Math.floor(deps.now().getTime() / 1000);
+  const sig = createHmac("sha256", "sek").update(`${ts}.${hooks[0].rawBody}`).digest("hex");
+  assert.equal(hooks[0].headers["x-leads-signature"], `t=${ts},v1=${sig}`);
   assert.equal(hooks[0].body.secret, "sek");
   assert.equal(hooks[0].body.event, "created");
   assert.equal(hooks[0].body.utm_source, "sassymama");
@@ -110,7 +114,7 @@ await ok("a corrected resubmit updates the same row", async () => {
   const deps = { store, env: { LEADS_WEBHOOK_URL: "https://hooks.example/sheet" }, fetchImpl: async () => ({ ok: true }), now: () => new Date("2026-12-11T15:00:01.000Z") };
   await handleLead(req(valid), deps);
   const hooks = [];
-  deps.fetchImpl = async (url, init) => { hooks.push(JSON.parse(init.body)); return { ok: true }; };
+  deps.fetchImpl = async (url, init) => { hooks.push({ ...JSON.parse(init.body), headers: init.headers }); return { ok: true }; };
   deps.now = () => new Date("2026-12-11T15:05:00.000Z");
   const res = await handleLead(req({ ...valid, subject: "P6 Science" }), deps);
   assert.equal((await res.json()).duplicate, true);
@@ -122,6 +126,7 @@ await ok("a corrected resubmit updates the same row", async () => {
   assert.equal(hooks.length, 1);
   assert.equal(hooks[0].event, "updated");
   assert.equal(hooks[0].secret, undefined);
+  assert.equal(hooks[0].headers["x-leads-signature"], undefined);
 });
 
 await ok("honeypot is rejected and not stored", async () => {
