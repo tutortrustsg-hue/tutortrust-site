@@ -1,0 +1,195 @@
+// Lead capture: valid enquiry, honeypot, invalid payload, duplicate id, webhook failure.
+import assert from "node:assert/strict";
+import { handleLead } from "../netlify/lib/leads.mjs";
+
+function memStore() {
+  const db = new Map();
+  return {
+    db,
+    get: async k => (db.has(k) ? structuredClone(db.get(k)) : null),
+    set: async (k, v) => db.set(k, structuredClone(v)),
+  };
+}
+
+function req(body, { method = "POST", origin = "https://tutortrust.sg", url = "https://tutortrust.sg/api/lead" } = {}) {
+  const headers = { "content-type": "application/json" };
+  if (origin) headers.origin = origin;
+  return new Request(url, {
+    method,
+    headers,
+    body: body === undefined || method === "GET" ? undefined : (typeof body === "string" ? body : JSON.stringify(body)),
+  });
+}
+
+const valid = {
+  form: "miniForm",
+  name: "Mrs <b>Tan</b>",
+  phone: "+65 9123 4567",
+  subject: "P5 Maths",
+  company: "",
+  leadId: "11111111-2222-4333-8444-555555555555",
+  page: "https://tutortrust.sg/?utm_source=sassymama",
+  landingPage: "/",
+  referrer: "https://www.sassymama.com/",
+  utm_source: "sassymama",
+  utm_medium: "referral",
+  utm_campaign: "dec",
+  utm_content: "footer",
+  gclid: "CjwKtest",
+  ttSource: { l: "/", s: "sassymama" },
+  trafficSource: "sassymama",
+  language: "en",
+  timestamp: "2026-12-11T15:00:00.000Z",
+};
+
+const ok = (name, fn) => fn().then(() => console.log("✓", name)).catch(e => { console.error("✗", name, "\n ", e); process.exitCode = 1; });
+
+await ok("valid lead is stored once and forwarded", async () => {
+  const store = memStore();
+  const hooks = [];
+  const deps = {
+    store,
+    env: { LEADS_WEBHOOK_URL: "https://hooks.example/sheet", LEADS_WEBHOOK_SECRET: "sek" },
+    fetchImpl: async (url, init) => { hooks.push({ url, headers: init.headers, body: JSON.parse(init.body) }); return { ok: true }; },
+    now: () => new Date("2026-12-11T15:00:01.000Z"),
+  };
+  const res = await handleLead(req(valid), deps);
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.ok, true);
+  assert.equal(body.duplicate, undefined);
+  assert.equal(store.db.size, 1);
+  const saved = store.db.get("lead:11111111-2222-4333-8444-555555555555:miniForm");
+  assert.equal(saved.name, "Mrs Tan");
+  assert.equal(saved.phone, "+65 9123 4567");
+  assert.equal(saved.subject, "P5 Maths");
+  assert.equal(saved.utm_source, "sassymama");
+  assert.equal(saved.utm_medium, "referral");
+  assert.equal(saved.gclid, "CjwKtest");
+  assert.equal(saved.trafficSource, "sassymama");
+  assert.deepEqual(saved.ttSource, { l: "/", s: "sassymama" });
+  assert.equal(saved.landingPage, "/");
+  assert.equal(saved.referrer, "https://www.sassymama.com/");
+  assert.equal(saved.receivedAt, "2026-12-11T15:00:01.000Z");
+  assert.equal(saved.secret, undefined);
+  assert.equal(hooks.length, 1);
+  assert.equal(hooks[0].url, "https://hooks.example/sheet");
+  assert.equal(hooks[0].headers["x-leads-secret"], "sek");
+  assert.equal(hooks[0].body.secret, "sek");
+  assert.equal(hooks[0].body.event, "created");
+  assert.equal(hooks[0].body.utm_source, "sassymama");
+
+  const again = await handleLead(req(valid), deps);
+  assert.equal((await again.json()).duplicate, true);
+  assert.equal(store.db.size, 1);
+  assert.equal(hooks.length, 1, "identical double-click does not forward a second time");
+});
+
+await ok("contact form keeps format, region, postal code and budget on one row", async () => {
+  const store = memStore();
+  const res = await handleLead(req({
+    ...valid,
+    form: "contactForm",
+    format: "home",
+    region: "540123 / Sengkang",
+    budget: "$40-50",
+    language: "zh",
+  }), { store, env: {} });
+  assert.equal(res.status, 200);
+  const saved = store.db.get("lead:11111111-2222-4333-8444-555555555555:contactForm");
+  assert.equal(saved.format, "home");
+  assert.equal(saved.region, "540123 / Sengkang");
+  assert.equal(saved.postalCode, "540123");
+  assert.equal(saved.budget, "$40-50");
+  assert.equal(saved.language, "zh");
+  assert.equal(store.db.size, 1);
+});
+
+await ok("a corrected resubmit updates the same row", async () => {
+  const store = memStore();
+  const deps = { store, env: { LEADS_WEBHOOK_URL: "https://hooks.example/sheet" }, fetchImpl: async () => ({ ok: true }), now: () => new Date("2026-12-11T15:00:01.000Z") };
+  await handleLead(req(valid), deps);
+  const hooks = [];
+  deps.fetchImpl = async (url, init) => { hooks.push(JSON.parse(init.body)); return { ok: true }; };
+  deps.now = () => new Date("2026-12-11T15:05:00.000Z");
+  const res = await handleLead(req({ ...valid, subject: "P6 Science" }), deps);
+  assert.equal((await res.json()).duplicate, true);
+  assert.equal(store.db.size, 1);
+  const saved = store.db.get("lead:11111111-2222-4333-8444-555555555555:miniForm");
+  assert.equal(saved.subject, "P6 Science");
+  assert.equal(saved.receivedAt, "2026-12-11T15:00:01.000Z");
+  assert.equal(saved.updatedAt, "2026-12-11T15:05:00.000Z");
+  assert.equal(hooks.length, 1);
+  assert.equal(hooks[0].event, "updated");
+  assert.equal(hooks[0].secret, undefined);
+});
+
+await ok("honeypot is rejected and not stored", async () => {
+  const store = memStore();
+  for (const extra of [{ company: "http://spam.example" }, { "bot-field": "bot" }, { website: "buy now" }]) {
+    const res = await handleLead(req({ ...valid, ...extra, leadId: "22222222-2222-4333-8444-555555555555" }), { store, env: {} });
+    assert.equal(res.status, 400);
+    assert.equal((await res.json()).error, "rejected");
+  }
+  assert.equal(store.db.size, 0);
+});
+
+await ok("invalid payloads are rejected", async () => {
+  const store = memStore();
+  const cases = [
+    "not-json",
+    {},
+    { form: "other", name: "A", phone: "91234567", subject: "Maths", leadId: "33333333-3333-4333-8333-333333333333" },
+    { form: "miniForm", name: "", phone: "91234567", subject: "Maths", leadId: "33333333-3333-4333-8333-333333333333" },
+    { form: "miniForm", name: "Ann", phone: "123", subject: "Maths", leadId: "33333333-3333-4333-8333-333333333333" },
+    { form: "miniForm", name: "Ann", phone: "91234567", subject: "Maths", leadId: "nope" },
+    [],
+  ];
+  for (const body of cases) {
+    const res = await handleLead(req(body), { store, env: {} });
+    assert.equal(res.status, 400, JSON.stringify(body));
+    assert.equal((await res.json()).ok, false);
+  }
+  const get = await handleLead(req(undefined, { method: "GET" }), { store, env: {} });
+  assert.equal(get.status, 405);
+  const cross = await handleLead(req(valid, { origin: "https://evil.example" }), { store, env: {} });
+  assert.equal(cross.status, 403);
+  assert.equal(store.db.size, 0);
+});
+
+await ok("webhook failure still keeps the lead", async () => {
+  const store = memStore();
+  const res = await handleLead(req({ ...valid, leadId: "44444444-4444-4444-8444-444444444444" }), {
+    store,
+    env: { LEADS_WEBHOOK_URL: "https://hooks.example/sheet", LEADS_WEBHOOK_SECRET: "sek" },
+    fetchImpl: async () => { throw new Error("down"); },
+  });
+  assert.equal(res.status, 200);
+  assert.equal(store.db.size, 1);
+  assert.equal(store.db.get("lead:44444444-4444-4444-8444-444444444444:miniForm").name, "Mrs Tan");
+});
+
+await ok("utm values can come from ttSource.q", async () => {
+  const store = memStore();
+  const res = await handleLead(req({
+    ...valid,
+    leadId: "55555555-5555-4555-8555-555555555555",
+    landingPage: "",
+    utm_source: "",
+    utm_medium: "",
+    utm_campaign: "",
+    utm_content: "",
+    gclid: "",
+    trafficSource: "",
+    ttSource: { l: "/contact/", s: "sassymama", q: { utm_source: "sassymama", utm_medium: "social" } },
+  }), { store, env: {} });
+  assert.equal(res.status, 200);
+  const saved = store.db.get("lead:55555555-5555-4555-8555-555555555555:miniForm");
+  assert.equal(saved.utm_source, "sassymama");
+  assert.equal(saved.utm_medium, "social");
+  assert.equal(saved.landingPage, "/contact/");
+  assert.equal(saved.trafficSource, "sassymama");
+});
+
+if (process.exitCode) process.exit(process.exitCode);
+console.log("lead tests passed");
