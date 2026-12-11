@@ -84,6 +84,38 @@
     (window.ttLead && window.ttLead("whatsapp-form", mini)), window.open(waTag("https://wa.me/6593888700?text=" + encodeURIComponent(lines.join("\n"))), "_blank", "noopener");
   });
 
+  /* 2027 parent-guide shortlist → same lead capture as the footer form, then WhatsApp */
+  var gf = $("#guideForm");
+  if (gf) gf.addEventListener("input", function () {
+    var ready = ["name", "phone", "subject"].every(function (k) { return gf[k] && gf[k].value.trim(); });
+    if (!ready) return;
+    $$("input", gf).forEach(function (i) { if (i.name && i.name !== "company") i.style.borderColor = ""; });
+    var msg = $("#guideMsg");
+    if (msg) msg.style.display = "none";
+  });
+  if (gf) gf.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var d = { name: gf.name.value.trim(), phone: gf.phone.value.trim(), subject: gf.subject.value.trim() };
+    var missing = ["name", "phone", "subject"].filter(function (k) { return !d[k]; });
+    $$("input", gf).forEach(function (i) { if (i.name && i.name !== "company") i.style.borderColor = missing.indexOf(i.name) >= 0 ? "#d33" : ""; });
+    var msg = $("#guideMsg");
+    if (missing.length) {
+      if (msg) { msg.style.display = "block"; msg.textContent = LANG === "zh" ? "请填写所有必填项。" : "Please fill in all required fields."; }
+      return;
+    }
+    if (msg) msg.style.display = "none";
+    if (window.ttCaptureLead) window.ttCaptureLead(gf);
+    var lines = [
+      "Hi Tutor Trust SG, I used your free PSLE & SEC (O-Level) 2027 Term 1 checklist and I'd like a tutor shortlist before Term 1.",
+      "",
+      "Name: " + d.name,
+      "Contact no.: " + d.phone,
+      "Level and subject: " + d.subject
+    ];
+    if (window.ttLead) window.ttLead("whatsapp-form", gf);
+    window.open(waTag("https://wa.me/6593888700?text=" + encodeURIComponent(lines.join("\n"))), "_blank", "noopener");
+  });
+
   /* Contact page request form → WhatsApp */
   var cf = $("#contactForm");
   if (cf) {

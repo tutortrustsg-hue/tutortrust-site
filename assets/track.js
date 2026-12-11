@@ -146,7 +146,7 @@
     } catch (e) {}
   }
   function capture(form) {
-    if (!form || (form.id !== "miniForm" && form.id !== "contactForm" && form.id !== "tutorForm") || form._ttLeadLock) return;
+    if (!form || (form.id !== "miniForm" && form.id !== "contactForm" && form.id !== "tutorForm" && form.id !== "guideForm") || form._ttLeadLock) return;
     if (!formReady(form)) return;
     form._ttLeadLock = true;
     setTimeout(function () { form._ttLeadLock = false; }, 0);
@@ -188,7 +188,7 @@
     showConfirm(form);
   }
   window.ttCaptureLead = capture;
-  try { ["miniForm", "contactForm", "tutorForm"].forEach(function (id) { armHoneypot(document.getElementById(id)); }); } catch (e) {}
+  try { ["miniForm", "contactForm", "tutorForm", "guideForm"].forEach(function (id) { armHoneypot(document.getElementById(id)); }); } catch (e) {}
   var REQUIRED_MSG = {
     en: "Please fill in all required fields.",
     zh: "请填写所有必填项。",
@@ -232,7 +232,7 @@
       openTutorWhatsApp(form);
       return;
     }
-    if (form.id !== "miniForm" && form.id !== "contactForm") return;
+    if (form.id !== "miniForm" && form.id !== "contactForm" && form.id !== "guideForm") return;
     capture(form);
   }, false);
 

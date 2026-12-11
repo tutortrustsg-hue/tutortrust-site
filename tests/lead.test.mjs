@@ -262,5 +262,39 @@ await ok("an unknown tutor category is stored blank and a parent form does not k
   assert.equal(parent.category, undefined);
 });
 
+await ok("guide checklist form is stored and forwarded like the other parent forms", async () => {
+  const store = memStore();
+  const hooks = [];
+  const deps = {
+    store,
+    env: { LEADS_WEBHOOK_URL: "https://hooks.example/sheet", LEADS_WEBHOOK_SECRET: "sek" },
+    fetchImpl: async (url, init) => { hooks.push({ url, headers: init.headers, body: JSON.parse(init.body), rawBody: init.body }); return { ok: true }; },
+    now: () => new Date("2026-12-11T16:00:00.000Z"),
+  };
+  const res = await handleLead(req({
+    form: "guideForm",
+    name: "Mr Lim",
+    phone: "9388 1111",
+    subject: "P6 Maths, PSLE 2027",
+    page: "https://tutortrust.sg/guides/psle-sec-2027-term-1-checklist/",
+    landingPage: "/guides/psle-sec-2027-term-1-checklist/",
+    leadId: "88888888-8888-4888-8888-888888888888",
+    language: "en",
+    timestamp: "2026-12-11T16:00:00.000Z",
+  }), deps);
+  assert.equal(res.status, 200);
+  const saved = store.db.get("lead:88888888-8888-4888-8888-888888888888:guideForm");
+  assert.equal(saved.form, "guideForm");
+  assert.equal(saved.name, "Mr Lim");
+  assert.equal(saved.subject, "P6 Maths, PSLE 2027");
+  assert.equal(saved.page, "https://tutortrust.sg/guides/psle-sec-2027-term-1-checklist/");
+  assert.equal(hooks.length, 1);
+  assert.equal(hooks[0].body.event, "created");
+  assert.equal(hooks[0].headers["x-leads-secret"], "sek");
+  const ts = Math.floor(deps.now().getTime() / 1000);
+  const sig = createHmac("sha256", "sek").update(`${ts}.${hooks[0].rawBody}`).digest("hex");
+  assert.equal(hooks[0].headers["x-leads-signature"], `t=${ts},v1=${sig}`);
+});
+
 if (process.exitCode) process.exit(process.exitCode);
 console.log("lead tests passed");

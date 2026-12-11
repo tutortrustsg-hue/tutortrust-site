@@ -2,7 +2,7 @@
 // A lead is one row: key lead:{leadId}:{form}. The same id on a double-click updates that row instead of inserting another.
 import { createHmac } from "node:crypto";
 
-const FORMS = new Set(["miniForm", "contactForm", "tutorForm"]);
+const FORMS = new Set(["miniForm", "contactForm", "tutorForm", "guideForm"]);
 const TUTOR_CATEGORIES = ["MOE", "Ex-MOE", "Full-Time", "Part-Time", "Undergrad"];
 
 export function cleanText(value, max) {
