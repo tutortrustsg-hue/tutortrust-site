@@ -1,5 +1,6 @@
 // Parent enquiry capture. Kept separate from Netlify so tests can use a fake store.
 // A lead is one row: key lead:{leadId}:{form}. The same id on a double-click updates that row instead of inserting another.
+import { createHmac } from "node:crypto";
 
 const FORMS = new Set(["miniForm", "contactForm"]);
 
@@ -97,11 +98,17 @@ async function forward(deps, record, event) {
   if (secret) headers["x-leads-secret"] = secret;
   const payload = { ...record, event };
   if (secret) payload.secret = secret;
+  const bodyStr = JSON.stringify(payload);
+  if (secret) {
+    const ts = Math.floor((deps.now ? deps.now() : new Date()).getTime() / 1000);
+    const sig = createHmac("sha256", secret).update(`${ts}.${bodyStr}`).digest("hex");
+    headers["x-leads-signature"] = `t=${ts},v1=${sig}`;
+  }
   const fetchImpl = deps.fetchImpl || fetch;
   const ac = new AbortController();
   const timer = setTimeout(() => ac.abort(), 4000);
   try {
-    const res = await fetchImpl(hook, { method: "POST", headers, body: JSON.stringify(payload), signal: ac.signal });
+    const res = await fetchImpl(hook, { method: "POST", headers, body: bodyStr, signal: ac.signal });
     if (!res.ok) console.error("leads webhook", res.status);
   } catch (e) {
     console.error("leads webhook", e && e.message);
