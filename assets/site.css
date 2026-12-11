@@ -227,10 +227,11 @@ a.info-row:hover{background:rgba(255,255,255,.16)}
 .fgrid .full{grid-column:1/-1}
 @media (max-width:560px){.fgrid{grid-template-columns:1fr}}
 label.f{display:block;font-weight:600;font-size:.9rem}
-label.f input{display:block;margin-top:6px}
+label.f input,label.f select,label.f textarea{display:block;margin-top:6px;width:100%}
+textarea{min-height:120px;resize:vertical}
 .req{color:#d33;font-style:normal}
 input,select,textarea{font:inherit;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);transition:border-color .15s,background .15s;width:100%}
-input:focus{outline:none;border-color:var(--blue);background:#fff}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);background:#fff}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .seg label{position:relative;cursor:pointer}
 .seg input{position:absolute;opacity:0;pointer-events:none}

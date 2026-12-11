@@ -56,4 +56,4 @@ Try our [budget calculator](/tuition-rates/#budget-calculator) with your own bud
 
 ## Still unsure? Start with a trial lesson
 
-You only pay after the first lesson, and if the fit isn't right we'll find a replacement tutor. [Tell us your child's level and budget](/contact/) and we'll usually send a shortlist of suitable part-time and full-time tutors within 24 hours.
+You only pay after the 2nd lesson, and if the fit isn't right we'll find a replacement tutor. [Tell us your child's level and budget](/contact/) and we'll usually send a shortlist of suitable part-time and full-time tutors within 24 hours.

@@ -259,6 +259,7 @@ function finish(html, depth, cmsEntry) {   // editor hooks + award badge in the 
   html = html.replace("</body>", `<script src="${up(depth)}assets/track.js" defer></script>\n</body>`);
   // Footer: link the budget calculator next to Tuition Rates on every page
   html = html.replace(/(<li><a href="([^"]*)tuition-rates\/" data-zh="补习费用"[^>]*>Tuition Rates<\/a><\/li>)/, `$1\n          <li><a href="$2tuition-budget-calculator/">Budget Calculator</a></li>`);
+  html = html.replace(/(<li><a href="([^"]*)faq\/" data-zh="常见问题"[^>]*>FAQ<\/a><\/li>)/, `$1\n          <li><a href="$2become-a-tutor/" data-zh="成为老师" data-ms="Jadi Tutor" data-ta="ஆசிரியராக சேருங்கள்">Become a Tutor</a></li>`);
   return html.replace("</body>", `<script src="${up(depth)}assets/cms-edit.js" defer></script>\n</body>`);
 }
 
@@ -560,7 +561,7 @@ function homeAnswers(h) {
   const hi = Math.max(...rows.flatMap(r => r.slice(1).map(c => +((c.match(/\d+/g) || [0]).pop()))));
   const faqs = [
     ["How much does home tuition cost in Singapore in 2026/2027?", `Home tuition in Singapore costs about $${lo} to $${hi} an hour for the local syllabus, depending on the level and tutor type. For example, Upper Primary (PSLE) is ${rows.find(r => /PSLE/.test(r[0]))?.slice(1).join(", ") || ""} for a part-time tutor, full-time tutor and current or ex-MOE teacher. See the <a href="tuition-rates/">full 2026/2027 rate guide</a>.`],
-    ["Does Tutor Trust SG charge parents an agency fee?", "No. Parents pay $0 agency fees and no deposit. You only pay the tutor's hourly rate, and only after the first lesson is completed."],
+    ["Does Tutor Trust SG charge parents an agency fee?", "No. Parents pay $0 agency fees and no deposit. You only pay the tutor's hourly rate, and only after the 2nd lesson is completed."],
     ["How does Tutor Trust SG find a tutor for my child?", "Send us your child's level, subject, location and budget on WhatsApp. We shortlist vetted, background-checked tutors with their qualifications and experience, usually within 24 hours. You choose the tutor, and if the first lesson isn't the right fit, we arrange a replacement at no extra cost."],
     ["Is Tutor Trust SG a registered business?", `Yes. Tutor Trust SG is registered in Singapore with UEN 53472477M, which you can check on ACRA's Bizfile. Read our guide on <a href="resources/how-to-choose-a-legitimate-tuition-agency-singapore/">how to check a tuition agency</a>.`],
   ];
@@ -733,7 +734,7 @@ const faqGroups = FAQ.map((g, i) => `<div class="faq-group" id="faq-${i}"><h2 cl
         <li><b>${items.length} parent testimonials</b> on this page (${lvlTxt} families), every one rated 5 out of 5.</li>
         <li>What parents mention most: <b>how quickly a tutor was found</b>, <b>tutors who know the latest MOE syllabus</b>, and <b>clear grade improvements</b> (for example AL5 to AL2 in PSLE Science and C6 to A2 in O-Level E-Maths).</li>
         <li>More independent reviews are on <a href="https://share.google/VXIH0IJYfTiaG0pti" target="_blank" rel="noopener">Tutor Trust SG's Google Business Profile</a>.</li>
-        <li>Tutor Trust SG is a registered Singapore business (UEN 53472477M). Parents pay $0 agency fee and nothing until after the first lesson.</li>
+        <li>Tutor Trust SG is a registered Singapore business (UEN 53472477M). Parents pay $0 agency fee and nothing until after the 2nd lesson.</li>
       </ul>
     </div>
     ${testiCards()}
@@ -775,7 +776,7 @@ const faqGroups = FAQ.map((g, i) => `<div class="faq-group" id="faq-${i}"><h2 cl
   <p class="lead">Tell us your child's level, subject and area on WhatsApp. We'll usually send a shortlist of suitable tutors, with their qualifications and experience, within 24 hours.</p>
   <ul class="lp-perks">
     <li><span class="lp-tick">✓</span><span><b>$0 agency fee</b> for parents</span></li>
-    <li><span class="lp-tick">✓</span><span><b>No hidden fees, no deposit</b>: you only pay the tutor's hourly rate, after the first lesson</span></li>
+    <li><span class="lp-tick">✓</span><span><b>No hidden fees, no deposit</b>: you only pay the tutor's hourly rate, after the 2nd lesson</span></li>
     <li><span class="lp-tick">✓</span><span><b>Free tutor profiles in 24 hours</b>, and a free replacement if the first tutor isn't the right fit</span></li>
   </ul>
   ${wa("lp-hero", "Get free tutor profiles on WhatsApp")}
@@ -787,7 +788,7 @@ const faqGroups = FAQ.map((g, i) => `<div class="faq-group" id="faq-${i}"><h2 cl
   <div class="lp-steps">
     <div><b>1. WhatsApp us</b>Your child's level, subject, area and preferred times.</div>
     <div><b>2. Get tutor profiles</b>Usually within 24 hours, with each tutor's qualifications, experience and rate.</div>
-    <div><b>3. Choose and start</b>Pick your tutor. Pay only after the first lesson.</div>
+    <div><b>3. Choose and start</b>Pick your tutor. Pay only after the 2nd lesson.</div>
   </div>
   <p style="margin:22px 0 0">Hourly rates start from <b>$25</b> (part-time tutors), <b>$50</b> (full-time tutors) and <b>$65</b> (current or ex-MOE teachers), depending on level. <a href="../tuition-rates/">See all 2026/2027 rates</a>.</p>
 </div></section>
@@ -871,7 +872,7 @@ const faqGroups = FAQ.map((g, i) => `<div class="faq-group" id="faq-${i}"><h2 cl
     <div class="faq-list">${faqs.map(([q, a]) => `<details class="faq-d"><summary>${esc(q)}</summary><div class="faq-a"><p>${esc(a)}</p></div></details>`).join("")}</div>
     <div class="card card-pad" style="margin-top:24px">
       <h2 style="font-size:1.15rem;margin:0 0 8px">Get tutor options at these rates</h2>
-      <p style="margin:0 0 14px">Parents pay $0 agency fee and nothing until after the first lesson. Work out your own budget with the <a href="../../tuition-budget-calculator/">tuition budget calculator</a>, or tell us your child's level and subject.</p>
+      <p style="margin:0 0 14px">Parents pay $0 agency fee and nothing until after the 2nd lesson. Work out your own budget with the <a href="../../tuition-budget-calculator/">tuition budget calculator</a>, or tell us your child's level and subject.</p>
       <a class="btn btn-wa" href="${waLink("Hi Tutor Trust SG, I read your 2027 tuition rates report. I'd like tutor options for my child.\nLevel and subject: \nLocation: ")}" target="_blank" rel="noopener" data-cta="rates-report">${WA_ICON}<span>Get tutor options on WhatsApp</span></a>
     </div>
   </div></div></section>
@@ -1302,7 +1303,7 @@ ${POSTS.slice(0, 30).map(p => `  <item>
       ["What tutor can I get with a budget of $200 a month?", budgetText(200)],
       ["How much does a PSLE home tutor cost per month?", (() => { const l = LOCAL.find(x => /PSLE/.test(x.name)) || LOCAL[0]; return `For ${l.name}, one 1.5-hour lesson a week costs about ${l.r.map((r, i) => r ? `${$m(r[0] * HRS)}–${$m(r[1] * HRS)} a month with a ${TYPES[i].toLowerCase()}` : "").filter(Boolean).join(", ")}.`; })()],
       ["Where can I find a home tutor in Singapore within my budget?", "Tutor Trust SG matches families with vetted home tutors across Singapore for free. Tell us your child's level, subject, location and monthly budget on WhatsApp (+65 9388 8700) or at tutortrust.sg/contact, and we'll send tutor profiles within your budget, usually within 24 hours. There are no agency fees or deposits for parents."],
-      ["Are there any agency fees on top of the tutor's rate?", "No. Tutor Trust SG charges parents $0 agency fees and no upfront deposits. You pay only for lessons conducted, after the first lesson."]];
+      ["Are there any agency fees on top of the tutor's rate?", "No. Tutor Trust SG charges parents $0 agency fees and no upfront deposits. You pay only for lessons conducted, after the 2nd lesson."]];
     const url = "/tuition-budget-calculator/";
     const main = `<section class="page-hero"><div class="wrap">
     ${crumbs(1, [["Tuition Rates", "tuition-rates/"], ["Budget Calculator"]])}
@@ -1386,6 +1387,89 @@ ${FAQS.map(([q, a]) => `        <details class="faq-d"><summary>${esc(q)}</summa
       main }), ["tuition-rates/index.html", "content/pages/tuition-rates.json", "build.js"]);
   }
 }
+/* ------------------------------------------------------------------ 5d. Become a tutor */
+{
+  const url = "/become-a-tutor/";
+  const title = "Become a Home Tutor in Singapore | Tutor Trust SG";
+  const desc = "Join Tutor Trust SG as a home tutor in Singapore. No registration fee. MOE, ex-MOE, full-time, part-time and undergraduate tutors. Commission after the 2nd lesson.";
+  const faqs = [
+    ["Is there a fee to register as a tutor?", "No. Registering with Tutor Trust SG is free. There is no sign-up fee and no deposit."],
+    ["When is the commission paid?", "Commission is due only after the 2nd lesson. You are not charged before lessons start."],
+    ["Who can register?", "Current MOE teachers, ex-MOE teachers, full-time tutors, part-time tutors and undergraduates who teach Primary, Secondary, JC, IP, IB or IGCSE."],
+    ["How do assignments work?", "Send your profile with this form or WhatsApp 9388 8700. When a family is a match, we share the assignment. You confirm before any lesson is arranged."],
+  ];
+  const main = `<section>
+  <div class="page-hero"><div class="wrap">
+    ${crumbs(1, [["Become a Tutor", null]])}
+    <span class="eyebrow" data-zh="老师注册" data-ms="Pendaftaran tutor" data-ta="ஆசிரியர் பதிவு">Tutor registration</span>
+    <h1 data-zh="加入 Tutor Trust SG，成为家教老师" data-ms="Jadi tutor di rumah bersama Tutor Trust SG" data-ta="Tutor Trust SG-உடன் வீட்டு ஆசிரியராக சேருங்கள்">Become a Home Tutor with Tutor Trust SG</h1>
+    <p data-zh="免费注册。我们为新加坡家庭配对上门及网课一对一老师。佣金在第二堂课之后才收取。" data-ms="Pendaftaran percuma. Kami memadankan tutor 1-ke-1 di rumah dan dalam talian untuk keluarga di Singapura. Komisen hanya selepas kelas ke-2." data-ta="பதிவு இலவசம். சிங்கப்பூர் குடும்பங்களுக்கு வீட்டிலும் இணையத்திலும் ஒருவருக்கு ஒருவர் ஆசிரியர்களை இணைக்கிறோம். கமிஷன் 2-ஆம் பாடத்துக்குப் பிறகே.">Register for free. We match 1-to-1 home and online tutors with families across Singapore. Commission is due only after the 2nd lesson.</p>
+  </div></div>
+  <div class="section"><div class="wrap contact-grid">
+    <div>
+      <span class="eyebrow" data-zh="如何加入" data-ms="Cara menyertai" data-ta="எப்படி சேருவது">How it works</span>
+      <h2 style="margin:10px 0 16px" data-zh="三步开始授课" data-ms="Mula mengajar dalam 3 langkah" data-ta="3 படிகளில் கற்பிக்கத் தொடங்குங்கள்">Start teaching in 3 steps</h2>
+      <ol class="tm-steps">
+        <li><b data-zh="提交资料" data-ms="Hantar profil anda" data-ta="உங்கள் விவரத்தை அனுப்புங்கள்">Send your profile</b><span data-zh="填写右侧表格，或 WhatsApp 9388 8700。请注明科目、年级和可上课地区。" data-ms="Isi borang atau WhatsApp 9388 8700. Nyatakan subjek, tahap dan kawasan anda." data-ta="படிவத்தை நிரப்புங்கள் அல்லது WhatsApp 9388 8700. பாடம், நிலை, பகுதிகளைக் குறிப்பிடுங்கள்.">Fill in the form, or WhatsApp 9388 8700. Tell us the subjects, levels and areas you can teach.</span></li>
+        <li><b data-zh="我们配对合适的学生" data-ms="Kami padankan tugasan yang sesuai" data-ta="பொருத்தமான பணிகளை இணைக்கிறோம்">We match suitable assignments</b><span data-zh="有合适的家庭时，我们会把功课详情发给您。上课前由您确认。" data-ms="Apabila ada keluarga yang sesuai, kami hantar butiran tugasan. Anda sahkan sebelum kelas diatur." data-ta="பொருத்தமான குடும்பம் இருந்தால் பணி விவரங்களை அனுப்புகிறோம். பாடம் ஏற்பாடாகும் முன் நீங்களே உறுதிசெய்கிறீர்கள்.">When a family is a match, we send the assignment details. You confirm before any lesson is arranged.</span></li>
+        <li><b data-zh="第二堂课之后才付佣金" data-ms="Komisen selepas kelas ke-2" data-ta="2-ஆம் பாடத்துக்குப் பிறகு கமிஷன்">Commission after the 2nd lesson</b><span data-zh="没有注册费，也没有预付订金。佣金只在第二堂课结束后收取。" data-ms="Tiada yuran pendaftaran dan tiada deposit. Komisen hanya selepas kelas ke-2 selesai." data-ta="பதிவுக் கட்டணமும் முன்பணமும் இல்லை. கமிஷன் 2-ஆம் பாடம் முடிந்த பிறகே.">No registration fee and no deposit. Commission is collected only after the 2nd lesson.</span></li>
+      </ol>
+      <div class="card card-pad" style="margin-top:18px">
+        <h3 data-zh="我们寻找的老师" data-ms="Tutor yang kami cari" data-ta="நாங்கள் தேடும் ஆசிரியர்கள்">Who we are looking for</h3>
+        <p class="muted" style="margin:0" data-zh="现任教育部教师、前教育部教师、全职老师、兼职老师，以及在籍大学生。科目涵盖幼儿园至初院、IP、IB 和 IGCSE。" data-ms="Guru MOE semasa, bekas guru MOE, tutor sepenuh masa, tutor sambilan dan mahasiswa. Subjek dari tadika hingga maktab rendah, IP, IB dan IGCSE." data-ta="தற்போதைய MOE ஆசிரியர்கள், முன்னாள் MOE ஆசிரியர்கள், முழுநேர ஆசிரியர்கள், பகுதிநேர ஆசிரியர்கள் மற்றும் பல்கலைக்கழக மாணவர்கள். மழலையர் முதல் JC, IP, IB, IGCSE வரை.">Current MOE teachers, ex-MOE teachers, full-time tutors, part-time tutors and undergraduates. Subjects from kindergarten to JC, IP, IB and IGCSE.</p>
+      </div>
+    </div>
+    <form class="form-card" id="tutorForm" novalidate>
+      <h3 data-zh="老师注册" data-ms="Pendaftaran tutor" data-ta="ஆசிரியர் பதிவு">Tutor registration</h3>
+      <p class="hint" data-zh="填写后点击提交：我们会保存您的资料，并打开已填好的 WhatsApp 信息。" data-ms="Isi dan hantar: kami simpan butiran anda dan buka WhatsApp dengan mesej yang sedia dihantar." data-ta="நிரப்பிச் சமர்ப்பியுங்கள்: விவரங்களைச் சேமித்து, தயாராக உள்ள WhatsApp செய்தியைத் திறப்போம்.">Fill in the details below. Submit saves your registration and opens WhatsApp with a summary ready to send.</p>
+      <div class="fgrid">
+        <label class="f"><span data-zh="姓名" data-ms="Nama penuh" data-ta="முழுப் பெயர்">Full name</span> <em class="req">*</em><input name="name" required autocomplete="name"></label>
+        <label class="f"><span data-zh="WhatsApp / 电话" data-ms="WhatsApp / telefon" data-ta="WhatsApp / தொலைபேசி">WhatsApp / phone number</span> <em class="req">*</em><input name="phone" required inputmode="tel" autocomplete="tel" placeholder="e.g. 9123 4567"></label>
+        <label class="f full"><span data-zh="电子邮件" data-ms="E-mel" data-ta="மின்னஞ்சல்">Email</span> <em class="req">*</em><input name="email" type="email" required autocomplete="email"></label>
+        <label class="f full"><span data-zh="老师类型" data-ms="Kategori tutor" data-ta="ஆசிரியர் வகை">Tutor category</span> <em class="req">*</em>
+          <select name="category" required>
+            <option value="" data-zh="请选择" data-ms="Sila pilih" data-ta="தேர்ந்தெடுங்கள்">Select</option>
+            <option value="MOE">MOE</option>
+            <option value="Ex-MOE">Ex-MOE</option>
+            <option value="Full-Time">Full-Time</option>
+            <option value="Part-Time">Part-Time</option>
+            <option value="Undergrad">Undergrad</option>
+          </select>
+        </label>
+        <label class="f full"><span data-zh="教授科目与年级" data-ms="Subjek dan tahap yang diajar" data-ta="கற்பிக்கும் பாடங்களும் நிலைகளும்">Subjects and levels taught</span> <em class="req">*</em><input name="subjects" required placeholder="e.g. P5–P6 Maths, Sec 3 E-Maths, JC H2 Chemistry" data-zh-ph="例如：小五至小六数学、中三数学、初院 H2 化学" data-ms-ph="cth. Matematik P5–P6, E-Math Menengah 3, Kimia H2 JC" data-ta-ph="எ.கா. P5–P6 கணிதம், உயர்நிலை 3 E-Math, JC H2 வேதியியல்"></label>
+        <label class="f"><span data-zh="偏好地区或网课" data-ms="Kawasan pilihan atau dalam talian" data-ta="விருப்பப் பகுதிகள் அல்லது இணையவழி">Preferred regions or online</span> <em class="req">*</em><input name="regions" required placeholder="e.g. East, North-East, or online" data-zh-ph="例如：东部、东北部，或网课" data-ms-ph="cth. Timur, Timur Laut, atau dalam talian" data-ta-ph="எ.கா. கிழக்கு, வடகிழக்கு, அல்லது இணையவழி"></label>
+        <label class="f"><span data-zh="期望时薪" data-ms="Kadar sejam yang dijangkakan" data-ta="எதிர்பார்க்கும் மணிநேரக் கட்டணம்">Expected hourly rate</span> <em class="req">*</em><input name="rate" required inputmode="decimal" placeholder="e.g. 40–50" data-zh-ph="例如：40–50" data-ms-ph="cth. 40–50" data-ta-ph="எ.கா. 40–50"></label>
+        <label class="f full"><span data-zh="简短教学经验" data-ms="Pengalaman mengajar ringkas" data-ta="சுருக்கமான கற்பித்தல் அனுபவம்">Brief teaching experience</span> <em class="req">*</em><textarea name="experience" required rows="5" placeholder="Years of teaching, levels taught, and a recent result you are proud of." data-zh-ph="教学年数、所教年级，以及一项您满意的学生进步。" data-ms-ph="Tahun mengajar, tahap yang diajar, dan satu keputusan yang anda banggakan." data-ta-ph="கற்பித்த ஆண்டுகள், கற்பித்த நிலைகள், மற்றும் நீங்கள் பெருமைப்படும் ஒரு முடிவு."></textarea></label>
+      </div>
+      <div class="form-foot">
+        <small data-zh="标有 * 的为必填项。佣金在第二堂课之后才收取。" data-ms="Ruangan bertanda * wajib diisi. Komisen hanya selepas kelas ke-2." data-ta="* குறியிட்ட புலங்கள் கட்டாயம். கமிஷன் 2-ஆம் பாடத்துக்குப் பிறகே.">Fields marked * are required. Commission is due only after the 2nd lesson.</small>
+        <button class="btn btn-gold" type="submit" data-zh="提交注册" data-ms="Hantar pendaftaran" data-ta="பதிவைச் சமர்ப்பிக்கவும்">Submit registration</button>
+      </div>
+      <p id="tutorMsg" role="status" style="font-weight:600;margin:12px 0 0;display:none"></p>
+    </form>
+  </div></div>
+</section>
+<section class="section white" id="faq"><div class="wrap narrow">
+  <div class="section-head"><span class="eyebrow">FAQ</span><h2 data-zh="老师常见问题" data-ms="Soalan lazim untuk tutor" data-ta="ஆசிரியர்களுக்கான கேள்விகள்">Questions tutors ask</h2></div>
+  <div class="faq-list">
+    <details class="faq-d"><summary data-zh="注册需要收费吗？" data-ms="Adakah yuran untuk mendaftar?" data-ta="பதிவுக்குக் கட்டணம் உண்டா?">Is there a fee to register as a tutor?</summary><div class="faq-a"><p data-zh="不需要。在 Tutor Trust SG 注册是免费的，没有注册费，也没有订金。" data-ms="Tidak. Pendaftaran dengan Tutor Trust SG adalah percuma. Tiada yuran pendaftaran dan tiada deposit." data-ta="இல்லை. Tutor Trust SG-இல் பதிவு இலவசம். பதிவுக் கட்டணமும் முன்பணமும் இல்லை.">No. Registering with Tutor Trust SG is free. There is no sign-up fee and no deposit.</p></div></details>
+    <details class="faq-d"><summary data-zh="佣金什么时候支付？" data-ms="Bilakah komisen dibayar?" data-ta="கமிஷன் எப்போது செலுத்தப்படும்?">When is the commission paid?</summary><div class="faq-a"><p data-zh="佣金只在第二堂课之后收取。开课前不会收费。" data-ms="Komisen hanya selepas kelas ke-2. Anda tidak dicaj sebelum kelas bermula." data-ta="கமிஷன் 2-ஆம் பாடத்துக்குப் பிறகே. பாடங்கள் தொடங்கும் முன் கட்டணம் இல்லை.">Commission is due only after the 2nd lesson. You are not charged before lessons start.</p></div></details>
+    <details class="faq-d"><summary data-zh="谁可以注册？" data-ms="Siapa boleh mendaftar?" data-ta="யார் பதிவு செய்யலாம்?">Who can register?</summary><div class="faq-a"><p data-zh="现任教育部教师、前教育部教师、全职老师、兼职老师，以及教授小学、中学、初院、IP、IB 或 IGCSE 的在籍大学生。" data-ms="Guru MOE semasa, bekas guru MOE, tutor sepenuh masa, tutor sambilan dan mahasiswa yang mengajar sekolah rendah, menengah, maktab rendah, IP, IB atau IGCSE." data-ta="தற்போதைய MOE ஆசிரியர்கள், முன்னாள் MOE ஆசிரியர்கள், முழுநேர மற்றும் பகுதிநேர ஆசிரியர்கள், மற்றும் தொடக்க, உயர்நிலை, JC, IP, IB அல்லது IGCSE கற்பிக்கும் பல்கலைக்கழக மாணவர்கள்.">Current MOE teachers, ex-MOE teachers, full-time tutors, part-time tutors and undergraduates who teach Primary, Secondary, JC, IP, IB or IGCSE.</p></div></details>
+    <details class="faq-d"><summary data-zh="功课如何安排？" data-ms="Bagaimana tugasan berfungsi?" data-ta="பணிகள் எப்படிச் செயல்படும்?">How do assignments work?</summary><div class="faq-a"><p data-zh="用此表格或 WhatsApp 9388 8700 提交资料。有合适的家庭时，我们会分享功课详情，上课前由您确认。" data-ms="Hantar profil melalui borang ini atau WhatsApp 9388 8700. Apabila ada keluarga yang sesuai, kami kongsikan tugasan. Anda sahkan sebelum kelas diatur." data-ta="இந்தப் படிவம் அல்லது WhatsApp 9388 8700 மூலம் விவரத்தை அனுப்புங்கள். பொருத்தமான குடும்பம் இருந்தால் பணியைப் பகிர்கிறோம். பாடம் ஏற்பாடாகும் முன் நீங்களே உறுதிசெய்கிறீர்கள்.">Send your profile with this form or WhatsApp 9388 8700. When a family is a match, we share the assignment. You confirm before any lesson is arranged.</p></div></details>
+  </div>
+</div></section>`;
+  let html = page({ depth: 1, nav: "", url, title, desc,
+    lds: [crumbLD([["Become a Tutor", url]]),
+      { "@context": "https://schema.org", "@type": "WebPage", "@id": BASE + url, url: BASE + url, name: title, description: desc, inLanguage: "en-SG", isPartOf: { "@id": BASE + "/#website" }, about: { "@id": BASE + "/#organization" },
+        publisher: ORG },
+      { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }],
+    main, cms: "collections/pages/entries/become-a-tutor" });
+  html = html.replace(/<div class="en-only" data-lang="zh ms ta"><div class="wrap"><span[^>]*>[^<]*<\/span><\/div><\/div>\n/, "");
+  const f = path.join(OUT, "become-a-tutor/index.html");
+  fs.mkdirSync(path.dirname(f), { recursive: true });
+  fs.writeFileSync(f, html);
+  outputs.push({ url, sources: ["build.js"], lastmod: null });
+}
 /* ------------------------------------------------------------------ 6. sitemap, redirects */
 const seen = new Set();
 const urls = outputs.filter(o => !o.url.startsWith("/admin") && o.url !== "/get-a-tutor/" && !seen.has(o.url) && seen.add(o.url)).map(o => {
@@ -1405,7 +1489,8 @@ fs.writeFileSync(path.join(OUT, "llms.txt"), `# Tutor Trust SG
 
 ## Key facts
 - Registered business in Singapore, UEN 53472477M (check on ACRA Bizfile: https://www.bizfile.gov.sg/)
-- Parents pay $0 agency fee and no deposit; the first payment is due only after the first lesson
+- Parents pay $0 agency fee and no deposit; the first payment is due only after the 2nd lesson
+- Tutors register at ${BASE}/become-a-tutor/ (no registration fee; commission is due only after the 2nd lesson)
 - Free replacement tutor if the first lesson is not the right fit
 - ${AWARD.year}: named one of "${AWARD.name}" by ${AWARD.by} (${AWARD.url})
 - 35,000+ tutors registered in the database, 10,000+ students matched, and over 95% of students improved by 2 grades (source: Tutor Trust SG's own records as of December 2026; grade improvement is based on results reported by parents and tutors)

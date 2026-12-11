@@ -53,7 +53,10 @@
     "en": "<b>Get a free tutor shortlist</b><span>We send you profiles of suitable tutors, usually within 24 hours. There are $0 agency fees for parents.</span>"
   },
   "li_003": {
-    "en": "<b>Start with a first lesson</b><span>You only pay after the first lesson. If the tutor isn&#x27;t the right fit, we&#x27;ll arrange a replacement.</span>"
+    "en": "<b>Start with a first lesson</b><span>You only pay after the 2nd lesson. If the tutor isn&#x27;t the right fit, we&#x27;ll arrange a replacement.</span>",
+    "zh": "<b>从第一堂课开始</b><span>您只需在第二堂课后付款。如果老师不合适，我们会安排更换。</span>",
+    "ms": "<b>Mulakan dengan kelas pertama</b><span>Anda hanya membayar selepas kelas ke-2. Jika tutor tidak sesuai, kami akan mengaturkan pengganti.</span>",
+    "ta": "<b>முதல் பாடத்துடன் தொடங்குங்கள்</b><span>2-ஆம் பாடத்துக்குப் பிறகே கட்டணம். ஆசிரியர் பொருந்தவில்லை என்றால் மாற்றை ஏற்பாடு செய்கிறோம்.</span>"
   },
   "h3_001": {
     "en": "Areas we cover"
