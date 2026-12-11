@@ -100,6 +100,9 @@
     return el ? String(el.value || "").trim() : "";
   }
   function formReady(form) {
+    if (form.id === "tutorForm") {
+      return ["name", "phone", "email", "category", "subjects", "regions", "rate", "experience"].every(function (k) { return fieldVal(form, k); });
+    }
     if (!fieldVal(form, "name") || !fieldVal(form, "phone") || !fieldVal(form, "subject")) return false;
     if (form.id === "contactForm" && fieldVal(form, "loc") !== "online" && !fieldVal(form, "region")) return false;
     return true;
@@ -143,19 +146,20 @@
     } catch (e) {}
   }
   function capture(form) {
-    if (!form || (form.id !== "miniForm" && form.id !== "contactForm") || form._ttLeadLock) return;
+    if (!form || (form.id !== "miniForm" && form.id !== "contactForm" && form.id !== "tutorForm") || form._ttLeadLock) return;
     if (!formReady(form)) return;
     form._ttLeadLock = true;
     setTimeout(function () { form._ttLeadLock = false; }, 0);
     var q = (src && src.q) || {}, live = campaignQuery();
     function pick(k) { return q[k] || live[k] || ""; }
+    var tutor = form.id === "tutorForm";
     var payload = {
       form: form.id,
       name: fieldVal(form, "name"),
       phone: fieldVal(form, "phone"),
-      subject: fieldVal(form, "subject"),
+      subject: tutor ? fieldVal(form, "subjects") : fieldVal(form, "subject"),
       format: fieldVal(form, "loc"),
-      region: fieldVal(form, "region"),
+      region: tutor ? fieldVal(form, "regions") : fieldVal(form, "region"),
       budget: fieldVal(form, "budget"),
       company: fieldVal(form, "company"),
       page: location.href,
@@ -172,14 +176,63 @@
       timestamp: new Date().toISOString(),
       leadId: sessionLeadId()
     };
+    if (tutor) {
+      payload.email = fieldVal(form, "email");
+      payload.category = fieldVal(form, "category");
+      payload.subjects = fieldVal(form, "subjects");
+      payload.regions = fieldVal(form, "regions");
+      payload.rate = fieldVal(form, "rate");
+      payload.experience = fieldVal(form, "experience");
+    }
     sendLead(JSON.stringify(payload));
     showConfirm(form);
   }
   window.ttCaptureLead = capture;
-  try { ["miniForm", "contactForm"].forEach(function (id) { armHoneypot(document.getElementById(id)); }); } catch (e) {}
+  try { ["miniForm", "contactForm", "tutorForm"].forEach(function (id) { armHoneypot(document.getElementById(id)); }); } catch (e) {}
+  var REQUIRED_MSG = {
+    en: "Please fill in all required fields.",
+    zh: "请填写所有必填项。",
+    ms: "Sila isi semua ruangan wajib.",
+    ta: "அனைத்துக் கட்டாய புலங்களையும் நிரப்புங்கள்."
+  };
+  function openTutorWhatsApp(form) {
+    var lines = [
+      "Hi Tutor Trust SG, I'd like to register as a tutor.",
+      "",
+      "Name: " + fieldVal(form, "name"),
+      "WhatsApp / phone: " + fieldVal(form, "phone"),
+      "Email: " + fieldVal(form, "email"),
+      "Tutor category: " + fieldVal(form, "category"),
+      "Subjects & levels: " + fieldVal(form, "subjects"),
+      "Preferred regions or online: " + fieldVal(form, "regions"),
+      "Expected hourly rate: " + fieldVal(form, "rate"),
+      "Teaching experience: " + fieldVal(form, "experience")
+    ];
+    var text = lines.join("\n") + "\n\n(Sent from tutortrust.sg" + location.pathname + (location.hash || "") + (window.ttSrcNote ? window.ttSrcNote() : "") + ")";
+    lead("whatsapp-form", form);
+    window.open("https://wa.me/6593888700?text=" + encodeURIComponent(text), "_blank", "noopener");
+  }
   document.addEventListener("submit", function (e) {
     var form = e.target;
-    if (!form || (form.id !== "miniForm" && form.id !== "contactForm")) return;
+    if (!form) return;
+    if (form.id === "tutorForm") {
+      e.preventDefault();
+      var fields = ["name", "phone", "email", "category", "subjects", "regions", "rate", "experience"];
+      var missing = fields.filter(function (k) { return !fieldVal(form, k); });
+      Array.prototype.forEach.call(form.querySelectorAll("input, select, textarea"), function (el) {
+        if (el.name && el.name !== "company") el.style.borderColor = missing.indexOf(el.name) >= 0 ? "#d33" : "";
+      });
+      var msg = document.getElementById("tutorMsg");
+      if (missing.length) {
+        if (msg) { msg.style.display = "block"; msg.style.color = "#c0392b"; msg.textContent = REQUIRED_MSG[siteLang()] || REQUIRED_MSG.en; }
+        return;
+      }
+      if (msg) msg.style.display = "none";
+      capture(form);
+      openTutorWhatsApp(form);
+      return;
+    }
+    if (form.id !== "miniForm" && form.id !== "contactForm") return;
     capture(form);
   }, false);
 

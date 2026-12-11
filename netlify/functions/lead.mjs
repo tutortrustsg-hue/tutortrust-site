@@ -7,7 +7,9 @@
 //   LEADS_WEBHOOK_SECRET  sent as the x-leads-secret header and as JSON field "secret"
 // The webhook payload is one flat object (name, phone, subject, format, region, postalCode,
 // budget, page, landingPage, referrer, utm_*, gclid, ttSource, language, timestamp, receivedAt,
-// leadId, form, event). Upsert on leadId + form. event is "created" or "updated".
+// leadId, form, event). form may be miniForm, contactForm, or tutorForm. A tutor registration
+// also includes email, category, subjects, regions, rate and experience. Upsert on leadId + form.
+// event is "created" or "updated".
 // A double-click with the same details does not write a second row and does not call the webhook again.
 import { getStore } from "@netlify/blobs";
 import { handleLead } from "../lib/leads.mjs";

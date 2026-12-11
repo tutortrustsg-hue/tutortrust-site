@@ -35,7 +35,7 @@ An agency suits families who want 1-to-1 attention on their child's weak topics,
 - Publishes its rates and tells you about fees upfront.
 - Replaces the tutor without charging again if the first lesson isn't the right fit.
 
-*At Tutor Trust SG (UEN 53472477M), parents pay $0 agency fees and no deposit, and only pay after the first lesson. Every tutor on your shortlist is vetted and background-checked. See [how to check any tuition agency](/resources/how-to-choose-a-legitimate-tuition-agency-singapore/).*
+*At Tutor Trust SG (UEN 53472477M), parents pay $0 agency fees and no deposit, and only pay after the 2nd lesson. Every tutor on your shortlist is vetted and background-checked. See [how to check any tuition agency](/resources/how-to-choose-a-legitimate-tuition-agency-singapore/).*
 
 ## When finding a tutor yourself fits best
 

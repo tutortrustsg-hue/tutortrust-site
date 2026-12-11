@@ -196,5 +196,71 @@ await ok("utm values can come from ttSource.q", async () => {
   assert.equal(saved.trafficSource, "sassymama");
 });
 
+await ok("tutorForm keeps category, email and experience with the standard lead fields", async () => {
+  const store = memStore();
+  const hooks = [];
+  const deps = {
+    store,
+    env: { LEADS_WEBHOOK_URL: "https://hooks.example/sheet", LEADS_WEBHOOK_SECRET: "sek" },
+    fetchImpl: async (url, init) => { hooks.push({ url, headers: init.headers, body: JSON.parse(init.body), rawBody: init.body }); return { ok: true }; },
+    now: () => new Date("2026-12-11T15:00:01.000Z"),
+  };
+  const res = await handleLead(req({
+    form: "tutorForm",
+    name: "Alya Tan",
+    phone: "91234567",
+    email: "alya@example.com",
+    category: "Part-Time",
+    subjects: "P5 Maths, Sec 1 Science",
+    regions: "East or online",
+    rate: "40-50",
+    experience: "3 years of primary maths. Last student improved from AL5 to AL2.",
+    leadId: "66666666-6666-4666-8666-666666666666",
+    page: "https://tutortrust.sg/become-a-tutor/",
+    landingPage: "/become-a-tutor/",
+    language: "en",
+    timestamp: "2026-12-11T15:00:00.000Z",
+  }), deps);
+  assert.equal(res.status, 200);
+  const saved = store.db.get("lead:66666666-6666-4666-8666-666666666666:tutorForm");
+  assert.equal(saved.name, "Alya Tan");
+  assert.equal(saved.phone, "91234567");
+  assert.equal(saved.subject, "P5 Maths, Sec 1 Science");
+  assert.equal(saved.region, "East or online");
+  assert.equal(saved.email, "alya@example.com");
+  assert.equal(saved.category, "Part-Time");
+  assert.equal(saved.experience, "3 years of primary maths. Last student improved from AL5 to AL2.");
+  assert.equal(saved.rate, "40-50");
+  assert.equal(hooks.length, 1);
+  assert.equal(hooks[0].body.event, "created");
+  assert.equal(hooks[0].body.category, "Part-Time");
+  assert.equal(hooks[0].body.email, "alya@example.com");
+  const ts = Math.floor(deps.now().getTime() / 1000);
+  const sig = createHmac("sha256", "sek").update(`${ts}.${hooks[0].rawBody}`).digest("hex");
+  assert.equal(hooks[0].headers["x-leads-signature"], `t=${ts},v1=${sig}`);
+  const parent = await handleLead(req({ ...valid, experience: "should not copy", category: "MOE" }), { store: memStore(), env: {} });
+  assert.equal(parent.status, 200);
+  const parentSaved = (await parent.json());
+  assert.equal(parentSaved.ok, true);
+});
+
+await ok("an unknown tutor category is stored blank and a parent form does not keep tutor-only fields", async () => {
+  const store = memStore();
+  const tutor = await handleLead(req({
+    form: "tutorForm", name: "Alya Tan", phone: "91234567", subjects: "Maths", category: "Super Tutor",
+    leadId: "77777777-7777-4777-8777-777777777777",
+  }), { store, env: {} });
+  assert.equal(tutor.status, 200);
+  const saved = store.db.get("lead:77777777-7777-4777-8777-777777777777:tutorForm");
+  assert.equal(saved.category, "");
+  assert.equal(saved.subject, "Maths");
+  const parentStore = memStore();
+  await handleLead(req({ ...valid, experience: "should not copy", email: "parent@example.com" }), { store: parentStore, env: {} });
+  const parent = parentStore.db.get("lead:11111111-2222-4333-8444-555555555555:miniForm");
+  assert.equal(parent.experience, undefined);
+  assert.equal(parent.email, undefined);
+  assert.equal(parent.category, undefined);
+});
+
 if (process.exitCode) process.exit(process.exitCode);
 console.log("lead tests passed");

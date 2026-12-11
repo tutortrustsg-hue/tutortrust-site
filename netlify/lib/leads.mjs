@@ -2,7 +2,8 @@
 // A lead is one row: key lead:{leadId}:{form}. The same id on a double-click updates that row instead of inserting another.
 import { createHmac } from "node:crypto";
 
-const FORMS = new Set(["miniForm", "contactForm"]);
+const FORMS = new Set(["miniForm", "contactForm", "tutorForm"]);
+const TUTOR_CATEGORIES = ["MOE", "Ex-MOE", "Full-Time", "Part-Time", "Undergrad"];
 
 export function cleanText(value, max) {
   return String(value ?? "")
@@ -26,7 +27,8 @@ export function validateLead(raw) {
 
   const name = cleanText(raw.name, 80);
   const phone = cleanText(raw.phone, 40);
-  const subject = cleanText(raw.subject, 200);
+  const subjects = cleanText(raw.subjects, 400);
+  const subject = cleanText(raw.subject, 200) || (form === "tutorForm" ? subjects : "");
   if (!name) return { ok: false, status: 400, error: "invalid payload" };
   if (digits(phone).length < 6) return { ok: false, status: 400, error: "invalid payload" };
   if (!subject) return { ok: false, status: 400, error: "invalid payload" };
@@ -41,7 +43,8 @@ export function validateLead(raw) {
   let format = cleanText(raw.format ?? raw.loc, 40).toLowerCase();
   if (format !== "home" && format !== "online") format = format === "" ? "" : format.slice(0, 40);
 
-  const region = cleanText(raw.region, 120);
+  const regions = cleanText(raw.regions, 200);
+  const region = cleanText(raw.region, 120) || (form === "tutorForm" ? regions : "");
   const postal = region.match(/(\d{6})/);
   let language = cleanText(raw.language, 16) || "en";
   if (!/^[A-Za-z-]{2,16}$/.test(language)) language = "en";
@@ -52,32 +55,39 @@ export function validateLead(raw) {
   let timestamp = cleanText(raw.timestamp, 40);
   if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}/.test(timestamp)) timestamp = "";
 
-  return {
-    ok: true,
-    lead: {
-      leadId,
-      form,
-      name,
-      phone,
-      subject,
-      format,
-      region,
-      postalCode: postal ? postal[1] : "",
-      budget: cleanText(raw.budget, 40),
-      page,
-      landingPage: cleanText(raw.landingPage || tt.l, 300),
-      referrer: cleanText(raw.referrer, 500),
-      utm_source: pick("utm_source", 200),
-      utm_medium: pick("utm_medium", 200),
-      utm_campaign: pick("utm_campaign", 200),
-      utm_content: pick("utm_content", 200),
-      gclid: pick("gclid", 200),
-      trafficSource: cleanText(raw.trafficSource || tt.s, 200),
-      ttSource: { l: cleanText(tt.l, 300), s: cleanText(tt.s, 200) },
-      language,
-      timestamp,
-    },
+  const lead = {
+    leadId,
+    form,
+    name,
+    phone,
+    subject,
+    format,
+    region,
+    postalCode: postal ? postal[1] : "",
+    budget: cleanText(raw.budget, 40),
+    page,
+    landingPage: cleanText(raw.landingPage || tt.l, 300),
+    referrer: cleanText(raw.referrer, 500),
+    utm_source: pick("utm_source", 200),
+    utm_medium: pick("utm_medium", 200),
+    utm_campaign: pick("utm_campaign", 200),
+    utm_content: pick("utm_content", 200),
+    gclid: pick("gclid", 200),
+    trafficSource: cleanText(raw.trafficSource || tt.s, 200),
+    ttSource: { l: cleanText(tt.l, 300), s: cleanText(tt.s, 200) },
+    language,
+    timestamp,
   };
+  if (form === "tutorForm") {
+    const category = cleanText(raw.category, 40);
+    lead.email = cleanText(raw.email, 160);
+    lead.category = TUTOR_CATEGORIES.includes(category) ? category : "";
+    lead.subjects = subjects || subject;
+    lead.regions = regions || region;
+    lead.rate = cleanText(raw.rate, 40);
+    lead.experience = cleanText(raw.experience, 2000);
+  }
+  return { ok: true, lead };
 }
 
 function json(status, body) {
@@ -88,7 +98,8 @@ function json(status, body) {
 }
 
 const SAME = ["name", "phone", "subject", "format", "region", "postalCode", "budget", "page", "landingPage", "referrer",
-  "utm_source", "utm_medium", "utm_campaign", "utm_content", "gclid", "trafficSource", "language"];
+  "utm_source", "utm_medium", "utm_campaign", "utm_content", "gclid", "trafficSource", "language",
+  "email", "category", "subjects", "regions", "rate", "experience"];
 
 async function forward(deps, record, event) {
   const hook = String(deps.env?.LEADS_WEBHOOK_URL || "").trim();

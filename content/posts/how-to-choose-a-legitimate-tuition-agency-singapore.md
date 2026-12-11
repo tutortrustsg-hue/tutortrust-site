@@ -17,7 +17,7 @@ This guide walks you through each check, the red flags to look out for, and what
 |---|---|---|---|
 | Business registration | Search the UEN or name on ACRA Bizfile | Live entity, name matches the website | No UEN, or the name does not match |
 | Fees for parents | Ask in writing before you agree | Clear hourly rate, no hidden fees | Vague "admin" or "matching" fees |
-| Deposits | Ask when the first payment is due | You pay after the first lesson | Deposit before you have met the tutor |
+| Deposits | Ask when the first payment is due | You pay after the 2nd lesson | Deposit before you have met the tutor |
 | Tutor vetting | Ask how tutors are screened | Qualifications and experience shown before you choose | "Trust us", no profile or credentials |
 | Replacement policy | Ask what happens if the fit is wrong | Free replacement tutor | New fee to find another tutor |
 | Contact details | Look for a phone number, email and business name | Consistent across website, WhatsApp and invoices | Personal account names you cannot trace |
@@ -51,7 +51,7 @@ Agencies make money in different ways, so ask before you agree to anything:
 
 Get the answers in writing (a WhatsApp message is fine). A legitimate agency will be happy to put its fees in writing.
 
-*At Tutor Trust SG, parents pay **$0 agency fees** and **no deposit**. You pay only the tutor's hourly rate, and only after the first lesson is completed. Our [2026/2027 tuition rates](/tuition-rates/) are published openly.*
+*At Tutor Trust SG, parents pay **$0 agency fees** and **no deposit**. You pay only the tutor's hourly rate, and only after the 2nd lesson is completed. Our [2026/2027 tuition rates](/tuition-rates/) are published openly.*
 
 ## Step 4: Ask how tutors are vetted
 
@@ -68,7 +68,7 @@ The agency is only as good as the tutors it sends. Ask:
 
 Even a great tutor may not suit every child. Ask what happens if the first lesson doesn't work out. Good agencies replace the tutor without charging another fee.
 
-*At Tutor Trust SG, if the teaching style isn't the right fit after the first lesson, you pay only for that one lesson and we arrange a replacement tutor at no extra cost.*
+*At Tutor Trust SG, if the teaching style isn't the right fit after the first lesson, you pay only after the 2nd lesson and we arrange a replacement tutor at no extra cost.*
 
 ## Red flags: when to walk away
 
@@ -85,7 +85,7 @@ Even a great tutor may not suit every child. Ask what happens if the first lesso
 |---|---|---|
 | Registration | Show its UEN, which you can check on Bizfile | Have no UEN, or one that doesn't match |
 | Fees | Publish its rates and put fees in writing | Add fees later, or keep pricing vague |
-| Payment | Let you pay after the first lesson | Ask for a deposit before you meet the tutor |
+| Payment | Let you pay after the 2nd lesson | Ask for a deposit before you meet the tutor |
 | Tutors | Show qualifications and experience before you choose | Send a tutor with no profile |
 | If it doesn't work out | Replace the tutor at no extra cost | Charge again to find someone new |
 
@@ -113,4 +113,4 @@ Before the first lesson you should know the tutor's education, teaching experien
 
 ## Ready to find a tutor?
 
-Tell us your child's level, subject and location on [WhatsApp](https://wa.me/6593888700) or through our [request form](/contact/). We usually send a shortlist of vetted tutors within 24 hours, with $0 agency fee and nothing to pay until after the first lesson.
+Tell us your child's level, subject and location on [WhatsApp](https://wa.me/6593888700) or through our [request form](/contact/). We usually send a shortlist of vetted tutors within 24 hours, with $0 agency fee and nothing to pay until after the 2nd lesson.

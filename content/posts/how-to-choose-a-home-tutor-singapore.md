@@ -54,7 +54,7 @@ Most families book one 1.5-hour lesson per subject each week. Typical monthly co
 
 Use our [budget calculator](/tuition-rates/#budget-calculator) to see exactly which tutors fit your monthly budget.
 
-Tutor Trust SG charges **$0 agency fees** to parents, and you only pay for lessons after the first one is completed.
+Tutor Trust SG charges **$0 agency fees** to parents, and you only pay for lessons after the 2nd lesson is completed.
 
 ## 6. Start early in the exam year
 
@@ -62,7 +62,7 @@ Demand for experienced tutors peaks between **May and September**, ahead of Prel
 
 ## 7. Treat the first lesson as a trial
 
-Watch how your child responds after the first lesson. Do they understand the explanations? Do they feel comfortable asking questions? If the fit isn't right, ask for a replacement tutor. With Tutor Trust SG you only pay for that one lesson.
+Watch how your child responds after the first lesson. Do they understand the explanations? Do they feel comfortable asking questions? If the fit isn't right, ask for a replacement tutor. With Tutor Trust SG you only pay after the 2nd lesson.
 
 ## Questions to ask before you confirm a tutor
 
