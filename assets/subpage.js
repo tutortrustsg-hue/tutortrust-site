@@ -77,6 +77,7 @@
     var missing = ["name", "phone", "subject"].filter(function (k) { return !d[k]; });
     $$("input", mini).forEach(function (i) { i.style.borderColor = missing.indexOf(i.name) >= 0 ? "#ff8a80" : ""; });
     if (missing.length) return;
+    if (window.ttCaptureLead) window.ttCaptureLead(mini);
     var zh = LANG === "zh";
     var lines = zh ? ["您好 Tutor Trust SG，我想申请补习老师。", "", "姓名：" + d.name, "电话号码：" + d.phone, "科目和年级：" + d.subject]
                    : ["Hi Tutor Trust SG, I'd like to request a tutor.", "", "Name: " + d.name, "Contact no.: " + d.phone, "Subject & level: " + d.subject];
@@ -108,6 +109,7 @@
       $$("input[required]", cf).forEach(function (i) { i.style.borderColor = missing.indexOf(i.name) >= 0 ? "#d33" : ""; });
       if (missing.length) { msg.textContent = REQ[LANG] || w.required; msg.style.display = "block"; return; }
       msg.style.display = "none";
+      if (window.ttCaptureLead) window.ttCaptureLead(cf);
       var lines = [w.hello, "", w.name + sep + d.name, w.phone + sep + d.phone, w.subject + sep + d.subject, w.loc + sep + w.locs[cf.loc.value],
                    online ? "" : w.region + sep + d.region, d.budget ? w.budget + sep + "$" + d.budget + w.perHour : ""];
       if (window.ttLead) window.ttLead("whatsapp-form", cf);
