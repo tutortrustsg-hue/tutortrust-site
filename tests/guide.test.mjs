@@ -1,0 +1,126 @@
+// The 2027 parent guide must build into the existing site without changing other pages' SEO fields.
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const dist = path.join(root, "dist");
+const GUIDE_PATH = "guides/psle-sec-2027-term-1-checklist/index.html";
+const GUIDE_URL = "https://tutortrust.sg/guides/psle-sec-2027-term-1-checklist/";
+
+execFileSync(process.execPath, ["build.js"], { cwd: root, stdio: "inherit" });
+
+function grab(html, re) {
+  const m = html.match(re);
+  return m ? m[1] : "";
+}
+function seoHash(html) {
+  const blob = [
+    grab(html, /<title>(.*?)<\/title>/s),
+    grab(html, /<meta name="description" content="([^"]*)"/),
+    grab(html, /<link rel="canonical" href="([^"]*)"/),
+    grab(html, /<meta name="robots" content="([^"]*)"/),
+    grab(html, /<meta property="og:title" content="([^"]*)"/),
+    grab(html, /<meta property="og:description" content="([^"]*)"/),
+  ].join("\n");
+  return createHash("sha256").update(blob).digest("hex");
+}
+
+const html = fs.readFileSync(path.join(dist, GUIDE_PATH), "utf8");
+assert.match(html, /<button[^>]*onclick="window\.print\(\)"[^>]*>Print \/ Save as PDF<\/button>/);
+assert.match(html, /@media print/);
+assert.match(html, /<script type="application\/ld\+json">\{"@context":"https:\/\/schema\.org","@type":"FAQPage"/);
+assert.match(html, /<script type="application\/ld\+json">\{"@context":"https:\/\/schema\.org","@type":"Article"/);
+assert.match(html, new RegExp(`<link rel="canonical" href="${GUIDE_URL.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}">`));
+assert.match(html, /payment only after the 2nd lesson/);
+assert.match(html, /\$0 agency fees/);
+assert.match(html, /no upfront deposit/);
+assert.match(html, /53472477M/);
+assert.match(html, /https:\/\/wa\.me\/6593888700/);
+assert.match(html, /\+65 9388 8700/);
+assert.match(html, /Monday 4 January 2027/);
+assert.match(html, /Tuesday 5 January 2027/);
+assert.match(html, /SEC/);
+assert.match(html, /O-Level/);
+assert.match(html, /id="guideForm"/);
+assert.match(html, /name="name"/);
+assert.match(html, /name="phone"/);
+assert.match(html, /name="subject"/);
+assert.match(html, /id="psle-catch-up"/);
+assert.match(html, /id="sec-diagnostic"/);
+assert.match(html, /id="study-block"/);
+assert.match(html, /id="early-signs"/);
+assert.match(html, /id="p5-sort"/);
+assert.match(html, /<title>PSLE &amp; SEC 2027 Term 1 Catch-Up &amp; Diagnostic Checklist \(Free Singapore Parent Guide\)<\/title>/);
+const description = grab(html, /<meta name="description" content="([^"]*)"/);
+assert.ok(description.length <= 158, `description is ${description.length} characters`);
+assert.match(description, /O-Level/);
+assert.doesNotMatch(description, /…/);
+
+const faq = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1])).find(j => j["@type"] === "FAQPage");
+const article = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1])).find(j => j["@type"] === "Article");
+assert.ok(faq && article);
+assert.equal(faq.url, GUIDE_URL);
+assert.equal(article.url, GUIDE_URL);
+assert.equal(article.headline, "PSLE & SEC 2027 Term 1 Catch-Up & Diagnostic Checklist (Free Singapore Parent Guide)");
+assert.ok(faq.mainEntity.length >= 5);
+for (const q of faq.mainEntity) {
+  assert.equal(q["@type"], "Question");
+  assert.match(html, new RegExp(q.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+  assert.equal(typeof q.acceptedAnswer.text, "string");
+  assert.ok(q.acceptedAnswer.text.length > 40);
+}
+
+const track = fs.readFileSync(path.join(dist, "assets/track.js"), "utf8");
+assert.match(track, /\/api\/lead/);
+assert.match(track, /navigator\.sendBeacon/);
+assert.match(track, /guideForm/);
+const sub = fs.readFileSync(path.join(dist, "assets/subpage.js"), "utf8");
+assert.match(sub, /guideForm/);
+assert.match(sub, /ttCaptureLead/);
+
+const sitemap = fs.readFileSync(path.join(dist, "sitemap.xml"), "utf8");
+const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+const before = fs.readFileSync(path.join(root, "tests/fixtures/sitemap-urls.txt"), "utf8").trim().split("\n");
+assert.equal(before.length, 703);
+assert.equal(locs.length, 704);
+assert.equal(new Set(locs).size, 704);
+const extra = locs.filter(u => !before.includes(u));
+assert.deepEqual(extra, [GUIDE_URL]);
+for (const u of before) assert.ok(locs.includes(u), `missing previous sitemap URL ${u}`);
+
+const home = fs.readFileSync(path.join(dist, "index.html"), "utf8");
+assert.match(home, /href="guides\/psle-sec-2027-term-1-checklist\/"/);
+assert.match(home, /<link rel="canonical" href="https:\/\/tutortrust\.sg\/">/);
+assert.equal((home.match(/guides\/psle-sec-2027-term-1-checklist\//g) || []).length, 1);
+
+const seoRows = fs.readFileSync(path.join(root, "tests/fixtures/page-seo.tsv"), "utf8").trim().split("\n");
+assert.equal(seoRows.length, 705);
+const seen = new Set();
+for (const row of seoRows) {
+  const [file, hash] = row.split("\t");
+  seen.add(file);
+  const built = fs.readFileSync(path.join(dist, file), "utf8");
+  assert.equal(seoHash(built), hash, `SEO fields changed on ${file}`);
+}
+const builtPages = [];
+(function walk(dir) {
+  for (const name of fs.readdirSync(dir)) {
+    const abs = path.join(dir, name);
+    if (fs.statSync(abs).isDirectory()) walk(abs);
+    else if (name === "index.html") builtPages.push(path.relative(dist, abs));
+  }
+})(dist);
+const added = builtPages.filter(f => !seen.has(f));
+assert.deepEqual(added, [GUIDE_PATH]);
+
+function sha(file) { return createHash("sha256").update(fs.readFileSync(file)).digest("hex"); }
+assert.equal(sha(path.join(dist, "robots.txt")), sha(path.join(root, "robots.txt")));
+assert.equal(sha(path.join(dist, "robots.txt")), "0c39319c3594fd357a84015254362b7fd7abe9faf41310cd9dcda56de48afd8c");
+assert.equal(sha(path.join(dist, "_redirects")), "7386c8cb33689e5ae297045cacfbad3be70d440bdefc6ada0bd94f191da4d4e4");
+assert.doesNotMatch(fs.readFileSync(path.join(dist, "_redirects"), "utf8"), /psle-sec-2027-term-1-checklist/);
+
+console.log("✓ 2027 parent guide builds, prints, and leaves the other 703 sitemap URLs unchanged");

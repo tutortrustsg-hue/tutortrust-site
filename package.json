@@ -4,7 +4,7 @@
   "description": "Tutor Trust SG website (static, built by build.js) and the WhatsApp assistant (netlify/functions).",
   "scripts": {
     "build": "node build.js",
-    "test": "node tests/assistant.test.mjs && node tests/lead.test.mjs"
+    "test": "node tests/assistant.test.mjs && node tests/lead.test.mjs && node tests/guide.test.mjs"
   },
   "dependencies": {
     "@netlify/blobs": "^8.1.0"

@@ -260,6 +260,8 @@ function finish(html, depth, cmsEntry) {   // editor hooks + award badge in the 
   // Footer: link the budget calculator next to Tuition Rates on every page
   html = html.replace(/(<li><a href="([^"]*)tuition-rates\/" data-zh="补习费用"[^>]*>Tuition Rates<\/a><\/li>)/, `$1\n          <li><a href="$2tuition-budget-calculator/">Budget Calculator</a></li>`);
   html = html.replace(/(<li><a href="([^"]*)faq\/" data-zh="常见问题"[^>]*>FAQ<\/a><\/li>)/, `$1\n          <li><a href="$2become-a-tutor/" data-zh="成为老师" data-ms="Jadi Tutor" data-ta="ஆசிரியராக சேருங்கள்">Become a Tutor</a></li>`);
+  // Footer only (the nav link has data-nav between href and data-zh, so it does not match).
+  html = html.replace(/(<li><a href="([^"]*)resources\/" data-zh="免费笔记"[^>]*>Free Notes<\/a><\/li>)/, `$1\n          <li><a href="$2guides/psle-sec-2027-term-1-checklist/" data-zh="2027学年第一学期清单" data-ms="Senarai Semak Penggal 1 2027" data-ta="2027 முதல் கால சரிபார்ப்பு">2027 Term 1 Checklist</a></li>`);
   return html.replace("</body>", `<script src="${up(depth)}assets/cms-edit.js" defer></script>\n</body>`);
 }
 
@@ -1470,6 +1472,43 @@ ${FAQS.map(([q, a]) => `        <details class="faq-d"><summary>${esc(q)}</summa
   fs.writeFileSync(f, html);
   outputs.push({ url, sources: ["build.js"], lastmod: null });
 }
+/* ------------------------------------------------------------------ 5e. Free 2027 parent guide */
+{
+  const url = "/guides/psle-sec-2027-term-1-checklist/";
+  const title = "PSLE & SEC 2027 Term 1 Catch-Up & Diagnostic Checklist (Free Singapore Parent Guide)";
+  const desc = "Free printable Singapore parent checklist for Term 1 2027: P5 to P6 PSLE catch-up, plus Sec 3–4 SEC (O-Level) diagnostics before 4 January.";
+  const faqs = [
+    ["When does MOE Term 1 2027 start?", "MOE primary and secondary schools start Term 1 on Monday 4 January 2027. Primary 1 and Kindergarten 1 start that day. Primary 2 to Primary 6, and Kindergarten 2, report on Tuesday 5 January 2027. Term 1 ends on Friday 12 March 2027. Junior College Year 1 starts later, on Wednesday 3 February 2027. Source: MOE, School Terms and Holidays for 2027."],
+    ["What is the SEC exam, and is the O-Level still the name to use in 2027?", "2027 is the first year of the Singapore-Cambridge Secondary Education Certificate (SEC). It replaces the GCE O-Level and N-Level exams for Sec 4 students. Students still sit each subject at G1, G2 or G3. G3 follows the former O-Level standard, so parents searching for O-Level tuition for 2027 are looking at this same Sec 4 year under the SEC name. The PSLE is a different exam and still applies to Primary 6."],
+    ["What should a P5 child do in December before PSLE 2027?", "Sort last year's mistakes by topic, then relearn the top three weak topics before doing more practice papers. Add 15 minutes of reading a day and keep a one-page-per-error mistake notebook. A weekly 20-minute review in Term 1 matters more than a long holiday crash course."],
+    ["When is WA1 in Term 1 2027?", "There is no single national WA1 date. Each school sets Weighted Assessment 1, often in February, and publishes the week in its Term 1 calendar. Write those dates down in the first two weeks of school. Primary 1 and Primary 2 do not sit weighted assessments."],
+    ["Does Tutor Trust SG charge parents an agency fee or a deposit?", "No. Parents pay $0 agency fees and no upfront deposit, with payment only after the 2nd lesson, at the tutor's hourly rate. Tutor Trust SG is registered in Singapore, ACRA UEN 53472477M. You can WhatsApp +65 9388 8700. Asking for a shortlist does not oblige you to book."],
+    ["Can I print this checklist or save it as a PDF?", "Yes. Use Print / Save as PDF on this page. The print dialog can send the checklists to a printer or save them as a PDF. Ticks you make are saved in this browser on this device until you clear them."],
+  ];
+  const waText = "Hi Tutor Trust SG, I read your free PSLE & SEC (O-Level) 2027 Term 1 checklist. I'd like a tutor shortlist before Term 1 starts on 4 January 2027.\nLevel and subject: \nHome or online: ";
+  const faqHtml = faqs.map(([q, a]) => `<details class="faq-d"><summary>${esc(q)}</summary><div class="faq-a"><p>${esc(a)}</p></div></details>`).join("");
+  let main = read("templates/psle-sec-2027-guide.html")
+    .replace("{{CRUMBS}}", crumbs(2, [["2027 Term 1 Checklist"]]))
+    .replace("{{FAQS}}", faqHtml)
+    .replaceAll("{{WA_ICON}}", WA_ICON)
+    .replaceAll("{{WA}}", waLink(waText));
+  main = relativize(main, 2);
+  writeOut("guides/psle-sec-2027-term-1-checklist/index.html", page({
+    depth: 2, nav: "", url, title, desc, ogType: "article",
+    extraHead: `\n<meta name="keywords" content="PSLE 2027, SEC 2027, O-Level, N-Level, Singapore Term 1 checklist, WA1, Full SBB, parent guide">\n<meta property="article:published_time" content="2026-12-11">\n<meta property="article:modified_time" content="2026-12-11">`,
+    lds: [
+      crumbLD([["2027 Term 1 Checklist", url]]),
+      { "@context": "https://schema.org", "@type": "Article", headline: title, name: title, description: desc,
+        url: BASE + url, mainEntityOfPage: BASE + url, inLanguage: "en-SG", isAccessibleForFree: true,
+        datePublished: "2026-12-11T09:00:00+08:00", dateModified: "2026-12-11T09:00:00+08:00",
+        keywords: "PSLE 2027, SEC 2027, O-Level, N-Level, Term 1, WA1, Singapore parent checklist",
+        author: ORG, publisher: { ...ORG, logo: { "@type": "ImageObject", url: LOGO } },
+        about: ["PSLE", "Singapore-Cambridge Secondary Education Certificate", "O-Level"].map(name => ({ "@type": "Thing", name })) },
+      { "@context": "https://schema.org", "@type": "FAQPage", url: BASE + url, mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+    ],
+    main, cms: "collections/pages/entries/psle-sec-2027-term-1-checklist",
+  }), ["build.js", "templates/psle-sec-2027-guide.html"], "2026-12-11");
+}
 /* ------------------------------------------------------------------ 6. sitemap, redirects */
 const seen = new Set();
 const urls = outputs.filter(o => !o.url.startsWith("/admin") && o.url !== "/get-a-tutor/" && !seen.has(o.url) && seen.add(o.url)).map(o => {
@@ -1522,6 +1561,7 @@ ${Object.entries(SYL.pages).map(([pth, y]) => {
 }).join("\n")}
 
 ## Guides for parents
+- [PSLE & SEC 2027 Term 1 Catch-Up & Diagnostic Checklist](${BASE}/guides/psle-sec-2027-term-1-checklist/): free printable parent checklist for the December holidays, P5 to P6 PSLE catch-up, and Sec 3–4 SEC (O-Level) diagnostics before Term 1
 ${POSTS.map(p => `- [${p.title}](${BASE}/resources/${p.slug}/): ${p.description || ""}`).join("\n")}
 - [Free Notes](${BASE}/resources/): free revision notes
 ${NOTE_SETS.map(ns => `- [${ns.title}](${BASE}/resources/${ns.id}/): ${ns.description}\n` + ns.topics.map(t => `  - [${t.title}](${BASE}/resources/${ns.id}/${t.slug}/)`).join("\n")).join("\n")}

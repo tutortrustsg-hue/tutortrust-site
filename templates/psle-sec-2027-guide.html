@@ -1,0 +1,342 @@
+<style>
+.pg-hero h1{max-width:16em;font-size:clamp(1.75rem,3.6vw,2.7rem)}
+#psle-catch-up,#sec-diagnostic,#study-block,#early-signs,#faq,#shortlist,#algebra,#sciences,#sbb,#wa1{scroll-margin-top:88px}
+.pg-hero p{max-width:40rem}
+.pg-toolbar{background:#fff;border-bottom:1px solid var(--line)}
+.pg-toolbar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;padding-top:14px;padding-bottom:14px}
+.pg-toolbar p{margin:0;color:var(--muted);font-size:.92rem;max-width:36rem}
+.pg-jump{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.pg-jump a{display:inline-block;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff;text-decoration:none;font-weight:700;font-size:.86rem}
+.pg-jump a:hover{background:#fff;color:var(--blue)}
+.pg-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 22px;padding:0;list-style:none}
+.pg-facts li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.pg-facts b{display:block;color:var(--blue);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.pg-facts span{display:block;font-weight:700;line-height:1.4}
+.pg-note{background:var(--gold-soft);border:1px solid #f2d77a;border-radius:16px;padding:14px 16px;margin:0 0 18px}
+.pg-note p{margin:0}
+.pg-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.pg-item{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.pg-item label{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;cursor:pointer}
+.pg-item input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--blue)}
+.pg-item b{display:block;font-size:1.05rem;margin-bottom:4px}
+.pg-how{display:block;color:var(--muted);font-weight:500;line-height:1.6}
+.pg-how p{margin:0 0 .7em}
+.pg-how p:last-child{margin:0}
+.pg-item:has(input:checked){border-color:var(--blue-line);background:#f4f8ff}
+.pg-item:has(input:checked) b{color:var(--blue-deep)}
+.pg-sub{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.pg-sub .pg-item{box-shadow:none}
+.pg-kicker{margin:22px 0 10px;font-size:1.15rem}
+.pg-signs{width:100%;border-collapse:collapse;background:#fff;font-size:.95rem}
+.pg-signs th,.pg-signs td{border:1px solid var(--line);padding:12px 14px;text-align:left;vertical-align:top;line-height:1.5}
+.pg-signs th{background:var(--blue-soft);color:var(--blue-deep);font-size:.82rem}
+.pg-signs tbody th{font-weight:800;width:18%}
+.pg-cal{width:100%;border-collapse:collapse;background:#fff}
+.pg-cal th,.pg-cal td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+.pg-cal th{background:var(--blue-soft);color:var(--blue-deep)}
+.pg-cal td:first-child{font-weight:700;white-space:nowrap}
+.pg-src{font-size:.9rem;color:var(--muted)}
+.pg-form .btn-row{margin-top:8px}
+.pg-print-only{display:none}
+@media (max-width:900px){
+  .pg-facts{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .pg-signs thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .pg-signs,.pg-signs tbody,.pg-signs tr,.pg-signs td,.pg-signs tbody th{display:block;width:auto}
+  .pg-signs tr{margin:0 0 14px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+  .pg-signs td,.pg-signs tbody th{border:0;border-top:1px solid var(--line)}
+  .pg-signs tbody th{border-top:0;background:var(--blue-soft)}
+  .pg-signs td::before{content:attr(data-label);display:block;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);margin-bottom:4px}
+  .pg-cal td:first-child{white-space:normal}
+}
+@media (max-width:560px){
+  .pg-facts{grid-template-columns:1fr}
+  .pg-toolbar .wrap{flex-direction:column;align-items:flex-end}
+  .pg-toolbar p{text-align:left;align-self:stretch}
+  .pg-item label{padding:14px}
+}
+@media print{
+  @page{margin:12mm}
+  body{background:#fff!important;color:#000!important;font-size:11pt}
+  .topbar,header.site,footer.site,.wa-float,.en-only,.pg-noprint,.pg-toolbar,.pg-jump{display:none!important}
+  .pg-print-only{display:block;font-size:10pt;margin:0 0 10px;color:#000}
+  .page-hero{background:#fff!important;color:#000!important;padding:0 0 8px!important}
+  .page-hero::after{display:none!important}
+  .page-hero h1,.page-hero p,.page-hero .eyebrow,.crumbs,.crumbs a,.pg-jump a{color:#000!important;background:transparent!important;border-color:#000!important}
+  .pg-jump a{padding:0 8px 0 0}
+  .section{padding:12px 0!important}
+  .section.white{background:#fff!important}
+  .pg-facts{display:block}
+  .pg-facts li,.pg-item,.pg-note{box-shadow:none;break-inside:avoid}
+  .pg-item label{padding:8px 0}
+  .pg-how,.muted,.pg-src{color:#000}
+  .pg-signs,.pg-signs thead,.pg-signs tbody,.pg-signs tr,.pg-signs th,.pg-signs td{display:table;display:revert}
+  .pg-signs{display:table;width:100%;font-size:9pt}
+  .pg-signs thead{display:table-header-group;position:static;width:auto;height:auto;overflow:visible;clip:auto}
+  .pg-signs tbody{display:table-row-group}
+  .pg-signs tr{display:table-row;margin:0;border:0;break-inside:avoid}
+  .pg-signs th,.pg-signs td,.pg-signs tbody th{display:table-cell;width:auto;border:1px solid #000;background:#fff;color:#000}
+  .pg-signs td::before{content:none!important;display:none!important}
+  .pg-cal{font-size:9.5pt}
+  .pg-cal th{background:#fff;color:#000}
+  a{color:#000;text-decoration:none}
+  .faq-d{break-inside:avoid;box-shadow:none}
+}
+</style>
+<p class="pg-print-only">Tutor Trust SG · Free parent guide · https://tutortrust.sg/guides/psle-sec-2027-term-1-checklist/ · WhatsApp +65 9388 8700 · UEN 53472477M · $0 agency fees, no upfront deposit, payment only after the 2nd lesson.</p>
+<section class="page-hero pg-hero" id="overview">
+  <div class="wrap">
+    {{CRUMBS}}
+    <span class="eyebrow">Free parent guide · Term 1 2027</span>
+    <h1>PSLE &amp; SEC 2027 Term 1 Catch-Up &amp; Diagnostic Checklist</h1>
+    <p>A saveable checklist for the December holidays and the first weeks of school. It is written for parents of a P5 child moving into the PSLE year, and for Sec 2 and Sec 4 families facing the first Singapore-Cambridge SEC exams (the exam that replaces the O-Level and N-Level).</p>
+    <ul class="pg-jump">
+      <li><a href="#psle-catch-up">P5 to P6 catch-up</a></li>
+      <li><a href="#sec-diagnostic">SEC (O-Level) diagnostic</a></li>
+      <li><a href="#study-block">20-minute study block</a></li>
+      <li><a href="#early-signs">Early signs</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+  </div>
+</section>
+<div class="pg-toolbar pg-noprint">
+  <div class="wrap">
+    <button type="button" class="btn btn-outline" id="printGuide" onclick="window.print()">Print / Save as PDF</button>
+    <p>Ticks stay in this browser until you clear them. To keep a paper copy, print this page or choose <b>Save as PDF</b> in the print dialog.</p>
+    <button type="button" class="btn btn-ghost" id="pgClear" style="border-color:var(--line);color:var(--blue);background:#fff">Clear saved ticks</button>
+  </div>
+</div>
+<section class="section">
+  <div class="wrap">
+    <ul class="pg-facts">
+      <li><b>Term 1 starts</b><span>Monday 4 January 2027. Primary and secondary schools begin that day.</span></li>
+      <li><b>P2 to P6 report</b><span>Tuesday 5 January 2027. P1 and K1 start on Monday 4 January.</span></li>
+      <li><b>First SEC year</b><span>Sec 4 students sit the SEC in 2027. It replaces the O-Level and the N-Level.</span></li>
+      <li><b>PSLE is unchanged</b><span>P6 in 2027 still sits the PSLE. SEC is the secondary exam, not a new primary exam.</span></li>
+    </ul>
+    <div class="pg-note">
+      <p><b>How to use this page.</b> Work top to bottom once in December, then again in the week of 4 January with the school calendar beside you. Tick a box only when the action is done. This is a parent routine, not a judgement of your child. Schools teach topics in different orders, so the school letter wins if a date here is only a typical window.</p>
+    </div>
+    <p>Term 1 runs from Monday 4 January to Friday 12 March 2027. The March holiday is Saturday 13 March to Sunday 21 March, and Term 2 starts Monday 22 March. Junior College Year 1 starts later, on Wednesday 3 February 2027. This page is for primary and secondary families. Dates are from the Ministry of Education’s <a href="https://www.moe.gov.sg/news/press-releases/20260714-school-terms-and-holidays-for-2027" target="_blank" rel="noopener">School Terms and Holidays for 2027</a>.</p>
+    <p>Tutor Trust SG is a registered Singapore business (ACRA UEN 53472477M). Parents pay <b>$0 agency fees</b> and <b>no upfront deposit</b>, with <b>payment only after the 2nd lesson</b>. If you want a human to look at one subject with you, WhatsApp <a href="https://wa.me/6593888700" target="_blank" rel="noopener">+65 9388 8700</a>. You do not need to book anyone to use the checklists below.</p>
+  </div>
+</section>
+
+<div id="pgChecks">
+<section class="section white" id="psle-catch-up">
+  <div class="wrap narrow">
+    <div class="section-head">
+      <span class="eyebrow">Section 1 · Primary</span>
+      <h2>6-step December holiday catch-up checklist (P5 to P6, PSLE 2027)</h2>
+      <p class="lead">Use this if your child is finishing Primary 5 and will be in the PSLE year in 2027. The aim is three repaired topics, not a finished stack of assessment books.</p>
+    </div>
+    <ol class="pg-list">
+      <li class="pg-item"><label><input type="checkbox" id="p5-sort"><span><b>1. Sort P5 mistakes by topic</b><span class="pg-how"><p>Take the last two weighted assessments, the end-of-year paper, and workbook pages that already have corrections. Do not sort them by date. Make four headings: Maths, English, Science, Mother Tongue. Under each, write the topic name the school uses, such as “percentage”, “inference” or “energy”, not “Paper 2 Q4”.</p><p>A mistake you cannot name is the one to ask the teacher about in the first week. One page of topic names is enough. The year-by-year picture of what P5 usually adds is in <a href="/resources/primary-4-to-psle-year-by-year-plan/">From Primary 4 to PSLE</a>.</p></span></span></label></li>
+      <li class="pg-item"><label><input type="checkbox" id="p5-top3"><span><b>2. Fix the top 3 weak topics before anything else</b><span class="pg-how"><p>From those headings, circle the three topics that cost the most marks or showed up more than once. Leave the rest alone until these three are steady. Write them on a sticky note: subject, topic, and what “steady” means. A useful line is “four questions in a row, without looking at the worked answer”.</p><p>If everything feels weak, the top three are still the right cut. A December plan with ten topics becomes a plan that does not start.</p></span></span></label></li>
+      <li class="pg-item"><label><input type="checkbox" id="p5-relearn"><span><b>3. Relearn the method before drilling more questions</b><span class="pg-how"><p>For each of the three topics, spend one sitting on the method only. Read one worked example, cover it, and redo it on blank paper. Then do five fresh questions. If two of the five are wrong for the same reason, stop and relearn. More papers on a shaky method just practise the mistake.</p><p>For Maths, <a href="/resources/psle-maths-heuristics-bar-models-guide/">PSLE Maths heuristics and bar models</a> is a short reminder of the pictures schools expect. Primary subject pages for <a href="/subjects/primary/maths/">Maths</a>, <a href="/subjects/primary/english/">English</a> and <a href="/subjects/primary/science/">Science</a> list what tutors usually cover, if you want the topic names in one place.</p></span></span></label></li>
+      <li class="pg-item"><label><input type="checkbox" id="p5-reading"><span><b>4. Keep a daily 15-minute read</b><span class="pg-how"><p>Attach it to a time that already exists: after dinner, or before lights out. Ten minutes quiet, five minutes aloud. Listen for two things only: a word they do not know, and a sentence they cannot explain in their own words. Write those words down. Do not turn the read into a comprehension worksheet every night.</p><p>Use English on most days. If Mother Tongue is one of the top three topics, use two of the days for a Mother Tongue book or a school reader instead.</p></span></span></label></li>
+      <li class="pg-item"><label><input type="checkbox" id="p5-notebook"><span><b>5. Start a mistake notebook</b><span class="pg-how"><p>One small paper notebook. One page per error, four lines:</p><p>the question, copied short; the wrong step; the correct step, in your child’s words; one similar question, done straight away.</p><p>If the same error fills three pages, that topic goes back to step 3. Copying a correction from the board does not count as a page. More revision habits are in <a href="/resources/exam-revision-tips-at-home/">10 ways to revise at home</a>.</p></span></span></label></li>
+      <li class="pg-item"><label><input type="checkbox" id="p5-rhythm"><span><b>6. Set a weekly Term 1 review, and keep it short</b><span class="pg-how"><p>P2 to P6 report on Tuesday 5 January 2027. From that week, keep a 20-minute check once a week, ideally Sunday:</p><p>what was taught, in your child’s words; one question they got wrong; one thing to redo next week, not ten.</p><p>Stop at 20 minutes. Term 1 is for noticing gaps before they stack up. It is not for finishing the PSLE syllabus in January. The PSLE itself is still later in the year. SEAB has not published the 2027 PSLE dates at the time this guide was written, so use the school calendar for oral and written windows when it arrives.</p></span></span></label></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="sec-diagnostic">
+  <div class="wrap narrow">
+    <div class="section-head">
+      <span class="eyebrow">Section 2 · Secondary</span>
+      <h2>Sec 2 to Sec 3, and Sec 4 SEC (O-Level) diagnostic checklist</h2>
+      <p class="lead">Two groups share this list. Sec 2 students moving into Sec 3, when Additional Mathematics and Pure Sciences often start. And Sec 4 students in 2027, the first cohort to sit the Singapore-Cambridge Secondary Education Certificate instead of the O-Level and N-Level.</p>
+    </div>
+    <p>If you have been searching for “O-Level tuition 2027”, this is that year, under the SEC name. Students still take each subject at G1, G2 or G3. G3 is the former Express / O-Level standard, G2 the former N(A)-Level standard, and G1 the former N(T)-Level standard. The longer explanation, including how grades are reported, is in <a href="/resources/full-subject-based-banding-sec-guide/">Full Subject-Based Banding and the new SEC</a>.</p>
+    <p>The SEC written papers are not in Term 1. English Language and Mother Tongue written papers are in September, and other written papers run from October to November. Term 1 is when you find which topics are already shaky. Orals, listening and practicals come before the written papers. Check <a href="https://www.seab.gov.sg/secondary-education-certificate-sec/" target="_blank" rel="noopener">SEAB’s SEC page</a> for the latest timetable.</p>
+
+    <h3 class="pg-kicker" id="algebra">A-Math and G3 Math: algebra foundations</h3>
+    <p>Before Sec 3 A-Math, or before Sec 4 revision at G3 (O-Level standard), try two questions on each line with the book closed. Tick the line only if both are correct without help. If three or more lines stay unticked, spend the holiday on those lines. Do not start a stack of A-Math papers yet. E-Math still carries a full SEC paper, so a child taking both needs the E-Math lines as well. See <a href="/subjects/secondary/a-maths/">A-Maths</a>, <a href="/subjects/secondary/e-maths/">E-Maths</a> and <a href="/resources/e-math-vs-a-math-difference/">E-Math versus A-Math</a>.</p>
+    <ul class="pg-list">
+      <li class="pg-item"><label><input type="checkbox" id="alg-expand"><span><b>Expand and simplify</b><span class="pg-how">Linear expressions, and squares such as (a + b)² and (a − b)². They should show every line, not only the last line.</span></span></label></li>
+      <li class="pg-item"><label><input type="checkbox" id="alg-factor"><span><b>Factorise</b><span class="pg-how">Common factor, difference of two squares, and a simple trinomial such as x² + 5x + 6.</span></span></label></li>
+      <li class="pg-item"><label><input type="checkbox" id="alg-frac"><span><b>Algebraic fractions</b><span class="pg-how">Simplify one fraction, then add two fractions with different denominators.</span></span></label></li>
+      <li class="pg-item"><label><input type="checkbox" id="alg-linear"><span><b>Linear equations</b><span class="pg-how">Includes brackets and a fraction. The unknown ends on one side, with a check by substitution.</span></span></label></li>
+      <li class="pg-item"><label><input type="checkbox" id="alg-simul"><span><b>Simultaneous linear equations</b><span class="pg-how">One pair, solved by elimination or substitution, and checked in both equations.</span></span></label></li>
+      <li class="pg-item"><label><input type="checkbox" id="alg-index"><span><b>Indices</b><span class="pg-how">Multiply and divide powers with the same base, and the meaning of a zero power. No calculator for this line.</span></span></label></li>
+      <li class="pg-item"><label><input type="checkbox" id="alg-formula"><span><b>Change the subject</b><span class="pg-how">A simple formula with one step of squares or a fraction, rearranged for the letter the question names.</span></span></label></li>
+      <li class="pg-item"><label><input type="checkbox" id="alg-line"><span><b>Straight-line graphs</b><span class="pg-how">Gradient, and y = mx + c. If the school has not taught graphs yet, leave this unticked. That is a sequence difference, not a gap.</span></span></label></li>
+    </ul>
+
+    <h3 class="pg-kicker" id="sciences">Pure Sciences and Combined Sciences</h3>
+    <p>Write down the actual combination before buying any assessment book. Schools do not all offer the same pair. Habits differ even when the topic name is the same. Subject coverage is summarised on the <a href="/subjects/secondary/sciences/">Secondary Sciences</a> page.</p>
+    <ul class="pg-list">
+      <li class="pg-item"><label><input type="checkbox" id="sci-which"><span><b>Name the papers</b><span class="pg-how">List each science and whether it is Pure or Combined, and the band (G1, G2 or G3). “Science” on a report book is not specific enough for Term 1.</span></span></label></li>
+      <li class="pg-item"><label><input type="checkbox" id="sci-pure"><span><b>Pure Science habit</b><span class="pg-how">One science, more depth, more data and experiment questions. Once a week, answer one “explain” question in full sentences, then mark it against the keywords only. A long story without the keyword does not score.</span></span></label></li>
+      <li class="pg-item"><label><input type="checkbox" id="sci-comb"><span><b>Combined Science habit</b><span class="pg-how">Two sciences in less time. Keep a two-column page so definitions do not mix, for example heat in Physics and temperature in Chemistry. Revise one column a week, not both on the night before a test.</span></span></label></li>
+      <li class="pg-item"><label><input type="checkbox" id="sci-q"><span><b>Use the question’s numbers</b><span class="pg-how">For either route: read “state”, “describe” and “explain” as different instructions. A memorised definition that ignores the values in the question loses the mark. Circle the command word before writing.</span></span></label></li>
+    </ul>
+
+    <h3 class="pg-kicker" id="sbb">Full SBB subject bands</h3>
+    <ul class="pg-list">
+      <li class="pg-item"><label><input type="checkbox" id="sbb-list"><span><b>One page of bands</b><span class="pg-how">Every subject, with G1, G2 or G3 written next to it. Put the page on the fridge. A child can be G3 in Maths and G2 in another subject. The WA paper and the SEC paper are set at that band.</span></span></label></li>
+      <li class="pg-item"><label><input type="checkbox" id="sbb-ask"><span><b>Ask before WA1 how a move works</b><span class="pg-how">If you are wondering whether your child might take a subject at a higher or lower band, ask the form teacher what evidence the school uses. One test is a weak reason to guess. Do this in the first fortnight, while the decision is still ahead of you.</span></span></label></li>
+    </ul>
+
+    <h3 class="pg-kicker" id="wa1">Term 1 WA1 milestone calendar</h3>
+    <p>There is no national WA1 date. Each school sets Weighted Assessment 1 and prints it in the Term 1 calendar. Primary 1 and Primary 2 do not sit weighted assessments. From Primary 3, and throughout secondary school, use the dates the school sends home. The February row below is a typical window, not an instruction to invent a test the school has not set.</p>
+    <div class="table-wrap">
+      <table class="pg-cal">
+        <caption class="sr-only">Parent milestone calendar for MOE Term 1 2027</caption>
+        <thead><tr><th scope="col">When</th><th scope="col">What to do at home</th></tr></thead>
+        <tbody>
+          <tr><td>Mon 4 Jan</td><td>Term 1 starts. Secondary students report. Primary 1 starts. Read the first school letter the day it arrives.</td></tr>
+          <tr><td>Tue 5 Jan</td><td>Primary 2 to Primary 6 report. Confirm the weekly 20-minute review from section 1 has a day and a time.</td></tr>
+          <tr><td>By Fri 22 Jan</td><td>You have copied the school’s WA dates, and written the subject bands (G1, G2, G3) or Standard / Foundation for primary.</td></tr>
+          <tr><td>February</td><td>Typical window for WA1. The exact week is the school’s. The weekend before that week, do one short timed set on the weakest topic only.</td></tr>
+          <tr><td>Week of 1 Mar</td><td>When a marked script comes back, copy one repeated mistake into the notebook. Leave the cover-page mark alone for a day.</td></tr>
+          <tr><td>Fri 12 Mar</td><td>Term 1 ends. March holiday is 13 to 21 March. One look through the notebook, then a real break. Term 2 starts Monday 22 March.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="pg-list" style="margin-top:14px">
+      <li class="pg-item"><label><input type="checkbox" id="wa-dates"><span><b>School WA dates are written down</b><span class="pg-how">Copied from the school calendar, not from a group chat. Include the subject and the week.</span></span></label></li>
+      <li class="pg-item"><label><input type="checkbox" id="wa-rehearse"><span><b>One rehearsal is planned before WA1</b><span class="pg-how">A single timed set on the weakest topic, on the weekend before the school’s paper. Not a new topic the night before.</span></span></label></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section white" id="study-block">
+  <div class="wrap narrow">
+    <div class="section-head">
+      <span class="eyebrow">Section 3 · At home</span>
+      <h2>The 20-minute distraction-free study block</h2>
+      <p class="lead">A routine you can run without standing over the desk. The stop is part of the method. Praise the stop, not how long they were willing to keep going.</p>
+    </div>
+    <ol class="pg-list">
+      <li class="pg-item"><label><input type="checkbox" id="sb-task"><span><b>1. Name one task before anyone sits down</b><span class="pg-how">One sentence you both agree: “Questions 3 to 5 on fractions.” If you cannot name it, do not start. A vague “go and study” is how the block turns into nagging.</span></span></label></li>
+      <li class="pg-item"><label><input type="checkbox" id="sb-phone"><span><b>2. Move the distractions out of the room</b><span class="pg-how">Phone, tablet and the TV remote go in another room. On the table: one book, one pencil, one eraser. You do this with your own phone too, or the rule will not hold.</span></span></label></li>
+      <li class="pg-item"><label><input type="checkbox" id="sb-timer"><span><b>3. Set 20 minutes where they can see the timer</b><span class="pg-how">Say this, and then leave: “Twenty minutes, then we stop. I’ll be in the kitchen.” Do not add a second instruction on the way out.</span></span></label></li>
+      <li class="pg-item"><label><input type="checkbox" id="sb-setup"><span><b>4. The first two minutes are setup only</b><span class="pg-how">Date, topic heading, question numbers. No teaching from you in these two minutes. If they are still finding the book after two minutes, the task was too vague. Note that for next time. Do not extend the block to compensate.</span></span></label></li>
+      <li class="pg-item"><label><input type="checkbox" id="sb-work"><span><b>5. They work. You stay out</b><span class="pg-how">If they get stuck, they circle the question and move on. You do not come in to explain mid-block. A circled question is a successful block, because you now know what to repair.</span></span></label></li>
+      <li class="pg-item"><label><input type="checkbox" id="sb-stop"><span><b>6. Stop when the timer ends</b><span class="pg-how">Even if a question is unfinished. Together, for two minutes: tick what is done, keep one circled question, and write it in the mistake notebook. Then the block is over. Homework that still remains can wait for the next block, or a note to the teacher, not a second hour tonight.</span></span></label></li>
+    </ol>
+    <p style="margin-top:16px">Two blocks with a real break beat one long sitting. If evenings are already tense, run the block on the weakest subject only, four days a week, and leave the stronger subject to school homework.</p>
+  </div>
+</section>
+</div>
+
+<section class="section" id="early-signs">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Section 4 · Before WA1</span>
+      <h2>5 early signs your child benefits from 1-to-1 support before WA1</h2>
+      <p class="lead">None of these means a child “should be in tuition”. They mean the next two weeks of home practice are worth watching. Try the home step first. A 1-to-1 tutor helps when that step does not move it, while the topic is still small.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="pg-signs">
+        <caption class="sr-only">Early signs, what they usually mean, what to try at home, and when 1-to-1 support helps</caption>
+        <thead>
+          <tr>
+            <th scope="col">Sign</th>
+            <th scope="col">What it usually means</th>
+            <th scope="col">What to try first at home</th>
+            <th scope="col">When a 1-to-1 tutor helps</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Homework takes much longer than the school suggests, most nights</th>
+            <td data-label="What it usually means">The task is too big, or one step in the method is missing, so every question starts from zero.</td>
+            <td data-label="What to try first at home">Do the first three questions inside one 20-minute block, then stop. Ask which question they would skip, and why.</td>
+            <td data-label="When a 1-to-1 tutor helps">It has lasted more than two weeks, and the same subject is always the long one. A tutor can find the missing step faster than more time at the table.</td>
+          </tr>
+          <tr>
+            <th scope="row">Marks jump around inside the same subject</th>
+            <td data-label="What it usually means">Some topics are solid and others were never rebuilt. An average hides that.</td>
+            <td data-label="What to try first at home">Sort mistakes by topic, as in section 1. Repair the weakest topic, not the newest chapter.</td>
+            <td data-label="When a 1-to-1 tutor helps">You cannot tell which topic is weak from the marked script, or the comment says “careless” but the errors cluster on one skill.</td>
+          </tr>
+          <tr>
+            <th scope="row">They follow in class, then go blank on a similar question at home</th>
+            <td data-label="What it usually means">They recognised the teacher’s example. They have not yet retrieved the method alone.</td>
+            <td data-label="What to try first at home">The next day, one question with the book closed, before any new homework.</td>
+            <td data-label="When a 1-to-1 tutor helps">The blank happens on every new topic, and home practice is becoming a fight. Retrieval can happen in the lesson so home is shorter.</td>
+          </tr>
+          <tr>
+            <th scope="row">One subject is avoided, or they say they do not know where to start</th>
+            <td data-label="What it usually means">The first line of working is the gap, not the whole subject.</td>
+            <td data-label="What to try first at home">Sit together only for the first line: heading and the numbers given. Then leave for the 20-minute block.</td>
+            <td data-label="When a 1-to-1 tutor helps">Avoidance has lasted since the previous term, or they will not open that book at all.</td>
+          </tr>
+          <tr>
+            <th scope="row">Corrections are neat, and the same mistake returns the next week</th>
+            <td data-label="What it usually means">The correction was copied, not understood. The notebook step was skipped.</td>
+            <td data-label="What to try first at home">Ask them to explain the correct step without looking, then do one new question of the same type.</td>
+            <td data-label="When a 1-to-1 tutor helps">Three corrections of the same type are still wrong after the explain-it-back step. That is a good moment to ask for help before WA1.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section white" id="faq">
+  <div class="wrap narrow">
+    <div class="section-head">
+      <span class="eyebrow">Section 5</span>
+      <h2>Questions parents ask about Term 1 2027</h2>
+    </div>
+    <div class="faq-list">
+      {{FAQS}}
+    </div>
+    <p class="pg-src" style="margin-top:22px">Sources: Ministry of Education, <a href="https://www.moe.gov.sg/news/press-releases/20260714-school-terms-and-holidays-for-2027" target="_blank" rel="noopener">School Terms and Holidays for 2027</a> (14 July 2026), and the school calendar at <a href="https://www.moe.gov.sg/calendar" target="_blank" rel="noopener">moe.gov.sg/calendar</a>. SEC format: Singapore Examinations and Assessment Board, <a href="https://www.seab.gov.sg/secondary-education-certificate-sec/" target="_blank" rel="noopener">Secondary Education Certificate</a>. Schools may schedule Weighted Assessments on different weeks. This page is general guidance for parents, not a school scheme of work.</p>
+    <p class="pg-noprint" style="margin-top:18px"><button type="button" class="btn btn-outline" onclick="window.print()">Print / Save as PDF</button></p>
+  </div>
+</section>
+
+<section class="section" id="shortlist">
+  <div class="wrap narrow">
+    <div class="form-card pg-form">
+      <span class="eyebrow">Optional</span>
+      <h2 style="font-size:1.6rem">Want a personalised tutor shortlist before Term 1?</h2>
+      <p class="hint">If one subject on the checklist needs a calmer second pair of eyes, tell us the level and subject. We send a shortlist, usually within 24 hours. There is no obligation to book. Parents pay $0 agency fees and no upfront deposit, with payment only after the 2nd lesson. Tutor Trust SG, UEN 53472477M.</p>
+      <form id="guideForm" novalidate>
+        <div class="fgrid">
+          <label class="f" for="gName"><span>Your name</span> <em class="req">*</em><input id="gName" name="name" required autocomplete="name"></label>
+          <label class="f" for="gPhone"><span>WhatsApp / mobile</span> <em class="req">*</em><input id="gPhone" name="phone" required inputmode="tel" autocomplete="tel" placeholder="e.g. 9123 4567"></label>
+          <label class="f full" for="gSubj"><span>Level and subject</span> <em class="req">*</em><input id="gSubj" name="subject" required placeholder="e.g. P6 Maths, or Sec 4 G3 A-Math (SEC / O-Level), home in Tampines"></label>
+        </div>
+        <div class="form-foot">
+          <small>Submitting saves your request and opens WhatsApp with a message you can send. +65 9388 8700.</small>
+          <button class="btn btn-gold" type="submit">Request a shortlist</button>
+        </div>
+        <p id="guideMsg" role="status" style="color:#c0392b;font-weight:600;margin:12px 0 0;display:none"></p>
+      </form>
+      <div class="btn-row">
+        <a class="btn btn-wa" href="{{WA}}" target="_blank" rel="noopener" data-cta="guide-2027">{{WA_ICON}}<span>WhatsApp us about the 2027 checklist</span></a>
+        <a class="btn btn-outline" href="/contact/">Contact page</a>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+(function () {
+  var root = document.getElementById("pgChecks");
+  var key = "tt-guide-2027";
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(key) || "{}") || {}; } catch (e) { saved = {}; }
+  function boxes() { return root ? root.querySelectorAll("input[type=checkbox][id]") : []; }
+  function write() {
+    var next = {};
+    boxes().forEach(function (box) { if (box.checked) next[box.id] = 1; });
+    try { localStorage.setItem(key, JSON.stringify(next)); } catch (e) {}
+  }
+  boxes().forEach(function (box) {
+    if (saved[box.id]) box.checked = true;
+    box.addEventListener("change", write);
+  });
+  var clear = document.getElementById("pgClear");
+  if (clear) clear.addEventListener("click", function () {
+    boxes().forEach(function (box) { box.checked = false; });
+    try { localStorage.removeItem(key); } catch (e) {}
+  });
+})();
+</script>
