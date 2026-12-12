@@ -89,14 +89,30 @@ const sub = fs.readFileSync(path.join(dist, "assets/subpage.js"), "utf8");
 assert.match(sub, /guideForm/);
 assert.match(sub, /ttCaptureLead/);
 
+const INTENT_SLUGS = [
+  "psle-english-tuition",
+  "psle-science-tuition",
+  "primary-chinese-tuition",
+  "sec-1-2-science-tuition",
+  "secondary-humanities-tuition",
+  "jc-gp-tuition",
+  "home-tuition-tampines",
+  "home-tuition-bishan",
+  "home-tuition-bukit-timah",
+  "home-tuition-jurong",
+  "home-tuition-woodlands",
+];
+const INTENT_URLS = INTENT_SLUGS.map(s => `https://tutortrust.sg/${s}/`);
+const INTENT_PATHS = INTENT_SLUGS.map(s => `${s}/index.html`);
+
 const sitemap = fs.readFileSync(path.join(dist, "sitemap.xml"), "utf8");
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
 const before = fs.readFileSync(path.join(root, "tests/fixtures/sitemap-urls.txt"), "utf8").trim().split("\n");
 assert.equal(before.length, 703);
-assert.equal(locs.length, 709);
-assert.equal(new Set(locs).size, 709);
+assert.equal(locs.length, 720);
+assert.equal(new Set(locs).size, 720);
 const extra = locs.filter(u => !before.includes(u));
-assert.deepEqual([...extra].sort(), [GUIDE_URL, POST_URL, "https://tutortrust.sg/get-a-tutor/", ...MAGNETS.map(([, url]) => url)].sort());
+assert.deepEqual([...extra].sort(), [GUIDE_URL, POST_URL, "https://tutortrust.sg/get-a-tutor/", ...MAGNETS.map(([, url]) => url), ...INTENT_URLS].sort());
 for (const u of before) assert.ok(locs.includes(u), `missing previous sitemap URL ${u}`);
 
 const home = fs.readFileSync(path.join(dist, "index.html"), "utf8");
@@ -122,7 +138,46 @@ const builtPages = [];
   }
 })(dist);
 const added = builtPages.filter(f => !seen.has(f));
-assert.deepEqual([...added].sort(), [GUIDE_PATH, POST_PATH, ...MAGNETS.map(([file]) => file)].sort());
+assert.deepEqual([...added].sort(), [GUIDE_PATH, POST_PATH, ...MAGNETS.map(([file]) => file), ...INTENT_PATHS].sort());
+
+const banned = /\bfree replacement\b|\breplacement at no\b|\bat no extra cost\b|\bguarantee[ds]?\b|\b2-grade\b|\bgrade improvement\b/i;
+for (const file of INTENT_PATHS) {
+  const page = fs.readFileSync(path.join(dist, file), "utf8");
+  const url = `https://tutortrust.sg/${file.replace(/index\.html$/, "")}`;
+  assert.match(page, new RegExp(`<link rel="canonical" href="${url}">`));
+  assert.match(page, /href="(?:\.\.\/)*get-a-tutor\/"/);
+  assert.match(page, /https:\/\/wa\.me\/6593888700/);
+  assert.match(page, /\+65 9388 8700/);
+  assert.match(page, /53472477M/);
+  assert.match(page, /\$0 agency fees/);
+  assert.match(page, /no deposit/);
+  assert.match(page, /after the 2nd lesson/);
+  assert.match(page, /id="faq"/);
+  assert.doesNotMatch(page, banned, file);
+  const desc = grab(page, /<meta name="description" content="([^"]*)"/);
+  assert.ok(desc.length > 40 && desc.length <= 158, `${file} description is ${desc.length} characters`);
+  const faq = [...page.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1])).find(j => j["@type"] === "FAQPage");
+  assert.ok(faq, `${file} missing FAQPage`);
+  assert.ok(faq.mainEntity.length >= 5, file);
+  for (const q of faq.mainEntity) {
+    assert.equal(q["@type"], "Question");
+    assert.match(page, new RegExp(q.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+    assert.equal(typeof q.acceptedAnswer.text, "string");
+    assert.ok(q.acceptedAnswer.text.length > 40, q.name);
+    assert.doesNotMatch(q.acceptedAnswer.text, banned);
+  }
+  assert.match(page, /\$\d+–\$\d+/);
+}
+const tampines = fs.readFileSync(path.join(dist, "tutors/locations/tampines/index.html"), "utf8");
+assert.match(tampines, /href="\.\.\/\.\.\/\.\.\/home-tuition-tampines\/"/);
+const jurongEast = fs.readFileSync(path.join(dist, "tutors/locations/jurong-east/index.html"), "utf8");
+assert.match(jurongEast, /href="\.\.\/\.\.\/\.\.\/home-tuition-jurong\/"/);
+assert.match(home, /href="psle-english-tuition\/"/);
+assert.match(home, /href="home-tuition-woodlands\/"/);
+const llms = fs.readFileSync(path.join(dist, "llms.txt"), "utf8");
+for (const slug of INTENT_SLUGS) assert.match(llms, new RegExp(`https://tutortrust\\.sg/${slug}/`));
+assert.doesNotMatch(llms, /free replacement/i);
+assert.doesNotMatch(llms, /2-grade/i);
 
 for (const [file, url, guideName] of MAGNETS) {
   const pageHtml = fs.readFileSync(path.join(dist, file), "utf8");
@@ -217,4 +272,4 @@ assert.equal(sha(path.join(dist, "robots.txt")), "0c39319c3594fd357a84015254362b
 assert.equal(sha(path.join(dist, "_redirects")), "7386c8cb33689e5ae297045cacfbad3be70d440bdefc6ada0bd94f191da4d4e4");
 assert.doesNotMatch(fs.readFileSync(path.join(dist, "_redirects"), "utf8"), /psle-sec-2027-term-1-checklist/);
 
-console.log("✓ 2027 parent guides build, capture email, and leave the other 703 sitemap URLs unchanged");
+console.log("✓ parent guides, the get-a-tutor page, and the 11 subject and neighbourhood guides build together");
