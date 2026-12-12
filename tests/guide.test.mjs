@@ -10,6 +10,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
 const GUIDE_PATH = "guides/psle-sec-2027-term-1-checklist/index.html";
 const GUIDE_URL = "https://tutortrust.sg/guides/psle-sec-2027-term-1-checklist/";
+const POST_PATH = "resources/preparing-for-secondary-1-after-posting-results/index.html";
+const POST_URL = "https://tutortrust.sg/resources/preparing-for-secondary-1-after-posting-results/";
 
 execFileSync(process.execPath, ["build.js"], { cwd: root, stdio: "inherit" });
 
@@ -86,10 +88,10 @@ const sitemap = fs.readFileSync(path.join(dist, "sitemap.xml"), "utf8");
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
 const before = fs.readFileSync(path.join(root, "tests/fixtures/sitemap-urls.txt"), "utf8").trim().split("\n");
 assert.equal(before.length, 703);
-assert.equal(locs.length, 704);
-assert.equal(new Set(locs).size, 704);
+assert.equal(locs.length, 705);
+assert.equal(new Set(locs).size, 705);
 const extra = locs.filter(u => !before.includes(u));
-assert.deepEqual(extra, [GUIDE_URL]);
+assert.deepEqual(extra, [GUIDE_URL, POST_URL]);
 for (const u of before) assert.ok(locs.includes(u), `missing previous sitemap URL ${u}`);
 
 const home = fs.readFileSync(path.join(dist, "index.html"), "utf8");
@@ -115,7 +117,7 @@ const builtPages = [];
   }
 })(dist);
 const added = builtPages.filter(f => !seen.has(f));
-assert.deepEqual(added, [GUIDE_PATH]);
+assert.deepEqual([...added].sort(), [GUIDE_PATH, POST_PATH].sort());
 
 function sha(file) { return createHash("sha256").update(fs.readFileSync(file)).digest("hex"); }
 assert.equal(sha(path.join(dist, "robots.txt")), sha(path.join(root, "robots.txt")));
