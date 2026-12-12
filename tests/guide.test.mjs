@@ -88,10 +88,10 @@ const sitemap = fs.readFileSync(path.join(dist, "sitemap.xml"), "utf8");
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
 const before = fs.readFileSync(path.join(root, "tests/fixtures/sitemap-urls.txt"), "utf8").trim().split("\n");
 assert.equal(before.length, 703);
-assert.equal(locs.length, 705);
-assert.equal(new Set(locs).size, 705);
+assert.equal(locs.length, 706);
+assert.equal(new Set(locs).size, 706);
 const extra = locs.filter(u => !before.includes(u));
-assert.deepEqual(extra, [GUIDE_URL, POST_URL]);
+assert.deepEqual([...extra].sort(), [GUIDE_URL, POST_URL, "https://tutortrust.sg/get-a-tutor/"].sort());
 for (const u of before) assert.ok(locs.includes(u), `missing previous sitemap URL ${u}`);
 
 const home = fs.readFileSync(path.join(dist, "index.html"), "utf8");

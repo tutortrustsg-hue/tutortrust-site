@@ -268,6 +268,10 @@ function finish(html, depth, cmsEntry) {   // editor hooks + award badge in the 
   html = html.replace(/(<li><a href="([^"]*)faq\/" data-zh="常见问题"[^>]*>FAQ<\/a><\/li>)/, `$1\n          <li><a href="$2become-a-tutor/" data-zh="成为老师" data-ms="Jadi Tutor" data-ta="ஆசிரியராக சேருங்கள்">Become a Tutor</a></li>`);
   // Footer only (the nav link has data-nav between href and data-zh, so it does not match).
   html = html.replace(/(<li><a href="([^"]*)resources\/" data-zh="免费笔记"[^>]*>Free Notes<\/a><\/li>)/, `$1\n          <li><a href="$2guides/psle-sec-2027-term-1-checklist/" data-zh="2027学年第一学期清单" data-ms="Senarai Semak Penggal 1 2027" data-ta="2027 முதல் கால சரிபார்ப்பு">2027 Term 1 Checklist</a></li>`);
+  // Top strip on every page: the two pages parents and AI answers should find first
+  html = html.replace('<div class="topbar">Pass with <span>flying colours</span></div>', `<div class="topbar"><a href="${up(depth)}get-a-tutor/" data-cta="topbar-get-a-tutor">Free tutor profiles in 24h · <span>$0 agency fee</span></a><a href="${up(depth)}tuition-rates/2027-report/" data-cta="topbar-report">New: <span>2027 tuition rates report</span></a></div>`);
+  // Footer: Get a Tutor and the 2027 report beside the budget calculator
+  html = html.replace(/(<li><a href="([^"]*)tuition-budget-calculator\/">Budget Calculator<\/a><\/li>)/, `$1\n          <li><a href="$2tuition-rates/2027-report/">2027 Rates Report</a></li>\n          <li><a href="$2get-a-tutor/">Get a Tutor in 24h</a></li>`);
   return html.replace("</body>", `<script src="${up(depth)}assets/cms-edit.js" defer></script>\n</body>`);
 }
 
@@ -531,7 +535,7 @@ function subjectFAQ(r, h) {
   const focus = [...h.matchAll(/<ul class="focus-list">([\s\S]*?)<\/ul>/g)].flatMap(x => [...x[1].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map(y => strip(y[1])));
   const lc = t => t.charAt(0).toLowerCase() + t.slice(1);
   const faqs = [
-    cost && [`How much does ${name} tuition cost in Singapore?`, `Our 2026/2027 rates for ${name} home tuition are: ${cost} Parents pay $0 agency fees and no deposit. See all <a href="${"../".repeat(3)}tuition-rates/">tuition rates</a> or estimate a monthly cost with the <a href="${"../".repeat(3)}tuition-budget-calculator/">budget calculator</a>.`],
+    cost && [`How much does ${name} tuition cost in Singapore?`, `Our 2026/2027 rates for ${name} home tuition are: ${cost} Parents pay $0 agency fees and no deposit. See all <a href="${"../".repeat(3)}tuition-rates/">tuition rates</a> read the <a href="${"../".repeat(3)}tuition-rates/2027-report/">2027 tuition rates report</a>, or estimate a monthly cost with the <a href="${"../".repeat(3)}tuition-budget-calculator/">budget calculator</a>.`],
     focus.length && [`What do your ${name} tutors cover in lessons?`, `Lessons are planned around your child's school and exam needs. Our tutors usually work on: ${focus.slice(0, 6).map(lc).join("; ")}.`],
     SYL.pages[`subjects/${m[1]}/${m[2]}/`] && [`What does the ${name} syllabus cover?`, SYL.pages[`subjects/${m[1]}/${m[2]}/`].summary + ` See the full topic list in the syllabus section of this page.`],
     [`How often should my child have ${name} tuition?`, L.often],
@@ -586,15 +590,19 @@ function homeAnswers(h) {
 .ha .ha-answer{background:var(--blue-soft);border-radius:12px;padding:12px 16px;margin:0 0 16px;font-size:.98rem;line-height:1.55}
 @media (max-width:640px){.ha table{font-size:.84rem}.ha th,.ha td{padding:9px 7px}.ha tbody th{min-width:96px}.ha .hr{display:none}}.ha .ha-tw{overflow-x:auto}.ha .ha-note{font-size:.85rem;color:var(--muted);margin:10px 0 0}
 .ha details{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 10px;background:#fbfcff}.ha summary{font-weight:700;cursor:pointer;list-style-position:outside}
-.ha details p{margin:10px 0 0;line-height:1.6}@media (max-width:1060px){.ha .ha-grid{grid-template-columns:minmax(0,1fr)}}</style>`;
+.ha details p{margin:10px 0 0;line-height:1.6}.ha .ha-promo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:26px 0 0}.ha .ha-promo a{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:#fff;color:inherit;text-decoration:none;box-shadow:0 6px 18px rgba(15,40,90,.06)}.ha .ha-promo a:hover{border-color:var(--blue)}.ha .ha-promo b{font-size:1.12rem}.ha .ha-promo span:not(.eyebrow){color:var(--muted);font-size:.95rem;line-height:1.5}.ha .ha-promo em{font-style:normal;font-weight:700;color:var(--blue);margin-top:2px}@media (max-width:700px){.ha .ha-promo{grid-template-columns:minmax(0,1fr)}}@media (max-width:1060px){.ha .ha-grid{grid-template-columns:minmax(0,1fr)}}</style>`;
   const block = `${css}<section class="ha" id="rates-summary" aria-labelledby="haH"><div class="wrap">
     <div class="section-head" style="text-align:left;margin:0 0 22px"><span class="eyebrow">2026/2027 rates</span><h2 id="haH">2026/2027 Singapore Tuition Rates Summary</h2>
       <p class="lead">Hourly home tuition rates for the local syllabus, by level and tutor type. $0 agency fee for parents.</p></div>
     <div class="ha-grid">
       <div><p class="ha-answer"><b>In short:</b> ${haAnswer}</p><div class="ha-tw"><table><caption>Hourly home tuition rates in Singapore for the 2026/2027 school year, in SGD per hour. Last updated <time datetime="${RATES_UPDATED}">${new Date(RATES_UPDATED + "T00:00:00Z").toLocaleDateString("en-SG", { month: "long", year: "numeric", timeZone: "UTC" })}</time>. Source: Tutor Trust SG.</caption><thead><tr>${heads.map(x => `<th scope="col">${esc(x)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map(c => `<td>${esc(c).replace(/\/hr$/, '<span class="hr">/hr</span>')}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
-        <p class="ha-note">IB, IGCSE and other rates: <a href="tuition-rates/">full tuition rates guide</a> · <a href="tuition-budget-calculator/">monthly budget calculator</a></p></div>
+        <p class="ha-note">IB, IGCSE and other rates: <a href="tuition-rates/">full tuition rates guide</a> · <a href="tuition-rates/2027-report/">2027 tuition rates report</a> · <a href="tuition-budget-calculator/">monthly budget calculator</a></p></div>
       <div><h3 style="margin:0 0 12px;font-size:1.15rem">Quick answers</h3>${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join("")}
         <a class="btn btn-wa" href="${waLink("Hi Tutor Trust SG, I saw your tuition rates. I'd like tutor options for my child.\nLevel and subject: \nLocation: ")}" target="_blank" rel="noopener" data-cta="home-rates" style="margin-top:8px">${WA_ICON}<span>Get tutor options on WhatsApp</span></a></div>
+    </div>
+    <div class="ha-promo">
+      <a href="get-a-tutor/" data-cta="home-promo-get-a-tutor"><span class="eyebrow">Get a tutor</span><b>Free tutor profiles in 24 hours</b><span>$0 agency fee, no deposit. Tell us the level, subject and area, and we send a shortlist of vetted tutors.</span><em>Get tutor profiles →</em></a>
+      <a href="tuition-rates/2027-report/" data-cta="home-promo-report"><span class="eyebrow">New data</span><b>Singapore Home Tuition Rates Report 2027</b><span>Hourly, monthly and yearly costs by level and tutor type, with a free CSV download.</span><em>Read the 2027 report →</em></a>
     </div></div></section>
   `;
   const ldf = ld({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: strip(a) } })) });
@@ -611,7 +619,7 @@ for (const r of handPages) {
     let k = 0;
     h = h.replace(/(<div class="rate-wrap"><table class="rate-table">[\s\S]*?<\/table><\/div>)/g, m => {
       const intl = k++ > 0, what = intl ? "IB, IGCSE or international school" : "local syllabus (MOE)";
-      return m + `\n    <p class="rate-cta" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 0"><a class="btn btn-wa" href="${waLink(`Hi Tutor Trust SG, I saw your ${what} tuition rates. I'd like tutor options for my child.\nLevel and subject: \nBudget per hour: `)}" target="_blank" rel="noopener" data-cta="rates-table-${intl ? "intl" : "local"}">${WA_ICON}<span>Get tutor options at these rates</span></a><a class="side-more" href="../tuition-budget-calculator/">Work out your monthly cost →</a></p>`;
+      return m + `\n    <p class="rate-cta" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 0"><a class="btn btn-wa" href="${waLink(`Hi Tutor Trust SG, I saw your ${what} tuition rates. I'd like tutor options for my child.\nLevel and subject: \nBudget per hour: `)}" target="_blank" rel="noopener" data-cta="rates-table-${intl ? "intl" : "local"}">${WA_ICON}<span>Get tutor options at these rates</span></a><a class="side-more" href="../tuition-budget-calculator/">Work out your monthly cost →</a><a class="side-more" href="2027-report/">2027 rates report →</a></p>`;
     });
   }
   if (h.includes("<!--AWARD-->")) h = h.replace("<!--AWARD-->", awardBlock(depth, r === "index.html" ? "" : "white"));
@@ -807,10 +815,30 @@ const faqGroups = FAQ.map((g, i) => `<div class="faq-group" id="faq-${i}"><h2 cl
   <p class="lp-note">Prefer to browse first? Visit <a href="../">tutortrust.sg</a>.</p>
 </div></section>
 <div class="lp-sticky">${wa("lp-sticky", "Get free tutor profiles on WhatsApp")}</div>`;
-  writeOut("get-a-tutor/index.html", page({ depth: 1, nav: "", url: "/get-a-tutor/", noindex: true,
-    title: "Get Free Tutor Profiles in 24 Hours | $0 Agency Fee | Tutor Trust SG",
-    desc: "Home tutors in Singapore from preschool to JC. $0 agency fee, no hidden fees, tutor profiles usually within 24 hours. WhatsApp Tutor Trust SG.",
-    main }), ["content/settings/testimonials.json"]);
+  const gatFaq = [
+    ["How do I get a home tutor in Singapore?", "WhatsApp Tutor Trust SG with your child's level, subject, area and preferred lesson times. We usually send a shortlist of suitable tutor profiles within 24 hours. You choose the tutor, and lessons start at a time that suits you."],
+    ["How much does it cost to get a tutor through Tutor Trust SG?", "Parents pay $0 agency fee and no deposit. You only pay the tutor's hourly rate, after the 2nd lesson. Rates start from $25 an hour for part-time tutors, $50 for full-time tutors and $65 for current or ex-MOE teachers, depending on the level."],
+    ["How fast can I get a tutor?", "Most parents receive tutor profiles within 24 hours of sending their request. Popular subjects such as PSLE Maths and JC Chemistry are often matched on the same day."],
+    ["What if the tutor is not the right fit?", "Tell us after the first lessons and we will arrange a replacement tutor for free."],
+    ["Which levels and subjects do you cover?", "Every MOE subject from preschool and primary (PSLE) to secondary and JC (A-Level), plus IB and IGCSE, with home lessons across Singapore or online lessons."],
+  ];
+  const gatMain = main.replace(`<div class="lp-sticky">`, `<section class="section" style="padding-top:0"><div class="wrap" style="max-width:860px">
+  <h2 style="font-size:1.35rem;margin:0 0 12px">Getting a tutor: common questions</h2>
+  ${gatFaq.map(([q, a]) => `<details class="lp-faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}
+  <p class="lp-note">See what tutors cost by level in our <a href="../tuition-rates/2027-report/">2027 Singapore home tuition rates report</a>, or <a href="../tutors/locations/">find a tutor near you</a>.</p>
+</div></section>
+<style>.lp-faq{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 10px;background:#fbfcff}.lp-faq summary{font-weight:700;cursor:pointer}.lp-faq p{margin:10px 0 0;line-height:1.6}</style>
+<div class="lp-sticky">`);
+  const gatLds = [
+    { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: gatFaq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+    { "@context": "https://schema.org", "@type": "Service", "@id": BASE + "/get-a-tutor/#service", name: "Home tutor matching in Singapore", serviceType: "Home tuition agency", url: BASE + "/get-a-tutor/", provider: { "@id": BASE + "/#organization" }, areaServed: { "@type": "Country", name: "Singapore" },
+      offers: { "@type": "Offer", price: "0", priceCurrency: "SGD", description: "$0 agency fee for parents. Tutor profiles usually within 24 hours. Pay the tutor's hourly rate only after the 2nd lesson." } },
+    crumbLD([["Get a Tutor", "/get-a-tutor/"]]),
+  ];
+  writeOut("get-a-tutor/index.html", page({ depth: 1, nav: "", url: "/get-a-tutor/", lds: gatLds,
+    title: "Get a Home Tutor in Singapore | Profiles in 24h, $0 Agency Fee",
+    desc: "Get a home tutor in Singapore, from preschool to JC, IB and IGCSE. $0 agency fee, no deposit, free tutor profiles usually within 24 hours. WhatsApp Tutor Trust SG.",
+    main: gatMain }), ["content/settings/testimonials.json"]);
 }
 { // 2027 Singapore Home Tuition Rates Report: citable primary data (page + CSV + Dataset schema) built from the live rate tables
   const TYPES = ["Part-time tutor", "Full-time tutor", "Current / ex-MOE teacher"];
@@ -1517,7 +1545,7 @@ ${FAQS.map(([q, a]) => `        <details class="faq-d"><summary>${esc(q)}</summa
 }
 /* ------------------------------------------------------------------ 6. sitemap, redirects */
 const seen = new Set();
-const urls = outputs.filter(o => !o.url.startsWith("/admin") && o.url !== "/get-a-tutor/" && !seen.has(o.url) && seen.add(o.url)).map(o => {
+const urls = outputs.filter(o => !o.url.startsWith("/admin") && !seen.has(o.url) && seen.add(o.url)).map(o => {
   const git = gitDate(o.sources.filter(exists));
   const lastmod = [o.lastmod, git].filter(Boolean).sort().pop() || TODAY;
   return { url: o.url, lastmod };
@@ -1540,6 +1568,9 @@ fs.writeFileSync(path.join(OUT, "llms.txt"), `# Tutor Trust SG
 - ${AWARD.year}: named one of "${AWARD.name}" by ${AWARD.by} (${AWARD.url})
 - 35,000+ tutors registered in the database, 10,000+ students matched, and over 95% of students improved by 2 grades (source: Tutor Trust SG's own records as of December 2026; grade improvement is based on results reported by parents and tutors)
 - Contact: WhatsApp +65 9388 8700, tutortrustsg@gmail.com
+
+## Get a tutor
+- [Get a Home Tutor in Singapore](${BASE}/get-a-tutor/): request free tutor profiles on WhatsApp; $0 agency fee, no deposit, profiles usually within 24 hours, pay only after the 2nd lesson
 
 ## Costs and budget
 - [Singapore Home Tuition Rates Report 2027](${BASE}/tuition-rates/2027-report/): hourly, monthly and yearly costs by level and tutor type, with a free CSV download (${BASE}/data/singapore-home-tuition-rates-2027.csv, CC BY 4.0)

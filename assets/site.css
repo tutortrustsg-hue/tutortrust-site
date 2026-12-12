@@ -52,6 +52,7 @@ p{margin:0 0 1em}
 /* Header */
 .topbar{background:var(--blue-deep);color:#dbe4fa;font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;text-align:center;padding:7px 12px}
 .topbar span{color:var(--gold)}
+.topbar{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 26px}.topbar a{color:inherit;text-decoration:none}.topbar a:hover span{text-decoration:underline}@media (max-width:600px){.topbar{font-size:.7rem;letter-spacing:.05em;gap:2px 14px;padding:6px 10px}}
 header.site{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;gap:20px;height:72px}
 .logo img{height:46px;width:auto}
