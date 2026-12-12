@@ -2,7 +2,7 @@
 // A lead is one row: key lead:{leadId}:{form}. The same id on a double-click updates that row instead of inserting another.
 import { createHmac } from "node:crypto";
 
-const FORMS = new Set(["miniForm", "contactForm", "tutorForm", "guideForm"]);
+const FORMS = new Set(["miniForm", "contactForm", "tutorForm", "guideForm", "lpForm"]);
 const TUTOR_CATEGORIES = ["MOE", "Ex-MOE", "Full-Time", "Part-Time", "Undergrad"];
 
 export function cleanText(value, max) {
@@ -80,6 +80,12 @@ export function validateLead(raw) {
     language,
     timestamp,
   };
+  const notes = cleanText(raw.notes, 500);
+  if (notes) lead.notes = notes;
+  if (form === "lpForm") {
+    const email = cleanText(raw.email, 160);
+    if (email) lead.email = email;
+  }
   if (form === "tutorForm") {
     const category = cleanText(raw.category, 40);
     lead.email = cleanText(raw.email, 160);
@@ -101,7 +107,7 @@ function json(status, body) {
 
 const SAME = ["name", "phone", "subject", "format", "region", "postalCode", "budget", "page", "landingPage", "referrer",
   "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "oppref", "trafficSource", "language",
-  "email", "category", "subjects", "regions", "rate", "experience"];
+  "email", "category", "subjects", "regions", "rate", "experience", "notes"];
 
 async function forward(deps, record, event) {
   const hook = String(deps.env?.LEADS_WEBHOOK_URL || "").trim();

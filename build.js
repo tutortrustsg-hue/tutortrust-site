@@ -18,7 +18,7 @@ const OG = "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1440,h=756,f
 const LOGO = "https://assets.zyrosite.com/mxBrowOye3c8Qw2V/blue-minimalist-building-logo-AMqnB4lvWQh2KGGb.png";
 const WA = "6593888700";
 const TODAY = new Date().toISOString().slice(0, 10);
-const SKIP_ROOT = new Set(["dist", "netlify", "package.json", "package-lock.json", "tests", "content", "templates", "node_modules", ".git", ".github", "build.js", "netlify.toml",
+const SKIP_ROOT = new Set(["dist", "netlify", "package.json", "package-lock.json", "tests", "content", "templates", "docs", "node_modules", ".git", ".github", "build.js", "netlify.toml",
   "README-EDITING.md", ".gitignore", "tools", "netlify", "private-downloads", "package.json", "package-lock.json", ".DS_Store"]);
 
 /* ------------------------------------------------------------------ helpers */
@@ -768,79 +768,180 @@ const faqGroups = FAQ.map((g, i) => `<div class="faq-group" id="faq-${i}"><h2 cl
     lds: [crumbLD([["Parent reviews", "/reviews/"]]), { "@context": "https://schema.org", "@type": "WebPage", "@id": BASE + "/reviews/", url: BASE + "/reviews/", name: "Tutor Trust SG reviews from parents", about: { "@id": BASE + "/#organization" }, inLanguage: "en-SG" }],
     main, cms: "collections/settings/entries/testimonials" }), ["content/settings/testimonials.json"]);
 }
-{ // Ad landing page (ChatGPT / Google ads): one screen, one action (WhatsApp). Ads can't link straight to WhatsApp, so they land here.
-  const waMsg = "Hi Tutor Trust SG, I'd like free tutor profiles for my child.\nLevel and subject: \nLocation (area/MRT): \nPreferred days/time: ";
+{ // Ad landing page: form and WhatsApp together above the fold. Ads can't open WhatsApp directly.
+  const waMsg = "Hi Tutor Trust SG, I'd like a tutor shortlist for my child.\nLevel and subject: \nArea: \nPreferred days/time: ";
   const wa = (tag, label) => `<a class="btn btn-wa lp-wa" href="${waLink(waMsg)}" target="_blank" rel="noopener" data-cta="${tag}">${WA_ICON}<span>${label}</span></a>`;
   const t3 = (TESTI.items || []).slice(0, 3);
+  const gatFaq = [
+    ["How do I get a home tutor in Singapore?", "Use the short form on this page, or WhatsApp Tutor Trust SG, with your child's level, subject, area and preferred lesson times. We usually send a shortlist of suitable tutor profiles within 24 hours. You choose the tutor, and lessons start at a time that suits you."],
+    ["How much does it cost to get a tutor through Tutor Trust SG?", "Parents pay $0 agency fee and no deposit. You only pay the tutor's hourly rate, after the 2nd lesson. Rates start from $25 an hour for part-time tutors, $50 for full-time tutors and $65 for current or ex-MOE teachers, depending on the level."],
+    ["How fast can I get a tutor?", "Most parents receive tutor profiles within 24 hours of sending their request. Popular subjects such as PSLE Maths and JC Chemistry are often matched on the same day."],
+    ["What if the tutor is not the right fit?", "Tell us after the first lessons. There is no deposit, and you pay only after the 2nd lesson."],
+    ["Which levels and subjects do you cover?", "Every MOE subject from preschool and primary (PSLE) to secondary and JC (A-Level), plus IB and IGCSE, with home lessons across Singapore or online lessons."],
+  ];
   const main = `<style>
-.lp-hero{background:linear-gradient(180deg,var(--blue-soft),#fff);padding:34px 0 26px}
-.lp-hero h1{font-size:clamp(1.7rem,4.6vw,2.6rem);line-height:1.15;margin:0 0 12px;max-width:760px}
-.lp-hero p.lead{font-size:1.08rem;max-width:640px;margin:0 0 20px;color:var(--ink-2,#334)}
-.lp-perks{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:10px;max-width:560px}
-.lp-perks li{display:flex;gap:10px;align-items:flex-start;font-size:1.05rem;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.lp-page .topbar{display:none}
+.lp-page .en-only{display:none}
+html[lang="zh-Hans"] .lp-page .en-only,html[lang="ms"] .lp-page .en-only,html[lang="ta"] .lp-page .en-only{display:block}
+.lp-terms{display:none}
+.lp-hero{background:linear-gradient(180deg,var(--blue-soft),#fff 72%);padding:22px 0 28px}
+.lp-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,440px);gap:32px;align-items:start}
+.lp-hero h1{font-size:clamp(1.7rem,3.4vw,2.45rem);line-height:1.15;margin:0 0 10px}
+.lp-hero p.lead{font-size:1.02rem;max-width:540px;margin:0 0 16px;color:#24304a}
+.lp-perks{list-style:none;padding:0;margin:0;display:grid;gap:8px;max-width:520px}
+.lp-perks li{display:flex;gap:10px;align-items:flex-start;font-size:.98rem;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .lp-perks b{color:var(--blue)}.lp-tick{flex:none;width:22px;height:22px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:800}
-.lp-wa{font-size:1.1rem;padding:16px 26px}.lp-wa svg{width:22px;height:22px}
-.lp-note{font-size:.88rem;color:var(--muted);margin:10px 0 0}
+.lp-trust{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.88rem;color:var(--muted);margin:14px 0 0}
+.lp-card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:20px;padding:16px 16px 14px;box-shadow:var(--shadow-lg);scroll-margin-top:84px}
+.lp-card h2{font-size:1.22rem;margin:0 0 2px}
+.lp-card .lp-sub{color:var(--muted);font-size:.9rem;margin:0 0 12px}
+.lp-fields{display:grid;gap:8px}
+.lp-fields label{display:block;font-weight:700;font-size:.82rem}
+.lp-fields input{display:block;width:100%;margin-top:4px;padding:10px 12px}
+.lp-optional{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.lp-optional .full{grid-column:1/-1}
+.lp-opt-toggle{display:none}
+.lp-consent{font-size:.75rem;line-height:1.4;color:var(--muted);margin:10px 0 0}
+.lp-actions{display:grid;grid-template-columns:1fr;gap:0;margin-top:10px}
+.lp-submit{width:100%;margin:0;padding:12px 14px}
+.lp-or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin:10px 0}
+.lp-or::before,.lp-or::after{content:"";flex:1;height:1px;background:var(--line)}
+.lp-wa{width:100%;justify-content:center}
+.lp-card .lp-note{font-size:.8rem;color:var(--muted);margin:8px 0 0}
+#lpMsg{margin:8px 0 0;font-weight:700;font-size:.9rem}
+#lpMsg.is-err{color:#c0392b}
+#lpMsg.is-ok{color:#146c36}
 .lp-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:8px 0 0}
 .lp-steps div{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff}.lp-steps b{display:block;font-size:1.02rem;margin-bottom:4px}
-.lp-trust{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.92rem;color:var(--muted);margin:16px 0 0}
-.lp-sticky{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.06);z-index:50;display:none}
-.lp-sticky .btn{width:100%;justify-content:center}
+.lp-faq{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 10px;background:#fbfcff}.lp-faq summary{font-weight:700;cursor:pointer}.lp-faq p{margin:10px 0 0;line-height:1.6}
+.lp-sticky{display:none}
 .wa-float{display:none!important}
-@media (max-width:759px){.lp-steps{grid-template-columns:1fr}.lp-sticky{display:block}body{padding-bottom:76px}.lp-hero{padding-top:20px}.lp-hero p.lead{font-size:1rem;margin-bottom:14px}.lp-perks li{padding:9px 12px;font-size:.98rem}.lp-hero .lp-wa{display:none}}
+@media (max-width:759px){
+  .lp-page header.site .nav{height:56px}
+  .lp-page .logo img{height:34px}
+  .lp-hero{padding:8px 0 10px}
+  .lp-grid{grid-template-columns:1fr;gap:8px}
+  .lp-hero h1{font-size:1.28rem;line-height:1.15;margin:0 0 4px}
+  .lp-hero p.lead{display:none}
+  .lp-terms{display:block;font-size:.78rem;font-weight:700;color:var(--blue);margin:0;line-height:1.3}
+  .lp-perks,.lp-trust,.lp-card .lp-sub,.lp-card .lp-note{display:none}
+  .lp-card{padding:12px 12px 10px}
+  .lp-card h2{font-size:1.05rem;margin:0}
+  .lp-fields{gap:6px}
+  .lp-fields label{font-size:.78rem}
+  .lp-fields input{padding:8px 12px;margin-top:2px}
+  .lp-consent{font-size:.7rem;line-height:1.35;margin:6px 0 0}
+  .lp-actions{margin-top:8px}
+  .lp-or{margin:6px 0}
+  .lp-submit,.lp-wa{padding:11px 14px}
+  .lp-optional{display:none;grid-template-columns:1fr}
+  .lp-optional.is-on{display:grid}
+  .lp-opt-toggle{display:inline;background:none;border:0;padding:0;margin:2px 0 0;color:var(--blue);font:inherit;font-weight:700;font-size:.8rem;cursor:pointer;text-align:left}
+  .lp-steps{grid-template-columns:1fr}
+  .lp-sticky.is-on{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.06)}
+  .lp-sticky .btn{flex:1;padding:12px 10px}
+  body.lp-stuck{padding-bottom:74px}
+}
+@media (min-width:760px) and (max-height:840px){
+  .lp-optional{display:none}
+  .lp-optional.is-on{display:grid}
+  .lp-opt-toggle{display:inline;background:none;border:0;padding:2px 0 0;color:var(--blue);font:inherit;font-weight:700;font-size:.82rem;cursor:pointer}
+}
 </style>
-<section class="lp-hero"><div class="wrap">
-  <h1>Find a vetted home tutor in Singapore, with tutor profiles in 24 hours</h1>
-  <p class="lead">Tell us your child's level, subject and area on WhatsApp. We'll usually send a shortlist of suitable tutors, with their qualifications and experience, within 24 hours.</p>
-  <ul class="lp-perks">
-    <li><span class="lp-tick">✓</span><span><b>$0 agency fee</b> for parents</span></li>
-    <li><span class="lp-tick">✓</span><span><b>No hidden fees, no deposit</b>: you only pay the tutor's hourly rate, after the 2nd lesson</span></li>
-    <li><span class="lp-tick">✓</span><span><b>Free tutor profiles in 24 hours</b>, and a free replacement if the first tutor isn't the right fit</span></li>
-  </ul>
-  ${wa("lp-hero", "Get free tutor profiles on WhatsApp")}
-  <p class="lp-note">Takes 1 minute. No obligation. Or call <a href="tel:+6593888700">9388 8700</a>.</p>
-  <div class="lp-trust"><span>✓ Registered business, UEN 53472477M</span><span>✓ Preschool to JC, IB and IGCSE</span><span>✓ Part-time, full-time and ex-MOE tutors</span></div>
+<section class="lp-hero"><div class="wrap lp-grid">
+  <div class="lp-copy">
+    <h1>Get a vetted tutor shortlist, usually within 24 hours</h1>
+    <p class="lp-terms">$0 agency fees · No deposit · Pay only after the 2nd lesson</p>
+    <p class="lead">Leave your details or WhatsApp us. Parents pay <b>$0 agency fees</b>, with <b>no deposit</b>, and pay the tutor only after the 2nd lesson.</p>
+    <ul class="lp-perks">
+      <li><span class="lp-tick">✓</span><span><b>$0 agency fees</b> for parents</span></li>
+      <li><span class="lp-tick">✓</span><span><b>No deposit.</b> Pay only after the 2nd lesson</span></li>
+      <li><span class="lp-tick">✓</span><span><b>Shortlist usually within 24 hours</b>, with each tutor's qualifications, experience and rate</span></li>
+    </ul>
+    <div class="lp-trust"><span>UEN 53472477M</span><span>Preschool to JC, IB and IGCSE</span><span>Part-time, full-time and ex-MOE tutors</span></div>
+  </div>
+  <div class="lp-card" id="request">
+    <h2>Request a shortlist</h2>
+    <p class="lp-sub">About 20 seconds. We'll WhatsApp you suitable tutors, usually within 24 hours. Or message us now.</p>
+    <form id="lpForm" class="lp-fields" novalidate>
+      <label for="lpName">Parent's name <em class="req">*</em><input id="lpName" name="name" required autocomplete="name" placeholder="e.g. Rachel Tan"></label>
+      <label for="lpPhone">WhatsApp / phone number <em class="req">*</em><input id="lpPhone" name="phone" required inputmode="tel" autocomplete="tel" placeholder="e.g. 9123 4567"></label>
+      <label for="lpSubject">Child's level and subject <em class="req">*</em><input id="lpSubject" name="subject" required placeholder="e.g. P5 Maths, Sec 3 E-Math"></label>
+      <button type="button" class="lp-opt-toggle" aria-expanded="false" aria-controls="lpOptional">Add area, budget or notes (optional)</button>
+      <div class="lp-optional" id="lpOptional">
+        <label for="lpRegion">Area <span style="font-weight:600;color:var(--muted)">(optional)</span><input id="lpRegion" name="region" autocomplete="address-level2" placeholder="e.g. Tampines"></label>
+        <label for="lpBudget">Budget / hour <span style="font-weight:600;color:var(--muted)">(optional)</span><input id="lpBudget" name="budget" inputmode="decimal" placeholder="e.g. 40"></label>
+        <label class="full" for="lpNotes">Notes <span style="font-weight:600;color:var(--muted)">(optional)</span><input id="lpNotes" name="notes" maxlength="500" placeholder="Days, home or online, tutor type"></label>
+      </div>
+      <p class="lp-consent">By submitting, you agree Tutor Trust SG (UEN 53472477M) may contact you by WhatsApp or phone about this request, under Singapore's PDPA. We use your details only to shortlist a tutor.</p>
+      <div class="lp-actions">
+        <button class="btn btn-gold lp-submit" type="submit">Get my shortlist</button>
+        <div class="lp-or" aria-hidden="true">or</div>
+        ${wa("lp-hero", "WhatsApp us instead")}
+      </div>
+      <p id="lpMsg" role="status" hidden></p>
+      <p class="lp-note">$0 agency fees · No deposit · Pay only after the 2nd lesson · Or call <a href="tel:+6593888700">9388 8700</a>.</p>
+    </form>
+    <noscript><p class="lp-note">The form needs JavaScript. WhatsApp <a href="https://wa.me/6593888700">9388 8700</a> and we'll reply.</p></noscript>
+  </div>
 </div></section>
 <section class="section"><div class="wrap">
   <h2 style="font-size:1.35rem;margin:0 0 6px">How it works</h2>
   <div class="lp-steps">
-    <div><b>1. WhatsApp us</b>Your child's level, subject, area and preferred times.</div>
-    <div><b>2. Get tutor profiles</b>Usually within 24 hours, with each tutor's qualifications, experience and rate.</div>
-    <div><b>3. Choose and start</b>Pick your tutor. Pay only after the 2nd lesson.</div>
+    <div><b>1. Tell us the details</b>Use the form or WhatsApp: your child's level, subject, area and preferred times.</div>
+    <div><b>2. Get a shortlist</b>Usually within 24 hours, with each tutor's qualifications, experience and rate.</div>
+    <div><b>3. Choose and start</b>There is no deposit. You pay only after the 2nd lesson.</div>
   </div>
   <p style="margin:22px 0 0">Hourly rates start from <b>$25</b> (part-time tutors), <b>$50</b> (full-time tutors) and <b>$65</b> (current or ex-MOE teachers), depending on level. <a href="../tuition-rates/">See all 2026/2027 rates</a>.</p>
 </div></section>
 <section class="section" style="padding-top:0"><div class="wrap">
   <h2 style="font-size:1.35rem;margin:0 0 14px">What parents say</h2>
   <div class="tgrid">${t3.map(t => `<figure class="tcard"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“${esc(t.quote)}”</blockquote><figcaption><b>${esc(t.parent)}</b><span>engaged for ${esc(t.engaged_for)}</span></figcaption></figure>`).join("")}</div>
-  <div style="margin-top:8px">${wa("lp-bottom", "WhatsApp us for tutor profiles")}</div>
+  <div class="btn-row" style="margin-top:8px"><a class="btn btn-gold" href="#request">Leave your details</a>${wa("lp-bottom", "WhatsApp us for a shortlist")}</div>
   <p class="lp-note">Prefer to browse first? Visit <a href="../">tutortrust.sg</a>.</p>
 </div></section>
-<div class="lp-sticky">${wa("lp-sticky", "Get free tutor profiles on WhatsApp")}</div>`;
-  const gatFaq = [
-    ["How do I get a home tutor in Singapore?", "WhatsApp Tutor Trust SG with your child's level, subject, area and preferred lesson times. We usually send a shortlist of suitable tutor profiles within 24 hours. You choose the tutor, and lessons start at a time that suits you."],
-    ["How much does it cost to get a tutor through Tutor Trust SG?", "Parents pay $0 agency fee and no deposit. You only pay the tutor's hourly rate, after the 2nd lesson. Rates start from $25 an hour for part-time tutors, $50 for full-time tutors and $65 for current or ex-MOE teachers, depending on the level."],
-    ["How fast can I get a tutor?", "Most parents receive tutor profiles within 24 hours of sending their request. Popular subjects such as PSLE Maths and JC Chemistry are often matched on the same day."],
-    ["What if the tutor is not the right fit?", "Tell us after the first lessons and we will arrange a replacement tutor for free."],
-    ["Which levels and subjects do you cover?", "Every MOE subject from preschool and primary (PSLE) to secondary and JC (A-Level), plus IB and IGCSE, with home lessons across Singapore or online lessons."],
-  ];
-  const gatMain = main.replace(`<div class="lp-sticky">`, `<section class="section" style="padding-top:0"><div class="wrap" style="max-width:860px">
+<section class="section" style="padding-top:0"><div class="wrap" style="max-width:860px">
   <h2 style="font-size:1.35rem;margin:0 0 12px">Getting a tutor: common questions</h2>
   ${gatFaq.map(([q, a]) => `<details class="lp-faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}
   <p class="lp-note">See what tutors cost by level in our <a href="../tuition-rates/2027-report/">2027 Singapore home tuition rates report</a>, or <a href="../tutors/locations/">find a tutor near you</a>.</p>
 </div></section>
-<style>.lp-faq{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 10px;background:#fbfcff}.lp-faq summary{font-weight:700;cursor:pointer}.lp-faq p{margin:10px 0 0;line-height:1.6}</style>
-<div class="lp-sticky">`);
+<div class="lp-sticky"><a class="btn btn-gold" href="#request">Leave your details</a>${wa("lp-sticky", "WhatsApp")}</div>
+<script>
+(function () {
+  var btn = document.querySelector(".lp-opt-toggle");
+  var box = document.getElementById("lpOptional");
+  if (btn && box) btn.addEventListener("click", function () {
+    var on = box.classList.toggle("is-on");
+    btn.setAttribute("aria-expanded", on ? "true" : "false");
+    if (on) { var first = box.querySelector("input"); if (first) first.focus(); }
+  });
+  var card = document.getElementById("request");
+  var sticky = document.querySelector(".lp-sticky");
+  if (card && sticky && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      var away = !entries[0].isIntersecting;
+      sticky.classList.toggle("is-on", away);
+      document.body.classList.toggle("lp-stuck", away);
+    }, { threshold: 0.12 }).observe(card);
+  }
+})();
+</script>`;
   const gatLds = [
     { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: gatFaq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
     { "@context": "https://schema.org", "@type": "Service", "@id": BASE + "/get-a-tutor/#service", name: "Home tutor matching in Singapore", serviceType: "Home tuition agency", url: BASE + "/get-a-tutor/", provider: { "@id": BASE + "/#organization" }, areaServed: { "@type": "Country", name: "Singapore" },
       offers: { "@type": "Offer", price: "0", priceCurrency: "SGD", description: "$0 agency fee for parents. Tutor profiles usually within 24 hours. Pay the tutor's hourly rate only after the 2nd lesson." } },
     crumbLD([["Get a Tutor", "/get-a-tutor/"]]),
   ];
-  writeOut("get-a-tutor/index.html", page({ depth: 1, nav: "", url: "/get-a-tutor/", lds: gatLds,
+  let lpHtml = page({ depth: 1, nav: "", url: "/get-a-tutor/", lds: gatLds,
     title: "Get a Home Tutor in Singapore | Profiles in 24h, $0 Agency Fee",
     desc: "Get a home tutor in Singapore, from preschool to JC, IB and IGCSE. $0 agency fee, no deposit, free tutor profiles usually within 24 hours. WhatsApp Tutor Trust SG.",
-    main: gatMain }), ["content/settings/testimonials.json"]);
+    main });
+  lpHtml = lpHtml.replace('<body class="subpage">', '<body class="subpage lp-page">');
+  lpHtml = lpHtml.replace(
+    '<a class="btn btn-gold" href="../contact/" data-zh="寻找补习老师" data-ms="Dapatkan Tutor" data-ta="ஆசிரியரைக் கோருங்கள்">Request a Tutor</a>',
+    '<a class="btn btn-gold" href="#request" data-zh="寻找补习老师" data-ms="Dapatkan Tutor" data-ta="ஆசிரியரைக் கோருங்கள்">Request a Tutor</a>'
+  );
+  writeOut("get-a-tutor/index.html", lpHtml, ["content/settings/testimonials.json"]);
 }
 { // 2027 Singapore Home Tuition Rates Report: citable primary data (page + CSV + Dataset schema) built from the live rate tables
   const TYPES = ["Part-time tutor", "Full-time tutor", "Current / ex-MOE teacher"];
@@ -1545,6 +1646,147 @@ ${FAQS.map(([q, a]) => `        <details class="faq-d"><summary>${esc(q)}</summa
     main, cms: "collections/pages/entries/psle-sec-2027-term-1-checklist",
   }), ["build.js", "templates/psle-sec-2027-guide.html"], "2026-12-11");
 }
+/* ------------------------------------------------------------------ 5f. Subject-balanced parent lead magnets */
+{
+  const PUBLISHED = "2026-12-12";
+  const GUIDE_LINKS = [
+    { url: "/guides/psle-sec-2027-term-1-checklist/", short: "2027 Term 1 catch-up checklist", blurb: "December and first-week checks for a P5 child heading into the PSLE year, and a Sec 3–4 diagnostic." },
+    { url: "/guides/psle-2027-parent-study-plan/", short: "PSLE 2027 parent study plan", blurb: "Balanced Term 1 steps for English, Science, Mother Tongue and Maths, with AL scoring and WA1 milestones." },
+    { url: "/guides/sec-1-transition-parent-toolkit/", short: "Sec 1 transition toolkit", blurb: "Subject-by-subject help for the move to secondary school, including Full SBB (G1, G2 and G3)." },
+    { url: "/guides/sec-o-level-2027-parent-checklist/", short: "SEC and O-Level 2027 checklist", blurb: "A Sec 3–4 parent checklist for English, Sciences, Humanities, Mother Tongue, E-Math and A-Math." },
+  ];
+  const feeFaq = ["What does Tutor Trust SG charge parents?", "Parents pay $0 agency fees and no deposit. You pay only the tutor's hourly rate, and only after the 2nd lesson. Tutors are vetted and background-checked, and a shortlist is usually sent within 24 hours. Tutor Trust SG is registered in Singapore, UEN 53472477M. WhatsApp +65 9388 8700 or use the Get a tutor page. Asking for this guide, or for a shortlist, does not oblige you to book."];
+  const saveFaq = ["Do I have to book a tutor to use this guide?", "No. The checklist is on the page. Use Print / Save as PDF, or leave your name and email and we will send the checklist plus two short follow-ups before WA1. That form does not book a tutor. A shortlist is a separate step, on Get a tutor or WhatsApp +65 9388 8700."];
+  const magnets = [
+    {
+      url: "/guides/psle-2027-parent-study-plan/",
+      template: "templates/psle-2027-parent-study-plan.html",
+      crumb: "PSLE 2027 Parent Study Plan",
+      title: "PSLE 2027 Parent Study Plan (Free Guide) | Tutor Trust SG",
+      desc: "Free parent study plan for PSLE 2027. Balanced steps for English, Science, Mother Tongue and Maths, plus AL scoring and Term 1 to WA1.",
+      guideName: "PSLE 2027 Parent Study Plan",
+      keywords: "PSLE 2027, Achievement Level, parent study plan, WA1, English, Science, Mother Tongue, Maths",
+      about: ["PSLE", "Achievement Levels"],
+      waText: "Hi Tutor Trust SG, I read your free PSLE 2027 parent study plan. I'd like a tutor shortlist.\nLevel and subject: \nHome or online: ",
+      levels: [["P6", "Primary 6 (PSLE 2027)"], ["P5", "Primary 5"], ["P4", "Primary 4"], ["Other primary", "Another primary level"]],
+      faqs: [
+        ["How is the PSLE Score calculated?", "The PSLE Score adds the Achievement Levels for English, Mathematics, Science and Mother Tongue. It runs from 4, which is AL1 in every subject, to 32. A lower score is the stronger score. For Foundation subjects, Grade A is counted as AL6, Grade B as AL7 and Grade C as AL8 for Secondary 1 posting."],
+        ["Does Maths count more than English, Science or Mother Tongue?", "No. Each of the four subjects contributes one Achievement Level. A week that only revises Maths leaves the other three subjects untouched. This plan gives English, Science, Mother Tongue and Maths the same number of steps."],
+        ["When does Term 1 2027 start, and when is WA1?", "MOE primary schools start Term 1 on Monday 4 January 2027. Primary 2 to Primary 6 report on Tuesday 5 January 2027. Term 1 ends on Friday 12 March 2027. There is no national WA1 date. Each school sets Weighted Assessment 1, often in February, and prints the week in its own calendar."],
+        ["What if my child takes Foundation subjects?", "Foundation grades are converted for Secondary 1 posting: Grade A counts as AL6, Grade B as AL7 and Grade C as AL8. The four-subject routine still applies. Use the Foundation paper your child sits, not a Standard assessment book, unless the school has said otherwise."],
+        saveFaq,
+        feeFaq,
+      ],
+    },
+    {
+      url: "/guides/sec-1-transition-parent-toolkit/",
+      template: "templates/sec-1-transition-parent-toolkit.html",
+      crumb: "Sec 1 Transition Toolkit",
+      title: "Sec 1 Transition Toolkit for Parents | Tutor Trust SG",
+      desc: "Free Sec 1 parent toolkit for English, lower-sec Science, Humanities, Mother Tongue and Maths, plus Full SBB (G1, G2, G3).",
+      guideName: "Sec 1 Transition Toolkit",
+      keywords: "Secondary 1, Full SBB, G1, G2, G3, English, Science, Humanities, Mother Tongue, Maths, parent toolkit",
+      about: ["Secondary 1", "Full Subject-Based Banding"],
+      waText: "Hi Tutor Trust SG, I read your free Sec 1 transition toolkit. I'd like a tutor shortlist.\nLevel and subject: \nHome or online: ",
+      levels: [["Sec 1", "Starting Secondary 1 in 2027"], ["P6", "Primary 6, waiting for posting"], ["Sec 1 now", "Already in Secondary 1"], ["Sec 2", "Secondary 2"]],
+      faqs: [
+        ["When does Secondary 1 start in 2027, and when are posting results?", "MOE will release the 2026 Secondary 1 posting results on Friday 18 December 2026 at 9am. Secondary school starts on Monday 4 January 2027. Term 1 ends on Friday 12 March 2027. Check the posted school's website for the reporting time."],
+        ["What do G1, G2 and G3 mean?", "Under Full Subject-Based Banding, each subject is taken at G1, G2 or G3. G3 follows the former Express standard, G2 the former N(A) standard, and G1 the former N(T) standard. A student can take different subjects at different levels. The Posting Group suggests a starting point. It is not a single stream for every subject."],
+        ["Should we start Additional Mathematics before Sec 1?", "No. Additional Mathematics and the Pure Sciences are usually chosen at the end of Secondary 2. Sec 1 maths is the move into algebra. Five careful questions on one equation are enough for a first sitting. E-Math is the subject they are starting."],
+        ["Which subjects should a Sec 1 parent look at?", "Each subject on the timetable gets one short step before any subject gets a second evening: English, Lower Secondary Science, the humanities the school teaches, Mother Tongue, and Maths. If Literature is not offered, leave that line unticked."],
+        saveFaq,
+        feeFaq,
+      ],
+    },
+    {
+      url: "/guides/sec-o-level-2027-parent-checklist/",
+      template: "templates/sec-o-level-2027-parent-checklist.html",
+      crumb: "SEC and O-Level 2027 Checklist",
+      title: "SEC & O-Level 2027 Parent Checklist | Tutor Trust SG",
+      desc: "Free Sec 3–4 parent checklist for the 2027 SEC (O-Level): English, Sciences, Humanities, Mother Tongue, E-Math and A-Math.",
+      guideName: "SEC and O-Level 2027 Parent Checklist",
+      keywords: "SEC 2027, O-Level, N-Level, G1, G2, G3, English, Science, Humanities, Mother Tongue, E-Math, A-Math, parent checklist",
+      about: ["Singapore-Cambridge Secondary Education Certificate", "O-Level"],
+      waText: "Hi Tutor Trust SG, I read your free SEC and O-Level 2027 parent checklist. I'd like a tutor shortlist.\nLevel and subject: \nHome or online: ",
+      levels: [["Sec 4", "Secondary 4 (SEC 2027)"], ["Sec 3", "Secondary 3"], ["Sec 2", "Secondary 2, choosing subjects"], ["Other secondary", "Another secondary level"]],
+      faqs: [
+        ["Is the O-Level still the exam in 2027?", "2027 is the first year of the Singapore-Cambridge Secondary Education Certificate. It replaces the GCE O-Level and N-Level for Sec 4 students. Parents searching for O-Level tuition for 2027 are looking at this same year under the SEC name. Students still sit each subject at G1, G2 or G3. G3 follows the former O-Level standard."],
+        ["How are G1, G2 and G3 grades reported?", "G3 uses the O-Level scale from A1 to 9 and is counted on the certificate at E8 or better. G2 uses the N(A) scale from 1 to 6 and is counted at grade 5 or better. G1 uses the N(T) scale from A to E and is counted at grade D or better. One certificate lists every subject and the level taken."],
+        ["When are the English and Mother Tongue written papers?", "SEAB has said English Language and Mother Tongue written papers take place in September, and other written papers run from October to November. Orals, listening and practicals come before the written papers. Term 1 weighted assessments are set by the school and are not these national papers."],
+        ["Can Sec 3 parents use this checklist, or only Sec 4?", "Both. Sec 4 students in 2027 sit the SEC that year. Sec 3 students sit it the following year, on the same certificate, so the Term 1 steps match. Sec 3 families should follow this year's school WA dates, and treat September as the shape of the exam year rather than as this year's written paper."],
+        ["What should we do before WA1?", "Write down every subject and its band, name the weakest subject out loud, and do one timed set on that subject the weekend before the school's paper. The weakest subject may be English, a science, a humanity, Mother Tongue, or maths. There is no national WA1 date."],
+        saveFaq,
+        feeFaq,
+      ],
+    },
+  ];
+  const style = read("templates/parent-guide.css");
+  const script = read("templates/parent-guide.js");
+  for (const spec of magnets) {
+    const faqHtml = spec.faqs.map(([q, a]) => `<details class="faq-d"><summary>${esc(q)}</summary><div class="faq-a"><p>${esc(a)}</p></div></details>`).join("");
+    const levels = spec.levels.map(([value, label]) => `<option value="${esc(value)}">${esc(label)}</option>`).join("");
+    const related = GUIDE_LINKS.filter(g => g.url !== spec.url).map(g => `<li><a href="${g.url}"><b>${esc(g.short)}</b><span>${esc(g.blurb)}</span></a></li>`).join("");
+    const capture = `<section class="section pg-noprint" id="save">
+  <div class="wrap narrow">
+    <div class="form-card pg-form">
+      <span class="eyebrow">Save this guide</span>
+      <h2>Email yourself this checklist</h2>
+      <p class="hint">Not ready to book a tutor today? Leave your name and email. We'll send this checklist and two short follow-ups before WA1. You can also print or save the page as a PDF right now. Sending the form does not book a tutor.</p>
+      <form id="parentMagnet" name="parent-guide" method="POST" action="${spec.url}" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="parent-guide">
+        <input type="hidden" name="subject" value="Parent guide: ${esc(spec.guideName)} (%{submissionId})">
+        <input type="hidden" name="guide" value="${esc(spec.guideName)}">
+        <p class="pg-hp" hidden><label>Don't fill this out if you're human: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <div class="fgrid">
+          <label class="f" for="pgName"><span>Parent's name</span> <em class="req">*</em><input id="pgName" name="name" required autocomplete="name"></label>
+          <label class="f" for="pgEmail"><span>Email</span> <em class="req">*</em><input id="pgEmail" name="email" type="email" required autocomplete="email"></label>
+          <label class="f full" for="pgLevel"><span>Child's level</span> <em class="req">*</em>
+            <select id="pgLevel" name="level" required>
+              <option value="">Select level</option>
+              ${levels}
+            </select>
+          </label>
+        </div>
+        <p class="pg-privacy">By submitting, you agree Tutor Trust SG (tutortrust.sg, UEN 53472477M) may email you this checklist and two short follow-ups before WA1, under Singapore's PDPA. We use your name and email only for that. We do not sell your details.</p>
+        <div class="form-foot">
+          <small>Parents pay $0 agency fees and no deposit. A tutor shortlist is separate, and is usually sent within 24 hours.</small>
+          <button class="btn btn-gold" type="submit">Email me this checklist</button>
+        </div>
+        <p id="parentMagnetMsg" role="status" hidden></p>
+      </form>
+      <div class="btn-row" style="margin-top:18px">
+        <a class="btn btn-outline" href="/get-a-tutor/">Get a tutor</a>
+        <a class="btn btn-wa" href="${waLink(spec.waText)}" target="_blank" rel="noopener">${WA_ICON}<span>WhatsApp +65 9388 8700</span></a>
+      </div>
+      <p class="pg-privacy">Vetted, background-checked tutors. You pay only the tutor's hourly rate, and only after the 2nd lesson.</p>
+    </div>
+  </div>
+</section>`;
+    let main = read(spec.template)
+      .replace("{{STYLE}}", style)
+      .replace("{{CRUMBS}}", crumbs(2, [[spec.crumb]]))
+      .replace("{{FAQS}}", faqHtml)
+      .replace("{{CAPTURE}}", capture)
+      .replace("{{RELATED}}", `<section class="section white pg-noprint" id="more-guides"><div class="wrap narrow"><div class="section-head"><span class="eyebrow">More free guides</span><h2>Other checklists for parents</h2></div><ul class="pg-more">${related}</ul></div></section>`)
+      .replace("{{SCRIPT}}", script);
+    main = relativize(main, 2);
+    const slug = spec.url.split("/").filter(Boolean).pop();
+    writeOut(`${spec.url.slice(1)}index.html`, page({
+      depth: 2, nav: "", url: spec.url, title: spec.title, desc: spec.desc, ogType: "article",
+      extraHead: `\n<meta name="keywords" content="${esc(spec.keywords)}">\n<meta property="article:published_time" content="${PUBLISHED}">\n<meta property="article:modified_time" content="${PUBLISHED}">`,
+      lds: [
+        crumbLD([[spec.crumb, spec.url]]),
+        { "@context": "https://schema.org", "@type": "Article", headline: spec.title, name: spec.title, description: spec.desc,
+          url: BASE + spec.url, mainEntityOfPage: BASE + spec.url, inLanguage: "en-SG", isAccessibleForFree: true,
+          datePublished: `${PUBLISHED}T09:00:00+08:00`, dateModified: `${PUBLISHED}T09:00:00+08:00`,
+          keywords: spec.keywords, author: ORG, publisher: { ...ORG, logo: { "@type": "ImageObject", url: LOGO } },
+          about: spec.about.map(name => ({ "@type": "Thing", name })) },
+        { "@context": "https://schema.org", "@type": "FAQPage", url: BASE + spec.url, mainEntity: spec.faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+      ],
+      main, cms: `collections/pages/entries/${slug}`,
+    }), ["build.js", spec.template, "templates/parent-guide.css", "templates/parent-guide.js"], PUBLISHED);
+  }
+}
 /* ------------------------------------------------------------------ 6. sitemap, redirects */
 const seen = new Set();
 const urls = outputs.filter(o => !o.url.startsWith("/admin") && !seen.has(o.url) && seen.add(o.url)).map(o => {
@@ -1601,6 +1843,9 @@ ${Object.entries(SYL.pages).map(([pth, y]) => {
 ## Guides for parents
 ${INTENT.llms}
 - [PSLE & SEC 2027 Term 1 Catch-Up & Diagnostic Checklist](${BASE}/guides/psle-sec-2027-term-1-checklist/): free printable parent checklist for the December holidays, P5 to P6 PSLE catch-up, and Sec 3–4 SEC (O-Level) diagnostics before Term 1
+- [PSLE 2027 Parent Study Plan](${BASE}/guides/psle-2027-parent-study-plan/): free parent plan balanced across English, Science, Mother Tongue and Maths, with Achievement Levels and Term 1 to WA1 milestones
+- [Sec 1 Transition Toolkit](${BASE}/guides/sec-1-transition-parent-toolkit/): subject-by-subject parent guide for English, Lower Secondary Science, Humanities, Mother Tongue and Maths, plus Full SBB (G1, G2, G3)
+- [SEC and O-Level 2027 Parent Checklist](${BASE}/guides/sec-o-level-2027-parent-checklist/): Sec 3–4 checklist for English, Sciences, Humanities, Mother Tongue, and E-Math or A-Math under the SEC
 ${POSTS.map(p => `- [${p.title}](${BASE}/resources/${p.slug}/): ${p.description || ""}`).join("\n")}
 - [Free Notes](${BASE}/resources/): free revision notes
 ${NOTE_SETS.map(ns => `- [${ns.title}](${BASE}/resources/${ns.id}/): ${ns.description}\n` + ns.topics.map(t => `  - [${t.title}](${BASE}/resources/${ns.id}/${t.slug}/)`).join("\n")).join("\n")}

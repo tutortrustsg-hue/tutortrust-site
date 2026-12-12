@@ -224,7 +224,7 @@
     } catch (e) {}
   }
   function capture(form) {
-    if (!form || (form.id !== "miniForm" && form.id !== "contactForm" && form.id !== "tutorForm" && form.id !== "guideForm") || form._ttLeadLock) return;
+    if (!form || (form.id !== "miniForm" && form.id !== "contactForm" && form.id !== "tutorForm" && form.id !== "guideForm" && form.id !== "lpForm") || form._ttLeadLock) return;
     if (!formReady(form)) return;
     form._ttLeadLock = true;
     setTimeout(function () { form._ttLeadLock = false; }, 0);
@@ -256,6 +256,12 @@
       timestamp: new Date().toISOString(),
       leadId: sessionLeadId()
     };
+    var notes = fieldVal(form, "notes");
+    if (notes) payload.notes = notes;
+    if (form.id === "lpForm") {
+      var email = fieldVal(form, "email");
+      if (email) payload.email = email;
+    }
     if (tutor) {
       payload.email = fieldVal(form, "email");
       payload.category = fieldVal(form, "category");
@@ -265,11 +271,38 @@
       payload.experience = fieldVal(form, "experience");
     }
     sendLead(JSON.stringify(payload));
-    showConfirm(form);
+    if (form.id !== "lpForm") showConfirm(form);
   }
   window.ttCaptureLead = capture;
+  function submitLandingForm(form) {
+    var name = fieldVal(form, "name");
+    var phone = M.normalizePhone ? M.normalizePhone(fieldVal(form, "phone")) : fieldVal(form, "phone");
+    var subject = fieldVal(form, "subject");
+    var msg = document.getElementById("lpMsg");
+    Array.prototype.forEach.call(form.querySelectorAll("input"), function (el) {
+      if (!el.name || el.name === "company") return;
+      var bad = (el.name === "name" && !name) || (el.name === "phone" && !phone) || (el.name === "subject" && !subject);
+      el.style.borderColor = bad ? "#d33" : "";
+      if (el.setAttribute) el.setAttribute("aria-invalid", bad ? "true" : "false");
+    });
+    if (!name || !phone || !subject) {
+      if (msg) {
+        msg.hidden = false;
+        msg.className = "is-err";
+        msg.textContent = "Please add your name, a WhatsApp number, and your child's level and subject.";
+      }
+      return;
+    }
+    capture(form);
+    lead("form", form);
+    if (msg) {
+      msg.hidden = false;
+      msg.className = "is-ok";
+      msg.textContent = "We've received your request. We'll WhatsApp you a vetted tutor shortlist, usually within 24 hours.";
+    }
+  }
   function armForms() {
-    try { ["miniForm", "contactForm", "tutorForm", "guideForm"].forEach(function (id) { armHoneypot(document.getElementById(id)); }); } catch (e) {}
+    try { ["miniForm", "contactForm", "tutorForm", "guideForm", "lpForm"].forEach(function (id) { armHoneypot(document.getElementById(id)); }); } catch (e) {}
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", armForms);
   else armForms();
@@ -314,6 +347,11 @@
       if (msg) msg.style.display = "none";
       capture(form);
       openTutorWhatsApp(form);
+      return;
+    }
+    if (form.id === "lpForm") {
+      e.preventDefault();
+      submitLandingForm(form);
       return;
     }
     if (form.id !== "miniForm" && form.id !== "contactForm" && form.id !== "guideForm") return;

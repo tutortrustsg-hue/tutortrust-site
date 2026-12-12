@@ -50,3 +50,5 @@ Under Full Subject-Based Banding, the PSLE Score also places your child in a **P
 ## How we can help
 
 Our tutors prepare students for PSLE English, Maths, Science and Mother Tongue. See [Primary school tuition](/subjects/primary/), or [request a tutor](/contact/) and we'll usually send a shortlist within 24 hours.
+
+For a balanced Term 1 plan across all four subjects, with the weeks before WA1, use the free [PSLE 2027 parent study plan](/guides/psle-2027-parent-study-plan/).
