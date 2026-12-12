@@ -110,7 +110,7 @@ module.exports = function buildLocations(h) {
   const faqHTML = qs => `<div class="faq-list">${qs.map(([q, a]) => `<details class="faq-d"><summary>${esc(q)}</summary><div class="faq-a"><p>${a}</p></div></details>`).join("")}</div>`;
   const faqLD = qs => ({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: qs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a.replace(/<[^>]+>/g, "") } })) });
   const callout = (d, title, text, href, label) => `<div class="callout" style="margin-top:8px"><div><h3>${title}</h3><p>${text}</p></div>
-        <div class="btn-row"><a class="btn btn-wa" href="${href}" target="_blank" rel="noopener" data-cta="location">${WA_ICON}<span>${label}</span></a><a class="btn btn-outline" href="${up(d)}contact/">Fill in request form</a></div></div>`;
+        <div class="btn-row"><a class="btn btn-wa" href="${href}" target="_blank" rel="noopener" data-cta="location">${WA_ICON}<span>${label}</span></a><a class="btn btn-outline" href="${up(d)}get-a-tutor/">Get a tutor</a><a class="btn btn-outline" href="${up(d)}contact/">Fill in request form</a></div></div>`;
   const srcFiles = ["tools/build-locations.js", "tools/geo/planning-areas-mp2019.tsv", "tools/geo/population-ghs2025.json", "tools/geo/mrt-stations.json", "tools/geo/schools-moe.json", "content/settings/locations.json"];
 
   const teaser = d => `${CSS}<div class="section" id="tutors-near-you">
@@ -168,6 +168,7 @@ module.exports = function buildLocations(h) {
     <span class="eyebrow">Island-wide home tuition</span>
     <h1>Find a home tutor near you in Singapore</h1>
     <p class="lead"><b>Looking for a tutor near you?</b> Tell us your estate or nearest MRT and we'll usually send profiles of tutors who live nearby within 24 hours, with $0 agency fee. Tap your town on the map to see roughly how many Tutor Trust SG tutors live nearby, the schools they know and the MRT stations they use. Every town has 1-to-1 home tutors for Preschool, Primary, Secondary and JC.</p>
+    <p class="lead">Neighbourhood guides: <a href="${up(d)}home-tuition-tampines/">Tampines</a>, <a href="${up(d)}home-tuition-bishan/">Bishan</a>, <a href="${up(d)}home-tuition-bukit-timah/">Bukit Timah</a>, <a href="${up(d)}home-tuition-jurong/">Jurong</a> and <a href="${up(d)}home-tuition-woodlands/">Woodlands</a>.</p>
     <ul class="loc-stats"><li><b>35,000+</b> tutors in ${AREAS.length} towns</li><li><b>${num(10000)}+</b> students matched</li><li><b>$0</b> agency fees for parents</li></ul>
   </div></section>
   <section class="section"><div class="wrap">
@@ -200,6 +201,14 @@ n.textContent=v?(k?k+" town"+(k>1?"s":"")+" found":"No match. WhatsApp us your a
   }
 
   /* ---------- one page per town */
+  const ESTATE_GUIDE = {
+    TAMPINES: ["home-tuition-tampines/", "Tampines home tuition guide"],
+    BISHAN: ["home-tuition-bishan/", "Bishan home tuition guide"],
+    "BUKIT TIMAH": ["home-tuition-bukit-timah/", "Bukit Timah home tuition guide"],
+    WOODLANDS: ["home-tuition-woodlands/", "Woodlands home tuition guide"],
+    "JURONG EAST": ["home-tuition-jurong/", "Jurong home tuition guide (East and West)"],
+    "JURONG WEST": ["home-tuition-jurong/", "Jurong home tuition guide (East and West)"],
+  };
   for (const a of AREAS) {
     const d = 3, url = `/tutors/locations/${a.slug}/`;
     const S = a.schools, nP = S.primary.length, nS = S.secondary.length, nJ = S.jc.length;
@@ -228,13 +237,15 @@ n.textContent=v?(k?k+" town"+(k>1?"s":"")+" found":"No match. WhatsApp us your a
     const atSchools = (arr, lvl) => arr.length ? ` for students at ${list(arr)} and other ${lvl} schools in ${a.name}` : "";
     const SUBJECTS = [
       { id: "maths-tuition", h: "Maths", cta: "Maths", txt: `Our maths tutors in ${a.name} teach Primary Maths for the PSLE (model drawing and heuristics)${atSchools(pS, "primary")}, Secondary E-Maths and A-Maths for the SEC exams${atSchools(sS, "secondary")}, and JC H2 Maths.`,
-        rates: [["Primary", rP], ["Secondary", rS], ["JC", rJ]], links: [["Primary Maths", "subjects/primary/maths/"], ["E-Maths", "subjects/secondary/e-maths/"], ["A-Maths", "subjects/secondary/a-maths/"], ["H2 Maths", "subjects/jc/h2-maths/"]] },
+        rates: [["Primary", rP], ["Secondary", rS], ["JC", rJ]],         links: [["Primary Maths", "subjects/primary/maths/"], ["E-Maths", "subjects/secondary/e-maths/"], ["A-Maths", "subjects/secondary/a-maths/"], ["H2 Maths", "subjects/jc/h2-maths/"]] },
       { id: "english-tuition", h: "English", cta: "English", txt: `English tutors in ${a.name} work on composition, comprehension and oral for the PSLE, situational and continuous writing for the SEC, and General Paper essays for JC students.`,
-        rates: [["Primary", rP], ["Secondary", rS], ["JC", rJ]], links: [["Primary English", "subjects/primary/english/"], ["Secondary English", "subjects/secondary/english/"], ["General Paper", "subjects/jc/general-paper/"]] },
-      { id: "science-tuition", h: "Science", cta: "Science", txt: `Science tutors in ${a.name} cover PSLE Science (answering techniques and keywords), Secondary Physics, Chemistry and Biology, and JC H2 sciences, using past papers from schools like ${list([...pS.slice(0, 1), ...sS.slice(0, 1)].filter(Boolean)) || "yours"}.`,
-        rates: [["Primary", rP], ["Secondary", rS], ["JC", rJ]], links: [["Primary Science", "subjects/primary/science/"], ["Sec Sciences", "subjects/secondary/sciences/"], ["H2 Chemistry", "subjects/jc/h2-chemistry/"], ["H2 Physics", "subjects/jc/h2-physics/"]] },
+        rates: [["Primary", rP], ["Secondary", rS], ["JC", rJ]], links: [["PSLE English", "psle-english-tuition/"], ["Primary English", "subjects/primary/english/"], ["Secondary English", "subjects/secondary/english/"], ["JC General Paper", "jc-gp-tuition/"]] },
+      { id: "science-tuition", h: "Science", cta: "Science", txt: `Science tutors in ${a.name} cover PSLE Science (answering techniques and keywords), lower secondary Science at G1, G2 or G3, upper secondary Physics, Chemistry and Biology, and JC H2 sciences, using past papers from schools like ${list([...pS.slice(0, 1), ...sS.slice(0, 1)].filter(Boolean)) || "yours"}.`,
+        rates: [["Primary", rP], ["Secondary", rS], ["JC", rJ]], links: [["PSLE Science", "psle-science-tuition/"], ["Sec 1–2 Science", "sec-1-2-science-tuition/"], ["Primary Science", "subjects/primary/science/"], ["Sec Sciences", "subjects/secondary/sciences/"]] },
       { id: "chinese-tuition", h: "Chinese, Malay & Tamil", cta: "Mother Tongue", txt: `Mother Tongue tutors in ${a.name} teach Chinese, Higher Chinese, Malay and Tamil, from PSLE composition and oral to the secondary exams.`,
-        rates: [["Primary", rP], ["Secondary", rS]], links: [["Primary Mother Tongue", "subjects/primary/mother-tongue/"], ["Secondary Mother Tongue", "subjects/secondary/mother-tongue/"]] },
+        rates: [["Primary", rP], ["Secondary", rS]], links: [["Primary Chinese", "primary-chinese-tuition/"], ["Primary Mother Tongue", "subjects/primary/mother-tongue/"], ["Secondary Mother Tongue", "subjects/secondary/mother-tongue/"]] },
+      { id: "humanities-tuition", h: "Humanities", cta: "Humanities", txt: `Humanities tutors in ${a.name} teach Social Studies, Geography and History for lower secondary and for SEC combined Humanities (Social Studies plus an elective).`,
+        rates: [["Secondary", rS]], links: [["Humanities guide", "secondary-humanities-tuition/"], ["Secondary Humanities", "subjects/secondary/humanities/"]] },
     ];
     const subjSec = SUBJECTS.map(x => `<div class="loc-lv" id="${x.id}"><h3>${esc(x.h)} tuition in ${esc(a.name)}</h3>
           <p style="font-size:.93rem;line-height:1.55;margin:0 0 8px">${esc(x.txt)}</p>
@@ -249,7 +260,7 @@ n.textContent=v?(k?k+" town"+(k>1?"s":"")+" found":"No match. WhatsApp us your a
         : [`Do your tutors know my child's school?`, `Yes. Families in ${a.name} usually attend schools in ${list(a.near.slice(0, 3).map(n => n.name))}. Our tutors plan lessons around your child's own school worksheets, test formats and past papers.`],
       [`Do you have maths tutors in ${a.name}?`, `Yes. Maths is our most requested subject in ${a.name}: Primary Maths for the PSLE, Secondary E-Maths and A-Maths, and JC H2 Maths. Rates are ${rng(rP)} an hour for Primary, ${rng(rS)} for Secondary and ${rng(rJ)} for JC, with $0 agency fee for parents.`],
       [`How much does home tuition cost in ${a.name}?`, `The same as anywhere in Singapore: about ${LEVELS.filter(L => L.rate).slice(0, 3).map(L => `${$(L.rate[0])}–${$(L.rate[1])} an hour for ${L.short}`).join(", ")}, depending on whether you choose a part-time tutor, full-time tutor or current or ex-MOE teacher. There are no agency fees for parents. See our <a href="${up(d)}tuition-rates/">tuition rates</a> or try the <a href="${up(d)}tuition-budget-calculator/">budget calculator</a>.`],
-      [`How do I request a tutor in ${a.name}?`, `WhatsApp us at +65 9388 8700 with your estate in ${a.name}, your child's level, the subject and your preferred days. We will send suitable tutor profiles, usually within 24 hours. You only pay for lessons after the 2nd lesson, and you can change tutors at no cost.`],
+      [`How do I request a tutor in ${a.name}?`, `WhatsApp us at +65 9388 8700 with your estate in ${a.name}, your child's level, the subject and your preferred days. We will send profiles of vetted, background-checked tutors, usually within 24 hours. You pay only the tutor's hourly rate, and only after the 2nd lesson. Parents pay $0 agency fees and no deposit.`],
     ];
 
     const main = `${CSS}
@@ -258,6 +269,7 @@ n.textContent=v?(k?k+" town"+(k>1?"s":"")+" found":"No match. WhatsApp us your a
     <span class="eyebrow">${REGION[a.region]} Singapore · Home tuition</span>
     <h1>Home tuition in ${esc(a.name)}: Maths, English &amp; Science tutors</h1>
     <p class="lead">${esc(lead)}</p>
+    ${ESTATE_GUIDE[a.key] ? `<p><a href="${up(d)}${ESTATE_GUIDE[a.key][0]}">${esc(ESTATE_GUIDE[a.key][1])}</a> covers the neighbourhoods, the schools families name, and what to send us.</p>` : ""}
     <ul class="loc-stats"><li><b>~${num(a.tutors)}</b> tutors in or near ${esc(a.name)}</li>${nP + nS ? `<li><b>${nP + nS + nJ}</b> schools in ${esc(a.name)}</li>` : ""}<li><b>${num(a.kids)}</b> residents aged 5–19</li>${a.mrt.length ? `<li><b>${a.mrt.length}</b> MRT/LRT stations</li>` : ""}</ul>
     <div class="btn-row" style="margin-top:20px"><a class="btn btn-wa" href="${waArea(a)}" target="_blank" rel="noopener" data-cta="location-hero">${WA_ICON}<span>Find a tutor in ${esc(a.name)}</span></a></div>
   </div></section>
@@ -317,5 +329,5 @@ n.textContent=v?(k?k+" town"+(k>1?"s":"")+" found":"No match. WhatsApp us your a
       main, cms: "collections/settings/entries/locations" }), srcFiles);
   }
   }
-  return { build, areas: AREAS.map(a => ({ name: a.name, slug: a.slug, tutors: a.tutors, region: REGION[a.region] })), teaser };
+  return { build, areas: AREAS.map(a => ({ name: a.name, slug: a.slug, tutors: a.tutors, region: REGION[a.region], kids: a.kids, pop: a.pop, schools: a.schools })), teaser };
 };

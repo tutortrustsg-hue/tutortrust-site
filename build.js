@@ -574,7 +574,7 @@ function homeAnswers(h) {
   const faqs = [
     ["How much does home tuition cost in Singapore in 2026/2027?", `Home tuition in Singapore costs about $${lo} to $${hi} an hour for the local syllabus, depending on the level and tutor type. For example, Upper Primary (PSLE) is ${rows.find(r => /PSLE/.test(r[0]))?.slice(1).join(", ") || ""} for a part-time tutor, full-time tutor and current or ex-MOE teacher. See the <a href="tuition-rates/">full 2026/2027 rate guide</a>.`],
     ["Does Tutor Trust SG charge parents an agency fee?", "No. Parents pay $0 agency fees and no deposit. You only pay the tutor's hourly rate, and only after the 2nd lesson is completed."],
-    ["How does Tutor Trust SG find a tutor for my child?", "Send us your child's level, subject, location and budget on WhatsApp. We shortlist vetted, background-checked tutors with their qualifications and experience, usually within 24 hours. You choose the tutor, and if the first lesson isn't the right fit, we arrange a replacement at no extra cost."],
+    ["How does Tutor Trust SG find a tutor for my child?", "Send us your child's level, subject, location and budget on WhatsApp. We shortlist vetted, background-checked tutors with their qualifications and experience, usually within 24 hours. You choose the tutor. Parents pay $0 agency fees and no deposit, and only the tutor's hourly rate after the 2nd lesson."],
     ["Is Tutor Trust SG a registered business?", `Yes. Tutor Trust SG is registered in Singapore with UEN 53472477M, which you can check on ACRA's Bizfile. Read our guide on <a href="resources/how-to-choose-a-legitimate-tuition-agency-singapore/">how to check a tuition agency</a>.`],
   ];
   const span = col => { const v = rows.flatMap(r => (r[col] || "").match(/\d+/g) || []).map(Number); return v.length ? `$${Math.min(...v)}–$${Math.max(...v)}` : ""; };
@@ -610,11 +610,13 @@ function homeAnswers(h) {
 }
 const LOC = require("./tools/build-locations.js")({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG, ld });
 const locTeaser = LOC.teaser;
+const INTENT = require("./tools/build-intent-pages.js")({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG, ld, strip, RATE_ROWS, areas: LOC.areas });
 for (const r of handPages) {
   const depth = r.split("/").length - 1;
   let h = applyWording(fs.readFileSync(path.join(OUT, r), "utf8"), r);
   if (r === "index.html") h = homeAnswers(homeData(h)).replace("<!--TESTIMONIALS-->", testiCards() + `\n      <p class="t-all"><a class="side-more" href="reviews/">All parent reviews on one page →</a></p>`);
   h = subjectFAQ(r, h);
+  h = INTENT.inject(r, h, depth);
   if (r === "tuition-rates/index.html") {   // a clear next step right after each rate table
     let k = 0;
     h = h.replace(/(<div class="rate-wrap"><table class="rate-table">[\s\S]*?<\/table><\/div>)/g, m => {
@@ -1558,15 +1560,14 @@ ${urls.map(u => `  <url><loc>${BASE}${u.url}</loc><lastmod>${u.lastmod}</lastmod
 // llms.txt: a plain-text guide to the site for AI assistants (ChatGPT, Claude, Perplexity)
 fs.writeFileSync(path.join(OUT, "llms.txt"), `# Tutor Trust SG
 
-> Tutor Trust SG (https://tutortrust.sg) is a Singapore home tuition agency. It matches families with vetted 1-to-1 home and online tutors for Preschool, Primary (PSLE), Secondary (O-Level/SEC), JC (A-Level), IB and IGCSE. Matching is free for parents: no agency fees and no deposits. Tutor profiles are usually sent within 24 hours. Contact: WhatsApp +65 9388 8700, tutortrustsg@gmail.com. Its database has over 35,000 tutors in Singapore, it has matched over 10,000 students, and over 95% of its students achieved a 2-grade improvement.
+> Tutor Trust SG (https://tutortrust.sg) is a Singapore home tuition agency. It matches families with vetted 1-to-1 home and online tutors for Preschool, Primary (PSLE), Secondary (SEC, formerly O-Level and N-Level), JC (A-Level), IB and IGCSE. Matching is free for parents: no agency fees and no deposits. Tutor profiles are usually sent within 24 hours. Contact: WhatsApp +65 9388 8700, tutortrustsg@gmail.com. Its database has over 35,000 tutors in Singapore, and it has matched over 10,000 students.
 
 ## Key facts
 - Registered business in Singapore, UEN 53472477M (check on ACRA Bizfile: https://www.bizfile.gov.sg/)
 - Parents pay $0 agency fee and no deposit; the first payment is due only after the 2nd lesson
 - Tutors register at ${BASE}/become-a-tutor/ (no registration fee; commission is due only after the 2nd lesson)
-- Free replacement tutor if the first lesson is not the right fit
 - ${AWARD.year}: named one of "${AWARD.name}" by ${AWARD.by} (${AWARD.url})
-- 35,000+ tutors registered in the database, 10,000+ students matched, and over 95% of students improved by 2 grades (source: Tutor Trust SG's own records as of December 2026; grade improvement is based on results reported by parents and tutors)
+- 35,000+ tutors registered in the database and 10,000+ students matched (source: Tutor Trust SG's own records as of December 2026)
 - Contact: WhatsApp +65 9388 8700, tutortrustsg@gmail.com
 
 ## Get a tutor
@@ -1598,6 +1599,7 @@ ${Object.entries(SYL.pages).map(([pth, y]) => {
 }).join("\n")}
 
 ## Guides for parents
+${INTENT.llms}
 - [PSLE & SEC 2027 Term 1 Catch-Up & Diagnostic Checklist](${BASE}/guides/psle-sec-2027-term-1-checklist/): free printable parent checklist for the December holidays, P5 to P6 PSLE catch-up, and Sec 3–4 SEC (O-Level) diagnostics before Term 1
 ${POSTS.map(p => `- [${p.title}](${BASE}/resources/${p.slug}/): ${p.description || ""}`).join("\n")}
 - [Free Notes](${BASE}/resources/): free revision notes
