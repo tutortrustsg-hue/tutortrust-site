@@ -296,5 +296,57 @@ await ok("guide checklist form is stored and forwarded like the other parent for
   assert.equal(hooks[0].headers["x-leads-signature"], `t=${ts},v1=${sig}`);
 });
 
+await ok("openai click id is kept for ChatGPT Ads leads, including from ttSource.q", async () => {
+  const store = memStore();
+  const hooks = [];
+  const deps = {
+    store,
+    env: { LEADS_WEBHOOK_URL: "https://hooks.example/sheet" },
+    fetchImpl: async (_url, init) => { hooks.push(JSON.parse(init.body)); return { ok: true }; },
+  };
+  const res = await handleLead(req({
+    ...valid,
+    leadId: "99999999-9999-4999-8999-999999999999",
+    utm_source: "chatgpt",
+    utm_medium: "cpc",
+    utm_campaign: "sg-home",
+    utm_term: "psle maths",
+    gclid: "",
+    oppref: "gAAAAA+token",
+    trafficSource: "ChatGPT Ads",
+    landingPage: "/get-a-tutor/",
+    ttSource: { l: "/get-a-tutor/", s: "ChatGPT Ads", q: { oppref: "ignored-when-top-level-set" } },
+  }), deps);
+  assert.equal(res.status, 200);
+  const saved = store.db.get("lead:99999999-9999-4999-8999-999999999999:miniForm");
+  assert.equal(saved.oppref, "gAAAAA+token");
+  assert.equal(saved.utm_source, "chatgpt");
+  assert.equal(saved.utm_medium, "cpc");
+  assert.equal(saved.utm_term, "psle maths");
+  assert.equal(saved.trafficSource, "ChatGPT Ads");
+  assert.equal(saved.ttSource.s, "ChatGPT Ads");
+  assert.equal(hooks[0].oppref, "gAAAAA+token");
+  assert.equal(hooks[0].trafficSource, "ChatGPT Ads");
+
+  const fromQuery = memStore();
+  const qRes = await handleLead(req({
+    ...valid,
+    leadId: "99999999-9999-4999-8999-999999999998",
+    utm_source: "",
+    utm_medium: "",
+    utm_campaign: "",
+    utm_content: "",
+    gclid: "",
+    trafficSource: "",
+    ttSource: { l: "/", s: "ChatGPT Ads", q: { oppref: "from-session", utm_source: "openai", utm_term: "tutor" } },
+  }), { store: fromQuery, env: {} });
+  assert.equal(qRes.status, 200);
+  const qSaved = fromQuery.db.get("lead:99999999-9999-4999-8999-999999999998:miniForm");
+  assert.equal(qSaved.oppref, "from-session");
+  assert.equal(qSaved.utm_source, "openai");
+  assert.equal(qSaved.utm_term, "tutor");
+  assert.equal(qSaved.trafficSource, "ChatGPT Ads");
+});
+
 if (process.exitCode) process.exit(process.exitCode);
 console.log("lead tests passed");

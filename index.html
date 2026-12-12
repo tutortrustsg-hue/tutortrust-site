@@ -1792,7 +1792,7 @@ var waTag = function (url) {
 ["click", "auxclick"].forEach(function (ev) {
   document.addEventListener(ev, function (e) { var a = e.target.closest && e.target.closest('a[href*="wa.me/"]'); if (a) a.href = waTag(a.href); }, true);
 });
-function sendWA(lines) { if (window.ttLead) window.ttLead("whatsapp-form"); window.open(waTag(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines.filter(Boolean).join("\n"))}`), "_blank", "noopener"); }
+function sendWA(lines, form) { if (window.ttLead) window.ttLead("whatsapp-form", form); window.open(waTag(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines.filter(Boolean).join("\n"))}`), "_blank", "noopener"); }
 const sep = () => LANG === "zh" ? "：" : ": ";
 const contactForm = $("#contactForm");
 if (contactForm) {
@@ -1814,7 +1814,7 @@ contactForm.addEventListener("submit", e => {
   msg.style.display = "none";
   if (window.ttCaptureLead) window.ttCaptureLead(f);
   sendWA([w.hello, "", w.name + sep() + d.name, w.phone + sep() + d.phone, w.subject + sep() + d.subject, w.loc + sep() + w.locs[d.loc],
-          online ? "" : w.region + sep() + d.region, d.budget ? w.budget + sep() + "$" + d.budget + w.perHour : ""]);
+          online ? "" : w.region + sep() + d.region, d.budget ? w.budget + sep() + "$" + d.budget + w.perHour : ""], f);
 });
 }
 $("#miniForm").addEventListener("submit", e => {
@@ -1824,7 +1824,7 @@ $("#miniForm").addEventListener("submit", e => {
   $$("input", f).forEach(i => i.style.borderColor = missing.includes(i.name) ? "#ff8a80" : "");
   if (missing.length) return;
   if (window.ttCaptureLead) window.ttCaptureLead(f);
-  sendWA([w.hello, "", w.name + sep() + d.name, w.phone + sep() + d.phone, w.subject + sep() + d.subject]);
+  sendWA([w.hello, "", w.name + sep() + d.name, w.phone + sep() + d.phone, w.subject + sep() + d.subject], f);
 });
 
 /* ---------- Opened from your computer (not the live site): make folder links open their index.html ---------- */
