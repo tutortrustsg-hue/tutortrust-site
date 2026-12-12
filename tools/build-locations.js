@@ -169,6 +169,7 @@ module.exports = function buildLocations(h) {
     <h1>Find a home tutor near you in Singapore</h1>
     <p class="lead"><b>Looking for a tutor near you?</b> Tell us your estate or nearest MRT and we'll usually send profiles of tutors who live nearby within 24 hours, with $0 agency fee. Tap your town on the map to see roughly how many Tutor Trust SG tutors live nearby, the schools they know and the MRT stations they use. Every town has 1-to-1 home tutors for Preschool, Primary, Secondary and JC.</p>
     <p class="lead">Neighbourhood guides: <a href="${up(d)}home-tuition-tampines/">Tampines</a>, <a href="${up(d)}home-tuition-bishan/">Bishan</a>, <a href="${up(d)}home-tuition-bukit-timah/">Bukit Timah</a>, <a href="${up(d)}home-tuition-jurong/">Jurong</a> and <a href="${up(d)}home-tuition-woodlands/">Woodlands</a>.</p>
+    <p class="lead">Paired estate guides: <a href="${up(d)}home-tuition-bishan-toa-payoh/">Bishan and Toa Payoh</a>, <a href="${up(d)}home-tuition-bukit-timah-clementi/">Bukit Timah and Clementi</a>, <a href="${up(d)}home-tuition-tampines-pasir-ris/">Tampines and Pasir Ris</a>, <a href="${up(d)}home-tuition-punggol-sengkang/">Punggol and Sengkang</a>, <a href="${up(d)}home-tuition-woodlands-yishun/">Woodlands and Yishun</a>, and <a href="${up(d)}home-tuition-jurong/">Jurong East and Jurong West</a>. <a href="${up(d)}tuition/">All tuition guides</a>.</p>
     <ul class="loc-stats"><li><b>35,000+</b> tutors in ${AREAS.length} towns</li><li><b>${num(10000)}+</b> students matched</li><li><b>$0</b> agency fees for parents</li></ul>
   </div></section>
   <section class="section"><div class="wrap">
@@ -208,6 +209,20 @@ n.textContent=v?(k?k+" town"+(k>1?"s":"")+" found":"No match. WhatsApp us your a
     WOODLANDS: ["home-tuition-woodlands/", "Woodlands home tuition guide"],
     "JURONG EAST": ["home-tuition-jurong/", "Jurong home tuition guide (East and West)"],
     "JURONG WEST": ["home-tuition-jurong/", "Jurong home tuition guide (East and West)"],
+  };
+  const PAIR_GUIDE = {
+    BISHAN: ["home-tuition-bishan-toa-payoh/", "Bishan and Toa Payoh home tuition"],
+    "TOA PAYOH": ["home-tuition-bishan-toa-payoh/", "Bishan and Toa Payoh home tuition"],
+    "BUKIT TIMAH": ["home-tuition-bukit-timah-clementi/", "Bukit Timah and Clementi home tuition"],
+    CLEMENTI: ["home-tuition-bukit-timah-clementi/", "Bukit Timah and Clementi home tuition"],
+    TAMPINES: ["home-tuition-tampines-pasir-ris/", "Tampines and Pasir Ris home tuition"],
+    "PASIR RIS": ["home-tuition-tampines-pasir-ris/", "Tampines and Pasir Ris home tuition"],
+    PUNGGOL: ["home-tuition-punggol-sengkang/", "Punggol and Sengkang home tuition"],
+    SENGKANG: ["home-tuition-punggol-sengkang/", "Punggol and Sengkang home tuition"],
+    WOODLANDS: ["home-tuition-woodlands-yishun/", "Woodlands and Yishun home tuition"],
+    YISHUN: ["home-tuition-woodlands-yishun/", "Woodlands and Yishun home tuition"],
+    "JURONG EAST": ["home-tuition-jurong/", "Jurong East and Jurong West home tuition"],
+    "JURONG WEST": ["home-tuition-jurong/", "Jurong East and Jurong West home tuition"],
   };
   for (const a of AREAS) {
     const d = 3, url = `/tutors/locations/${a.slug}/`;
@@ -270,6 +285,7 @@ n.textContent=v?(k?k+" town"+(k>1?"s":"")+" found":"No match. WhatsApp us your a
     <h1>Home tuition in ${esc(a.name)}: Maths, English &amp; Science tutors</h1>
     <p class="lead">${esc(lead)}</p>
     ${ESTATE_GUIDE[a.key] ? `<p><a href="${up(d)}${ESTATE_GUIDE[a.key][0]}">${esc(ESTATE_GUIDE[a.key][1])}</a> covers the neighbourhoods, the schools families name, and what to send us.</p>` : ""}
+    ${PAIR_GUIDE[a.key] && (!ESTATE_GUIDE[a.key] || PAIR_GUIDE[a.key][0] !== ESTATE_GUIDE[a.key][0]) ? `<p><a href="${up(d)}${PAIR_GUIDE[a.key][0]}">${esc(PAIR_GUIDE[a.key][1])}</a> covers both towns in this pair, with schools and what to send us.</p>` : ""}
     <ul class="loc-stats"><li><b>~${num(a.tutors)}</b> tutors in or near ${esc(a.name)}</li>${nP + nS ? `<li><b>${nP + nS + nJ}</b> schools in ${esc(a.name)}</li>` : ""}<li><b>${num(a.kids)}</b> residents aged 5–19</li>${a.mrt.length ? `<li><b>${a.mrt.length}</b> MRT/LRT stations</li>` : ""}</ul>
     <div class="btn-row" style="margin-top:20px"><a class="btn btn-wa" href="${waArea(a)}" target="_blank" rel="noopener" data-cta="location-hero">${WA_ICON}<span>Find a tutor in ${esc(a.name)}</span></a></div>
   </div></section>
