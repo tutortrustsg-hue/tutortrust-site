@@ -758,59 +758,161 @@ const faqGroups = FAQ.map((g, i) => `<div class="faq-group" id="faq-${i}"><h2 cl
     lds: [crumbLD([["Parent reviews", "/reviews/"]]), { "@context": "https://schema.org", "@type": "WebPage", "@id": BASE + "/reviews/", url: BASE + "/reviews/", name: "Tutor Trust SG reviews from parents", about: { "@id": BASE + "/#organization" }, inLanguage: "en-SG" }],
     main, cms: "collections/settings/entries/testimonials" }), ["content/settings/testimonials.json"]);
 }
-{ // Ad landing page (ChatGPT / Google ads): one screen, one action (WhatsApp). Ads can't link straight to WhatsApp, so they land here.
-  const waMsg = "Hi Tutor Trust SG, I'd like free tutor profiles for my child.\nLevel and subject: \nLocation (area/MRT): \nPreferred days/time: ";
+{ // Ad landing page: form and WhatsApp together above the fold. Ads can't open WhatsApp directly.
+  const waMsg = "Hi Tutor Trust SG, I'd like a tutor shortlist for my child.\nLevel and subject: \nArea: \nPreferred days/time: ";
   const wa = (tag, label) => `<a class="btn btn-wa lp-wa" href="${waLink(waMsg)}" target="_blank" rel="noopener" data-cta="${tag}">${WA_ICON}<span>${label}</span></a>`;
   const t3 = (TESTI.items || []).slice(0, 3);
   const main = `<style>
-.lp-hero{background:linear-gradient(180deg,var(--blue-soft),#fff);padding:34px 0 26px}
-.lp-hero h1{font-size:clamp(1.7rem,4.6vw,2.6rem);line-height:1.15;margin:0 0 12px;max-width:760px}
-.lp-hero p.lead{font-size:1.08rem;max-width:640px;margin:0 0 20px;color:var(--ink-2,#334)}
-.lp-perks{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:10px;max-width:560px}
-.lp-perks li{display:flex;gap:10px;align-items:flex-start;font-size:1.05rem;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.lp-page .topbar{display:none}
+.lp-page .en-only{display:none}
+html[lang="zh-Hans"] .lp-page .en-only,html[lang="ms"] .lp-page .en-only,html[lang="ta"] .lp-page .en-only{display:block}
+.lp-terms{display:none}
+.lp-hero{background:linear-gradient(180deg,var(--blue-soft),#fff 72%);padding:22px 0 28px}
+.lp-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,440px);gap:32px;align-items:start}
+.lp-hero h1{font-size:clamp(1.7rem,3.4vw,2.45rem);line-height:1.15;margin:0 0 10px}
+.lp-hero p.lead{font-size:1.02rem;max-width:540px;margin:0 0 16px;color:#24304a}
+.lp-perks{list-style:none;padding:0;margin:0;display:grid;gap:8px;max-width:520px}
+.lp-perks li{display:flex;gap:10px;align-items:flex-start;font-size:.98rem;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .lp-perks b{color:var(--blue)}.lp-tick{flex:none;width:22px;height:22px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:800}
-.lp-wa{font-size:1.1rem;padding:16px 26px}.lp-wa svg{width:22px;height:22px}
-.lp-note{font-size:.88rem;color:var(--muted);margin:10px 0 0}
+.lp-trust{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:.88rem;color:var(--muted);margin:14px 0 0}
+.lp-card{background:#fff;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:20px;padding:16px 16px 14px;box-shadow:var(--shadow-lg);scroll-margin-top:84px}
+.lp-card h2{font-size:1.22rem;margin:0 0 2px}
+.lp-card .lp-sub{color:var(--muted);font-size:.9rem;margin:0 0 12px}
+.lp-fields{display:grid;gap:8px}
+.lp-fields label{display:block;font-weight:700;font-size:.82rem}
+.lp-fields input{display:block;width:100%;margin-top:4px;padding:10px 12px}
+.lp-optional{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.lp-optional .full{grid-column:1/-1}
+.lp-opt-toggle{display:none}
+.lp-consent{font-size:.75rem;line-height:1.4;color:var(--muted);margin:10px 0 0}
+.lp-actions{display:grid;grid-template-columns:1fr;gap:0;margin-top:10px}
+.lp-submit{width:100%;margin:0;padding:12px 14px}
+.lp-or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin:10px 0}
+.lp-or::before,.lp-or::after{content:"";flex:1;height:1px;background:var(--line)}
+.lp-wa{width:100%;justify-content:center}
+.lp-card .lp-note{font-size:.8rem;color:var(--muted);margin:8px 0 0}
+#lpMsg{margin:8px 0 0;font-weight:700;font-size:.9rem}
+#lpMsg.is-err{color:#c0392b}
+#lpMsg.is-ok{color:#146c36}
 .lp-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:8px 0 0}
 .lp-steps div{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff}.lp-steps b{display:block;font-size:1.02rem;margin-bottom:4px}
-.lp-trust{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.92rem;color:var(--muted);margin:16px 0 0}
-.lp-sticky{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.06);z-index:50;display:none}
-.lp-sticky .btn{width:100%;justify-content:center}
+.lp-sticky{display:none}
 .wa-float{display:none!important}
-@media (max-width:759px){.lp-steps{grid-template-columns:1fr}.lp-sticky{display:block}body{padding-bottom:76px}.lp-hero{padding-top:20px}.lp-hero p.lead{font-size:1rem;margin-bottom:14px}.lp-perks li{padding:9px 12px;font-size:.98rem}.lp-hero .lp-wa{display:none}}
+@media (max-width:759px){
+  .lp-page header.site .nav{height:56px}
+  .lp-page .logo img{height:34px}
+  .lp-hero{padding:8px 0 10px}
+  .lp-grid{grid-template-columns:1fr;gap:8px}
+  .lp-hero h1{font-size:1.28rem;line-height:1.15;margin:0 0 4px}
+  .lp-hero p.lead{display:none}
+  .lp-terms{display:block;font-size:.78rem;font-weight:700;color:var(--blue);margin:0;line-height:1.3}
+  .lp-perks,.lp-trust,.lp-card .lp-sub,.lp-card .lp-note{display:none}
+  .lp-card{padding:12px 12px 10px}
+  .lp-card h2{font-size:1.05rem;margin:0}
+  .lp-fields{gap:6px}
+  .lp-fields label{font-size:.78rem}
+  .lp-fields input{padding:8px 12px;margin-top:2px}
+  .lp-consent{font-size:.7rem;line-height:1.35;margin:6px 0 0}
+  .lp-actions{margin-top:8px}
+  .lp-or{margin:6px 0}
+  .lp-submit,.lp-wa{padding:11px 14px}
+  .lp-optional{display:none;grid-template-columns:1fr}
+  .lp-optional.is-on{display:grid}
+  .lp-opt-toggle{display:inline;background:none;border:0;padding:0;margin:2px 0 0;color:var(--blue);font:inherit;font-weight:700;font-size:.8rem;cursor:pointer;text-align:left}
+  .lp-steps{grid-template-columns:1fr}
+  .lp-sticky.is-on{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.06)}
+  .lp-sticky .btn{flex:1;padding:12px 10px}
+  body.lp-stuck{padding-bottom:74px}
+}
+@media (min-width:760px) and (max-height:840px){
+  .lp-optional{display:none}
+  .lp-optional.is-on{display:grid}
+  .lp-opt-toggle{display:inline;background:none;border:0;padding:2px 0 0;color:var(--blue);font:inherit;font-weight:700;font-size:.82rem;cursor:pointer}
+}
 </style>
-<section class="lp-hero"><div class="wrap">
-  <h1>Find a vetted home tutor in Singapore, with tutor profiles in 24 hours</h1>
-  <p class="lead">Tell us your child's level, subject and area on WhatsApp. We'll usually send a shortlist of suitable tutors, with their qualifications and experience, within 24 hours.</p>
-  <ul class="lp-perks">
-    <li><span class="lp-tick">✓</span><span><b>$0 agency fee</b> for parents</span></li>
-    <li><span class="lp-tick">✓</span><span><b>No hidden fees, no deposit</b>: you only pay the tutor's hourly rate, after the 2nd lesson</span></li>
-    <li><span class="lp-tick">✓</span><span><b>Free tutor profiles in 24 hours</b>, and a free replacement if the first tutor isn't the right fit</span></li>
-  </ul>
-  ${wa("lp-hero", "Get free tutor profiles on WhatsApp")}
-  <p class="lp-note">Takes 1 minute. No obligation. Or call <a href="tel:+6593888700">9388 8700</a>.</p>
-  <div class="lp-trust"><span>✓ Registered business, UEN 53472477M</span><span>✓ Preschool to JC, IB and IGCSE</span><span>✓ Part-time, full-time and ex-MOE tutors</span></div>
+<section class="lp-hero"><div class="wrap lp-grid">
+  <div class="lp-copy">
+    <h1>Get a vetted tutor shortlist, usually within 24 hours</h1>
+    <p class="lp-terms">$0 agency fees · No deposit · Pay only after the 2nd lesson</p>
+    <p class="lead">Leave your details or WhatsApp us. Parents pay <b>$0 agency fees</b>, with <b>no deposit</b>, and pay the tutor only after the 2nd lesson.</p>
+    <ul class="lp-perks">
+      <li><span class="lp-tick">✓</span><span><b>$0 agency fees</b> for parents</span></li>
+      <li><span class="lp-tick">✓</span><span><b>No deposit.</b> Pay only after the 2nd lesson</span></li>
+      <li><span class="lp-tick">✓</span><span><b>Shortlist usually within 24 hours</b>, with each tutor's qualifications, experience and rate</span></li>
+    </ul>
+    <div class="lp-trust"><span>UEN 53472477M</span><span>Preschool to JC, IB and IGCSE</span><span>Part-time, full-time and ex-MOE tutors</span></div>
+  </div>
+  <div class="lp-card" id="request">
+    <h2>Request a shortlist</h2>
+    <p class="lp-sub">About 20 seconds. We'll WhatsApp you suitable tutors, usually within 24 hours. Or message us now.</p>
+    <form id="lpForm" class="lp-fields" novalidate>
+      <label for="lpName">Parent's name <em class="req">*</em><input id="lpName" name="name" required autocomplete="name" placeholder="e.g. Rachel Tan"></label>
+      <label for="lpPhone">WhatsApp / phone number <em class="req">*</em><input id="lpPhone" name="phone" required inputmode="tel" autocomplete="tel" placeholder="e.g. 9123 4567"></label>
+      <label for="lpSubject">Child's level and subject <em class="req">*</em><input id="lpSubject" name="subject" required placeholder="e.g. P5 Maths, Sec 3 E-Math"></label>
+      <button type="button" class="lp-opt-toggle" aria-expanded="false" aria-controls="lpOptional">Add area, budget or notes (optional)</button>
+      <div class="lp-optional" id="lpOptional">
+        <label for="lpRegion">Area <span style="font-weight:600;color:var(--muted)">(optional)</span><input id="lpRegion" name="region" autocomplete="address-level2" placeholder="e.g. Tampines"></label>
+        <label for="lpBudget">Budget / hour <span style="font-weight:600;color:var(--muted)">(optional)</span><input id="lpBudget" name="budget" inputmode="decimal" placeholder="e.g. 40"></label>
+        <label class="full" for="lpNotes">Notes <span style="font-weight:600;color:var(--muted)">(optional)</span><input id="lpNotes" name="notes" maxlength="500" placeholder="Days, home or online, tutor type"></label>
+      </div>
+      <p class="lp-consent">By submitting, you agree Tutor Trust SG (UEN 53472477M) may contact you by WhatsApp or phone about this request, under Singapore's PDPA. We use your details only to shortlist a tutor.</p>
+      <div class="lp-actions">
+        <button class="btn btn-gold lp-submit" type="submit">Get my shortlist</button>
+        <div class="lp-or" aria-hidden="true">or</div>
+        ${wa("lp-hero", "WhatsApp us instead")}
+      </div>
+      <p id="lpMsg" role="status" hidden></p>
+      <p class="lp-note">$0 agency fees · No deposit · Pay only after the 2nd lesson · Or call <a href="tel:+6593888700">9388 8700</a>.</p>
+    </form>
+    <noscript><p class="lp-note">The form needs JavaScript. WhatsApp <a href="https://wa.me/6593888700">9388 8700</a> and we'll reply.</p></noscript>
+  </div>
 </div></section>
 <section class="section"><div class="wrap">
   <h2 style="font-size:1.35rem;margin:0 0 6px">How it works</h2>
   <div class="lp-steps">
-    <div><b>1. WhatsApp us</b>Your child's level, subject, area and preferred times.</div>
-    <div><b>2. Get tutor profiles</b>Usually within 24 hours, with each tutor's qualifications, experience and rate.</div>
-    <div><b>3. Choose and start</b>Pick your tutor. Pay only after the 2nd lesson.</div>
+    <div><b>1. Tell us the details</b>Use the form or WhatsApp: your child's level, subject, area and preferred times.</div>
+    <div><b>2. Get a shortlist</b>Usually within 24 hours, with each tutor's qualifications, experience and rate.</div>
+    <div><b>3. Choose and start</b>There is no deposit. You pay only after the 2nd lesson.</div>
   </div>
   <p style="margin:22px 0 0">Hourly rates start from <b>$25</b> (part-time tutors), <b>$50</b> (full-time tutors) and <b>$65</b> (current or ex-MOE teachers), depending on level. <a href="../tuition-rates/">See all 2026/2027 rates</a>.</p>
 </div></section>
 <section class="section" style="padding-top:0"><div class="wrap">
   <h2 style="font-size:1.35rem;margin:0 0 14px">What parents say</h2>
   <div class="tgrid">${t3.map(t => `<figure class="tcard"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><blockquote>“${esc(t.quote)}”</blockquote><figcaption><b>${esc(t.parent)}</b><span>engaged for ${esc(t.engaged_for)}</span></figcaption></figure>`).join("")}</div>
-  <div style="margin-top:8px">${wa("lp-bottom", "WhatsApp us for tutor profiles")}</div>
+  <div class="btn-row" style="margin-top:8px"><a class="btn btn-gold" href="#request">Leave your details</a>${wa("lp-bottom", "WhatsApp us for a shortlist")}</div>
   <p class="lp-note">Prefer to browse first? Visit <a href="../">tutortrust.sg</a>.</p>
 </div></section>
-<div class="lp-sticky">${wa("lp-sticky", "Get free tutor profiles on WhatsApp")}</div>`;
-  writeOut("get-a-tutor/index.html", page({ depth: 1, nav: "", url: "/get-a-tutor/", noindex: true,
+<div class="lp-sticky"><a class="btn btn-gold" href="#request">Leave your details</a>${wa("lp-sticky", "WhatsApp")}</div>
+<script>
+(function () {
+  var btn = document.querySelector(".lp-opt-toggle");
+  var box = document.getElementById("lpOptional");
+  if (btn && box) btn.addEventListener("click", function () {
+    var on = box.classList.toggle("is-on");
+    btn.setAttribute("aria-expanded", on ? "true" : "false");
+    if (on) { var first = box.querySelector("input"); if (first) first.focus(); }
+  });
+  var card = document.getElementById("request");
+  var sticky = document.querySelector(".lp-sticky");
+  if (card && sticky && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      var away = !entries[0].isIntersecting;
+      sticky.classList.toggle("is-on", away);
+      document.body.classList.toggle("lp-stuck", away);
+    }, { threshold: 0.12 }).observe(card);
+  }
+})();
+</script>`;
+  let lpHtml = page({ depth: 1, nav: "", url: "/get-a-tutor/", noindex: true,
     title: "Get Free Tutor Profiles in 24 Hours | $0 Agency Fee | Tutor Trust SG",
     desc: "Home tutors in Singapore from preschool to JC. $0 agency fee, no hidden fees, tutor profiles usually within 24 hours. WhatsApp Tutor Trust SG.",
-    main }), ["content/settings/testimonials.json"]);
+    main });
+  lpHtml = lpHtml.replace('<body class="subpage">', '<body class="subpage lp-page">');
+  lpHtml = lpHtml.replace(
+    '<a class="btn btn-gold" href="../contact/" data-zh="寻找补习老师" data-ms="Dapatkan Tutor" data-ta="ஆசிரியரைக் கோருங்கள்">Request a Tutor</a>',
+    '<a class="btn btn-gold" href="#request" data-zh="寻找补习老师" data-ms="Dapatkan Tutor" data-ta="ஆசிரியரைக் கோருங்கள்">Request a Tutor</a>'
+  );
+  writeOut("get-a-tutor/index.html", lpHtml, ["content/settings/testimonials.json"]);
 }
 { // 2027 Singapore Home Tuition Rates Report: citable primary data (page + CSV + Dataset schema) built from the live rate tables
   const TYPES = ["Part-time tutor", "Full-time tutor", "Current / ex-MOE teacher"];

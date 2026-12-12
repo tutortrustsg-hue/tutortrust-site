@@ -348,5 +348,56 @@ await ok("openai click id is kept for ChatGPT Ads leads, including from ttSource
   assert.equal(qSaved.trafficSource, "ChatGPT Ads");
 });
 
+await ok("get-a-tutor form keeps area, budget, notes and email", async () => {
+  const store = memStore();
+  const hooks = [];
+  const deps = {
+    store,
+    env: { LEADS_WEBHOOK_URL: "https://hooks.example/sheet", LEADS_WEBHOOK_SECRET: "sek" },
+    fetchImpl: async (url, init) => { hooks.push({ headers: init.headers, body: JSON.parse(init.body), rawBody: init.body }); return { ok: true }; },
+    now: () => new Date("2026-12-12T04:00:00.000Z"),
+  };
+  const res = await handleLead(req({
+    form: "lpForm",
+    name: "Rachel Lau",
+    phone: "+65 9123 4567",
+    email: "Rachel@Example.com",
+    subject: "P5 Maths",
+    region: "Tampines",
+    budget: "40",
+    notes: "Weekday evenings, home tuition",
+    trafficSource: "ChatGPT Ads",
+    oppref: "gAAAAA+token",
+    page: "https://tutortrust.sg/get-a-tutor/?utm_source=chatgpt&utm_medium=cpc",
+    landingPage: "/get-a-tutor/",
+    utm_source: "chatgpt",
+    utm_medium: "cpc",
+    leadId: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    language: "en",
+    timestamp: "2026-12-12T04:00:00.000Z",
+  }), deps);
+  assert.equal(res.status, 200);
+  const saved = store.db.get("lead:aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa:lpForm");
+  assert.equal(saved.form, "lpForm");
+  assert.equal(saved.name, "Rachel Lau");
+  assert.equal(saved.phone, "+65 9123 4567");
+  assert.equal(saved.email, "Rachel@Example.com");
+  assert.equal(saved.subject, "P5 Maths");
+  assert.equal(saved.region, "Tampines");
+  assert.equal(saved.budget, "40");
+  assert.equal(saved.notes, "Weekday evenings, home tuition");
+  assert.equal(saved.trafficSource, "ChatGPT Ads");
+  assert.equal(saved.oppref, "gAAAAA+token");
+  assert.equal(saved.utm_source, "chatgpt");
+  assert.equal(hooks.length, 1);
+  assert.equal(hooks[0].body.event, "created");
+  assert.equal(hooks[0].body.notes, "Weekday evenings, home tuition");
+  assert.equal(hooks[0].body.trafficSource, "ChatGPT Ads");
+  assert.equal(hooks[0].headers["x-leads-secret"], "sek");
+  const ts = Math.floor(deps.now().getTime() / 1000);
+  const sig = createHmac("sha256", "sek").update(`${ts}.${hooks[0].rawBody}`).digest("hex");
+  assert.equal(hooks[0].headers["x-leads-signature"], `t=${ts},v1=${sig}`);
+});
+
 if (process.exitCode) process.exit(process.exitCode);
 console.log("lead tests passed");
