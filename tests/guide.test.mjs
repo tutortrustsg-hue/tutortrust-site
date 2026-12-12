@@ -12,6 +12,11 @@ const GUIDE_PATH = "guides/psle-sec-2027-term-1-checklist/index.html";
 const GUIDE_URL = "https://tutortrust.sg/guides/psle-sec-2027-term-1-checklist/";
 const POST_PATH = "resources/preparing-for-secondary-1-after-posting-results/index.html";
 const POST_URL = "https://tutortrust.sg/resources/preparing-for-secondary-1-after-posting-results/";
+const MAGNETS = [
+  ["guides/psle-2027-parent-study-plan/index.html", "https://tutortrust.sg/guides/psle-2027-parent-study-plan/", "PSLE 2027 Parent Study Plan"],
+  ["guides/sec-1-transition-parent-toolkit/index.html", "https://tutortrust.sg/guides/sec-1-transition-parent-toolkit/", "Sec 1 Transition Toolkit"],
+  ["guides/sec-o-level-2027-parent-checklist/index.html", "https://tutortrust.sg/guides/sec-o-level-2027-parent-checklist/", "SEC and O-Level 2027 Parent Checklist"],
+];
 
 execFileSync(process.execPath, ["build.js"], { cwd: root, stdio: "inherit" });
 
@@ -88,10 +93,10 @@ const sitemap = fs.readFileSync(path.join(dist, "sitemap.xml"), "utf8");
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
 const before = fs.readFileSync(path.join(root, "tests/fixtures/sitemap-urls.txt"), "utf8").trim().split("\n");
 assert.equal(before.length, 703);
-assert.equal(locs.length, 706);
-assert.equal(new Set(locs).size, 706);
+assert.equal(locs.length, 709);
+assert.equal(new Set(locs).size, 709);
 const extra = locs.filter(u => !before.includes(u));
-assert.deepEqual([...extra].sort(), [GUIDE_URL, POST_URL, "https://tutortrust.sg/get-a-tutor/"].sort());
+assert.deepEqual([...extra].sort(), [GUIDE_URL, POST_URL, "https://tutortrust.sg/get-a-tutor/", ...MAGNETS.map(([, url]) => url)].sort());
 for (const u of before) assert.ok(locs.includes(u), `missing previous sitemap URL ${u}`);
 
 const home = fs.readFileSync(path.join(dist, "index.html"), "utf8");
@@ -117,7 +122,94 @@ const builtPages = [];
   }
 })(dist);
 const added = builtPages.filter(f => !seen.has(f));
-assert.deepEqual([...added].sort(), [GUIDE_PATH, POST_PATH].sort());
+assert.deepEqual([...added].sort(), [GUIDE_PATH, POST_PATH, ...MAGNETS.map(([file]) => file)].sort());
+
+for (const [file, url, guideName] of MAGNETS) {
+  const pageHtml = fs.readFileSync(path.join(dist, file), "utf8");
+  assert.match(pageHtml, /<button[^>]*onclick="window\.print\(\)"[^>]*>Print \/ Save as PDF<\/button>/);
+  assert.match(pageHtml, new RegExp(`<link rel="canonical" href="${url.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}">`));
+  assert.match(pageHtml, /data-netlify="true"/);
+  assert.match(pageHtml, /netlify-honeypot="bot-field"/);
+  assert.match(pageHtml, /name="parent-guide"/);
+  assert.match(pageHtml, /name="form-name" value="parent-guide"/);
+  assert.match(pageHtml, /name="bot-field"/);
+  assert.match(pageHtml, /name="name"/);
+  assert.match(pageHtml, /name="email"/);
+  assert.match(pageHtml, /name="level"/);
+  assert.match(pageHtml, new RegExp(`name="guide" value="${guideName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"`));
+  assert.match(pageHtml, /id="parentMagnet"/);
+  assert.doesNotMatch(pageHtml, /id="guideForm"/);
+  assert.match(pageHtml, /get-a-tutor\//);
+  assert.match(pageHtml, /https:\/\/wa\.me\/6593888700/);
+  assert.match(pageHtml, /\+65 9388 8700/);
+  assert.match(pageHtml, /\$0 agency fees/);
+  assert.match(pageHtml, /no deposit/);
+  assert.match(pageHtml, /hourly rate/);
+  assert.match(pageHtml, /2nd lesson/);
+  assert.match(pageHtml, /background-checked/);
+  assert.match(pageHtml, /usually within 24 hours/);
+  assert.match(pageHtml, /53472477M/);
+  assert.match(pageHtml, /tutortrust\.sg/);
+  assert.match(pageHtml, /PDPA/);
+  assert.match(pageHtml, /id="english"/);
+  assert.match(pageHtml, /id="mother-tongue"/);
+  assert.match(pageHtml, /id="maths"/);
+  assert.match(pageHtml, /id="wa1"/);
+  assert.match(pageHtml, /<script type="application\/ld\+json">\{"@context":"https:\/\/schema\.org","@type":"FAQPage"/);
+  const pageFaq = [...pageHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1])).find(j => j["@type"] === "FAQPage");
+  assert.equal(pageFaq.url, url);
+  assert.ok(pageFaq.mainEntity.length >= 5);
+  for (const q of pageFaq.mainEntity) {
+    assert.equal(q["@type"], "Question");
+    assert.equal(q.acceptedAnswer["@type"], "Answer");
+    assert.match(pageHtml, new RegExp(q.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+    assert.ok(q.acceptedAnswer.text.length > 40);
+  }
+  const pageDesc = grab(pageHtml, /<meta name="description" content="([^"]*)"/);
+  assert.ok(pageDesc.length <= 158, `${file} description is ${pageDesc.length} characters`);
+  assert.doesNotMatch(pageDesc, /…/);
+  assert.doesNotMatch(pageHtml, /free replacement/i);
+  assert.doesNotMatch(pageHtml, /guarantee/i);
+  assert.doesNotMatch(pageHtml, /2-grade/i);
+  assert.doesNotMatch(pageHtml, /grade improvement/i);
+  const subjects = pageHtml.match(/<article class="pg-subject"/g) || [];
+  assert.ok(subjects.length >= 4, `${file} should keep subjects side by side`);
+}
+const psle = fs.readFileSync(path.join(dist, MAGNETS[0][0]), "utf8");
+assert.match(psle, /id="science"/);
+assert.match(psle, /Achievement Level/);
+const sec1 = fs.readFileSync(path.join(dist, MAGNETS[1][0]), "utf8");
+assert.match(sec1, /id="science"/);
+assert.match(sec1, /id="humanities"/);
+assert.match(sec1, /id="sbb"/);
+assert.match(sec1, /G1/);
+const sec = fs.readFileSync(path.join(dist, MAGNETS[2][0]), "utf8");
+assert.match(sec, /id="sciences"/);
+assert.match(sec, /id="humanities"/);
+assert.match(sec, /id="sec-framework"/);
+assert.match(sec, /E-Math/);
+assert.match(sec, /A-Math/);
+assert.match(sec, /O-Level/);
+
+const blog = fs.readFileSync(path.join(dist, "blog/index.html"), "utf8");
+for (const [, url] of MAGNETS) {
+  const rel = url.replace("https://tutortrust.sg/", "");
+  assert.match(blog, new RegExp(rel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+}
+assert.match(html, /guides\/psle-2027-parent-study-plan\//);
+assert.match(html, /guides\/sec-1-transition-parent-toolkit\//);
+assert.match(html, /guides\/sec-o-level-2027-parent-checklist\//);
+
+const nurture = fs.readFileSync(path.join(root, "docs/parent-lead-magnet-nurture-emails.md"), "utf8");
+assert.match(nurture, /Day 0/);
+assert.match(nurture, /Day 4/);
+assert.match(nurture, /Day 10/);
+assert.match(nurture, /English/);
+assert.match(nurture, /Science/);
+assert.match(nurture, /Mother Tongue/);
+assert.match(nurture, /Maths/);
+assert.doesNotMatch(nurture, /free replacement/i);
+assert.doesNotMatch(nurture, /guarantee/i);
 
 function sha(file) { return createHash("sha256").update(fs.readFileSync(file)).digest("hex"); }
 assert.equal(sha(path.join(dist, "robots.txt")), sha(path.join(root, "robots.txt")));
@@ -125,4 +217,4 @@ assert.equal(sha(path.join(dist, "robots.txt")), "0c39319c3594fd357a84015254362b
 assert.equal(sha(path.join(dist, "_redirects")), "7386c8cb33689e5ae297045cacfbad3be70d440bdefc6ada0bd94f191da4d4e4");
 assert.doesNotMatch(fs.readFileSync(path.join(dist, "_redirects"), "utf8"), /psle-sec-2027-term-1-checklist/);
 
-console.log("✓ 2027 parent guide builds, prints, and leaves the other 703 sitemap URLs unchanged");
+console.log("✓ 2027 parent guides build, capture email, and leave the other 703 sitemap URLs unchanged");

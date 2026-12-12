@@ -45,4 +45,6 @@ SEAB has said that **English Language and Mother Tongue** written papers take pl
 
 Our secondary tutors teach G1, G2 and G3 subjects, including [E-Maths](/subjects/secondary/e-maths/), [A-Maths](/subjects/secondary/a-maths/), the [Sciences](/subjects/secondary/sciences/) and [English](/subjects/secondary/english/). [Request a tutor](/contact/) and we'll usually send a shortlist within 24 hours.
 
+Sec 3 and Sec 4 parents who want a practical Term 1 list across English, the Sciences, Humanities, Mother Tongue, and E-Math or A-Math can use the free [SEC and O-Level 2027 checklist](/guides/sec-o-level-2027-parent-checklist/).
+
 *Sources: Ministry of Education (MOE) and the Singapore Examinations and Assessment Board (SEAB). Check [SEAB's SEC page](https://www.seab.gov.sg/secondary-education-certificate-sec/) for the latest official details.*

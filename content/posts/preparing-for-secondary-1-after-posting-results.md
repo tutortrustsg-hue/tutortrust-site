@@ -102,4 +102,6 @@ Focus on primary topics that secondary Maths builds on, such as fractions, decim
 
 Our tutors help students close primary school gaps and get a confident start in Secondary 1 [Maths](/subjects/secondary/e-maths/), [Science](/subjects/secondary/sciences/), [English](/subjects/secondary/english/) and [Mother Tongue](/subjects/secondary/mother-tongue/). Tell us your child's needs on [WhatsApp at +65 9388 8700](https://wa.me/6593888700) or through our [tutor request form](/get-a-tutor/), and we'll usually send a shortlist of vetted tutors within 24 hours. Parents pay $0 agency fees and no deposit, and pay only the tutor's hourly rate, only after the 2nd lesson.
 
+For a subject-by-subject parent checklist covering English, Lower Secondary Science, Humanities, Mother Tongue and Maths, plus G1, G2 and G3, use the free [Sec 1 transition toolkit](/guides/sec-1-transition-parent-toolkit/).
+
 *Sources: [MOE press release on the date of the 2026 Secondary 1 Posting results](https://www.moe.gov.sg/news/press-releases/20261211-date-of-2026-secondary-1-posting-results) (11 Dec 2026) and [MOE school terms and holidays for 2027](https://www.moe.gov.sg/news/press-releases/20260714-school-terms-and-holidays-for-2027). Dates can change, so check MOE and your child's posted school for the latest official details.*
