@@ -16,8 +16,11 @@
   [headers.values]
     Access-Control-Allow-Origin = "*"
 
-# Belt and braces against mixed content: browsers upgrade any http:// image, script or style to https://,
-# and HSTS tells browsers to always use https for this domain.
+# upgrade-insecure-requests does not set script-src, connect-src or img-src, so it already allows the
+# OpenAI Ads pixel: script-src https://bzrcdn.openai.com, connect-src https://bzr.openai.com and
+# https://bzrcdn.openai.com, img-src https://bzr.openai.com. Keep those hosts if this policy ever lists sources.
+# A source list is not set here: this site also loads inline scripts, Google Analytics, Google Fonts and Zyro images.
+# HSTS tells browsers to keep using https for this domain.
 [[headers]]
   for = "/*"
   [headers.values]

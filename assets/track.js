@@ -1,53 +1,131 @@
 /* Lead attribution for Tutor Trust SG.
-   Remembers how a visitor first arrived (search engine, AI assistant, social, direct) and which page they landed on,
+   Remembers how a visitor first arrived (search engine, AI assistant, ads, social, direct) and which page they landed on,
    adds a short note to WhatsApp enquiries, and sends a "generate_lead" event to Google Analytics when it is installed.
+   An OpenAI click id (oppref), a ChatGPT/OpenAI UTM source, or the pixel's __oppref cookie is labelled "ChatGPT Ads".
+   A chatgpt.com referrer without those signals stays "ChatGPT". The WhatsApp note and the /api/lead row use that label.
+   lead_created is sent to the OpenAI pixel on a real enquiry: a successful form submit, or a WhatsApp / phone / email tap.
+   A second tap on the same channel within 5 seconds is ignored. Hashed email, phone and name are attached when the form has them.
    Also sends Quick Request and contact-form enquiries to /api/lead before WhatsApp opens.
    Sets no cookies. First-touch source and the session lead id stay in sessionStorage. */
 (function () {
   "use strict";
   var KEY = "tt-src";
-  function srcFromReferrer() {
-    var q = new URLSearchParams(location.search);
-    if (q.get("utm_source")) return q.get("utm_source") + (q.get("utm_medium") ? " / " + q.get("utm_medium") : "");
-    if (q.get("gclid") || q.get("gbraid") || q.get("wbraid")) return "Google Ads";
-    var r = document.referrer, h = "";
-    try { h = r ? new URL(r).hostname.replace(/^www\./, "") : ""; } catch (e) { h = ""; }
-    if (!h || h === location.hostname.replace(/^www\./, "")) return "Direct";
-    var M = [[/(^|\.)google\./, "Google search"], [/bing\.com$/, "Bing search"], [/duckduckgo\.com$/, "DuckDuckGo"], [/yahoo\./, "Yahoo search"],
-      [/(chatgpt\.com|chat\.openai\.com|openai\.com)$/, "ChatGPT"], [/perplexity\.ai$/, "Perplexity"], [/claude\.ai$/, "Claude"],
-      [/gemini\.google\.com$/, "Gemini"], [/copilot\.microsoft\.com$/, "Copilot"],
-      [/(facebook\.com|fb\.com|m\.facebook\.com|l\.facebook\.com)$/, "Facebook"], [/instagram\.com$/, "Instagram"],
-      [/(linkedin\.com|lnkd\.in)$/, "LinkedIn"], [/(t\.co|twitter\.com|x\.com)$/, "X"], [/(share\.google|maps\.google\.)/, "Google Maps"]];
-    for (var i = 0; i < M.length; i++) if (M[i][0].test(h)) return M[i][1];
-    return h;
+  var DEDUP_MS = 5000;
+  var M = window.ttOaiMatch || {};
+  function saveSrc() { try { sessionStorage.setItem(KEY, JSON.stringify(src)); } catch (e) {} }
+  function cookieVal(name) {
+    var parts = String(document.cookie || "").split("; ");
+    for (var i = 0; i < parts.length; i++) {
+      var p = parts[i];
+      var eq = p.indexOf("=");
+      if ((eq < 0 ? p : p.slice(0, eq)) !== name) continue;
+      try { return decodeURIComponent(eq < 0 ? "" : p.slice(eq + 1)).slice(0, 500); } catch (e) { return ""; }
+    }
+    return "";
   }
   function campaignQuery() {
-    var q = new URLSearchParams(location.search), o = {}, keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "gclid"];
-    for (var i = 0; i < keys.length; i++) {
-      var v = q.get(keys[i]);
-      if (v) o[keys[i]] = String(v).slice(0, 200);
-    }
-    return o;
+    if (M.campaignFromSearch) return M.campaignFromSearch(location.search);
+    return {};
   }
-  function hasCampaign(o) { return !!(o && (o.utm_source || o.utm_medium || o.utm_campaign || o.utm_content || o.gclid)); }
+  function hasCampaign(o) { return M.hasCampaign ? M.hasCampaign(o) : !!(o && (o.utm_source || o.gclid || o.oppref)); }
+  function labelFor(search, allowCookie) {
+    if (!M.sourceLabel) return "Direct";
+    return M.sourceLabel({
+      search: search,
+      referrer: document.referrer,
+      hostname: location.hostname,
+      cookieOppref: allowCookie ? cookieVal("__oppref") : ""
+    });
+  }
   var src = null;
   try { src = JSON.parse(sessionStorage.getItem(KEY) || "null"); } catch (e) { src = null; }
-  if (!src) {
-    src = { l: location.pathname, s: srcFromReferrer(), q: campaignQuery() };
-    try { sessionStorage.setItem(KEY, JSON.stringify(src)); } catch (e) {}
-  } else if (!hasCampaign(src.q) && hasCampaign(campaignQuery())) {
-    src.q = campaignQuery();
-    try { sessionStorage.setItem(KEY, JSON.stringify(src)); } catch (e) {}
+  var liveQ = campaignQuery();
+  var liveLabel = labelFor(location.search, !hasCampaign(liveQ));
+  if (liveLabel === "ChatGPT Ads" && !liveQ.oppref) {
+    var cookieOp = cookieVal("__oppref");
+    if (cookieOp) liveQ.oppref = cookieOp;
+  }
+  if (!src || typeof src !== "object" || Array.isArray(src)) {
+    src = { l: location.pathname, s: liveLabel, q: liveQ };
+    saveSrc();
+  } else if (liveQ.oppref || (M.isOpenAiUtmSource && M.isOpenAiUtmSource(liveQ.utm_source))) {
+    src.s = "ChatGPT Ads";
+    src.q = Object.assign({}, src.q || {}, liveQ);
+    saveSrc();
+  } else if (!hasCampaign(src.q) && hasCampaign(liveQ)) {
+    src.q = liveQ;
+    if (liveLabel && liveLabel !== "Direct") src.s = liveLabel;
+    saveSrc();
   }
   window.ttSource = src;
-  // short note added to WhatsApp messages, e.g. " · via Google search · first page /tuition-rates/"
+  // short note added to WhatsApp messages, e.g. " · via ChatGPT Ads · first page /get-a-tutor/"
   window.ttSrcNote = function () {
     var parts = [];
     if (src.s && src.s !== "Direct") parts.push("via " + src.s);
     if (src.l && src.l !== location.pathname) parts.push("first page " + src.l);
     return parts.length ? " · " + parts.join(" · ") : "";
   };
+  function keepCampaignOnSite(e) {
+    var q = (src && src.q) || {};
+    var a = e.target && e.target.closest && e.target.closest("a[href]");
+    if (!a || !hasCampaign(q)) return;
+    var u;
+    try { u = new URL(a.href, location.href); } catch (err) { return; }
+    if (u.origin !== location.origin) return;
+    var keys = ["oppref", "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid"];
+    var changed = false;
+    for (var i = 0; i < keys.length; i++) {
+      if (q[keys[i]] && !u.searchParams.get(keys[i])) {
+        u.searchParams.set(keys[i], q[keys[i]]);
+        changed = true;
+      }
+    }
+    if (changed) a.href = u.pathname + u.search + u.hash;
+  }
+  document.addEventListener("click", keepCampaignOnSite, true);
+  function fieldBits(el) {
+    var out = { name: "", phone: "", email: "", externalId: sessionLeadId() };
+    if (!el || !el.elements) return out;
+    ["name", "phone", "email"].forEach(function (k) {
+      var f = el.elements[k];
+      if (f && f.value) out[k] = String(f.value).trim();
+    });
+    return out;
+  }
+  function hashedUser(bits) {
+    var user = { country: "SG" };
+    if (!M.sha256Hex) return Promise.resolve(user);
+    var names = M.splitName ? M.splitName(bits.name) : { first: "", last: "" };
+    var jobs = [];
+    function add(field, value) {
+      if (!value) return;
+      jobs.push(M.sha256Hex(value).then(function (hex) {
+        if (hex && /^[0-9a-f]{64}$/.test(hex)) user[field] = hex;
+      }));
+    }
+    add("email_sha256", M.normalizeEmail ? M.normalizeEmail(bits.email) : "");
+    add("phone_number_sha256", M.normalizePhone ? M.normalizePhone(bits.phone) : "");
+    add("external_id_sha256", String(bits.externalId || "").trim());
+    add("first_name_sha256", names.first);
+    add("last_name_sha256", names.last);
+    return Promise.all(jobs).then(function () { return user; });
+  }
+  function publishLead(user, eventId) {
+    if (typeof window.oaiq !== "function") return;
+    try {
+      var cfg = { user: user && user.country ? user : { country: "SG" } };
+      if (typeof window.ttOaiPixel === "string" && /^[A-Za-z0-9_-]{8,64}$/.test(window.ttOaiPixel)) cfg.pixelId = window.ttOaiPixel;
+      window.oaiq("init", cfg);
+      window.oaiq("measure", "lead_created", { type: "customer_action" }, { event_id: eventId });
+    } catch (e) {}
+  }
   function lead(kind, el) {
+    var now = Date.now();
+    var dedupKey = "tt-oai-" + kind;
+    var prev = 0;
+    try { prev = parseInt(sessionStorage.getItem(dedupKey) || "0", 10) || 0; } catch (e) {}
+    if (prev && now - prev < DEDUP_MS) return;
+    try { sessionStorage.setItem(dedupKey, String(now)); } catch (e) {}
     var data = { event: "generate_lead", lead_channel: kind, page_path: location.pathname, landing_page: src.l, traffic_source: src.s,
       cta: (el && el.tagName === "A" && (el.getAttribute("data-cta") || (el.textContent || "").replace(/\s+/g, " ").trim().slice(0, 60))) || kind };
     window.dataLayer = window.dataLayer || [];
@@ -55,12 +133,12 @@
     if (typeof window.gtag === "function") {
       window.gtag("event", "generate_lead", { lead_channel: kind, landing_page: src.l, traffic_source: src.s, cta: data.cta });
     }
-    // ChatGPT ads conversion (OpenAI pixel). One per channel per visit, so double taps don't count twice.
-    if (typeof window.oaiq === "function") {
-      var k = "tt-oai-" + kind;
-      var done = false; try { done = sessionStorage.getItem(k) === "1"; sessionStorage.setItem(k, "1"); } catch (e) {}
-      if (!done) window.oaiq("measure", "lead_created", { type: "customer_action" });
-    }
+    var bits = fieldBits(el);
+    var eventId = String(bits.externalId + "-" + kind + "-" + now.toString(36)).replace(/[^A-Za-z0-9_-]/g, "").slice(0, 120);
+    var countryOnly = { country: "SG" };
+    var pending = hashedUser(bits);
+    var timeout = new Promise(function (resolve) { setTimeout(function () { resolve(countryOnly); }, 1500); });
+    Promise.race([pending, timeout]).then(function (user) { publishLead(user, eventId); }, function () { publishLead(countryOnly, eventId); });
   }
   window.ttLead = lead;
 
@@ -169,7 +247,9 @@
       utm_medium: pick("utm_medium"),
       utm_campaign: pick("utm_campaign"),
       utm_content: pick("utm_content"),
+      utm_term: pick("utm_term"),
       gclid: pick("gclid"),
+      oppref: pick("oppref"),
       ttSource: src ? { l: src.l, s: src.s, q: q } : null,
       trafficSource: (src && src.s) || "",
       language: siteLang(),
@@ -188,7 +268,11 @@
     showConfirm(form);
   }
   window.ttCaptureLead = capture;
-  try { ["miniForm", "contactForm", "tutorForm", "guideForm"].forEach(function (id) { armHoneypot(document.getElementById(id)); }); } catch (e) {}
+  function armForms() {
+    try { ["miniForm", "contactForm", "tutorForm", "guideForm"].forEach(function (id) { armHoneypot(document.getElementById(id)); }); } catch (e) {}
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", armForms);
+  else armForms();
   var REQUIRED_MSG = {
     en: "Please fill in all required fields.",
     zh: "请填写所有必填项。",
@@ -236,10 +320,13 @@
     capture(form);
   }, false);
 
-  document.addEventListener("click", function (e) {
+  function onContactClick(e) {
+    if (e.type === "auxclick" && e.button !== 1) return;
     var a = e.target.closest && e.target.closest('a[href*="wa.me/"], a[href^="tel:"], a[href^="mailto:"]');
     if (!a) return;
-    var h = a.getAttribute("href");
+    var h = a.getAttribute("href") || "";
     lead(/wa\.me/.test(h) ? "whatsapp" : /^tel:/.test(h) ? "phone" : "email", a);
-  }, true);
+  }
+  document.addEventListener("click", onContactClick, true);
+  document.addEventListener("auxclick", onContactClick, true);
 })();

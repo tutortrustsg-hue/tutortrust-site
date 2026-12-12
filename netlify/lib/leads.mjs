@@ -72,7 +72,9 @@ export function validateLead(raw) {
     utm_medium: pick("utm_medium", 200),
     utm_campaign: pick("utm_campaign", 200),
     utm_content: pick("utm_content", 200),
+    utm_term: pick("utm_term", 200),
     gclid: pick("gclid", 200),
+    oppref: pick("oppref", 500),
     trafficSource: cleanText(raw.trafficSource || tt.s, 200),
     ttSource: { l: cleanText(tt.l, 300), s: cleanText(tt.s, 200) },
     language,
@@ -98,7 +100,7 @@ function json(status, body) {
 }
 
 const SAME = ["name", "phone", "subject", "format", "region", "postalCode", "budget", "page", "landingPage", "referrer",
-  "utm_source", "utm_medium", "utm_campaign", "utm_content", "gclid", "trafficSource", "language",
+  "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "gclid", "oppref", "trafficSource", "language",
   "email", "category", "subjects", "regions", "rate", "experience"];
 
 async function forward(deps, record, event) {
