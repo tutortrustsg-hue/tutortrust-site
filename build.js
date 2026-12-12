@@ -265,6 +265,8 @@ function finish(html, depth, cmsEntry) {   // editor hooks + award badge in the 
   html = html.replace("</head>", `${GA4_TAG}<meta name="cms-entry" content="${cmsEntry}">\n</head>`);
   // Footer: link the budget calculator next to Tuition Rates on every page
   html = html.replace(/(<li><a href="([^"]*)tuition-rates\/" data-zh="补习费用"[^>]*>Tuition Rates<\/a><\/li>)/, `$1\n          <li><a href="$2tuition-budget-calculator/">Budget Calculator</a></li>`);
+  // Footer only (the nav link has data-nav between href and data-zh).
+  html = html.replace(/(<li><a href="([^"]*)subjects\/" data-zh="科目"[^>]*>Subjects<\/a><\/li>)/, `$1\n          <li><a href="$2tuition/" data-zh="补习指南" data-ms="Panduan Tuisyen" data-ta="கற்பித்தல் வழிகாட்டி">Tuition guides</a></li>`);
   html = html.replace(/(<li><a href="([^"]*)faq\/" data-zh="常见问题"[^>]*>FAQ<\/a><\/li>)/, `$1\n          <li><a href="$2become-a-tutor/" data-zh="成为老师" data-ms="Jadi Tutor" data-ta="ஆசிரியராக சேருங்கள்">Become a Tutor</a></li>`);
   // Footer only (the nav link has data-nav between href and data-zh, so it does not match).
   html = html.replace(/(<li><a href="([^"]*)resources\/" data-zh="免费笔记"[^>]*>Free Notes<\/a><\/li>)/, `$1\n          <li><a href="$2guides/psle-sec-2027-term-1-checklist/" data-zh="2027学年第一学期清单" data-ms="Senarai Semak Penggal 1 2027" data-ta="2027 முதல் கால சரிபார்ப்பு">2027 Term 1 Checklist</a></li>`);

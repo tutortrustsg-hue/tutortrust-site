@@ -92,15 +92,25 @@ assert.match(sub, /ttCaptureLead/);
 const INTENT_SLUGS = [
   "psle-english-tuition",
   "psle-science-tuition",
+  "psle-math-tuition",
   "primary-chinese-tuition",
   "sec-1-2-science-tuition",
+  "sec-emath-amath-tuition",
+  "secondary-science-tuition",
   "secondary-humanities-tuition",
   "jc-gp-tuition",
+  "jc-h2-math-chemistry-tuition",
   "home-tuition-tampines",
   "home-tuition-bishan",
+  "home-tuition-bishan-toa-payoh",
   "home-tuition-bukit-timah",
+  "home-tuition-bukit-timah-clementi",
   "home-tuition-jurong",
+  "home-tuition-tampines-pasir-ris",
+  "home-tuition-punggol-sengkang",
   "home-tuition-woodlands",
+  "home-tuition-woodlands-yishun",
+  "tuition",
 ];
 const INTENT_URLS = INTENT_SLUGS.map(s => `https://tutortrust.sg/${s}/`);
 const INTENT_PATHS = INTENT_SLUGS.map(s => `${s}/index.html`);
@@ -109,8 +119,8 @@ const sitemap = fs.readFileSync(path.join(dist, "sitemap.xml"), "utf8");
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
 const before = fs.readFileSync(path.join(root, "tests/fixtures/sitemap-urls.txt"), "utf8").trim().split("\n");
 assert.equal(before.length, 703);
-assert.equal(locs.length, 720);
-assert.equal(new Set(locs).size, 720);
+assert.equal(locs.length, 730);
+assert.equal(new Set(locs).size, 730);
 const extra = locs.filter(u => !before.includes(u));
 assert.deepEqual([...extra].sort(), [GUIDE_URL, POST_URL, "https://tutortrust.sg/get-a-tutor/", ...MAGNETS.map(([, url]) => url), ...INTENT_URLS].sort());
 for (const u of before) assert.ok(locs.includes(u), `missing previous sitemap URL ${u}`);
@@ -272,4 +282,4 @@ assert.equal(sha(path.join(dist, "robots.txt")), "0c39319c3594fd357a84015254362b
 assert.equal(sha(path.join(dist, "_redirects")), "7386c8cb33689e5ae297045cacfbad3be70d440bdefc6ada0bd94f191da4d4e4");
 assert.doesNotMatch(fs.readFileSync(path.join(dist, "_redirects"), "utf8"), /psle-sec-2027-term-1-checklist/);
 
-console.log("✓ parent guides, the get-a-tutor page, and the 11 subject and neighbourhood guides build together");
+console.log("✓ parent guides, the get-a-tutor page, and the subject and neighbourhood guides build together");
