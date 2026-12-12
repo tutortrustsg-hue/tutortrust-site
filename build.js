@@ -18,7 +18,7 @@ const OG = "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1440,h=756,f
 const LOGO = "https://assets.zyrosite.com/mxBrowOye3c8Qw2V/blue-minimalist-building-logo-AMqnB4lvWQh2KGGb.png";
 const WA = "6593888700";
 const TODAY = new Date().toISOString().slice(0, 10);
-const SKIP_ROOT = new Set(["dist", "netlify", "package.json", "package-lock.json", "tests", "content", "templates", "node_modules", ".git", ".github", "build.js", "netlify.toml",
+const SKIP_ROOT = new Set(["dist", "netlify", "package.json", "package-lock.json", "tests", "content", "templates", "docs", "node_modules", ".git", ".github", "build.js", "netlify.toml",
   "README-EDITING.md", ".gitignore", "tools", "netlify", "private-downloads", "package.json", "package-lock.json", ".DS_Store"]);
 
 /* ------------------------------------------------------------------ helpers */
@@ -1644,6 +1644,147 @@ ${FAQS.map(([q, a]) => `        <details class="faq-d"><summary>${esc(q)}</summa
     main, cms: "collections/pages/entries/psle-sec-2027-term-1-checklist",
   }), ["build.js", "templates/psle-sec-2027-guide.html"], "2026-12-11");
 }
+/* ------------------------------------------------------------------ 5f. Subject-balanced parent lead magnets */
+{
+  const PUBLISHED = "2026-12-12";
+  const GUIDE_LINKS = [
+    { url: "/guides/psle-sec-2027-term-1-checklist/", short: "2027 Term 1 catch-up checklist", blurb: "December and first-week checks for a P5 child heading into the PSLE year, and a Sec 3–4 diagnostic." },
+    { url: "/guides/psle-2027-parent-study-plan/", short: "PSLE 2027 parent study plan", blurb: "Balanced Term 1 steps for English, Science, Mother Tongue and Maths, with AL scoring and WA1 milestones." },
+    { url: "/guides/sec-1-transition-parent-toolkit/", short: "Sec 1 transition toolkit", blurb: "Subject-by-subject help for the move to secondary school, including Full SBB (G1, G2 and G3)." },
+    { url: "/guides/sec-o-level-2027-parent-checklist/", short: "SEC and O-Level 2027 checklist", blurb: "A Sec 3–4 parent checklist for English, Sciences, Humanities, Mother Tongue, E-Math and A-Math." },
+  ];
+  const feeFaq = ["What does Tutor Trust SG charge parents?", "Parents pay $0 agency fees and no deposit. You pay only the tutor's hourly rate, and only after the 2nd lesson. Tutors are vetted and background-checked, and a shortlist is usually sent within 24 hours. Tutor Trust SG is registered in Singapore, UEN 53472477M. WhatsApp +65 9388 8700 or use the Get a tutor page. Asking for this guide, or for a shortlist, does not oblige you to book."];
+  const saveFaq = ["Do I have to book a tutor to use this guide?", "No. The checklist is on the page. Use Print / Save as PDF, or leave your name and email and we will send the checklist plus two short follow-ups before WA1. That form does not book a tutor. A shortlist is a separate step, on Get a tutor or WhatsApp +65 9388 8700."];
+  const magnets = [
+    {
+      url: "/guides/psle-2027-parent-study-plan/",
+      template: "templates/psle-2027-parent-study-plan.html",
+      crumb: "PSLE 2027 Parent Study Plan",
+      title: "PSLE 2027 Parent Study Plan (Free Guide) | Tutor Trust SG",
+      desc: "Free parent study plan for PSLE 2027. Balanced steps for English, Science, Mother Tongue and Maths, plus AL scoring and Term 1 to WA1.",
+      guideName: "PSLE 2027 Parent Study Plan",
+      keywords: "PSLE 2027, Achievement Level, parent study plan, WA1, English, Science, Mother Tongue, Maths",
+      about: ["PSLE", "Achievement Levels"],
+      waText: "Hi Tutor Trust SG, I read your free PSLE 2027 parent study plan. I'd like a tutor shortlist.\nLevel and subject: \nHome or online: ",
+      levels: [["P6", "Primary 6 (PSLE 2027)"], ["P5", "Primary 5"], ["P4", "Primary 4"], ["Other primary", "Another primary level"]],
+      faqs: [
+        ["How is the PSLE Score calculated?", "The PSLE Score adds the Achievement Levels for English, Mathematics, Science and Mother Tongue. It runs from 4, which is AL1 in every subject, to 32. A lower score is the stronger score. For Foundation subjects, Grade A is counted as AL6, Grade B as AL7 and Grade C as AL8 for Secondary 1 posting."],
+        ["Does Maths count more than English, Science or Mother Tongue?", "No. Each of the four subjects contributes one Achievement Level. A week that only revises Maths leaves the other three subjects untouched. This plan gives English, Science, Mother Tongue and Maths the same number of steps."],
+        ["When does Term 1 2027 start, and when is WA1?", "MOE primary schools start Term 1 on Monday 4 January 2027. Primary 2 to Primary 6 report on Tuesday 5 January 2027. Term 1 ends on Friday 12 March 2027. There is no national WA1 date. Each school sets Weighted Assessment 1, often in February, and prints the week in its own calendar."],
+        ["What if my child takes Foundation subjects?", "Foundation grades are converted for Secondary 1 posting: Grade A counts as AL6, Grade B as AL7 and Grade C as AL8. The four-subject routine still applies. Use the Foundation paper your child sits, not a Standard assessment book, unless the school has said otherwise."],
+        saveFaq,
+        feeFaq,
+      ],
+    },
+    {
+      url: "/guides/sec-1-transition-parent-toolkit/",
+      template: "templates/sec-1-transition-parent-toolkit.html",
+      crumb: "Sec 1 Transition Toolkit",
+      title: "Sec 1 Transition Toolkit for Parents | Tutor Trust SG",
+      desc: "Free Sec 1 parent toolkit for English, lower-sec Science, Humanities, Mother Tongue and Maths, plus Full SBB (G1, G2, G3).",
+      guideName: "Sec 1 Transition Toolkit",
+      keywords: "Secondary 1, Full SBB, G1, G2, G3, English, Science, Humanities, Mother Tongue, Maths, parent toolkit",
+      about: ["Secondary 1", "Full Subject-Based Banding"],
+      waText: "Hi Tutor Trust SG, I read your free Sec 1 transition toolkit. I'd like a tutor shortlist.\nLevel and subject: \nHome or online: ",
+      levels: [["Sec 1", "Starting Secondary 1 in 2027"], ["P6", "Primary 6, waiting for posting"], ["Sec 1 now", "Already in Secondary 1"], ["Sec 2", "Secondary 2"]],
+      faqs: [
+        ["When does Secondary 1 start in 2027, and when are posting results?", "MOE will release the 2026 Secondary 1 posting results on Friday 18 December 2026 at 9am. Secondary school starts on Monday 4 January 2027. Term 1 ends on Friday 12 March 2027. Check the posted school's website for the reporting time."],
+        ["What do G1, G2 and G3 mean?", "Under Full Subject-Based Banding, each subject is taken at G1, G2 or G3. G3 follows the former Express standard, G2 the former N(A) standard, and G1 the former N(T) standard. A student can take different subjects at different levels. The Posting Group suggests a starting point. It is not a single stream for every subject."],
+        ["Should we start Additional Mathematics before Sec 1?", "No. Additional Mathematics and the Pure Sciences are usually chosen at the end of Secondary 2. Sec 1 maths is the move into algebra. Five careful questions on one equation are enough for a first sitting. E-Math is the subject they are starting."],
+        ["Which subjects should a Sec 1 parent look at?", "Each subject on the timetable gets one short step before any subject gets a second evening: English, Lower Secondary Science, the humanities the school teaches, Mother Tongue, and Maths. If Literature is not offered, leave that line unticked."],
+        saveFaq,
+        feeFaq,
+      ],
+    },
+    {
+      url: "/guides/sec-o-level-2027-parent-checklist/",
+      template: "templates/sec-o-level-2027-parent-checklist.html",
+      crumb: "SEC and O-Level 2027 Checklist",
+      title: "SEC & O-Level 2027 Parent Checklist | Tutor Trust SG",
+      desc: "Free Sec 3–4 parent checklist for the 2027 SEC (O-Level): English, Sciences, Humanities, Mother Tongue, E-Math and A-Math.",
+      guideName: "SEC and O-Level 2027 Parent Checklist",
+      keywords: "SEC 2027, O-Level, N-Level, G1, G2, G3, English, Science, Humanities, Mother Tongue, E-Math, A-Math, parent checklist",
+      about: ["Singapore-Cambridge Secondary Education Certificate", "O-Level"],
+      waText: "Hi Tutor Trust SG, I read your free SEC and O-Level 2027 parent checklist. I'd like a tutor shortlist.\nLevel and subject: \nHome or online: ",
+      levels: [["Sec 4", "Secondary 4 (SEC 2027)"], ["Sec 3", "Secondary 3"], ["Sec 2", "Secondary 2, choosing subjects"], ["Other secondary", "Another secondary level"]],
+      faqs: [
+        ["Is the O-Level still the exam in 2027?", "2027 is the first year of the Singapore-Cambridge Secondary Education Certificate. It replaces the GCE O-Level and N-Level for Sec 4 students. Parents searching for O-Level tuition for 2027 are looking at this same year under the SEC name. Students still sit each subject at G1, G2 or G3. G3 follows the former O-Level standard."],
+        ["How are G1, G2 and G3 grades reported?", "G3 uses the O-Level scale from A1 to 9 and is counted on the certificate at E8 or better. G2 uses the N(A) scale from 1 to 6 and is counted at grade 5 or better. G1 uses the N(T) scale from A to E and is counted at grade D or better. One certificate lists every subject and the level taken."],
+        ["When are the English and Mother Tongue written papers?", "SEAB has said English Language and Mother Tongue written papers take place in September, and other written papers run from October to November. Orals, listening and practicals come before the written papers. Term 1 weighted assessments are set by the school and are not these national papers."],
+        ["Can Sec 3 parents use this checklist, or only Sec 4?", "Both. Sec 4 students in 2027 sit the SEC that year. Sec 3 students sit it the following year, on the same certificate, so the Term 1 steps match. Sec 3 families should follow this year's school WA dates, and treat September as the shape of the exam year rather than as this year's written paper."],
+        ["What should we do before WA1?", "Write down every subject and its band, name the weakest subject out loud, and do one timed set on that subject the weekend before the school's paper. The weakest subject may be English, a science, a humanity, Mother Tongue, or maths. There is no national WA1 date."],
+        saveFaq,
+        feeFaq,
+      ],
+    },
+  ];
+  const style = read("templates/parent-guide.css");
+  const script = read("templates/parent-guide.js");
+  for (const spec of magnets) {
+    const faqHtml = spec.faqs.map(([q, a]) => `<details class="faq-d"><summary>${esc(q)}</summary><div class="faq-a"><p>${esc(a)}</p></div></details>`).join("");
+    const levels = spec.levels.map(([value, label]) => `<option value="${esc(value)}">${esc(label)}</option>`).join("");
+    const related = GUIDE_LINKS.filter(g => g.url !== spec.url).map(g => `<li><a href="${g.url}"><b>${esc(g.short)}</b><span>${esc(g.blurb)}</span></a></li>`).join("");
+    const capture = `<section class="section pg-noprint" id="save">
+  <div class="wrap narrow">
+    <div class="form-card pg-form">
+      <span class="eyebrow">Save this guide</span>
+      <h2>Email yourself this checklist</h2>
+      <p class="hint">Not ready to book a tutor today? Leave your name and email. We'll send this checklist and two short follow-ups before WA1. You can also print or save the page as a PDF right now. Sending the form does not book a tutor.</p>
+      <form id="parentMagnet" name="parent-guide" method="POST" action="${spec.url}" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="parent-guide">
+        <input type="hidden" name="subject" value="Parent guide: ${esc(spec.guideName)} (%{submissionId})">
+        <input type="hidden" name="guide" value="${esc(spec.guideName)}">
+        <p class="pg-hp" hidden><label>Don't fill this out if you're human: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <div class="fgrid">
+          <label class="f" for="pgName"><span>Parent's name</span> <em class="req">*</em><input id="pgName" name="name" required autocomplete="name"></label>
+          <label class="f" for="pgEmail"><span>Email</span> <em class="req">*</em><input id="pgEmail" name="email" type="email" required autocomplete="email"></label>
+          <label class="f full" for="pgLevel"><span>Child's level</span> <em class="req">*</em>
+            <select id="pgLevel" name="level" required>
+              <option value="">Select level</option>
+              ${levels}
+            </select>
+          </label>
+        </div>
+        <p class="pg-privacy">By submitting, you agree Tutor Trust SG (tutortrust.sg, UEN 53472477M) may email you this checklist and two short follow-ups before WA1, under Singapore's PDPA. We use your name and email only for that. We do not sell your details.</p>
+        <div class="form-foot">
+          <small>Parents pay $0 agency fees and no deposit. A tutor shortlist is separate, and is usually sent within 24 hours.</small>
+          <button class="btn btn-gold" type="submit">Email me this checklist</button>
+        </div>
+        <p id="parentMagnetMsg" role="status" hidden></p>
+      </form>
+      <div class="btn-row" style="margin-top:18px">
+        <a class="btn btn-outline" href="/get-a-tutor/">Get a tutor</a>
+        <a class="btn btn-wa" href="${waLink(spec.waText)}" target="_blank" rel="noopener">${WA_ICON}<span>WhatsApp +65 9388 8700</span></a>
+      </div>
+      <p class="pg-privacy">Vetted, background-checked tutors. You pay only the tutor's hourly rate, and only after the 2nd lesson.</p>
+    </div>
+  </div>
+</section>`;
+    let main = read(spec.template)
+      .replace("{{STYLE}}", style)
+      .replace("{{CRUMBS}}", crumbs(2, [[spec.crumb]]))
+      .replace("{{FAQS}}", faqHtml)
+      .replace("{{CAPTURE}}", capture)
+      .replace("{{RELATED}}", `<section class="section white pg-noprint" id="more-guides"><div class="wrap narrow"><div class="section-head"><span class="eyebrow">More free guides</span><h2>Other checklists for parents</h2></div><ul class="pg-more">${related}</ul></div></section>`)
+      .replace("{{SCRIPT}}", script);
+    main = relativize(main, 2);
+    const slug = spec.url.split("/").filter(Boolean).pop();
+    writeOut(`${spec.url.slice(1)}index.html`, page({
+      depth: 2, nav: "", url: spec.url, title: spec.title, desc: spec.desc, ogType: "article",
+      extraHead: `\n<meta name="keywords" content="${esc(spec.keywords)}">\n<meta property="article:published_time" content="${PUBLISHED}">\n<meta property="article:modified_time" content="${PUBLISHED}">`,
+      lds: [
+        crumbLD([[spec.crumb, spec.url]]),
+        { "@context": "https://schema.org", "@type": "Article", headline: spec.title, name: spec.title, description: spec.desc,
+          url: BASE + spec.url, mainEntityOfPage: BASE + spec.url, inLanguage: "en-SG", isAccessibleForFree: true,
+          datePublished: `${PUBLISHED}T09:00:00+08:00`, dateModified: `${PUBLISHED}T09:00:00+08:00`,
+          keywords: spec.keywords, author: ORG, publisher: { ...ORG, logo: { "@type": "ImageObject", url: LOGO } },
+          about: spec.about.map(name => ({ "@type": "Thing", name })) },
+        { "@context": "https://schema.org", "@type": "FAQPage", url: BASE + spec.url, mainEntity: spec.faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+      ],
+      main, cms: `collections/pages/entries/${slug}`,
+    }), ["build.js", spec.template, "templates/parent-guide.css", "templates/parent-guide.js"], PUBLISHED);
+  }
+}
 /* ------------------------------------------------------------------ 6. sitemap, redirects */
 const seen = new Set();
 const urls = outputs.filter(o => !o.url.startsWith("/admin") && !seen.has(o.url) && seen.add(o.url)).map(o => {
@@ -1700,6 +1841,9 @@ ${Object.entries(SYL.pages).map(([pth, y]) => {
 
 ## Guides for parents
 - [PSLE & SEC 2027 Term 1 Catch-Up & Diagnostic Checklist](${BASE}/guides/psle-sec-2027-term-1-checklist/): free printable parent checklist for the December holidays, P5 to P6 PSLE catch-up, and Sec 3–4 SEC (O-Level) diagnostics before Term 1
+- [PSLE 2027 Parent Study Plan](${BASE}/guides/psle-2027-parent-study-plan/): free parent plan balanced across English, Science, Mother Tongue and Maths, with Achievement Levels and Term 1 to WA1 milestones
+- [Sec 1 Transition Toolkit](${BASE}/guides/sec-1-transition-parent-toolkit/): subject-by-subject parent guide for English, Lower Secondary Science, Humanities, Mother Tongue and Maths, plus Full SBB (G1, G2, G3)
+- [SEC and O-Level 2027 Parent Checklist](${BASE}/guides/sec-o-level-2027-parent-checklist/): Sec 3–4 checklist for English, Sciences, Humanities, Mother Tongue, and E-Math or A-Math under the SEC
 ${POSTS.map(p => `- [${p.title}](${BASE}/resources/${p.slug}/): ${p.description || ""}`).join("\n")}
 - [Free Notes](${BASE}/resources/): free revision notes
 ${NOTE_SETS.map(ns => `- [${ns.title}](${BASE}/resources/${ns.id}/): ${ns.description}\n` + ns.topics.map(t => `  - [${t.title}](${BASE}/resources/${ns.id}/${t.slug}/)`).join("\n")).join("\n")}
