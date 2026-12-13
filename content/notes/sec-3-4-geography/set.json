@@ -1,0 +1,21 @@
+{
+ "order": 66,
+ "group": "Secondary",
+ "subject": "geography",
+ "level": "secondary",
+ "short": "Sec 3–4 Geography",
+ "color": "#166534",
+ "icon": "🌋",
+ "fullPdf": true,
+ "subjectLink": ["subjects/secondary/humanities/", "Humanities tuition"],
+ "educationalLevel": "Secondary 3, Secondary 4",
+ "about": "Geography",
+ "title": "Secondary 3–4 Geography Notes (SEC / O-Level)",
+ "seo_title": "Sec 3–4 Geography Notes: Tectonics, Climate, Tourism | Tutor Trust SG",
+ "description": "Free Sec 3–4 Geography notes for SEC / O-Level: plate tectonics, earthquakes and volcanoes, weather and climate, climate change, tourism and geographical investigation skills.",
+ "intro": "Free notes for Secondary 3–4 Geography (Pure and Elective, SEC / O-Level) in Singapore. Each topic has the key concepts, a worked example, common mistakes and practice with answers.",
+ "order_note": "Schools teach physical and human geography in different orders, so start with the topic your child is learning now.",
+ "pdf_t1": "Secondary 3–4 Geography",
+ "pdf_t2": "Topical Notes",
+ "pdf_sub": "Tectonics, climate, tourism and fieldwork · Key concepts, worked examples, common mistakes and practice with answers"
+}

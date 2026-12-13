@@ -110,10 +110,11 @@ const sitemap = fs.readFileSync(path.join(dist, "sitemap.xml"), "utf8");
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
 const before = fs.readFileSync(path.join(root, "tests/fixtures/sitemap-urls.txt"), "utf8").trim().split("\n");
 assert.equal(before.length, 704);
-assert.equal(locs.length, 721);
-assert.equal(new Set(locs).size, 721);
+const NEW_NOTE_URLS = ["https://tutortrust.sg/resources/sec-3-4-social-studies/", "https://tutortrust.sg/resources/sec-3-4-social-studies/source-based-case-study/", "https://tutortrust.sg/resources/sec-3-4-social-studies/structured-response-questions/", "https://tutortrust.sg/resources/sec-3-4-social-studies/citizenship-and-governance/", "https://tutortrust.sg/resources/sec-3-4-social-studies/living-in-a-diverse-society/", "https://tutortrust.sg/resources/sec-3-4-social-studies/being-part-of-a-globalised-world/", "https://tutortrust.sg/resources/sec-3-4-poa/", "https://tutortrust.sg/resources/sec-3-4-poa/accounting-equation-double-entry/", "https://tutortrust.sg/resources/sec-3-4-poa/ledger-trial-balance/", "https://tutortrust.sg/resources/sec-3-4-poa/financial-statements/", "https://tutortrust.sg/resources/sec-3-4-poa/adjustments/", "https://tutortrust.sg/resources/sec-3-4-poa/bank-reconciliation-errors/", "https://tutortrust.sg/resources/sec-3-4-poa/ratio-analysis/", "https://tutortrust.sg/resources/sec-3-4-geography/", "https://tutortrust.sg/resources/sec-3-4-geography/plate-tectonics/", "https://tutortrust.sg/resources/sec-3-4-geography/earthquakes-volcanoes/", "https://tutortrust.sg/resources/sec-3-4-geography/weather-and-climate/", "https://tutortrust.sg/resources/sec-3-4-geography/climate-change/", "https://tutortrust.sg/resources/sec-3-4-geography/tourism/", "https://tutortrust.sg/resources/sec-3-4-geography/geographical-investigation/", "https://tutortrust.sg/resources/sec-3-4-literature/", "https://tutortrust.sg/resources/sec-3-4-literature/literary-devices/", "https://tutortrust.sg/resources/sec-3-4-literature/unseen-poetry/", "https://tutortrust.sg/resources/sec-3-4-literature/prose-analysis/", "https://tutortrust.sg/resources/sec-3-4-literature/drama/", "https://tutortrust.sg/resources/sec-3-4-literature/writing-literature-essay/", "https://tutortrust.sg/resources/sec-chinese/", "https://tutortrust.sg/resources/sec-chinese/secondary-chinese-strategy/", "https://tutortrust.sg/resources/sec-chinese/composition-narrative-argumentative/", "https://tutortrust.sg/resources/sec-chinese/email-practical-writing/", "https://tutortrust.sg/resources/sec-chinese/comprehension-techniques/", "https://tutortrust.sg/resources/sec-chinese/oral-reading-conversation/"];
+assert.equal(locs.length, 753);
+assert.equal(new Set(locs).size, 753);
 const extra = locs.filter(u => !before.includes(u));
-assert.deepEqual([...extra].sort(), [GUIDE_URL, POST_URL, "https://tutortrust.sg/get-a-tutor/", ...MAGNETS.map(([, url]) => url), ...INTENT_URLS].sort());
+assert.deepEqual([...extra].sort(), [GUIDE_URL, POST_URL, "https://tutortrust.sg/get-a-tutor/", ...MAGNETS.map(([, url]) => url), ...INTENT_URLS, ...NEW_NOTE_URLS].sort());
 for (const u of before) assert.ok(locs.includes(u), `missing previous sitemap URL ${u}`);
 
 const home = fs.readFileSync(path.join(dist, "index.html"), "utf8");
@@ -139,7 +140,8 @@ const builtPages = [];
   }
 })(dist);
 const added = builtPages.filter(f => !seen.has(f));
-assert.deepEqual([...added].sort(), [GUIDE_PATH, POST_PATH, ...MAGNETS.map(([file]) => file), ...INTENT_PATHS].sort());
+const NEW_NOTE_PATHS = NEW_NOTE_URLS.map(u => u.replace("https://tutortrust.sg/", "") + "index.html");
+assert.deepEqual([...added].sort(), [GUIDE_PATH, POST_PATH, ...MAGNETS.map(([file]) => file), ...INTENT_PATHS, ...NEW_NOTE_PATHS].sort());
 
 const banned = /\bfree replacement\b|\breplacement at no\b|\bat no extra cost\b|\bguarantee[ds]?\b|\b2-grade\b|\bgrade improvement\b/i;
 for (const file of INTENT_PATHS) {

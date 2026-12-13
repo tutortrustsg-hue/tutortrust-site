@@ -1172,7 +1172,8 @@ writeOut("blog/index.html", page({ depth: 1, nav: "blog", url: "/blog/",
 // Notes finder: level → year → subject filter on /resources/ (all cards stay in the HTML for search engines)
 const NF_SUBJECT = { pmath: "Maths", emath: "Maths", amath: "Maths", jcmaths: "Maths", penglish: "English", english: "English",
   pscience: "Science", science: "Science", jcphysics: "Science", jcchemistry: "Science", jcbiology: "Science",
-  pchinese: "Chinese", pmalay: "Malay", ptamil: "Tamil", history: "History", jchistory: "History", gp: "General Paper", jceconomics: "Economics" };
+  pchinese: "Chinese", pmalay: "Malay", ptamil: "Tamil", history: "History", jchistory: "History", gp: "General Paper", jceconomics: "Economics",
+  schinese: "Chinese", smalay: "Malay", stamil: "Tamil", geography: "Geography", jcgeography: "Geography", literature: "Literature", jcliterature: "Literature", ss: "Social Studies", poa: "POA" };
 const nfSubject = ns => NF_SUBJECT[ns.subject] || "Other";
 const nfYears = ns => {
   const t = ns.short || "";
@@ -1186,7 +1187,7 @@ const notesPicker = () => {
   const groups = ["Primary", "Secondary", "Junior College"].filter(g => NOTE_SETS.some(ns => ns.group === g));
   const years = { Primary: ["P1", "P2", "P3", "P4", "P5", "P6"], Secondary: ["Sec 1", "Sec 2", "Sec 3", "Sec 4"], "Junior College": ["JC1", "JC2"] };
   const subjects = [...new Set(NOTE_SETS.map(nfSubject))];
-  const order = ["Maths", "English", "Science", "Chinese", "Malay", "Tamil", "History", "General Paper", "Economics", "Other"];
+  const order = ["Maths", "English", "Science", "Chinese", "Malay", "Tamil", "History", "Geography", "Social Studies", "Literature", "POA", "General Paper", "Economics", "Other"];
   subjects.sort((a, b) => order.indexOf(a) - order.indexOf(b));
   const btn = (k, v, label, on) => `<button type="button" class="nf-b${on ? " on" : ""}" data-k="${k}" data-v="${esc(v)}" aria-pressed="${on ? "true" : "false"}">${esc(label)}</button>`;
   return `<div class="nf" id="nf" role="search" aria-label="Find notes by level, year and subject">

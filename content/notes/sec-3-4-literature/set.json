@@ -1,0 +1,21 @@
+{
+ "order": 63,
+ "group": "Secondary",
+ "subject": "literature",
+ "level": "secondary",
+ "short": "Sec 3–4 Literature",
+ "color": "#6d28d9",
+ "icon": "📜",
+ "fullPdf": true,
+ "subjectLink": ["subjects/secondary/humanities/", "Literature tuition"],
+ "educationalLevel": "Secondary 3, Secondary 4",
+ "about": "Literature in English",
+ "title": "Secondary 3–4 Literature in English Notes (SEC / O-Level)",
+ "seo_title": "Sec 3–4 Literature Notes: Poetry, Prose, Drama, Essays | Tutor Trust SG",
+ "description": "Free Sec 3–4 Literature in English notes for SEC / O-Level: unseen poetry, prose analysis, drama, literary devices and how to write a strong literature essay.",
+ "intro": "Free notes for Secondary 3–4 Literature in English (SEC / O-Level) in Singapore. Each topic has the key method, a worked example, common mistakes and practice with answers. Examples are original or from public-domain works.",
+ "order_note": "Start with literary devices and the essay method, then practise them on poetry, prose and drama.",
+ "pdf_t1": "Secondary 3–4 Literature",
+ "pdf_t2": "Topical Notes",
+ "pdf_sub": "Poetry, prose, drama and essay writing · Methods, worked examples, common mistakes and practice with answers"
+}
