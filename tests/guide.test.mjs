@@ -109,9 +109,9 @@ const INTENT_PATHS = INTENT_SLUGS.map(s => `${s}/index.html`);
 const sitemap = fs.readFileSync(path.join(dist, "sitemap.xml"), "utf8");
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
 const before = fs.readFileSync(path.join(root, "tests/fixtures/sitemap-urls.txt"), "utf8").trim().split("\n");
-assert.equal(before.length, 703);
-assert.equal(locs.length, 720);
-assert.equal(new Set(locs).size, 720);
+assert.equal(before.length, 704);
+assert.equal(locs.length, 721);
+assert.equal(new Set(locs).size, 721);
 const extra = locs.filter(u => !before.includes(u));
 assert.deepEqual([...extra].sort(), [GUIDE_URL, POST_URL, "https://tutortrust.sg/get-a-tutor/", ...MAGNETS.map(([, url]) => url), ...INTENT_URLS].sort());
 for (const u of before) assert.ok(locs.includes(u), `missing previous sitemap URL ${u}`);
@@ -122,7 +122,7 @@ assert.match(home, /<link rel="canonical" href="https:\/\/tutortrust\.sg\/">/);
 assert.equal((home.match(/guides\/psle-sec-2027-term-1-checklist\//g) || []).length, 1);
 
 const seoRows = fs.readFileSync(path.join(root, "tests/fixtures/page-seo.tsv"), "utf8").trim().split("\n");
-assert.equal(seoRows.length, 705);
+assert.equal(seoRows.length, 706);
 const seen = new Set();
 for (const row of seoRows) {
   const [file, hash] = row.split("\t");
