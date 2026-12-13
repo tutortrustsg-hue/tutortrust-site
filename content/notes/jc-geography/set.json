@@ -1,0 +1,21 @@
+{
+ "order": 87,
+ "group": "Junior College",
+ "subject": "jcgeography",
+ "level": "jc",
+ "short": "JC Geography (H1 & H2)",
+ "color": "#166534",
+ "icon": "🌏",
+ "fullPdf": true,
+ "subjectLink": ["subjects/jc/h2-humanities/", "JC Humanities tuition"],
+ "educationalLevel": "Junior College 1, Junior College 2",
+ "about": "Geography",
+ "title": "JC Geography Notes (H1 & H2 A-Level)",
+ "seo_title": "JC Geography Notes (H1/H2 A-Level): Free Notes | Tutor Trust SG",
+ "description": "Free JC H1 and H2 Geography notes for A-Level: essay and data-response skills, tropical climates and landforms, drainage basins, global production and development, and sustainable cities.",
+ "intro": "Free notes for JC H1 and H2 Geography (A-Level) in Singapore. Each topic has the key concepts, an exam-style worked example, common mistakes and practice with answers.",
+ "order_note": "Start with the essay and data-response skills, then revise the content topics your school is teaching.",
+ "pdf_t1": "JC Geography (H1 & H2)",
+ "pdf_t2": "Topical Notes",
+ "pdf_sub": "Skills, tropical environments, development and cities · Key concepts, worked examples, common mistakes and practice with answers"
+}
