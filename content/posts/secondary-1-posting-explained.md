@@ -1,12 +1,15 @@
 ---
 title: "Secondary 1 Posting Explained: PSLE Score, Choice Order and Tie-Breakers"
-seo_title: "S1 Posting Explained: How Secondary School Posting Works"
-description: "How Secondary 1 posting works: Posting Groups, your 6 school choices, cut-off points, tie-breakers, affiliation and what to do after the posting results."
+seo_title: "Secondary School Posting 2026: S1 Results Date & How It Works"
+description: "2026 S1 posting results are out on Friday 18 December 2026 at 9am. How secondary school posting works: Posting Groups, 6 choices, cut-off points and tie-breakers."
 date: 2026-12-03
+updated: 2026-12-13
 category: PSLE
 author: Tutor Trust SG
 draft: false
 ---
+> **2026 S1 posting results date:** MOE releases the 2026 Secondary 1 posting results on **Friday 18 December 2026 at 9am**. Check them on the [S1 Portal](https://www.moe.gov.sg/s1-posting) with a parent's Singpass, by SMS (if you gave a local mobile number when applying), or at your child's primary school. Students do not need to report to their posted school on results day; posted schools send instructions through Parents Gateway from the afternoon of 18 December. Source: [MOE, Date of 2026 Secondary 1 Posting Results](https://www.moe.gov.sg/news/press-releases/20261211-date-of-2026-secondary-1-posting-results).
+
 Your child has their PSLE results, and the next big step is **Secondary 1 (S1) posting**. This guide explains how MOE decides which secondary school your child goes to, why the order of your choices matters, and what you can do after the results are out.
 
 ## The three things that decide S1 posting

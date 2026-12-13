@@ -1631,7 +1631,7 @@ ${FAQS.map(([q, a]) => `        <details class="faq-d"><summary>${esc(q)}</summa
     .replaceAll("{{WA}}", waLink(waText));
   main = relativize(main, 2);
   writeOut("guides/psle-sec-2027-term-1-checklist/index.html", page({
-    depth: 2, nav: "", url, title, desc, ogType: "article",
+    depth: 2, nav: "", url, title: "PSLE & SEC 2027 Term 1 Checklist | Free Singapore Parent Guide", desc, ogType: "article",
     extraHead: `\n<meta name="keywords" content="PSLE 2027, SEC 2027, O-Level, N-Level, Singapore Term 1 checklist, WA1, Full SBB, parent guide">\n<meta property="article:published_time" content="2026-12-11">\n<meta property="article:modified_time" content="2026-12-11">`,
     lds: [
       crumbLD([["2027 Term 1 Checklist", url]]),
