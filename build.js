@@ -276,7 +276,7 @@ function finish(html, depth, cmsEntry) {   // editor hooks + award badge in the 
   // Top strip on every page: the two pages parents and AI answers should find first
   html = html.replace('<div class="topbar">Pass with <span>flying colours</span></div>', `<div class="topbar"><a href="${up(depth)}get-a-tutor/" data-cta="topbar-get-a-tutor">Free tutor profiles in 24h · <span>$0 agency fee</span></a><a href="${up(depth)}tuition-rates/2027-report/" data-cta="topbar-report">New: <span>2027 tuition rates report</span></a></div>`);
   // Footer: Get a Tutor and the 2027 report beside the budget calculator
-  html = html.replace(/(<li><a href="([^"]*)tuition-budget-calculator\/">Budget Calculator<\/a><\/li>)/, `$1\n          <li><a href="$2tuition-rates/2027-report/">2027 Rates Report</a></li>\n          <li><a href="$2get-a-tutor/">Get a Tutor in 24h</a></li>`);
+  html = html.replace(/(<li><a href="([^"]*)tuition-budget-calculator\/">Budget Calculator<\/a><\/li>)/, `$1\n          <li><a href="$2tuition-rates/2027-report/">2027 Rates Report</a></li>\n          <li><a href="$2get-a-tutor/">Get a Tutor in 24h</a></li>\n          <li><a href="$2learn/">Free Learning Games</a></li>`);
   return html.replace("</body>", `<script src="${up(depth)}assets/cms-edit.js" defer></script>\n</body>`);
 }
 
@@ -1223,6 +1223,7 @@ writeOut("resources/index.html", page({ depth: 1, nav: "resources", url: "/resou
     <div class="wrap">
       <div class="section-head"><span class="eyebrow">Topical notes · free PDFs</span><h2>Notes by level and subject</h2>
         <p class="lead">Pick your level and subject. Every topic has key ideas, worked examples and practice questions, with a free PDF to download.</p></div>
+      <p class="tl-promo" style="margin:0 0 18px;padding:12px 16px;border-radius:14px;background:#fff6d6"><b>New for P1:</b> a free phonics lesson and game with Tutu the chick. <a href="../learn/p1-english/" data-cta="resources-learn-p1">Play P1 English →</a></p>
       ${notesPicker()}
       ${["Primary", "Secondary", "Junior College"].filter(g => NOTE_SETS.some(ns => ns.group === g)).map(g => `<div class="ns-block" data-g="${g}"><h3 class="ns-group">${g}</h3>
       <div class="ns-grid">${NOTE_SETS.filter(ns => ns.group === g).map(ns => `<a class="ns-card" href="${ns.id}/" style="--c:${ns.color}" data-g="${g}" data-y="${nfYears(ns).join(",")}" data-s="${nfSubject(ns)}">${tile(ns.icon, ns.color, "nt-ico")}<span><b>${esc(ns.short)}</b><small>${ns.topics.length} topics${ns.topics.some(t => t.pdf) ? " · free PDFs" : ""}</small></span></a>`).join("")}</div></div>`).join("")}
@@ -1866,6 +1867,8 @@ ${FAQS.map(([q, a]) => `        <details class="faq-d"><summary>${esc(q)}</summa
     }), ["build.js", spec.template, "templates/parent-guide.css", "templates/parent-guide.js"], PUBLISHED);
   }
 }
+require("./tools/build-learn.js")({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG });
+
 /* ------------------------------------------------------------------ 6. sitemap, redirects */
 const seen = new Set();
 const urls = outputs.filter(o => !o.url.startsWith("/admin") && !seen.has(o.url) && seen.add(o.url)).map(o => {
