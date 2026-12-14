@@ -7,6 +7,8 @@ module.exports = ({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, w
   const play = fs.readFileSync(path.join(ROOT, "content/learn/p1-english-play.html"), "utf8");
   fs.mkdirSync(path.join(OUT, "learn/p1-english/play"), { recursive: true });
   fs.writeFileSync(path.join(OUT, "learn/p1-english/play/index.html"), play);
+  fs.mkdirSync(path.join(OUT, "learn/p1-english/short-e/play"), { recursive: true });
+  fs.writeFileSync(path.join(OUT, "learn/p1-english/short-e/play/index.html"), fs.readFileSync(path.join(ROOT, "content/learn/p1-english-short-e-play.html"), "utf8"));
 
   const CSS = `<style>
 .tl-hero{background:linear-gradient(#4cc3ff,#a8e4ff);padding:28px 0 34px}
@@ -36,8 +38,14 @@ module.exports = ({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, w
 
   /* course page */
   const CH = [["The short a sound", "cat, hat, bag, fan"], ["The short e sound", "pen, bed, hen"], ["The short i sound", "pig, sit, fish"], ["The short o and u sounds", "dog, sun, cup"], ["Sight words 1", "I, the, is, a, my"], ["Naming words (nouns)", "people, animals, things"], ["Describing words", "big, red, happy"], ["My first sentences", "capital letters and full stops"]];
+  const LIVE = { 0: "", 1: "short-e/" };
+  const chList = (depthFromCourse, here) => CH.map((c, i) => {
+    const live = i in LIVE, href = (depthFromCourse === 3 ? "../" : "") + LIVE[i];
+    const inner = `<span class="n">${i + 1}</span><span><b>${esc(c[0])}</b><small>${esc(c[1])}</small></span><span class="tl-pill ${live ? "tl-free" : "tl-soon"}">${i === here ? "You are here" : live ? "Free · play now" : "Coming soon"}</span>`;
+    return live && i !== here ? `<a href="${href}">${inner}</a>` : `<div class="${live ? "" : "soon"}">${inner}</div>`;
+  }).join("");
   const faq = [
-    ["Is the P1 English lesson free?", "Yes. Chapter 1 (the short a sound) is free to play, with no sign-up. Chapters 2 to 8 are coming soon."],
+    ["Is the P1 English lesson free?", "Yes. Chapter 1 (the short a sound) and Chapter 2 (the short e sound) are free to play, with no sign-up. Chapters 3 to 8 are coming soon."],
     ["What age is it for?", "Primary 1 children (6 to 7 years old) and K2 children getting ready for Primary 1. It follows the phonics order used in Singapore primary schools."],
     ["How does it work?", "Part 1 is a short tap-along lesson with Tutu the chick: hear the sound, blend letters into words and change the first letter to make new words. Part 2 unlocks four mini games that practise reading short a words."],
     ["Does it work on a phone or tablet?", "Yes. It works in the browser on phones, tablets and computers. Turn the sound on so your child can hear Tutu."],
@@ -60,8 +68,8 @@ module.exports = ({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, w
   </div>
 </div></div>
 <div class="section"><div class="wrap">
-  <div class="section-head"><h2>P1 English chapters</h2><p class="lead">Chapter 1 is free to play now. New chapters are coming soon.</p></div>
-  <div class="tl-ch">${CH.map((c, i) => `<div class="${i ? "soon" : ""}"><span class="n">${i + 1}</span><span><b>${esc(c[0])}</b><small>${esc(c[1])}</small></span><span class="tl-pill ${i ? "tl-soon" : "tl-free"}">${i ? "Coming soon" : "Free · play now"}</span></div>`).join("")}</div>
+  <div class="section-head"><h2>P1 English chapters</h2><p class="lead">Chapters 1 and 2 are free to play now. New chapters are coming soon.</p></div>
+  <div class="tl-ch">${chList(2, 0)}</div>
   <p style="margin-top:18px">${notify("the next P1 English chapters", "learn-p1-notify")}</p>
 </div></div>
 <div class="section white"><div class="wrap">
@@ -79,8 +87,41 @@ module.exports = ({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, w
       { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }],
     main: cmain }), ["content/learn/p1-english-play.html"]);
 
+  /* chapter 2: short e */
+  const c2main = `${CSS}
+<div class="tl-hero"><div class="wrap">
+  ${crumbs(3, [["Learn", "learn/"], ["P1 English", "learn/p1-english/"], ["Short e", ""]])}
+  <h1>P1 English with Tutu: the short e sound</h1>
+  <p class="lead">Chapter 2 of Tutu's free P1 phonics course. Learn the short e sound in pen, bed, hen and net, then play four mini games on Tutu's Short-e Island.</p>
+  <div class="tl-frame"><iframe src="play/" title="Tutu's Short-e Island: P1 English Chapter 2" allow="autoplay; fullscreen" loading="eager"></iframe></div>
+  <p style="margin-top:10px;color:#1d2b53">Turn the sound on. <a href="play/" target="_blank" rel="noopener">Open full screen →</a> · <a href="../">Back to Chapter 1 (short a)</a></p>
+</div></div>
+<div class="section white"><div class="wrap">
+  <div class="section-head"><h2>What your child learns</h2></div>
+  <div class="tl-steps">
+    <div><b>Hear the sound</b>Tutu says the short e sound, like the start of “egg”.</div>
+    <div><b>Blend words</b>Tap p–e–n, b–e–d and h–e–n to blend each word.</div>
+    <div><b>Word families</b>Swap the first letter: pen to hen, net to jet.</div>
+    <div><b>Play and practise</b>Balloon Pop, Word Train, Feed the Cat and Tutu's Bridge, all with short e words.</div>
+  </div>
+</div></div>
+<div class="section"><div class="wrap">
+  <div class="section-head"><h2>P1 English chapters</h2></div>
+  <div class="tl-ch">${chList(3, 1)}</div>
+  <p style="margin-top:18px">${notify("the next P1 English chapters", "learn-p1e-notify")}</p>
+  <p style="margin-top:12px">Want a P1 English tutor at home? <a href="${up(3)}get-a-tutor/">Get free tutor profiles in 24 hours →</a></p>
+</div></div>`;
+  writeOut("learn/p1-english/short-e/index.html", page({ depth: 3, nav: "resources", url: "/learn/p1-english/short-e/",
+    title: "Free P1 English Phonics Game: Short e Sound | Tutor Trust SG",
+    desc: "Free Primary 1 phonics lesson and game on the short e sound: pen, bed, hen, net and jet. Tutu the chick teaches, then kids play 4 mini games. No sign-up.",
+    lds: [crumbLD([["Learn", "/learn/"], ["P1 English", "/learn/p1-english/"], ["Short e", "/learn/p1-english/short-e/"]]),
+      { "@context": "https://schema.org", "@type": "LearningResource", name: "P1 English with Tutu: the short e sound", url: BASE + "/learn/p1-english/short-e/",
+        description: "Interactive phonics lesson and four mini games on the short e sound for Primary 1 children in Singapore.", learningResourceType: ["Interactive lesson", "Game"], educationalLevel: "Primary 1",
+        inLanguage: "en-SG", isAccessibleForFree: true, teaches: "Short e sound (CVC words: pen, bed, hen, net, jet, ten)", isPartOf: { "@id": BASE + "/learn/p1-english/#lesson" }, provider: ORG }],
+    main: c2main }), ["content/learn/p1-english-short-e-play.html"]);
+
   /* hub */
-  const COURSES = [["P1 English", "Phonics with Tutu · Chapter 1 free", "p1-english/", true], ["P1 Maths", "Numbers to 100, adding and taking away"], ["P2 English", "Blends, sight words and grammar"], ["P2 Maths", "Multiplication, money and time"], ["P3 Science", "Living things, materials and magnets"], ["P3 Chinese", "Hanyu Pinyin and 识字"]];
+  const COURSES = [["P1 English", "Phonics with Tutu · Chapters 1 and 2 free", "p1-english/", true], ["P1 Maths", "Numbers to 100, adding and taking away"], ["P2 English", "Blends, sight words and grammar"], ["P2 Maths", "Multiplication, money and time"], ["P3 Science", "Living things, materials and magnets"], ["P3 Chinese", "Hanyu Pinyin and 识字"]];
   const hmain = `${CSS}
 <div class="tl-hero"><div class="wrap">
   ${crumbs(1, [["Learn", ""]])}
