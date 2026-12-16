@@ -1280,7 +1280,7 @@ for (const ns of NOTE_SETS) {
     const body = decorateNotes(relativize(markdown(src), d));
     writeOut(`resources/${ns.id}/${t.slug}/index.html`, page({ depth: d, nav: "resources", url, ogType: "article",
       title: (t.seo_title || `${ns.short}: ${t.title}`) + ((t.seo_title || "").length <= 45 ? " | Tutor Trust SG" : ""), desc: t.description || strip(markdown(t.body)).slice(0, 155),
-      lds: [crumbLD([["Free Notes", "/resources/"], [ns.short, hubUrl], [t.title, url]]), { "@context": "https://schema.org", "@type": "LearningResource",
+      lds: [crumbLD([["Free Notes", "/resources/"], [ns.short, hubUrl], [t.title, url]]), ...postFaqLD(t.body), { "@context": "https://schema.org", "@type": "LearningResource",
         ...(t.pdf ? { encoding: { "@type": "MediaObject", contentUrl: `${BASE}/${t.pdf}`, encodingFormat: "application/pdf", name: `${t.title} (PDF)` } } : {}),
         name: `${ns.short}: ${t.title}`, description: t.description || "", url: BASE + url, inLanguage: ns.lang ? ["en-SG", ns.lang] : "en-SG", isAccessibleForFree: true,
         educationalLevel: ns.educationalLevel, learningResourceType: ["Study notes", "Worked examples", "Practice questions"], teaches: t.short || t.title,

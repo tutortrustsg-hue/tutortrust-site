@@ -1,12 +1,15 @@
 ---
 title: "The Cuban Missile Crisis (1962)"
-seo_title: "Sec 4 History: The Cuban Missile Crisis, Causes and Resolution"
-description: "Free Secondary 4 History notes on the Cuban Missile Crisis of October 1962: background, why the USSR placed missiles in Cuba, the 13 days, and how the crisis was resolved."
+seo_title: "Cuban Missile Crisis (1962): Causes, the 13 Days and How It Ended | Sec 4 History"
+description: "What caused the Cuban Missile Crisis, what happened in the 13 days of October 1962 and how Kennedy and Khrushchev ended it. Free Sec 4 History notes with practice questions."
 short: "Background, the 13 days, resolution and impact"
 icon: "🚀"
 order: 5
 date: 2026-12-04
+updated: 2026-12-16
 ---
+**In short:** In October 1962 the USA discovered Soviet nuclear missiles in Cuba. After 13 tense days, a US naval quarantine and secret talks, Khrushchev agreed to remove the missiles. In return the USA promised not to invade Cuba and secretly agreed to remove its Jupiter missiles from Turkey.
+
 ## Background
 
 | Date | Event |
@@ -51,6 +54,20 @@ date: 2026-12-04
 
 - Forgetting the secret deal over Turkey.
 - Mixing up the Bay of Pigs (1961) and the missile crisis (1962).
+
+## Frequently asked questions
+
+### What were the causes of the Cuban Missile Crisis?
+
+Key causes were Castro's 1959 revolution and Cuba's alliance with the USSR, the failed US-backed Bay of Pigs invasion in April 1961, Khrushchev's wish to protect Cuba, his aim to close the USA's lead in nuclear missiles, and US Jupiter missiles placed in Turkey near the USSR.
+
+### How did the Cuban Missile Crisis end?
+
+On 28 October 1962 Khrushchev agreed to remove the missiles from Cuba. The USA publicly promised not to invade Cuba and privately agreed to remove its Jupiter missiles from Turkey.
+
+### Why was the Cuban Missile Crisis important?
+
+It was the closest the world came to nuclear war during the Cold War. Afterwards a hotline was set up between Washington and Moscow in 1963, and the Partial Test Ban Treaty was signed the same year.
 
 ## Try these
 
