@@ -131,8 +131,8 @@ module.exports = ({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, w
     main: c2main }), ["content/learn/p1-english-short-e-play.html"]);
 
   /* engine chapters: English 3-4, Maths 1-2 */
-  const MCH = [["Numbers to 10", "count, read and order 1 to 10"], ["Addition within 10", "put together and count on"], ["Subtraction within 10", "take away and count back"], ["Numbers to 20", "tens and ones"], ["Shapes and patterns", "circles, squares, triangles"], ["Length", "longer and shorter"], ["Money", "coins and notes"], ["Time", "o'clock and half past"]];
-  const MLIVE = { 0: "", 1: "addition/" };
+  const MCH = [["Numbers to 10", "count, read and order 1 to 10"], ["Addition within 10", "put together and count on"], ["Subtraction within 10", "take away and count back"], ["Numbers to 20", "tens and ones"], ["Shapes and patterns", "circle, square, triangle, rectangle"], ["Length", "longer and shorter"], ["Money", "coins and notes"], ["Time", "o'clock and half past"]];
+  const MLIVE = { 0: "", 1: "addition/", 2: "subtraction/", 3: "numbers-to-20/", 4: "shapes/" };
   const listFor = (CHS, LV, toCourse, here) => CHS.map((c, i) => {
     const live = i in LV, href = toCourse + LV[i];
     const inner = `<span class="n">${i + 1}</span><span><b>${esc(c[0])}</b><small>${esc(c[1])}</small></span><span class="tl-pill ${live ? "tl-free" : "tl-soon"}">${i === here ? "You are here" : live ? "Free · play now" : "Coming soon"}</span>`;
@@ -183,7 +183,7 @@ ${o.faq ? `<div class="section white"><div class="wrap">
     teaches: "Short o sound (CVC words: dog, pot, box, mop, log, top)",
     steps: [["Hear the sound", "Tutu says the short o sound, like the start of “octopus”."], ["Blend words", "Tap d–o–g, p–o–t and b–o–x to blend each word."], ["Word families", "Swap the first letter: dog to log, mop to top."], ["Play and practise", "Balloon Pop, Word Train, Feed the Cat and Tutu's Bridge, all with short o words."]] });
   const MA = { CHS: MCH, LV: MLIVE, courseName: "P1 Maths", notifyTag: "learn-p1m-notify" };
-  const mfaq = [["Is the P1 Maths game free?", "Yes. Chapter 1 (numbers to 10) and Chapter 2 (addition within 10) are free to play, with no sign-up. More chapters are coming soon."],
+  const mfaq = [["Is the P1 Maths game free?", "Yes. Chapters 1 to 5 (numbers to 10, addition, subtraction, numbers to 20 and shapes) are free to play, with no sign-up. More chapters are coming soon."],
     ["What age is it for?", "Primary 1 children (6 to 7 years old) and K2 children getting ready for Primary 1. It follows the topics in the Singapore Primary 1 Maths syllabus."],
     ["How does it work?", "Each chapter starts with a short tap-along lesson with Tutu the chick, then unlocks four mini games: Balloon Pop, Number Train, Feed the Cat and Tutu's Bridge."],
     ["Does it work on a phone or tablet?", "Yes. It works in the browser on phones, tablets and computers."]];
@@ -200,8 +200,49 @@ ${o.faq ? `<div class="section white"><div class="wrap">
     teaches: "Addition within 10 (putting together, counting on, number bonds)",
     steps: [["Put together", "Join 3 apples and 2 apples to see 3 + 2 = 5."], ["Count on", "Start at 6 and hop 2 more on the number line."], ["Number bonds", "See all the ways to make 5: 1 + 4, 2 + 3, 3 + 2 and 4 + 1."], ["Play four games", "Add & Pop, Number Train, Feed the Cat (sums that make 6) and Tutu's Bridge."]] });
 
+  const MS = (here, cfg, slug, name, h1, lead, title, desc, teaches, steps) => chapterPage({ ...MA, here, toCourse: "../", cfg, url: `/learn/p1-maths/${slug}/`, gameTitle: `Tutu's ${name}: P1 Maths Chapter ${here + 1}`,
+    crumbs: [["Learn", "learn/"], ["P1 Maths", "learn/p1-maths/"], [h1.split(": ")[1].replace(/^./, c => c.toUpperCase()), ""]], crumbUrls: ["learn/", "learn/p1-maths/", `learn/p1-maths/${slug}/`], h1, lead, title, desc, teaches, steps });
+  MS(2, "p1-maths-subtraction", "subtraction", "Take-Away Island", "P1 Maths with Tutu: subtraction within 10", "Chapter 3 of Tutu's free P1 Maths course. Your child learns to subtract by taking away and counting back, then plays four mini games with take-away sums up to 10.",
+    "Free P1 Maths Game: Subtraction Within 10 | Tutor Trust SG", "Free Primary 1 subtraction lesson and game: take away apples, count back on a number line and find sums that make 3 with Tutu the chick. 4 mini games, no sign-up.",
+    "Subtraction within 10 (taking away, counting back)", [["Take away", "Tap apples to take them away and see 5 − 2 = 3."], ["Count back", "Start at 8 and hop back 3 on the number line."], ["Number sentences", "Read and write subtraction sentences like 7 − 3 = 4."], ["Play four games", "Take-Away Pop, Number Train, Feed the Cat and Tutu's Bridge."]]);
+  MS(3, "p1-maths-numbers-20", "numbers-to-20", "Twenty Island", "P1 Maths with Tutu: numbers to 20", "Chapter 4 of Tutu's free P1 Maths course. Your child counts to 20, sees numbers as tens and ones, then plays four mini games with numbers 11 to 20.",
+    "Free P1 Maths Game: Numbers to 20, Tens and Ones | Tutor Trust SG", "Free Primary 1 Maths lesson and game on numbers 11 to 20: tens and ones, counting on a number line and ordering numbers, with Tutu the chick. No sign-up.",
+    "Numbers 11 to 20 (tens and ones, counting, ordering)", [["Tens and ones", "See 10 stars and 3 more make 13."], ["Count to 20", "Hop along the number line from 11 to 20."], ["Compare numbers", "Find numbers more than 15."], ["Play four games", "Count & Pop, Number Train, Feed the Cat and Tutu's Bridge."]]);
+  MS(4, "p1-maths-shapes", "shapes", "Shape Island", "P1 Maths with Tutu: shapes and patterns", "Chapter 5 of Tutu's free P1 Maths course. Your child learns circles, squares, triangles and rectangles, counts their sides and continues patterns, then plays four mini games.",
+    "Free P1 Maths Game: Shapes and Patterns | Tutor Trust SG", "Free Primary 1 Maths lesson and game on shapes: circle, square, triangle and rectangle, counting sides and repeating patterns, with Tutu the chick. No sign-up.",
+    "2D shapes (circle, square, triangle, rectangle), sides and patterns", [["Name the shapes", "Tap to learn circle, square, triangle and rectangle."], ["Count the sides", "A triangle has 3 sides; squares and rectangles have 4."], ["Shapes around us", "Find shapes in a ball, a box and the sun."], ["Play four games", "Shape Pop, Pattern Train, Feed the Cat (circles only) and Tutu's Bridge."]]);
+
+  /* P1 Science (early science: MOE Science starts in P3) */
+  const SCH = [["Living and non-living things", "what grows, breathes and needs food"], ["My five senses", "see, hear, smell, taste, touch"], ["Parts of a plant", "roots, stem, leaves, flowers"], ["Animals around us", "where they live and what they eat"], ["Day and night", "the sun, moon and stars"]];
+  const SC = { CHS: SCH, LV: { 0: "", 1: "five-senses/" }, courseName: "P1 Science", notifyTag: "learn-p1s-notify" };
+  const sfaq = [["Is there Science in Primary 1?", "Science becomes a school subject in Primary 3 in Singapore. These early science lessons build curiosity and the basic ideas, such as living and non-living things and our senses, that P3 Science builds on."],
+    ["Is it free?", "Yes. Chapter 1 (living and non-living things) and Chapter 2 (my five senses) are free to play, with no sign-up."],
+    ["How does it work?", "Each chapter starts with a short tap-along lesson with Tutu the chick, then unlocks four mini games."]];
+  chapterPage({ ...SC, here: 0, toCourse: "", cfg: "p1-science-living", url: "/learn/p1-science/", gameTitle: "Tutu's Nature Island: P1 Science Chapter 1", faq: sfaq,
+    crumbs: [["Learn", "learn/"], ["P1 Science", ""]], crumbUrls: ["learn/", "learn/p1-science/"],
+    h1: "P1 Science with Tutu: living and non-living things", lead: "A free early science lesson and game for Primary 1. Tutu the chick shows what makes something living, sorts living and non-living things, and how living things grow.",
+    title: "Free Science Game for Kids: Living and Non-Living Things | Tutor Trust SG", desc: "Free early science lesson and game for P1 kids: living vs non-living things, what living things need and how they grow (egg, chick, hen). With Tutu the chick, no sign-up.",
+    teaches: "Living and non-living things; life cycles",
+    steps: [["What is living?", "Living things grow, breathe, move and need food and water."], ["Sort them", "Decide if a cat, tree, rock or ball is living or non-living."], ["How things grow", "Egg to chick to hen, seed to sprout to tree."], ["Play four games", "Living or Not?, Growing Train, Living Collector and Tutu's Bridge."]] });
+  chapterPage({ ...SC, here: 1, toCourse: "../", cfg: "p1-science-senses", url: "/learn/p1-science/five-senses/", gameTitle: "Tutu's Senses Island: P1 Science Chapter 2",
+    crumbs: [["Learn", "learn/"], ["P1 Science", "learn/p1-science/"], ["Five senses", ""]], crumbUrls: ["learn/", "learn/p1-science/", "learn/p1-science/five-senses/"],
+    h1: "P1 Science with Tutu: my five senses", lead: "Chapter 2 of Tutu's free early science course. Your child learns the five senses and the body parts we use for each, then plays four mini games.",
+    title: "Free Five Senses Game for Kids | Tutor Trust SG", desc: "Free early science lesson and game on the 5 senses: see, hear, smell, taste and touch, and the eyes, ears, nose, mouth and hands we use. With Tutu the chick, no sign-up.",
+    teaches: "The five senses and sense organs",
+    steps: [["Five senses", "We see, hear, smell, taste and touch."], ["Body parts", "Eyes, ears, nose, mouth and hands."], ["Which sense?", "A bell we hear, a flower we smell."], ["Play four games", "Sense Pop, Sense Train, Sound Collector and Tutu's Bridge."]] });
+
+  /* P1 Chinese */
+  const CCH = [["数字 Numbers 一 to 十", "yī, èr, sān … shí"], ["我的家 My family", "爸爸、妈妈、哥哥、姐姐"], ["颜色 Colours", "红、黄、蓝、绿"], ["身体 My body", "眼睛、耳朵、鼻子、嘴巴"], ["汉语拼音 Hanyu Pinyin", "a o e i u ü"]];
+  chapterPage({ CHS: CCH, LV: { 0: "" }, courseName: "P1 Chinese", notifyTag: "learn-p1c-notify", here: 0, toCourse: "", cfg: "p1-chinese-numbers", url: "/learn/p1-chinese/", gameTitle: "Tutu's Number Island: P1 Chinese Chapter 1",
+    crumbs: [["Learn", "learn/"], ["P1 Chinese", ""]], crumbUrls: ["learn/", "learn/p1-chinese/"],
+    faq: [["Is the P1 Chinese game free?", "Yes. Chapter 1 (numbers 一 to 十) is free to play, with no sign-up. More chapters are coming soon."], ["Does my child need to read pinyin?", "No. Each number shows the Chinese character, the hanyu pinyin and the digit, so children can match them."]],
+    h1: "P1 Chinese with Tutu: numbers 一 to 十", lead: "A free Chinese lesson and game for Primary 1. Tutu the chick teaches the Chinese numbers 一 to 十 with hanyu pinyin, then your child plays four mini games.",
+    title: "Free P1 Chinese Game: Numbers 一 to 十 | Tutor Trust SG", desc: "Free Primary 1 Chinese lesson and game: learn 一 二 三 to 十 with hanyu pinyin (yī, èr, sān), then play 4 mini games with Tutu the chick. No sign-up.",
+    teaches: "Chinese numbers 1 to 10 (一 to 十) with hanyu pinyin",
+    steps: [["Meet the numbers", "Tap 一 to 五, then 六 to 十, to see the pinyin."], ["Read and say", "Match each character to its digit and sound."], ["Order them", "Put Chinese numbers from smallest to biggest."], ["Play four games", "数字气球, 数字火车, 喂小猫 and 小桥."]] });
+
   /* hub */
-  const COURSES = [["P1 English", "Phonics with Tutu · Chapters 1 to 4 free", "p1-english/", true], ["P1 Maths", "Counting and adding with Tutu · Chapters 1 and 2 free", "p1-maths/", true], ["P2 English", "Blends, sight words and grammar"], ["P2 Maths", "Multiplication, money and time"], ["P3 Science", "Living things, materials and magnets"], ["P3 Chinese", "Hanyu Pinyin and 识字"]];
+  const COURSES = [["P1 English", "Phonics with Tutu · Chapters 1 to 4 free", "p1-english/", true], ["P1 Maths", "Counting, adding, subtracting and shapes · Chapters 1 to 5 free", "p1-maths/", true], ["P1 Science", "Living things and my 5 senses · Chapters 1 and 2 free", "p1-science/", true], ["P1 Chinese", "数字 Numbers 一 to 十 · Chapter 1 free", "p1-chinese/", true], ["P2 English", "Blends, sight words and grammar"], ["P2 Maths", "Multiplication, money and time"], ["P3 Science", "Living things, materials and magnets"]];
   const hmain = `${CSS}
 <div class="tl-hero"><div class="wrap">
   ${crumbs(1, [["Learn", ""]])}

@@ -39,10 +39,29 @@ star:`<svg viewBox="0 0 100 100"><path d="M50 8l12 28 30 3-23 20 7 30-26-16-26 1
 six:`<svg viewBox="0 0 100 100"><rect x="8" y="14" width="84" height="72" rx="16" fill="#4cc3ff"/><text x="50" y="72" text-anchor="middle" font-family="Fredoka,Arial,sans-serif" font-weight="700" font-size="58" fill="#1d2b53">6</text></svg>`
 });
 
+Object.assign(P,{
+tree:`<svg viewBox="0 0 100 100"><rect x="44" y="58" width="12" height="34" rx="3" fill="#a8683a"/><circle cx="50" cy="38" r="26" fill="#3ccf6e"/><circle cx="32" cy="50" r="16" fill="#2fb45d"/><circle cx="68" cy="50" r="16" fill="#2fb45d"/><circle cx="42" cy="30" r="6" fill="#7fdc8f"/></svg>`,
+flower:`<svg viewBox="0 0 100 100"><path d="M50 56v38" stroke="#2fb45d" stroke-width="5"/><path d="M50 78q-16-4-20-16 14 0 20 16zM50 84q16-4 20-16-14 0-20 16z" fill="#3ccf6e"/><g fill="#ff6b8b"><circle cx="50" cy="22" r="12"/><circle cx="66" cy="34" r="12"/><circle cx="60" cy="52" r="12"/><circle cx="40" cy="52" r="12"/><circle cx="34" cy="34" r="12"/></g><circle cx="50" cy="38" r="9" fill="#ffd23f"/></svg>`,
+frog:`<svg viewBox="0 0 100 100"><ellipse cx="50" cy="64" rx="36" ry="26" fill="#3ccf6e"/><circle cx="32" cy="36" r="13" fill="#3ccf6e"/><circle cx="68" cy="36" r="13" fill="#3ccf6e"/><circle cx="32" cy="34" r="7" fill="#fff"/><circle cx="68" cy="34" r="7" fill="#fff"/><circle cx="33" cy="35" r="3.5" fill="#1d2b53"/><circle cx="67" cy="35" r="3.5" fill="#1d2b53"/><path d="M34 66q16 12 32 0" stroke="#1d2b53" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>`,
+rock:`<svg viewBox="0 0 100 100"><path d="M12 80q-4-24 16-40 14-14 32-10 22 4 28 26 6 20-8 24z" fill="#9aa4b8"/><path d="M28 46q10-8 22-6" stroke="#c7cedb" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M60 60l8 10" stroke="#7a849e" stroke-width="3"/></svg>`,
+ball:`<svg viewBox="0 0 100 100"><circle cx="50" cy="52" r="38" fill="#ff6b5b"/><path d="M14 46q36 18 72 0" stroke="#fff" stroke-width="7" fill="none"/><path d="M50 14q-14 38 0 76" stroke="#ffd23f" stroke-width="7" fill="none"/></svg>`,
+fish:`<svg viewBox="0 0 100 100"><path d="M14 50q22-28 56-12l18-14v52L70 62q-34 16-56-12z" fill="#ff9f2e"/><circle cx="30" cy="46" r="4" fill="#1d2b53"/><path d="M44 36q6 14 0 28" stroke="#e07a10" stroke-width="3" fill="none"/></svg>`,
+eye:`<svg viewBox="0 0 100 100"><path d="M8 50q42-40 84 0-42 40-84 0z" fill="#fff" stroke="#1d2b53" stroke-width="4"/><circle cx="50" cy="50" r="17" fill="#4c8dff"/><circle cx="50" cy="50" r="8" fill="#1d2b53"/><circle cx="55" cy="45" r="4" fill="#fff"/></svg>`,
+ear:`<svg viewBox="0 0 100 100"><path d="M34 34q2-26 28-26 26 2 26 30 0 18-14 28-10 8-10 20 0 12-12 12-14 0-16-14" fill="#f1c7a3" stroke="#d99b6c" stroke-width="4"/><path d="M50 36q2-12 14-12 12 2 10 16-2 10-12 14" stroke="#d99b6c" stroke-width="4" fill="none"/></svg>`,
+nose:`<svg viewBox="0 0 100 100"><path d="M50 10q-6 40-26 58 0 18 26 18t26-18Q56 50 50 10z" fill="#f1c7a3" stroke="#d99b6c" stroke-width="4"/><ellipse cx="38" cy="74" rx="6" ry="4" fill="#b97a4e"/><ellipse cx="62" cy="74" rx="6" ry="4" fill="#b97a4e"/></svg>`,
+mouth:`<svg viewBox="0 0 100 100"><path d="M12 40q38 40 76 0-6 40-38 40T12 40z" fill="#b8243f"/><path d="M34 64q16 14 32 0-6 12-16 12t-16-12z" fill="#ff8aa8"/><path d="M12 40q38 10 76 0" stroke="#ff4b6e" stroke-width="7" fill="none" stroke-linecap="round"/></svg>`,
+hand:`<svg viewBox="0 0 100 100"><path d="M30 92V52l-10-14q-4-8 4-10 6-2 10 6l6 8V16q0-8 7-8t7 8v24-30q0-8 7-8t7 8v30-24q0-8 7-8t7 8v46q0 34-30 34z" fill="#f1c7a3" stroke="#d99b6c" stroke-width="3"/></svg>`,
+bell:`<svg viewBox="0 0 100 100"><path d="M50 12q-26 0-26 34v20l-10 12h72L76 66V46q0-34-26-34z" fill="#ffd23f" stroke="#e6b800" stroke-width="4"/><circle cx="50" cy="86" r="8" fill="#e6b800"/></svg>`,
+circle:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="38" fill="#ff6b5b"/></svg>`,
+square:`<svg viewBox="0 0 100 100"><rect x="14" y="14" width="72" height="72" rx="4" fill="#4c8dff"/></svg>`,
+triangle:`<svg viewBox="0 0 100 100"><path d="M50 10 90 86H10z" fill="#3ccf6e"/></svg>`,
+rectangle:`<svg viewBox="0 0 100 100"><rect x="6" y="28" width="88" height="46" rx="4" fill="#b06bff"/></svg>`
+});
 const BIGCAT=`<svg viewBox="0 0 120 130"><ellipse cx="60" cy="96" rx="40" ry="30" fill="#ff9f2e"/>${P.cat.replace('<svg viewBox="0 0 100 100">','<g transform="translate(10 0)">').replace('</svg>','</g>')}<path d="M100 100q22-10 12-34" stroke="#ff9f2e" stroke-width="10" fill="none" stroke-linecap="round"/></svg>`;
 const NUMC=['#ff6b5b','#4c8dff','#3ccf6e','#b06bff','#ff9f2e'];
 const numCard=(n,c)=>`<svg viewBox="0 0 100 100"><rect x="8" y="14" width="84" height="72" rx="16" fill="${c||NUMC[n%5]}"/><text x="50" y="${String(n).length>4?64:70}" text-anchor="middle" font-family="Fredoka,Arial,sans-serif" font-weight="700" font-size="${String(n).length>4?30:String(n).length>2?40:54}" fill="#fff">${n}</text></svg>`;
 const icons=(n,ic)=>`<div class="icons">${range(1,n).map(i=>`<span style="animation-delay:${i*.05}s">${P[ic]}</span>`).join('')}</div>`;
+const fit=v=>{const t=String(v);return t.length>5?' xs':t.length>2?' sm':''};
 const track=(name,p)=>{try{window.gtag&&window.gtag('event',name,Object.assign({chapter:C.id},p||{}))}catch(e){}};
 
 function phon(o){const V=o.vowel;
@@ -125,7 +144,7 @@ function balloon(r,l){
     let solved=false;const opts=shuffle(q.opts.slice());
     function launch(w,i){if(solved||r!==run)return;const b=document.createElement('button');b.className='balloon';b.setAttribute('aria-label',w);
       b.style.left=(8+i*30+Math.random()*6)+'%';b.style.setProperty('--t',(7+Math.random()*2.5)+'s');
-      b.innerHTML=`<div class="b" style="background:${NUMC[(i+k)%5]}">${w}</div><i></i>`;stage.appendChild(b);
+      b.innerHTML=`<div class="b${fit(w)}" style="background:${NUMC[(i+k)%5]}">${w}</div><i></i>`;stage.appendChild(b);
       b.addEventListener('animationend',e=>{if(e.animationName==='rise'){b.remove();launch(w,i)}});
       b.addEventListener('click',()=>{if(solved)return;if(String(w)===String(q.ans)){solved=true;sfx.pop();cheer();plus(b);b.classList.add('popped');confetti(20);k++;setTimeout(round,1100)}
         else{miss++;sfx.boing();tryAgain();b.classList.remove('nope');void b.offsetWidth;b.classList.add('nope')}});}
@@ -139,12 +158,12 @@ function train(r,l){
   function round(){if(r!==run)return;if(k===n)return done(r);
     const q=rounds[k];window.__a=q.ans;
     stage.innerHTML=hud(l.title,`${k} / ${n}`)+(q.pic?`<div class="card" style="position:absolute;right:4%;top:52px;width:clamp(80px,13vw,120px)">${q.pic}</div>`:'')+`
-     <div class="track"></div><div class="train ${q.cars.length>3?'long':''}" id="tr">${ENGINE}${q.cars.map(c=>c===null?'<div class="car gap" id="gap">?</div>':`<div class="car">${c}</div>`).join('')}</div>
+     <div class="track"></div><div class="train ${q.cars.length>3?'long':''}" id="tr">${ENGINE}${q.cars.map(c=>c===null?'<div class="car gap" id="gap">?</div>':`<div class="car${fit(c)}">${l.show&&!String(c).startsWith('<')&&l.showCars?l.show(c):c}</div>`).join('')}</div>
      <p class="hint" style="position:absolute;left:50%;transform:translateX(-50%);top:calc(46% + 26px);white-space:nowrap">${l.hint}</p>
-     <div class="yard">${shuffle(q.opts.slice()).map(o=>`<button class="car" data-l="${o}">${o}</button>`).join('')}</div>`;
+     <div class="yard">${shuffle(q.opts.slice()).map(o=>`<button class="car${l.show?'':fit(o)}" data-l="${o}" aria-label="${o}">${l.show?l.show(o):o}</button>`).join('')}</div>`;
     let solved=false;
     stage.querySelectorAll('.yard .car').forEach(b=>b.addEventListener('click',async()=>{if(solved)return;
-      if(b.dataset.l===String(q.ans)){solved=true;sfx.click();const g=$('#gap');g.textContent=q.ans;g.classList.add('filled');b.style.visibility='hidden';plus(g);cheer();
+      if(b.dataset.l===String(q.ans)){solved=true;sfx.click();const g=$('#gap');g.innerHTML=l.show?l.show(q.ans):q.ans;if(!l.show)g.className+=fit(q.ans);g.classList.add('filled');b.style.visibility='hidden';plus(g);cheer();
         await wait(700);if(r!==run)return;sfx.choo();$('#tr').classList.add('go');k++;await wait(1700);round()}
       else{miss++;sfx.boing();tryAgain();shake(b)}}));
   }
@@ -178,9 +197,9 @@ function bridge(r,l){
       <div class="walker" id="pip">${PIP}</div>${q.sign?`<div class="sign card" style="animation:none">${q.sign}</div>`:''}
       <div class="slots">${q.seq.map(()=>'<span></span>').join('')}</div>
       <p class="hint" style="position:absolute;left:50%;transform:translateX(-50%);top:52px;white-space:nowrap">${l.hint}</p>
-      <div class="planks">${shuffle(q.seq.map((v,i)=>[v,i])).map(([v])=>`<button class="plank" data-l="${v}">${v}</button>`).join('')}</div>`;
+      <div class="planks">${shuffle(q.seq.map((v,i)=>[v,i])).map(([v])=>`<button class="plank${l.show?'':fit(v)}" data-l="${v}" aria-label="${v}">${l.show?l.show(v):v}</button>`).join('')}</div>`;
     stage.querySelectorAll('.plank').forEach(b=>b.addEventListener('click',async()=>{if(got>=m)return;
-      if(b.dataset.l===String(q.seq[got])){const s=stage.querySelectorAll('.slots span')[got];s.textContent=q.seq[got];s.classList.add('on');b.classList.add('used');if(l.say)voice(l.say(q.seq[got]));else sfx.ding(got);got++;
+      if(b.dataset.l===String(q.seq[got])){const s=stage.querySelectorAll('.slots span')[got];s.innerHTML=l.show?l.show(q.seq[got]):q.seq[got];if(!l.show)s.className=fit(q.seq[got]).trim();s.classList.add('on');b.classList.add('used');if(l.say)voice(l.say(q.seq[got]));else sfx.ding(got);got++;
         if(got===m){setTimeout(cheer,500);plus(s);const p=$('#pip');p.style.left='80%';await wait(2300);if(r!==run)return;k++;round()}}
       else{miss++;sfx.boing();tryAgain();shake(b)}}));
   }
@@ -234,11 +253,16 @@ function lesson(i){const r=++run;const sl=SL[i];
       <div class="joinbox" id="jb"><div class="grp" id="ga">${icons(a,sl.icon)}<b>${a}</b></div><div class="plus-s">+</div><div class="grp" id="gb">${icons(b2,sl.icon)}<b>${b2}</b></div></div>
       <button class="btn" id="jg">Put them together!</button><div class="eqn" id="eq">&nbsp;</div></div>`;
     wire=()=>$('#jg').addEventListener('click',e=>{e.currentTarget.hidden=true;$('#jb').classList.add('joined');sfx.pop();setTimeout(()=>{if(r!==run)return;$('#eq').innerHTML=`${a} + ${b2} = <b>${a+b2}</b>`;voice('n_'+(a+b2));confetti(18);ready()},700)})}
-  if(t==='hop'){const s0=sl.start,add=sl.add;html=`<div class="center"><div class="bubble">${sl.text}</div><div class="nline" id="nl">${range(0,10).map(i=>`<span class="nb ${i===s0?'on':''}" data-n="${i}">${i}</span>`).join('')}<div class="hopper" id="hp">${PIP}</div></div>
+  if(t==='hop'){const s0=sl.start,add=Math.abs(sl.add),dir=sl.add<0?-1:1;html=`<div class="center"><div class="bubble">${sl.text}</div><div class="nline" id="nl">${range(0,10).map(i=>`<span class="nb ${i===s0?'on':''}" data-n="${i}">${i}</span>`).join('')}<div class="hopper" id="hp">${PIP}</div></div>
       <button class="btn" id="hb">Hop! (${add} to go)</button><div class="eqn" id="eq">&nbsp;</div></div>`;
     wire=()=>{let at=s0,left=add;const place=()=>{const b=stage.querySelector(`.nb[data-n="${at}"]`),nl=$('#nl').getBoundingClientRect(),br=b.getBoundingClientRect();$('#hp').style.left=(br.left-nl.left+br.width/2)+'px'};requestAnimationFrame(place);
-      $('#hb').addEventListener('click',e=>{if(!left)return;at++;left--;sfx.ding(add-left);voice('n_'+at);stage.querySelector(`.nb[data-n="${at}"]`).classList.add('on');place();e.currentTarget.textContent=left?`Hop! (${left} to go)`:'Done!';
-        if(!left){e.currentTarget.disabled=true;setTimeout(()=>{if(r!==run)return;$('#eq').innerHTML=`${s0} + ${add} = <b>${s0+add}</b>`;confetti(18);ready()},500)}})}}
+      $('#hb').addEventListener('click',e=>{if(!left)return;at+=dir;left--;sfx.ding(add-left);voice('n_'+at);stage.querySelector(`.nb[data-n="${at}"]`).classList.add('on');place();e.currentTarget.textContent=left?`Hop! (${left} to go)`:'Done!';
+        if(!left){e.currentTarget.disabled=true;setTimeout(()=>{if(r!==run)return;$('#eq').innerHTML=dir>0?`${s0} + ${add} = <b>${s0+add}</b>`:`${s0} − ${add} = <b>${s0-add}</b>`;confetti(18);ready()},500)}})}}
+  if(t==='reveal'){html=`<div class="center"><div class="bubble">${sl.text}</div><div class="reveal">${sl.items.map((it,k)=>`<button class="rv" style="animation-delay:${k*.08}s"><span class="rp">${it.pic}</span><span class="rf">${it.front||''}</span><span class="rb">${it.back}</span></button>`).join('')}</div></div>`;
+    wire=()=>{let n=0;stage.querySelectorAll('.rv').forEach((b,k)=>b.addEventListener('click',()=>{if(b.classList.contains('on'))return;b.classList.add('on');sfx.ding(k);voice(sl.items[k].v);n++;if(n===sl.items.length)setTimeout(()=>{if(r!==run)return;if(sl.done)stage.querySelector('.bubble').innerHTML=sl.done;confetti(18);ready()},500)}))}}
+  if(t==='take'){const a=sl.a,b2=sl.b;html=`<div class="center"><div class="bubble">${sl.text}</div><div class="tapcount">${range(1,a).map(i=>`<button class="tc" aria-label="item ${i}">${P[sl.icon]}</button>`).join('')}</div><div class="eqn" id="eq">${a} − ? = ?</div></div>`;
+    wire=()=>{let n=0;stage.querySelectorAll('.tc').forEach(b=>b.addEventListener('click',()=>{if(b.classList.contains('gone')||n>=b2)return;n++;b.classList.add('gone');sfx.pop();$('#eq').innerHTML=`${a} − ${n} = ?`;
+      if(n===b2)setTimeout(()=>{if(r!==run)return;$('#eq').innerHTML=`${a} − ${b2} = <b>${a-b2}</b>`;voice('n_'+(a-b2));confetti(18);ready()},500)}))}}
   warm();voice(sl.v);
   stage.innerHTML=top+html.replace('class="center"','class="center lesson"')+nav;wire();
   $('#nxt').addEventListener('click',()=>{sfx.click();if(i===SL.length-1){lessonDone=true;try{localStorage.setItem(C.id+'-lesson','1')}catch(e){}track('tutu_lesson_complete');gameMap()}else lesson(i+1)});
