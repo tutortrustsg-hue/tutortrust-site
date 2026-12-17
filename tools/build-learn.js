@@ -13,9 +13,13 @@ module.exports = ({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, w
   fs.writeFileSync(path.join(OUT, "learn/p1-english/short-e/play/index.html"), fs.readFileSync(path.join(ROOT, "content/learn/p1-english-short-e-play.html"), "utf8").replace("</body>", TRACK("p1-english-short-e")));
   /* engine chapters: one shared engine + a config per chapter (content/learn/chapters/<id>.js) */
   const ENG = fs.readFileSync(path.join(ROOT, "content/learn/engine.js"), "utf8"), ENG_HEAD = fs.readFileSync(path.join(ROOT, "content/learn/engine-head.html"), "utf8");
+  const THEMES = require(path.join(ROOT, "content/learn/themes.js"));
   const buildPlay = (id, dir, title, canon) => {
     const cfg = fs.readFileSync(path.join(ROOT, `content/learn/chapters/${id}.js`), "utf8");
-    const html = ENG_HEAD.replace("%%TITLE%%", title).replace("%%CANON%%", canon).replace("%%GA%%", GA4_TAG || "") + "<script>\n{\n" + ENG.replace("/*CONFIG*/", cfg) + "\n}\n</script>\n</body>\n</html>\n";
+    const theme = id.split("-")[1], T = THEMES[theme] || THEMES.english;
+    const head = ENG_HEAD.replace('<div class="game" id="game">', `<div class="game theme-${theme}" id="game">`)
+      .replace(/(<svg class="scenery"[^>]*>)[\s\S]*?(<\/svg>)/, (m, o, c) => o + T.svg + c).replace("</style>", T.css + "\n</style>");
+    const html = head.replace("%%TITLE%%", title).replace("%%CANON%%", canon).replace("%%GA%%", GA4_TAG || "") + "<script>\n{\n" + ENG.replace("/*CONFIG*/", cfg) + "\n}\n</script>\n</body>\n</html>\n";
     fs.mkdirSync(path.join(OUT, dir), { recursive: true });
     fs.writeFileSync(path.join(OUT, dir, "index.html"), html);
   };
@@ -43,6 +47,9 @@ module.exports = ({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, w
 .tl-course small{color:#5b6787}
 .tl-course.live{box-shadow:0 0 0 3px #ffd23f}
 .tl-course.soon{opacity:.75}
+.tl-hero.tl-maths{background:linear-gradient(#2a1f6e,#5a44b8)}.tl-hero.tl-maths h1,.tl-hero.tl-maths p,.tl-hero.tl-maths p a,.tl-hero.tl-maths .crumbs,.tl-hero.tl-maths .crumbs a{color:#fff!important}
+.tl-hero.tl-science{background:linear-gradient(#7fd8a6,#e6fad2)}
+.tl-hero.tl-chinese{background:linear-gradient(#ff8a5c,#ffe2aa)}
 </style>`;
   const notify = (what, tag) => `<a class="btn btn-wa" href="${waLink(`Hi Tutor Trust SG, please tell me when ${what} is ready.\nMy child's level: `)}" target="_blank" rel="noopener" data-cta="${tag}">${WA_ICON}<span>Get notified on WhatsApp</span></a>`;
 
@@ -143,7 +150,7 @@ module.exports = ({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, w
     buildPlay(o.cfg, o.url.slice(1) + "play", o.gameTitle + " | Tutor Trust SG", BASE + o.url);
     const isCourse = o.toCourse === "";
     const main = `${CSS}
-<div class="tl-hero"><div class="wrap">
+<div class="tl-hero tl-${o.cfg.split("-")[1]}"><div class="wrap">
   ${crumbs(depth, o.crumbs.map(([n, h]) => [n, h]))}
   <h1>${esc(o.h1)}</h1>
   <p class="lead">${esc(o.lead)}</p>

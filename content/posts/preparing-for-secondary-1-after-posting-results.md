@@ -1,13 +1,14 @@
 ---
 title: "After Secondary 1 Posting: How to Prepare Your Child for Sec 1 Over the December Holidays"
-seo_title: "Preparing for Secondary 1 After S1 Posting: Holiday Guide"
-description: "S1 posting results are out on 18 Dec 2026 and Sec 1 starts 4 Jan 2027. A week-by-week December holiday plan to help your child settle into secondary school."
+seo_title: "S1 Posting Results Are Out: What to Do Next & How to Prepare for Sec 1"
+description: "2026 S1 posting results are out. What to do next: Parents Gateway, booklists, school transfer appeals, and a December holiday plan before Sec 1 starts on 4 Jan 2027."
 date: 2026-12-12
+updated: 2026-12-18
 category: Secondary & SEC
 author: Tutor Trust SG
 draft: false
 ---
-**In short:** MOE will release the 2026 Secondary 1 (S1) Posting results on **Friday, 18 December 2026, at 9am**, and the 2027 school year starts on **Monday, 4 January 2027**. That gives your child a little over two weeks to get ready. Use the time to handle the school's admin, close any gaps carried over from primary school, get a gentle preview of Sec 1 Maths and Science, and build routines for a longer, busier school day. Your child doesn't need to finish the Sec 1 syllabus before school starts. They just need a confident, organised start.
+**In short:** MOE released the 2026 Secondary 1 (S1) Posting results on **Friday, 18 December 2026, at 9am**, and the 2027 school year starts on **Monday, 4 January 2027**. That gives your child a little over two weeks to get ready. Use the time to handle the school's admin, close any gaps carried over from primary school, get a gentle preview of Sec 1 Maths and Science, and build routines for a longer, busier school day. Your child doesn't need to finish the Sec 1 syllabus before school starts. They just need a confident, organised start.
 
 This guide gives you a simple week-by-week plan for the December holidays, aimed at parents of children who sat the PSLE in 2026.
 
@@ -36,7 +37,13 @@ You don't need to know the school to start preparing.
 - Watch Parents Gateway from the afternoon for instructions from the school.
 - Celebrate the end of primary school, whatever the outcome. Help your child see their new school as a fresh start.
 
-If you are considering an appeal for a transfer, our guide to [Secondary 1 posting, choice order and tie-breakers](/resources/secondary-1-posting-explained/) explains what MOE says about appeals. Your child should still attend the posted school until any appeal outcome is known.
+### Thinking of appealing for a different school?
+
+- Appeals go **directly to the secondary school you want**, using that school's own form and process. Check the school's website for its appeal form and deadline, which is usually within a few days of the results.
+- Your child's PSLE Score must meet that school's cut-off point for their Posting Group, and the school must have a place.
+- Only successful appeals are usually notified, and your child should report to the posted school until the outcome is known.
+
+MOE's [appeal for school transfer page](https://moe.gov.sg/secondary/s1-posting/results/appeal-for-school-transfer) explains the process. Our guide to [Secondary 1 posting, choice order and tie-breakers](/resources/secondary-1-posting-explained/) explains how posting works.
 
 ## Week 2 (19–27 Dec): Admin, routines and foundations
 
@@ -71,6 +78,8 @@ This cohort will go on to sit the **Singapore-Cambridge Secondary Education Cert
 Your child's PSLE Score places them in a Posting Group, which sets the level at which they take most subjects in Sec 1. Students can take individual subjects at a more demanding level if they did well in them at PSLE. If you're unsure which level your child will take for each subject, the posted school's orientation is a good time to ask.
 
 ## Should I get a tutor before Sec 1 starts?
+
+Read our full guide: [When to start Sec 1 tuition](/resources/when-to-start-sec-1-tuition/).
 
 Not every child needs one. Consider extra support if:
 
