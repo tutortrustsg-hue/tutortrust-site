@@ -1901,6 +1901,11 @@ fs.writeFileSync(path.join(OUT, "llms.txt"), `# Tutor Trust SG
 ## Get a tutor
 - [Get a Home Tutor in Singapore](${BASE}/get-a-tutor/): request free tutor profiles on WhatsApp; $0 agency fee, no deposit, profiles usually within 24 hours, pay only after the 2nd lesson
 
+## Free learning games for kids
+- [Learn with Tutu](${BASE}/learn/): free interactive phonics lessons and games for Singapore primary school children, voiced by Tutu the chick; no sign-up
+- [P1 English Chapter 1: the short a sound](${BASE}/learn/p1-english/): tap-along lesson (cat, hat, bag, fan) plus 4 mini games
+- [P1 English Chapter 2: the short e sound](${BASE}/learn/p1-english/short-e/): tap-along lesson (pen, bed, hen, net) plus 4 mini games
+
 ## Costs and budget
 - [Singapore Home Tuition Rates Report 2027](${BASE}/tuition-rates/2027-report/): hourly, monthly and yearly costs by level and tutor type, with a free CSV download (${BASE}/data/singapore-home-tuition-rates-2027.csv, CC BY 4.0)
 - [Home Tuition Budget Calculator](${BASE}/tuition-budget-calculator/): free calculator showing which tutors a monthly budget covers, with monthly costs by level and tutor type
