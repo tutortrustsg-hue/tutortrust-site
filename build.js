@@ -1871,7 +1871,7 @@ ${FAQS.map(([q, a]) => `        <details class="faq-d"><summary>${esc(q)}</summa
     }), ["build.js", spec.template, "templates/parent-guide.css", "templates/parent-guide.js"], PUBLISHED);
   }
 }
-require("./tools/build-learn.js")({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG });
+require("./tools/build-learn.js")({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG, GA4_TAG });
 
 /* ------------------------------------------------------------------ 6. sitemap, redirects */
 const seen = new Set();

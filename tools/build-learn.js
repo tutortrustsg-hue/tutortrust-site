@@ -2,13 +2,23 @@
    /learn/                hub: courses (P1 English live, the rest coming soon)
    /learn/p1-english/     course page: Chapter 1 (free) lesson + game in a frame, chapters 2-8 coming soon
    /learn/p1-english/play/ the game itself (noindex, not in the sitemap; audio clips sit beside it in play/audio/) */
-module.exports = ({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG }) => {
+module.exports = ({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG, GA4_TAG }) => {
   const fs = require("fs"), path = require("path");
   const play = fs.readFileSync(path.join(ROOT, "content/learn/p1-english-play.html"), "utf8");
   fs.mkdirSync(path.join(OUT, "learn/p1-english/play"), { recursive: true });
-  fs.writeFileSync(path.join(OUT, "learn/p1-english/play/index.html"), play);
+  /* play tracking (GA4): page views of each game, plus lesson/game/level events */
+  const TRACK = (id) => `${GA4_TAG || ""}<script>document.addEventListener("click",function(e){try{if(!window.gtag)return;var t=e.target.closest("#segL,#nxt,.lv,#nx");if(!t)return;var ev=t.id==="segL"?"tutu_lesson_start":t.id==="nxt"&&/Play the game/.test(t.textContent)?"tutu_lesson_complete":t.classList.contains("lv")?"tutu_game_start":t.id==="nx"?"tutu_level_complete":"";if(ev)gtag("event",ev,{chapter:"${id}"})}catch(x){}},true)</script>\n</body>`;
+  fs.writeFileSync(path.join(OUT, "learn/p1-english/play/index.html"), play.replace("</body>", TRACK("p1-english-short-a")));
   fs.mkdirSync(path.join(OUT, "learn/p1-english/short-e/play"), { recursive: true });
-  fs.writeFileSync(path.join(OUT, "learn/p1-english/short-e/play/index.html"), fs.readFileSync(path.join(ROOT, "content/learn/p1-english-short-e-play.html"), "utf8"));
+  fs.writeFileSync(path.join(OUT, "learn/p1-english/short-e/play/index.html"), fs.readFileSync(path.join(ROOT, "content/learn/p1-english-short-e-play.html"), "utf8").replace("</body>", TRACK("p1-english-short-e")));
+  /* engine chapters: one shared engine + a config per chapter (content/learn/chapters/<id>.js) */
+  const ENG = fs.readFileSync(path.join(ROOT, "content/learn/engine.js"), "utf8"), ENG_HEAD = fs.readFileSync(path.join(ROOT, "content/learn/engine-head.html"), "utf8");
+  const buildPlay = (id, dir, title, canon) => {
+    const cfg = fs.readFileSync(path.join(ROOT, `content/learn/chapters/${id}.js`), "utf8");
+    const html = ENG_HEAD.replace("%%TITLE%%", title).replace("%%CANON%%", canon).replace("%%GA%%", GA4_TAG || "") + "<script>\n{\n" + ENG.replace("/*CONFIG*/", cfg) + "\n}\n</script>\n</body>\n</html>\n";
+    fs.mkdirSync(path.join(OUT, dir), { recursive: true });
+    fs.writeFileSync(path.join(OUT, dir, "index.html"), html);
+  };
 
   const CSS = `<style>
 .tl-hero{background:linear-gradient(#4cc3ff,#a8e4ff);padding:28px 0 34px}
@@ -37,15 +47,15 @@ module.exports = ({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, w
   const notify = (what, tag) => `<a class="btn btn-wa" href="${waLink(`Hi Tutor Trust SG, please tell me when ${what} is ready.\nMy child's level: `)}" target="_blank" rel="noopener" data-cta="${tag}">${WA_ICON}<span>Get notified on WhatsApp</span></a>`;
 
   /* course page */
-  const CH = [["The short a sound", "cat, hat, bag, fan"], ["The short e sound", "pen, bed, hen"], ["The short i sound", "pig, sit, fish"], ["The short o and u sounds", "dog, sun, cup"], ["Sight words 1", "I, the, is, a, my"], ["Naming words (nouns)", "people, animals, things"], ["Describing words", "big, red, happy"], ["My first sentences", "capital letters and full stops"]];
-  const LIVE = { 0: "", 1: "short-e/" };
+  const CH = [["The short a sound", "cat, hat, bag, fan"], ["The short e sound", "pen, bed, hen"], ["The short i sound", "pig, pin, bin"], ["The short o sound", "dog, pot, box"], ["The short u sound", "sun, cup, bus"], ["Sight words 1", "I, the, is, a, my"], ["Naming words (nouns)", "people, animals, things"], ["Describing words", "big, red, happy"], ["My first sentences", "capital letters and full stops"]];
+  const LIVE = { 0: "", 1: "short-e/", 2: "short-i/", 3: "short-o/" };
   const chList = (depthFromCourse, here) => CH.map((c, i) => {
     const live = i in LIVE, href = (depthFromCourse === 3 ? "../" : "") + LIVE[i];
     const inner = `<span class="n">${i + 1}</span><span><b>${esc(c[0])}</b><small>${esc(c[1])}</small></span><span class="tl-pill ${live ? "tl-free" : "tl-soon"}">${i === here ? "You are here" : live ? "Free · play now" : "Coming soon"}</span>`;
     return live && i !== here ? `<a href="${href}">${inner}</a>` : `<div class="${live ? "" : "soon"}">${inner}</div>`;
   }).join("");
   const faq = [
-    ["Is the P1 English lesson free?", "Yes. Chapter 1 (the short a sound) and Chapter 2 (the short e sound) are free to play, with no sign-up. Chapters 3 to 8 are coming soon."],
+    ["Is the P1 English lesson free?", "Yes. Chapters 1 to 4 (the short a, e, i and o sounds) are free to play, with no sign-up. More chapters are coming soon."],
     ["What age is it for?", "Primary 1 children (6 to 7 years old) and K2 children getting ready for Primary 1. It follows the phonics order used in Singapore primary schools."],
     ["How does it work?", "Part 1 is a short tap-along lesson with Tutu the chick: hear the sound, blend letters into words and change the first letter to make new words. Part 2 unlocks four mini games that practise reading short a words."],
     ["Does it work on a phone or tablet?", "Yes. It works in the browser on phones, tablets and computers. Turn the sound on so your child can hear Tutu."],
@@ -68,7 +78,7 @@ module.exports = ({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, w
   </div>
 </div></div>
 <div class="section"><div class="wrap">
-  <div class="section-head"><h2>P1 English chapters</h2><p class="lead">Chapters 1 and 2 are free to play now. New chapters are coming soon.</p></div>
+  <div class="section-head"><h2>P1 English chapters</h2><p class="lead">Chapters 1 to 4 are free to play now. New chapters are coming soon.</p></div>
   <div class="tl-ch">${chList(2, 0)}</div>
   <p style="margin-top:18px">${notify("the next P1 English chapters", "learn-p1-notify")}</p>
 </div></div>
@@ -120,8 +130,78 @@ module.exports = ({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, w
         inLanguage: "en-SG", isAccessibleForFree: true, teaches: "Short e sound (CVC words: pen, bed, hen, net, jet, ten)", isPartOf: { "@id": BASE + "/learn/p1-english/#lesson" }, provider: ORG }],
     main: c2main }), ["content/learn/p1-english-short-e-play.html"]);
 
+  /* engine chapters: English 3-4, Maths 1-2 */
+  const MCH = [["Numbers to 10", "count, read and order 1 to 10"], ["Addition within 10", "put together and count on"], ["Subtraction within 10", "take away and count back"], ["Numbers to 20", "tens and ones"], ["Shapes and patterns", "circles, squares, triangles"], ["Length", "longer and shorter"], ["Money", "coins and notes"], ["Time", "o'clock and half past"]];
+  const MLIVE = { 0: "", 1: "addition/" };
+  const listFor = (CHS, LV, toCourse, here) => CHS.map((c, i) => {
+    const live = i in LV, href = toCourse + LV[i];
+    const inner = `<span class="n">${i + 1}</span><span><b>${esc(c[0])}</b><small>${esc(c[1])}</small></span><span class="tl-pill ${live ? "tl-free" : "tl-soon"}">${i === here ? "You are here" : live ? "Free · play now" : "Coming soon"}</span>`;
+    return live && i !== here ? `<a href="${href || "./"}">${inner}</a>` : `<div class="${live ? "" : "soon"}">${inner}</div>`;
+  }).join("");
+  const chapterPage = (o) => {
+    const depth = o.url.split("/").filter(Boolean).length;
+    buildPlay(o.cfg, o.url.slice(1) + "play", o.gameTitle + " | Tutor Trust SG", BASE + o.url);
+    const isCourse = o.toCourse === "";
+    const main = `${CSS}
+<div class="tl-hero"><div class="wrap">
+  ${crumbs(depth, o.crumbs.map(([n, h]) => [n, h]))}
+  <h1>${esc(o.h1)}</h1>
+  <p class="lead">${esc(o.lead)}</p>
+  <div class="tl-frame"><iframe src="play/" title="${esc(o.gameTitle)}" allow="autoplay; fullscreen" loading="eager"></iframe></div>
+  <p style="margin-top:10px;color:#1d2b53">Turn the sound on. <a href="play/" target="_blank" rel="noopener">Open full screen →</a></p>
+</div></div>
+<div class="section white"><div class="wrap">
+  <div class="section-head"><h2>What your child learns</h2></div>
+  <div class="tl-steps">${o.steps.map(([b, t]) => `<div><b>${esc(b)}</b>${esc(t)}</div>`).join("")}</div>
+</div></div>
+<div class="section"><div class="wrap">
+  <div class="section-head"><h2>${esc(o.courseName)} chapters</h2></div>
+  <div class="tl-ch">${listFor(o.CHS, o.LV, o.toCourse, o.here)}</div>
+  <p style="margin-top:18px">${notify(`the next ${o.courseName} chapters`, o.notifyTag)}</p>
+</div></div>
+${o.faq ? `<div class="section white"><div class="wrap">
+  <div class="section-head"><h2>Questions from parents</h2></div>
+  <div class="faq-list">${o.faq.map(([q, a]) => `<details class="faq-d"><summary>${esc(q)}</summary><div class="faq-a"><p>${esc(a)}</p></div></details>`).join("")}</div>
+</div></div>` : ""}
+<div class="section"><div class="wrap"><p>Want a ${esc(o.courseName)} tutor at home? <a href="${up(depth)}get-a-tutor/">Get free tutor profiles in 24 hours →</a></p></div></div>`;
+    const lds = [crumbLD(o.crumbs.map(([n], i) => [n, "/" + o.crumbUrls[i]])),
+      { "@context": "https://schema.org", "@type": "LearningResource", "@id": BASE + o.url + "#lesson", name: o.h1, url: BASE + o.url, description: o.lead, learningResourceType: ["Interactive lesson", "Game"], educationalLevel: "Primary 1", inLanguage: "en-SG", isAccessibleForFree: true, teaches: o.teaches, provider: ORG }];
+    if (o.faq) lds.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: o.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
+    writeOut(o.url.slice(1) + "index.html", page({ depth, nav: "resources", url: o.url, title: o.title, desc: o.desc, lds, main }), ["content/learn/engine.js", `content/learn/chapters/${o.cfg}.js`]);
+  };
+  const EN = { CHS: CH, LV: LIVE, toCourse: "../", courseName: "P1 English", notifyTag: "learn-p1-notify" };
+  chapterPage({ ...EN, here: 2, cfg: "p1-english-short-i", url: "/learn/p1-english/short-i/", gameTitle: "Tutu's Short-i Island: P1 English Chapter 3",
+    crumbs: [["Learn", "learn/"], ["P1 English", "learn/p1-english/"], ["Short i", ""]], crumbUrls: ["learn/", "learn/p1-english/", "learn/p1-english/short-i/"],
+    h1: "P1 English with Tutu: the short i sound", lead: "Chapter 3 of Tutu's free P1 phonics course. Learn the short i sound in pig, pin and bin, then play four mini games on Tutu's Short-i Island.",
+    title: "Free P1 English Phonics Game: Short i Sound | Tutor Trust SG", desc: "Free Primary 1 phonics lesson and game on the short i sound: pig, pin, bin, lip and wig. Tutu the chick teaches, then kids play 4 mini games. No sign-up.",
+    teaches: "Short i sound (CVC words: pig, pin, bin, lip, wig, six)",
+    steps: [["Hear the sound", "Tutu says the short i sound, like the start of “igloo”."], ["Blend words", "Tap p–i–g, p–i–n and b–i–n to blend each word."], ["Word families", "Swap the first letter: pin to bin, pig to wig."], ["Play and practise", "Balloon Pop, Word Train, Feed the Cat and Tutu's Bridge, all with short i words."]] });
+  chapterPage({ ...EN, here: 3, cfg: "p1-english-short-o", url: "/learn/p1-english/short-o/", gameTitle: "Tutu's Short-o Island: P1 English Chapter 4",
+    crumbs: [["Learn", "learn/"], ["P1 English", "learn/p1-english/"], ["Short o", ""]], crumbUrls: ["learn/", "learn/p1-english/", "learn/p1-english/short-o/"],
+    h1: "P1 English with Tutu: the short o sound", lead: "Chapter 4 of Tutu's free P1 phonics course. Learn the short o sound in dog, pot and box, then play four mini games on Tutu's Short-o Island.",
+    title: "Free P1 English Phonics Game: Short o Sound | Tutor Trust SG", desc: "Free Primary 1 phonics lesson and game on the short o sound: dog, pot, box, mop and log. Tutu the chick teaches, then kids play 4 mini games. No sign-up.",
+    teaches: "Short o sound (CVC words: dog, pot, box, mop, log, top)",
+    steps: [["Hear the sound", "Tutu says the short o sound, like the start of “octopus”."], ["Blend words", "Tap d–o–g, p–o–t and b–o–x to blend each word."], ["Word families", "Swap the first letter: dog to log, mop to top."], ["Play and practise", "Balloon Pop, Word Train, Feed the Cat and Tutu's Bridge, all with short o words."]] });
+  const MA = { CHS: MCH, LV: MLIVE, courseName: "P1 Maths", notifyTag: "learn-p1m-notify" };
+  const mfaq = [["Is the P1 Maths game free?", "Yes. Chapter 1 (numbers to 10) and Chapter 2 (addition within 10) are free to play, with no sign-up. More chapters are coming soon."],
+    ["What age is it for?", "Primary 1 children (6 to 7 years old) and K2 children getting ready for Primary 1. It follows the topics in the Singapore Primary 1 Maths syllabus."],
+    ["How does it work?", "Each chapter starts with a short tap-along lesson with Tutu the chick, then unlocks four mini games: Balloon Pop, Number Train, Feed the Cat and Tutu's Bridge."],
+    ["Does it work on a phone or tablet?", "Yes. It works in the browser on phones, tablets and computers."]];
+  chapterPage({ ...MA, here: 0, toCourse: "", cfg: "p1-maths-numbers", url: "/learn/p1-maths/", gameTitle: "Tutu's Number Island: P1 Maths Chapter 1",
+    crumbs: [["Learn", "learn/"], ["P1 Maths", ""]], crumbUrls: ["learn/", "learn/p1-maths/"], faq: mfaq,
+    h1: "P1 Maths with Tutu: numbers to 10", lead: "A free maths lesson and game for Primary 1. Tutu the chick helps your child count, read and order numbers from 1 to 10, then they play four mini games to practise.",
+    title: "Free P1 Maths Game: Counting Numbers to 10 | Tutor Trust SG", desc: "Free Primary 1 Maths lesson and game: count objects, read numbers and put 1 to 10 in order with Tutu the chick, then play 4 mini games. No sign-up, works on phones.",
+    teaches: "Counting and ordering numbers 1 to 10",
+    steps: [["Count with Tutu", "Tap each apple and star to count, and see that the last number tells you how many."], ["Number line", "Hop along the number line from 1 to 10 in order."], ["Play four games", "Count & Pop, Number Train, Feed the Cat (numbers more than 5) and Tutu's Bridge (smallest to biggest)."], ["Collect stars", "Up to 3 stars per game. Fewer wrong taps earns more stars."]] });
+  chapterPage({ ...MA, here: 1, toCourse: "../", cfg: "p1-maths-addition", url: "/learn/p1-maths/addition/", gameTitle: "Tutu's Adding Island: P1 Maths Chapter 2",
+    crumbs: [["Learn", "learn/"], ["P1 Maths", "learn/p1-maths/"], ["Addition", ""]], crumbUrls: ["learn/", "learn/p1-maths/", "learn/p1-maths/addition/"],
+    h1: "P1 Maths with Tutu: addition within 10", lead: "Chapter 2 of Tutu's free P1 Maths course. Your child learns to add by putting groups together and counting on, then plays four mini games with sums up to 10.",
+    title: "Free P1 Maths Game: Addition Within 10 | Tutor Trust SG", desc: "Free Primary 1 addition lesson and game: put groups together, count on along a number line and make 5 and 6 with Tutu the chick. 4 mini games, no sign-up.",
+    teaches: "Addition within 10 (putting together, counting on, number bonds)",
+    steps: [["Put together", "Join 3 apples and 2 apples to see 3 + 2 = 5."], ["Count on", "Start at 6 and hop 2 more on the number line."], ["Number bonds", "See all the ways to make 5: 1 + 4, 2 + 3, 3 + 2 and 4 + 1."], ["Play four games", "Add & Pop, Number Train, Feed the Cat (sums that make 6) and Tutu's Bridge."]] });
+
   /* hub */
-  const COURSES = [["P1 English", "Phonics with Tutu · Chapters 1 and 2 free", "p1-english/", true], ["P1 Maths", "Numbers to 100, adding and taking away"], ["P2 English", "Blends, sight words and grammar"], ["P2 Maths", "Multiplication, money and time"], ["P3 Science", "Living things, materials and magnets"], ["P3 Chinese", "Hanyu Pinyin and 识字"]];
+  const COURSES = [["P1 English", "Phonics with Tutu · Chapters 1 to 4 free", "p1-english/", true], ["P1 Maths", "Counting and adding with Tutu · Chapters 1 and 2 free", "p1-maths/", true], ["P2 English", "Blends, sight words and grammar"], ["P2 Maths", "Multiplication, money and time"], ["P3 Science", "Living things, materials and magnets"], ["P3 Chinese", "Hanyu Pinyin and 识字"]];
   const hmain = `${CSS}
 <div class="tl-hero"><div class="wrap">
   ${crumbs(1, [["Learn", ""]])}
