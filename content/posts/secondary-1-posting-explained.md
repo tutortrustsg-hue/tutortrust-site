@@ -8,7 +8,7 @@ category: PSLE
 author: Tutor Trust SG
 draft: false
 ---
-> **Results are out:** see [what to do after the 2026 S1 posting results](/resources/preparing-for-secondary-1-after-posting-results/) and [when to start Sec 1 tuition](/resources/when-to-start-sec-1-tuition/).
+> **Results are out:** see [what to do after the 2026 S1 posting results](/resources/preparing-for-secondary-1-after-posting-results/), [how to appeal for a school transfer](/resources/how-to-appeal-secondary-school-posting/), [what G1, G2 and G3 mean](/resources/full-subject-based-banding-sec-guide/) and [when to start Sec 1 tuition](/resources/when-to-start-sec-1-tuition/).
 >
 > **2026 S1 posting results date:** MOE released the 2026 Secondary 1 posting results on **Friday 18 December 2026 at 9am**. Check them on the [S1 Portal](https://www.moe.gov.sg/s1-posting) with a parent's Singpass, by SMS (if you gave a local mobile number when applying), or at your child's primary school. Students do not need to report to their posted school on results day; posted schools send instructions through Parents Gateway from the afternoon of 18 December. Source: [MOE, Date of 2026 Secondary 1 Posting Results](https://www.moe.gov.sg/news/press-releases/20261211-date-of-2026-secondary-1-posting-results).
 

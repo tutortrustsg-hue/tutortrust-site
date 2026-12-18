@@ -7,10 +7,11 @@ module.exports = ({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, w
   const play = fs.readFileSync(path.join(ROOT, "content/learn/p1-english-play.html"), "utf8");
   fs.mkdirSync(path.join(OUT, "learn/p1-english/play"), { recursive: true });
   /* play tracking (GA4): page views of each game, plus lesson/game/level events */
+  const RAINBOW = (html) => html.replace(/(<svg class="scenery"[^>]*>)[\s\S]*?(<\/svg>)/, (m, o, c) => o + require(path.join(ROOT, "content/learn/themes.js")).english.svg + c);
   const TRACK = (id) => `${GA4_TAG || ""}<script>document.addEventListener("click",function(e){try{if(!window.gtag)return;var t=e.target.closest("#segL,#nxt,.lv,#nx");if(!t)return;var ev=t.id==="segL"?"tutu_lesson_start":t.id==="nxt"&&/Play the game/.test(t.textContent)?"tutu_lesson_complete":t.classList.contains("lv")?"tutu_game_start":t.id==="nx"?"tutu_level_complete":"";if(ev)gtag("event",ev,{chapter:"${id}"})}catch(x){}},true)</script>\n</body>`;
-  fs.writeFileSync(path.join(OUT, "learn/p1-english/play/index.html"), play.replace("</body>", TRACK("p1-english-short-a")));
+  fs.writeFileSync(path.join(OUT, "learn/p1-english/play/index.html"), RAINBOW(play).replace("</body>", TRACK("p1-english-short-a")));
   fs.mkdirSync(path.join(OUT, "learn/p1-english/short-e/play"), { recursive: true });
-  fs.writeFileSync(path.join(OUT, "learn/p1-english/short-e/play/index.html"), fs.readFileSync(path.join(ROOT, "content/learn/p1-english-short-e-play.html"), "utf8").replace("</body>", TRACK("p1-english-short-e")));
+  fs.writeFileSync(path.join(OUT, "learn/p1-english/short-e/play/index.html"), RAINBOW(fs.readFileSync(path.join(ROOT, "content/learn/p1-english-short-e-play.html"), "utf8")).replace("</body>", TRACK("p1-english-short-e")));
   /* engine chapters: one shared engine + a config per chapter (content/learn/chapters/<id>.js) */
   const ENG = fs.readFileSync(path.join(ROOT, "content/learn/engine.js"), "utf8"), ENG_HEAD = fs.readFileSync(path.join(ROOT, "content/learn/engine-head.html"), "utf8");
   const THEMES = require(path.join(ROOT, "content/learn/themes.js"));

@@ -43,7 +43,7 @@ You don't need to know the school to start preparing.
 - Your child's PSLE Score must meet that school's cut-off point for their Posting Group, and the school must have a place.
 - Only successful appeals are usually notified, and your child should report to the posted school until the outcome is known.
 
-MOE's [appeal for school transfer page](https://moe.gov.sg/secondary/s1-posting/results/appeal-for-school-transfer) explains the process. Our guide to [Secondary 1 posting, choice order and tie-breakers](/resources/secondary-1-posting-explained/) explains how posting works.
+Read our step-by-step guide on [how to appeal S1 posting](/resources/how-to-appeal-secondary-school-posting/), or MOE's [appeal for school transfer page](https://moe.gov.sg/secondary/s1-posting/results/appeal-for-school-transfer). Our guide to [Secondary 1 posting, choice order and tie-breakers](/resources/secondary-1-posting-explained/) explains how posting works.
 
 ## Week 2 (19–27 Dec): Admin, routines and foundations
 

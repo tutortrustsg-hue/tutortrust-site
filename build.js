@@ -273,11 +273,11 @@ function finish(html, depth, cmsEntry) {   // editor hooks + award badge in the 
     `<script>(function(){var d=0;function L(){if(d)return;d=1;var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;800&family=Noto+Sans+Tamil:wght@400;600;700;800&display=swap";document.head.appendChild(l)}try{if(/zh|ta/.test(localStorage.getItem("tt-lang")||""))L()}catch(e){}document.addEventListener("change",function(e){if(e.target&&e.target.id==="langSel"&&/zh|ta/.test(e.target.value))L()})})();</script>`);
   // Learn with Tutu: a bright nav item next to Free Notes on every page
   html = html.replace(/(<li><a href="([^"]*)resources\/" data-nav="resources"[^>]*>Free Notes<\/a><\/li>)/, `$1\n          <li><a href="$2learn/" data-nav="learn" class="nav-games" data-cta="nav-learn">🐥 Kids Games</a></li>`);
-  if (!html.includes(".nav-games{")) html = html.replace("</head>", `<style>.nav-games{background:#ffd23f!important;color:#1d2b53!important;border-radius:99px;padding:6px 12px!important;font-weight:700}.topbar a.tb-games span{color:#ffd23f}</style>\n</head>`);
+  if (!html.includes(".nav-games{")) html = html.replace("</head>", `<style>.nav-games{background:#ffd23f!important;color:#1d2b53!important;border-radius:99px;padding:6px 12px!important;font-weight:700}.topbar a.tb-games span{color:#ffd23f}.topbar a.tb-s1{font-weight:700}.topbar a.tb-s1 span{color:#ffd23f}@media(max-width:640px){.topbar a[data-cta="topbar-report"],.topbar a.tb-games{display:none}}</style>\n</head>`);
   // Speed: below-the-fold logos load lazily
   html = html.replace(/<img (src="[^"]*images\/schools\/[^"]+")(?![^>]*loading=)/g, '<img loading="lazy" $1');
   // Top strip on every page: the two pages parents and AI answers should find first
-  html = html.replace('<div class="topbar">Pass with <span>flying colours</span></div>', `<div class="topbar"><a href="${up(depth)}get-a-tutor/" data-cta="topbar-get-a-tutor">Free tutor profiles in 24h · <span>$0 agency fee</span></a><a href="${up(depth)}tuition-rates/2027-report/" data-cta="topbar-report">New: <span>2027 tuition rates report</span></a><a class="tb-games" href="${up(depth)}learn/p1-english/" data-cta="topbar-learn">🐥 Free: <span>P1 English game with Tutu</span></a></div>`);
+  html = html.replace('<div class="topbar">Pass with <span>flying colours</span></div>', `<div class="topbar"><a href="${up(depth)}get-a-tutor/" data-cta="topbar-get-a-tutor">Free tutor profiles in 24h · <span>$0 agency fee</span></a><a href="${up(depth)}tuition-rates/2027-report/" data-cta="topbar-report">New: <span>2027 tuition rates report</span></a><a class="tb-s1" href="${up(depth)}resources/preparing-for-secondary-1-after-posting-results/" data-cta="topbar-s1">S1 posting results out: <span>what to do next</span></a><a class="tb-games" href="${up(depth)}learn/p1-english/" data-cta="topbar-learn">🐥 Free: <span>P1 English game with Tutu</span></a></div>`);
   // Footer: Get a Tutor and the 2027 report beside the budget calculator
   html = html.replace(/(<li><a href="([^"]*)tuition-budget-calculator\/">Budget Calculator<\/a><\/li>)/, `$1\n          <li><a href="$2tuition-rates/2027-report/">2027 Rates Report</a></li>\n          <li><a href="$2get-a-tutor/">Get a Tutor in 24h</a></li>\n          <li><a href="$2learn/">Free Learning Games</a></li>`);
   return html.replace("</body>", `<script src="${up(depth)}assets/cms-edit.js" defer></script>\n</body>`);
@@ -1900,6 +1900,13 @@ fs.writeFileSync(path.join(OUT, "llms.txt"), `# Tutor Trust SG
 
 ## Get a tutor
 - [Get a Home Tutor in Singapore](${BASE}/get-a-tutor/): request free tutor profiles on WhatsApp; $0 agency fee, no deposit, profiles usually within 24 hours, pay only after the 2nd lesson
+
+## Secondary 1 posting 2026 (results released 18 Dec 2026)
+- [After S1 posting results: what to do next](${BASE}/resources/preparing-for-secondary-1-after-posting-results/): results day checklist, Parents Gateway, booklists, appeals, December holiday plan before Sec 1 starts on 4 Jan 2027
+- [How to appeal S1 posting](${BASE}/resources/how-to-appeal-secondary-school-posting/): apply directly to the school you want; PSLE Score must meet its cut-off point; school deadlines; report to the posted school meanwhile
+- [How S1 posting works](${BASE}/resources/secondary-1-posting-explained/): Posting Groups, 6 school choices, cut-off points and tie-breakers
+- [What are G1, G2 and G3?](${BASE}/resources/full-subject-based-banding-sec-guide/): Full Subject-Based Banding subject levels, PSLE Score to Posting Group table, taking subjects at a higher level
+- [When to start Sec 1 tuition](${BASE}/resources/when-to-start-sec-1-tuition/): timing, signs a child needs help, 2027 Lower Secondary tuition rates
 
 ## Free learning games for kids
 - [Learn with Tutu](${BASE}/learn/): free interactive phonics lessons and games for Singapore primary school children, voiced by Tutu the chick; no sign-up
