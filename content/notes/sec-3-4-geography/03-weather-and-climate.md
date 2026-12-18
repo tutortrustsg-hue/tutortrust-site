@@ -1,6 +1,6 @@
 ---
 title: "Weather and Climate"
-seo_title: "Geography Weather and Climate: Temperature, Rainfall and Singapore's Monsoons"
+seo_title: "Weather and Climate: Rainfall and Monsoons | Geography"
 description: "Free Sec 3–4 Geography notes on weather and climate: factors affecting temperature, types of rainfall, the monsoons in Singapore and reading climate graphs."
 short: "Temperature, rainfall types, monsoons, climate graphs"
 icon: "🌦"

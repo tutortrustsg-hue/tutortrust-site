@@ -261,6 +261,9 @@ function injectTracking(html, depth) {
   return html.replace("<head>", "<head>\n" + block);
 }
 function finish(html, depth, cmsEntry) {   // editor hooks + award badge in the footer of every page
+  // Logo: reserve its box before it loads (no layout shift)
+  html = html.replace(/(<img src="[^"]*blue-minimalist-building-logo[^"]*" alt="Tutor Trust SG logo")>/g, '$1 width="146" height="70">')
+    .replace(/(<img src="[^"]*blue-minimalist-building-logo[^"]*" alt="Tutor Trust SG")>/g, '$1 width="117" height="56" loading="lazy">');
   html = injectTracking(html, depth);
   html = html.replace("</head>", `${GA4_TAG}<meta name="cms-entry" content="${cmsEntry}">\n</head>`);
   // Footer: link the budget calculator next to Tuition Rates on every page
@@ -1908,10 +1911,21 @@ fs.writeFileSync(path.join(OUT, "llms.txt"), `# Tutor Trust SG
 - [What are G1, G2 and G3?](${BASE}/resources/full-subject-based-banding-sec-guide/): Full Subject-Based Banding subject levels, PSLE Score to Posting Group table, taking subjects at a higher level
 - [When to start Sec 1 tuition](${BASE}/resources/when-to-start-sec-1-tuition/): timing, signs a child needs help, 2027 Lower Secondary tuition rates
 
-## Free learning games for kids
-- [Learn with Tutu](${BASE}/learn/): free interactive phonics lessons and games for Singapore primary school children, voiced by Tutu the chick; no sign-up
-- [P1 English Chapter 1: the short a sound](${BASE}/learn/p1-english/): tap-along lesson (cat, hat, bag, fan) plus 4 mini games
-- [P1 English Chapter 2: the short e sound](${BASE}/learn/p1-english/short-e/): tap-along lesson (pen, bed, hen, net) plus 4 mini games
+## Free learning games for kids (Learn with Tutu)
+Free, no sign-up, interactive lessons followed by 4 mini games each, with Tutu the chick. Works on phones, tablets and computers.
+- [Learn with Tutu: all courses](${BASE}/learn/)
+- [P1 English Chapter 1: short a](${BASE}/learn/p1-english/): cat, hat, bag, fan
+- [P1 English Chapter 2: short e](${BASE}/learn/p1-english/short-e/): pen, bed, hen, net
+- [P1 English Chapter 3: short i](${BASE}/learn/p1-english/short-i/): pig, pin, bin, lip
+- [P1 English Chapter 4: short o](${BASE}/learn/p1-english/short-o/): dog, pot, box, mop
+- [P1 Maths Chapter 1: numbers to 10](${BASE}/learn/p1-maths/): counting and ordering 1 to 10
+- [P1 Maths Chapter 2: addition within 10](${BASE}/learn/p1-maths/addition/): putting together, counting on, number bonds
+- [P1 Maths Chapter 3: subtraction within 10](${BASE}/learn/p1-maths/subtraction/): taking away, counting back
+- [P1 Maths Chapter 4: numbers to 20](${BASE}/learn/p1-maths/numbers-to-20/): tens and ones
+- [P1 Maths Chapter 5: shapes and patterns](${BASE}/learn/p1-maths/shapes/): circle, square, triangle, rectangle
+- [Early Science Chapter 1: living and non-living things](${BASE}/learn/p1-science/) (MOE Science starts in P3; these build the basics)
+- [Early Science Chapter 2: my five senses](${BASE}/learn/p1-science/five-senses/)
+- [P1 Chinese Chapter 1: numbers 一 to 十 with hanyu pinyin](${BASE}/learn/p1-chinese/)
 
 ## Costs and budget
 - [Singapore Home Tuition Rates Report 2027](${BASE}/tuition-rates/2027-report/): hourly, monthly and yearly costs by level and tutor type, with a free CSV download (${BASE}/data/singapore-home-tuition-rates-2027.csv, CC BY 4.0)

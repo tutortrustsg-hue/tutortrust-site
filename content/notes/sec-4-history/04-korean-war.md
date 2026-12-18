@@ -1,6 +1,6 @@
 ---
 title: "The Korean War (1950–1953)"
-seo_title: "Korean War (1950–1953): Causes, Key Events and Outcomes | Sec 4 History"
+seo_title: "Korean War (1950–1953): Causes, Events & Outcomes | Sec 4"
 description: "What caused the Korean War, the key events from 1950 to 1953, and how it ended in the 1953 armistice. Free Sec 4 History notes with a timeline, outcomes and practice questions."
 short: "Background, key events, outcomes"
 icon: "⚑"

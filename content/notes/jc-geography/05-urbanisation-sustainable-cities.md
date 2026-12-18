@@ -1,6 +1,6 @@
 ---
 title: "Urbanisation and Sustainable Cities"
-seo_title: "JC Geography Urbanisation and Sustainable Cities: Challenges and Strategies"
+seo_title: "JC Geography: Urbanisation and Sustainable Cities Notes"
 description: "Free JC Geography notes on urbanisation: causes of rapid urban growth, challenges such as informal settlements, congestion and pollution, and strategies for sustainable cities."
 short: "Urban growth, challenges, sustainable strategies"
 icon: "🏙"

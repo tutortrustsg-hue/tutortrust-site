@@ -1,6 +1,6 @@
 ---
 title: "Geographical Investigation and Data Skills"
-seo_title: "Geography Investigation Skills: Hypothesis, Sampling, Data and Evaluation"
+seo_title: "Geographical Investigation: Hypothesis, Sampling & Data"
 description: "Free Sec 3–4 Geography notes on geographical investigation: writing a hypothesis, sampling, collecting and presenting data, drawing conclusions and evaluating the method."
 short: "Hypotheses, sampling, presenting data, evaluating"
 icon: "📋"

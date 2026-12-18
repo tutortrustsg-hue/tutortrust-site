@@ -1,6 +1,6 @@
 ---
 title: "Plate Tectonics and Plate Boundaries"
-seo_title: "Geography Plate Tectonics: Divergent, Convergent and Transform Boundaries"
+seo_title: "Plate Tectonics: Plate Boundaries Explained | Geography"
 description: "Free Sec 3–4 Geography notes on the structure of the Earth, why plates move, and the landforms at divergent, convergent and transform plate boundaries."
 short: "Earth's structure, plate movement, boundary landforms"
 icon: "🧩"

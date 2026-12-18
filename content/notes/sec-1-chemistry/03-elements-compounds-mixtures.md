@@ -1,6 +1,6 @@
 ---
 title: "Elements, Compounds and Mixtures"
-seo_title: "Elements, Compounds and Mixtures: Definitions, Differences and Examples | Sec 1 Science"
+seo_title: "Elements, Compounds & Mixtures: Differences and Examples"
 description: "What is an element, a compound and a mixture? Clear definitions, the difference between a compound and a mixture, and examples like water, salt and air. Free Sec 1 Science notes."
 short: "Definitions, symbols, compounds vs mixtures"
 icon: "🧩"

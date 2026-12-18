@@ -1,6 +1,6 @@
 ---
 title: "Adjustments: Accruals, Prepayments, Depreciation and Irrecoverable Debts"
-seo_title: "POA Adjustments: Accruals, Prepayments, Depreciation, Irrecoverable Debts"
+seo_title: "POA Adjustments: Accruals, Prepayments & Depreciation"
 description: "Free Sec 3–4 POA notes on year-end adjustments: accrued and prepaid expenses and income, straight-line and reducing-balance depreciation, irrecoverable debts and the allowance for impairment of trade receivables."
 short: "Accruals, prepayments, depreciation, impairment"
 icon: "🔧"

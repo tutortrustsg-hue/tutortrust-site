@@ -1,6 +1,6 @@
 ---
 title: "The Cuban Missile Crisis (1962)"
-seo_title: "Cuban Missile Crisis (1962): Causes, the 13 Days and How It Ended | Sec 4 History"
+seo_title: "Cuban Missile Crisis 1962: Causes and How It Ended | Sec 4"
 description: "What caused the Cuban Missile Crisis, what happened in the 13 days of October 1962 and how Kennedy and Khrushchev ended it. Free Sec 4 History notes with practice questions."
 short: "Background, the 13 days, resolution and impact"
 icon: "🚀"

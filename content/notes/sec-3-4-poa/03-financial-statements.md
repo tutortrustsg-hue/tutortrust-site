@@ -1,6 +1,6 @@
 ---
 title: "Financial Statements"
-seo_title: "POA Financial Statements: Statement of Financial Performance and Position"
+seo_title: "POA Financial Statements: Performance and Position"
 description: "Free Sec 3–4 POA notes on preparing the statement of financial performance (gross profit and profit for the year) and the statement of financial position, with a worked example."
 short: "Gross profit, profit for the year, financial position"
 icon: "📊"

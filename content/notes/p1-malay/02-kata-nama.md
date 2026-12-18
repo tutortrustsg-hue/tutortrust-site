@@ -1,6 +1,6 @@
 ---
 title: "Nouns (Kata Nama Am dan Kata Nama Khas)"
-seo_title: "Kata Nama Am and Kata Nama Khas in English: Common and Proper Nouns | P1 Malay"
+seo_title: "Kata Nama Am & Kata Nama Khas in English | P1 Malay"
 description: "Kata nama am means common noun and kata nama khas means proper noun in English. Simple P1 Malay notes with examples, capital-letter rules and practice questions."
 short: "Common and proper nouns; capital letters"
 icon: "📦"

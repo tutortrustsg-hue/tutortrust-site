@@ -1,6 +1,6 @@
 ---
 title: "Issue 1: Citizenship and Governance"
-seo_title: "Social Studies Issue 1: Citizenship, Governance and the Good of Society"
+seo_title: "Social Studies Issue 1: Citizenship and Governance Notes"
 description: "Free Sec 3–4 Social Studies notes on citizenship and governance: whose responsibility it is to work for the good of society, the roles of government, community and citizens, and how to discuss trade-offs."
 short: "Roles of government, community and citizens; trade-offs"
 icon: "🏛"

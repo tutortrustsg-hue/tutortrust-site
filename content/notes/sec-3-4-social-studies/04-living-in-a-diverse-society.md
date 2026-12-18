@@ -1,6 +1,6 @@
 ---
 title: "Issue 2: Living in a Diverse Society"
-seo_title: "Social Studies Issue 2: Living in a Diverse Society (Race, Religion, Nationality)"
+seo_title: "Social Studies Issue 2: Living in a Diverse Society Notes"
 description: "Free Sec 3–4 Social Studies notes on living in a diverse society: types of diversity, the benefits and challenges, and how Singapore manages diversity through policies and everyday actions."
 short: "Types of diversity, benefits, challenges and responses"
 icon: "🤝"
