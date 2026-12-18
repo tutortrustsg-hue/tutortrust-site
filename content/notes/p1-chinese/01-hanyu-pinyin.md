@@ -6,6 +6,7 @@ short: "Initials, finals and the four tones"
 icon: "拼"
 order: 1
 date: 2026-12-04
+updated: 2026-12-18
 ---
 **Hanyu pinyin 汉语拼音** uses the alphabet to show how Chinese characters are pronounced. It helps children read new characters and look up words.
 
@@ -49,6 +50,20 @@ Put the mark on **a** if there is one; otherwise on **o** or **e**; in **iu** an
 | Confusing zh/z, ch/c, sh/s | zh, ch, sh curl the tongue back |
 | Writing *jü* | After j, q, x, write *ju* |
 | Putting the tone mark on the wrong vowel (*hǎo* written *haǒ*) | Mark **a** first |
+
+## Frequently asked questions
+
+### What are initials and finals in hanyu pinyin?
+
+Initials (声母) are the consonant sounds at the start of a syllable, such as b, p, m, f. Finals (韵母) are the vowel sounds after them, such as a, o, e, ai, ang. Together with a tone, they make a syllable like mā.
+
+### How many initials and finals are there in hanyu pinyin?
+
+There are 23 initials (声母) and 24 finals (韵母) in the standard pinyin chart taught in Singapore primary schools.
+
+### What are the four tones in hanyu pinyin?
+
+First tone (ā) is high and level, second tone (á) rises, third tone (ǎ) falls then rises, and fourth tone (à) falls sharply. There is also a light neutral tone.
 
 ## Practice
 

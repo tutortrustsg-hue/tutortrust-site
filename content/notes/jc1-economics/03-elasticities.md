@@ -6,6 +6,7 @@ short: "PED, PES, YED, XED, formulas and uses"
 icon: "↔"
 order: 3
 date: 2026-12-04
+updated: 2026-12-18
 ---
 ## Key ideas
 
@@ -41,6 +42,20 @@ Coffee price rises 20%, demand for tea rises 10% → XED = **+0.5** (substitutes
 
 - Swapping the numerator and denominator.
 - Saying inelastic demand means quantity doesn't change at all.
+
+## Frequently asked questions
+
+### What are the formulas for PED, YED and PES?
+
+PED = % change in quantity demanded ÷ % change in price. YED = % change in quantity demanded ÷ % change in income. PES = % change in quantity supplied ÷ % change in price.
+
+### What does a negative YED mean?
+
+A negative income elasticity of demand means the good is an inferior good: demand falls when income rises. A positive YED means a normal good, and YED above 1 means a luxury.
+
+### When is demand price elastic?
+
+When the absolute value of PED is greater than 1, so quantity demanded changes by a larger percentage than price. Goods with many substitutes, that take a large share of income, or that are not necessities tend to be price elastic.
 
 ## Try these
 

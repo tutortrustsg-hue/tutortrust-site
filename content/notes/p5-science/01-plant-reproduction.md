@@ -6,6 +6,7 @@ short: "Flower parts, pollination, dispersal, germination"
 icon: "🌸"
 order: 1
 date: 2026-12-04
+updated: 2026-12-18
 ---
 ## Key ideas: flower parts
 
@@ -50,6 +51,20 @@ To **attract insects**, which carry pollen grains from the anther to the stigma.
 - Mixing up pollination and fertilisation.
 - Saying seeds need light to germinate.
 - Saying the **flower** becomes the fruit (it's the **ovary**).
+
+## Frequently asked questions
+
+### What is the order of pollination, fertilisation, seed dispersal and germination?
+
+Pollination happens first (pollen moves to the stigma), then fertilisation (the male and female reproductive cells join in the ovary), then fruit and seed development, then seed dispersal, and finally germination when the seed grows.
+
+### What is the difference between pollination and fertilisation?
+
+Pollination is the transfer of pollen grains from the anther to the stigma. Fertilisation is the joining of the male reproductive cell from the pollen with the female reproductive cell in the ovule.
+
+### What are the methods of seed dispersal?
+
+Seeds are dispersed by wind, water, animals and splitting (explosive action). Each method helps seeds spread away from the parent plant to reduce competition.
 
 ## Try these
 

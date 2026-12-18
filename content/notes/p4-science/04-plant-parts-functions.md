@@ -6,6 +6,7 @@ short: "Roots, stems, leaves, flowers, fruits"
 icon: "🌿"
 order: 4
 date: 2026-12-04
+updated: 2026-12-18
 ---
 ## Key ideas
 
@@ -33,6 +34,20 @@ A plant's roots are damaged and it starts to wilt.
 - Saying roots "drink" water. Use **absorb**.
 - Saying leaves "eat" sunlight. Leaves **trap light energy** to **make food**.
 - Forgetting the stem carries **food** as well as water.
+
+## Frequently asked questions
+
+### What are the parts of a plant and their functions?
+
+Roots hold the plant in the soil and take in water and mineral salts. The stem holds the plant up and carries water and food. Leaves make food by photosynthesis. Flowers help the plant reproduce.
+
+### What is the function of the stem?
+
+The stem supports the plant and holds the leaves up to the light. It carries water and mineral salts from the roots to the other parts, and food from the leaves to the rest of the plant.
+
+### Why do leaves need sunlight?
+
+Leaves use sunlight, water and carbon dioxide to make food (photosynthesis).
 
 ## Try these
 

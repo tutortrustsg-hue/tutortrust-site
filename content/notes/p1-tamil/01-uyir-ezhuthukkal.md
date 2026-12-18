@@ -6,6 +6,7 @@ short: "The 12 vowels, short and long, and ஃ"
 icon: "அ"
 order: 1
 date: 2026-12-04
+updated: 2026-12-18
 ---
 Tamil has **12 vowels (உயிர் எழுத்துகள்)**. They are the "life" letters: every other letter combines with them.
 
@@ -47,6 +48,20 @@ Tamil has **12 vowels (உயிர் எழுத்துகள்)**. They a
 | Mixing up எ and ஏ | ஏ has the extra tail: it is long |
 | Mixing up ஒ and ஓ | ஓ is long |
 | Saying long vowels too short | Hold the sound: ஆ…டு |
+
+## Frequently asked questions
+
+### What are உயிர் எழுத்துக்கள் (uyir ezhuthukkal)?
+
+உயிர் எழுத்துக்கள் are the 12 Tamil vowels: அ, ஆ, இ, ஈ, உ, ஊ, எ, ஏ, ஐ, ஒ, ஓ, ஔ.
+
+### How many uyir ezhuthukkal are there in Tamil?
+
+There are 12 vowels (உயிர் எழுத்துக்கள்). Tamil also has 18 consonants (மெய் எழுத்துக்கள்), which combine with the vowels to make 216 uyirmei letters.
+
+### Which uyir ezhuthukkal are short and which are long?
+
+Short vowels (குறில்): அ, இ, உ, எ, ஒ. Long vowels (நெடில்): ஆ, ஈ, ஊ, ஏ, ஐ, ஓ, ஔ.
 
 ## Practice
 

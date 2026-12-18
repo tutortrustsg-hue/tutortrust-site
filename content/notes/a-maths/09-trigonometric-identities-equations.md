@@ -6,6 +6,7 @@ short: "Identities, addition and double angle formulae, R-formula, solving"
 icon: "≡"
 order: 9
 date: 2026-12-03
+updated: 2026-12-18
 ---
 Identities are true for **all** angles; equations are true only for **some**. You'll use identities to rewrite expressions, prove results and solve equations.
 
@@ -45,6 +46,20 @@ Start from the more complicated side, rewrite in sin and cos, and simplify until
 - Dividing both sides by sin x or cos x and losing solutions.
 - Giving only the calculator's first answer instead of all solutions in the range.
 - Mixing degrees and radians in the answer.
+
+## Frequently asked questions
+
+### What is the R formula in trigonometry?
+
+It rewrites a cos θ + b sin θ as a single wave: R cos(θ − α), where R = √(a² + b²) and tan α = b ÷ a. Similar forms are R sin(θ ± α) and R cos(θ ± α).
+
+### How do you find R and α?
+
+Expand R cos(θ − α) = R cos θ cos α + R sin θ sin α, compare coefficients with a cos θ + b sin θ to get R cos α = a and R sin α = b, then R = √(a² + b²) and tan α = b ÷ a.
+
+### Why is the R formula useful?
+
+It makes it easy to find the maximum and minimum values of an expression (R and −R) and to solve equations like 3 cos θ + 4 sin θ = 2.
 
 ## Try these
 

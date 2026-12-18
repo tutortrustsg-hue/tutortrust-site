@@ -6,6 +6,7 @@ short: "seekor, sebuah, sebiji, sehelai, sebatang…"
 icon: "1"
 order: 1
 date: 2026-12-04
+updated: 2026-12-18
 ---
 A **penjodoh bilangan** comes between a number and a noun: *tiga **ekor** kucing*, *sebuah rumah*.
 
@@ -38,6 +39,20 @@ Umbrellas use **kaki** → ***sekaki*** payung.
 
 - Using *buah* for everything.
 - Using a penjodoh bilangan after words like *beberapa*, *semua* when it is not needed: *semua murid* (not *semua orang murid*).
+
+## Frequently asked questions
+
+### What is penjodoh bilangan?
+
+Penjodoh bilangan are Malay measure words used between a number and a noun, such as seekor kucing (a cat), sebuah rumah (a house) and sebatang pensel (a pencil).
+
+### When do you use 'sebuah'?
+
+Sebuah is used for large or box-shaped objects and things like houses, cars, books and countries, for example sebuah kereta (a car).
+
+### What are common penjodoh bilangan?
+
+Seorang (people), seekor (animals), sebuah (large objects), sebiji (small round objects), sebatang (long objects), sehelai (thin flat things like paper and cloth) and sekuntum (flowers).
 
 ## Try these
 

@@ -6,6 +6,7 @@ short: "Conduction, convection, radiation, applications"
 icon: "🔥"
 order: 2
 date: 2026-12-04
+updated: 2026-12-18
 ---
 ## Key ideas
 
@@ -36,6 +37,20 @@ An air-conditioner is placed **high on a wall**. Cool air is **denser**, so it *
 
 - Saying "heat rises" (it is **hot fluid** that rises, because it is less dense).
 - Saying radiation needs air.
+
+## Frequently asked questions
+
+### What are conduction, convection and radiation?
+
+They are the three ways heat moves. Conduction is heat passed through a material by vibrating particles, mainly in solids. Convection is heat carried by the movement of a fluid (liquid or gas), as warmer, less dense fluid rises and cooler fluid sinks. Radiation is heat carried by infrared waves and needs no medium, so it can travel through a vacuum.
+
+### What is the difference between conduction and convection?
+
+Conduction transfers heat through a material without the material itself moving, and happens mainly in solids. Convection transfers heat by the bulk movement of a liquid or gas, forming convection currents.
+
+### Why can radiation travel through a vacuum but conduction and convection cannot?
+
+Conduction and convection need particles to pass on or carry heat. Radiation is an electromagnetic wave (infrared), so it does not need particles.
 
 ## Try these
 

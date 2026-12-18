@@ -6,6 +6,7 @@ short: "Clear stand, structure, evidence, counter-arguments and rebuttal"
 icon: "⚖"
 order: 2
 date: 2026-12-03
+updated: 2026-12-18
 ---
 An argumentative essay persuades the reader to accept a **clear position** on an issue, using reasons and evidence, while showing awareness of other views.
 
@@ -45,6 +46,20 @@ An argumentative essay persuades the reader to accept a **clear position** on an
 - Sitting on the fence without a clear stand.
 - Paragraphs with opinions but no examples.
 - A counter-argument that is introduced but never rebutted.
+
+## Frequently asked questions
+
+### How do you write an argumentative essay introduction?
+
+Start with a hook or context about the issue, define any key terms, and end with a clear thesis statement that states your stand and the main reasons you will discuss.
+
+### What is the structure of an argumentative essay?
+
+Introduction with a thesis, 2 to 3 body paragraphs each with a point, explanation and example, a counter-argument with a rebuttal, and a conclusion that restates your stand.
+
+### What is the difference between argumentative and persuasive essays?
+
+An argumentative essay weighs both sides with evidence before reaching a reasoned stand. A persuasive essay mainly tries to convince the reader, often using emotional appeal.
 
 ## Try these
 

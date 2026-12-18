@@ -6,6 +6,7 @@ short: "Primary vs secondary sources, inference, reliability"
 icon: "🔍"
 order: 1
 date: 2026-12-04
+updated: 2026-12-18
 ---
 Historians are like detectives. They use **sources** as evidence to work out what happened in the past.
 
@@ -36,6 +37,20 @@ Historians are like detectives. They use **sources** as evidence to work out wha
 - Describing the source instead of making an inference.
 - Saying a source is unreliable "because it is biased" without explaining **how** and **why**.
 - Thinking primary sources are always more reliable than secondary ones.
+
+## Frequently asked questions
+
+### What is a historical source?
+
+A historical source is anything from or about the past that tells us what happened, such as letters, photographs, newspapers, cartoons, artefacts and interviews.
+
+### What is the difference between primary and secondary sources?
+
+A primary source was created at the time of the event, such as a diary or photograph. A secondary source was created later by someone studying the past, such as a textbook.
+
+### How do you check if a source is reliable?
+
+Consider who made it, when and why, check it against other sources and your own knowledge, and look for bias or exaggeration.
 
 ## Try these
 

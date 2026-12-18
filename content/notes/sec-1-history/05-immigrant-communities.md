@@ -6,6 +6,7 @@ short: "Push and pull factors, communities, daily life"
 icon: "🧳"
 order: 5
 date: 2026-12-04
+updated: 2026-12-18
 ---
 Colonial Singapore grew mainly through **immigration**. People came from China, India, the Malay Archipelago and beyond.
 
@@ -44,6 +45,20 @@ Many immigrants arrived **alone and poor**. Clan associations, based on surname 
 
 - Mixing up push and pull factors.
 - Thinking all immigrants planned to stay permanently (many planned to return home).
+
+## Frequently asked questions
+
+### Why did immigrants come to Singapore in the 19th century?
+
+Many came for jobs and trade after Singapore became a British free port in 1819. Push factors in their homelands, such as poverty, famine and unrest in China and India, also drove them to leave.
+
+### Where did immigrants to Singapore come from?
+
+Most came from southern China, India (especially South India), the Malay Archipelago and the Middle East, with smaller groups of Europeans, Armenians and Jews.
+
+### What jobs did early immigrants do in Singapore?
+
+Many worked as coolies, traders, shopkeepers, farmers in gambier and pepper plantations, boatmen and clerks.
 
 ## Try these
 

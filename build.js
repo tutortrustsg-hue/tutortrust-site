@@ -1283,7 +1283,7 @@ for (const ns of NOTE_SETS) {
     const body = decorateNotes(relativize(markdown(src), d));
     writeOut(`resources/${ns.id}/${t.slug}/index.html`, page({ depth: d, nav: "resources", url, ogType: "article",
       title: (t.seo_title || `${ns.short}: ${t.title}`) + ((t.seo_title || "").length <= 45 ? " | Tutor Trust SG" : ""), desc: t.description || strip(markdown(t.body)).slice(0, 155),
-      lds: [crumbLD([["Free Notes", "/resources/"], [ns.short, hubUrl], [t.title, url]]), ...postFaqLD(t.body), { "@context": "https://schema.org", "@type": "LearningResource",
+      lds: [crumbLD([["Free Notes", "/resources/"], [ns.short, hubUrl], [t.title, url]]), ...(postFaqLD(t.body).length ? postFaqLD(t.body) : practiceFaqLD(t.body)), { "@context": "https://schema.org", "@type": "LearningResource",
         ...(t.pdf ? { encoding: { "@type": "MediaObject", contentUrl: `${BASE}/${t.pdf}`, encodingFormat: "application/pdf", name: `${t.title} (PDF)` } } : {}),
         name: `${ns.short}: ${t.title}`, description: t.description || "", url: BASE + url, inLanguage: ns.lang ? ["en-SG", ns.lang] : "en-SG", isAccessibleForFree: true,
         educationalLevel: ns.educationalLevel, learningResourceType: ["Study notes", "Worked examples", "Practice questions"], teaches: t.short || t.title,
@@ -1464,6 +1464,21 @@ for (const p of POSTS) {
 }
 
 // "## Frequently asked questions" + "### Question" blocks in an article become FAQPage schema
+// Notes pages: the "Try these" / "Practice" questions and their model answers (shown on the page in
+// "Show answers") become Q&A structured data. Only real questions are used, not fill-in-the-blank drills.
+function practiceFaqLD(body) {
+  const m = body.match(/\n## (?:Try these|Practice)[^\n]*\n([\s\S]*?)<details class="note-ans"><summary>[^<]*<\/summary>([\s\S]*?)<\/details>/);
+  if (!m) return [];
+  const qs = [...m[1].matchAll(/^\s*\d+\.\s+(.+)$/gm)].map(x => x[1]);
+  const as = [...m[2].matchAll(/<li>([\s\S]*?)<\/li>/g)].map(x => x[1]);
+  if (!qs.length || qs.length !== as.length) return [];
+  const clean = t => t.replace(/<[^>]+>/g, " ").replace(/\*\*|__|`/g, "").replace(/(^|\s)\*([^*]+)\*/g, "$1$2").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\s+/g, " ").trim();
+  const PQ_START = /^(what|why|how|which|when|where|who|is|are|can|does|do|define|explain|describe|state|give|name|list|suggest|calculate|find|solve|work out|compare|identify|write|show|simplify|expand|factorise|convert|express)\b/i;
+  const items = qs.map((q, i) => [clean(q).replace(/^\(?(challenge|bonus)\)?\s*:?\s*/i, ""), clean(as[i])])
+    .filter(([q, a]) => q.length >= 18 && a.length >= 2 && !/___|_{3,}|→|<svg|!\[|\b(the picture|in the picture|the diagram|figure \d|shown above|shown below|table below|the graph)\b/i.test(q) && (q.endsWith("?") || PQ_START.test(q)));
+  if (items.length < 2) return [];
+  return [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: items.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }];
+}
 function postFaqLD(body) {
   const m = body.match(/\n## (?:Frequently asked questions|FAQs?)\s*\n([\s\S]*?)(?=\n## |$)/i); if (!m) return [];
   const qs = [...m[1].matchAll(/### (.+)\n([\s\S]*?)(?=\n### |$)/g)].map(x => [x[1].trim(), strip(markdown(x[2].trim()))]).filter(x => x[1]);
