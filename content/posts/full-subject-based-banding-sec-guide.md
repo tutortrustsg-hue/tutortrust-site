@@ -33,6 +33,8 @@ Students in Posting Groups 1 and 2 can take **English, Mathematics, Science and 
 
 For example, a Posting Group 2 student who scored AL 4 in Maths can take Maths at G3 while taking most other subjects at G2. Humanities subjects can move to a higher level from Sec 2, based on Sec 1 results, and schools can review subject levels as students progress.
 
+Want to see what each level looks like in an exam? Try our free Sec 1 Maths practice papers with answers at [G1](/resources/sec-1-maths-practice-papers/g1/), [G2](/resources/sec-1-maths-practice-papers/g2/) and [G3](/resources/sec-1-maths-practice-papers/g3/).
+
 Secondary school in Singapore has changed. The Express, Normal (Academic) and Normal (Technical) streams have been replaced by **Full Subject-Based Banding (Full SBB)**, and from **2027** students will sit one national exam: the **Singapore-Cambridge Secondary Education Certificate (SEC)**. Here's what parents need to know.
 
 ## What is Full Subject-Based Banding?
