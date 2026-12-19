@@ -66,7 +66,7 @@ Keep sessions short. The goal is confidence, not cramming.
 
 Secondary school brings new subjects and a bigger jump in independence. A light preview helps your child recognise topics when they first meet them in class.
 
-- **Maths:** negative numbers, basic algebra (using letters, simplifying expressions) and simple equations. Our free [Sec 1 E-Maths notes](/resources/sec-1-e-maths/) and [Sec 1 E-Maths cheat sheet](/resources/e-maths-cheat-sheets/sec-1-e-maths-cheat-sheet/) are a good place to start.
+- **Maths:** negative numbers, basic algebra (using letters, simplifying expressions) and simple equations. Our free [Sec 1 E-Maths notes](/resources/sec-1-e-maths/) and [Sec 1 E-Maths cheat sheet](/resources/e-maths-cheat-sheets/sec-1-e-maths-cheat-sheet/) are a good place to start. To see what Sec 1 Maths exams look like later in the year, try our free [Sec 1 Maths practice papers](/resources/sec-1-maths-practice-papers/) for G1, G2 and G3, which come with answer keys.
 - **Science:** in secondary school, Science is taught in more detail, and later on as separate subjects such as Physics, Chemistry and Biology. Start with the basics, like measurement, the particle model and lab safety. See our free [Sec 1 Physics](/resources/sec-1-physics/), [Sec 1 Chemistry](/resources/sec-1-chemistry/) and [Sec 1 Biology](/resources/sec-1-biology/) notes.
 - **English:** reading widely and writing short journal entries keeps language skills sharp.
 - **Organisation:** set up a planner or diary, label files by subject, and agree on a simple homework routine.

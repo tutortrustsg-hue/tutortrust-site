@@ -1132,6 +1132,9 @@ const pdfSize = ns => { try { return (fs.statSync(path.join(ROOT, ns.pdf)).size 
 const pdfCard = (ns, d) => ns.hasPdf ? `<div class="dl-card" style="--c:${ns.color}"><span class="dl-ico">${nsvg("download", 26)}</span>
       <div><b>Download the full ${esc(ns.short)} notes (PDF)</b><small>All ${ns.topics.length} topics in one printable file${pdfSize(ns) ? ` · ${pdfSize(ns)}` : ""} · free, no sign-up</small></div>
       <a class="btn btn-gold" href="${up(d)}${ns.pdf}" download>Download PDF</a></div>` : "";
+const papersCard = (ns, d) => ns.papers ? `<div class="dl-card" style="--c:#b45309"><span class="dl-ico">${nsvg("award", 26)}</span>
+      <div><b>${esc(ns.papers[1])}</b><small>${esc(ns.papers[2])}</small></div>
+      <a class="btn btn-outline" href="${up(d)}${ns.papers[0]}" data-cta="notes-papers">See the papers</a></div>` : "";
 const topicPdfCard = (ns, t, d) => t.pdf ? `<div class="dl-card" style="--c:${t.color}"><span class="dl-ico">${nsvg("download", 26)}</span>
       <div><b>Download these notes (PDF)</b><small>${esc(t.title)} · printable A4${fileSize(t.pdf) ? ` · ${fileSize(t.pdf)}` : ""} · free, no sign-up</small></div>
       <a class="btn btn-gold" href="${up(d)}${t.pdf}" download>Download PDF</a></div>` : "";
@@ -1262,6 +1265,7 @@ for (const ns of NOTE_SETS) {
       <p class="lead">${esc(ns.order)}</p></div>
     ${topicGrid(ns, 2, "")}
     ${pdfCard(ns, 2)}
+    ${papersCard(ns, 2)}
     ${pdfList(ns, 2)}
   </div></section>
   <section class="section white"><div class="wrap narrow">
@@ -1303,6 +1307,7 @@ for (const ns of NOTE_SETS) {
       <div class="article-body">${body}</div>
       ${topicPdfCard(ns, t, d)}
       ${pdfCard(ns, d)}
+      ${papersCard(ns, d)}
       <nav class="note-nav" aria-label="More ${esc(ns.short)} topics">
         ${prev ? `<a class="nn-prev" href="../${prev.slug}/"><small>← Previous topic</small><b>${esc(prev.title)}</b></a>` : "<span></span>"}
         ${next ? `<a class="nn-next" href="../${next.slug}/"><small>Next topic →</small><b>${esc(next.title)}</b></a>` : `<a class="nn-next" href="../"><small>All topics →</small><b>${esc(ns.title)}</b></a>`}
@@ -1890,6 +1895,7 @@ ${FAQS.map(([q, a]) => `        <details class="faq-d"><summary>${esc(q)}</summa
   }
 }
 require("./tools/build-learn.js")({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG, GA4_TAG });
+const PAPERS = require("./tools/build-papers.js")({ ROOT, BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG });
 
 /* ------------------------------------------------------------------ 6. sitemap, redirects */
 const seen = new Set();
@@ -1926,6 +1932,7 @@ fs.writeFileSync(path.join(OUT, "llms.txt"), `# Tutor Trust SG
 - [What are G1, G2 and G3?](${BASE}/resources/full-subject-based-banding-sec-guide/): Full Subject-Based Banding subject levels, PSLE Score to Posting Group table, taking subjects at a higher level
 - [When to start Sec 1 tuition](${BASE}/resources/when-to-start-sec-1-tuition/): timing, signs a child needs help, 2027 Lower Secondary tuition rates
 
+${PAPERS.llms}
 ## Free learning games for kids (Learn with Tutu)
 Free, no sign-up, interactive lessons followed by 4 mini games each, with Tutu the chick. Works on phones, tablets and computers.
 - [Learn with Tutu: all courses](${BASE}/learn/)

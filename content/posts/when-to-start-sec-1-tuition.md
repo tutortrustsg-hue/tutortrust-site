@@ -33,7 +33,7 @@ If none of these apply after the first month, your child probably does not need 
 
 ## Which subject should come first?
 
-- **Mathematics:** the most common first choice. Sec 1 Maths moves from numbers to algebra, and gaps snowball quickly into Sec 2 and the SEC years. Our free [Sec 1 E-Maths notes](/resources/sec-1-e-maths/) cover the first topics.
+- **Mathematics:** the most common first choice. Sec 1 Maths moves from numbers to algebra, and gaps snowball quickly into Sec 2 and the SEC years. Our free [Sec 1 E-Maths notes](/resources/sec-1-e-maths/) cover the first topics. Before exams, our free [Sec 1 Maths practice papers with answers](/resources/sec-1-maths-practice-papers/) for G1, G2 and G3 are a quick way to find gaps.
 - **Science:** secondary Science goes deeper, with more Physics, Chemistry and Biology content and longer written answers. See our free [Sec 1 Physics](/resources/sec-1-physics/), [Sec 1 Chemistry](/resources/sec-1-chemistry/) and [Sec 1 Biology](/resources/sec-1-biology/) notes.
 - **English and Mother Tongue:** consider these if your child's PSLE grade was weak in the subject, or if composition and comprehension were a struggle.
 
