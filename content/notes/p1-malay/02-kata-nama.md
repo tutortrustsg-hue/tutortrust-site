@@ -1,11 +1,12 @@
 ---
 title: "Nouns (Kata Nama Am dan Kata Nama Khas)"
-seo_title: "P1 Malay: Kata Nama Am and Kata Nama Khas with Examples"
-description: "Free Primary 1 Malay notes on nouns: kata nama am (common nouns) and kata nama khas (proper nouns), capital letters, and everyday examples, with practice."
+seo_title: "Kata Nama Am & Kata Nama Khas in English | P1 Malay"
+description: "Kata nama am means common noun and kata nama khas means proper noun in English. Simple P1 Malay notes with examples, capital-letter rules and practice questions."
 short: "Common and proper nouns; capital letters"
 icon: "📦"
 order: 2
 date: 2026-12-04
+updated: 2026-12-16
 ---
 **Kata nama** (nouns) name people, animals, places and things. Malay has **kata nama am** (common nouns) and **kata nama khas** (proper nouns).
 
@@ -36,6 +37,20 @@ Kata nama am: **rumah, bola, burung**. Kata nama khas: **Ali, Jurong, Encik Rahm
 | *singapura* in lowercase | **S**ingapura |
 | *dua buah buku-buku* | *dua buah buku* |
 | Treating *cikgu* in "Cikgu Siti" as common | It is part of a proper name: **C**ikgu Siti |
+
+## Frequently asked questions
+
+### What is kata nama am in English?
+
+Kata nama am means common noun in English. It is a general name for a person, animal, place or thing, for example kucing (cat), sekolah (school) and buku (book). It starts with a small letter.
+
+### What is kata nama khas in English?
+
+Kata nama khas means proper noun in English. It is the special name of a particular person, place or thing, for example Ali, Singapura and Hari Raya. It always starts with a capital letter.
+
+### What is kata nama in English?
+
+Kata nama means noun: a word that names a person, animal, place or thing.
 
 ## Practice
 

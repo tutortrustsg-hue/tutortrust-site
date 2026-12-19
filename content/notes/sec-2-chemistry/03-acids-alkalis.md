@@ -6,6 +6,7 @@ short: "Properties, pH scale, indicators, neutralisation"
 icon: "🍋"
 order: 3
 date: 2026-12-04
+updated: 2026-12-18
 ---
 ## Key ideas
 
@@ -39,6 +40,20 @@ A **weak alkali**, such as **baking soda** solution, to **neutralise** the acid.
 
 - Saying all acids are dangerous (citric acid in fruit is weak).
 - Mixing up the litmus colour changes.
+
+## Frequently asked questions
+
+### What is the difference between an acid and an alkali?
+
+An acid produces hydrogen ions (H⁺) in water and has a pH below 7. An alkali is a soluble base that produces hydroxide ions (OH⁻) in water and has a pH above 7.
+
+### What is produced when an acid reacts with an alkali?
+
+A salt and water. This is called neutralisation, for example hydrochloric acid + sodium hydroxide → sodium chloride + water.
+
+### What are examples of acids and alkalis at home?
+
+Acids: vinegar (ethanoic acid), lemon juice (citric acid) and fizzy drinks. Alkalis: soap, toothpaste and household cleaners containing ammonia or sodium hydroxide.
 
 ## Try these
 

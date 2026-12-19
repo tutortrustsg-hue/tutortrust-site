@@ -6,6 +6,7 @@ short: "Common measure words and how to choose them"
 icon: "量"
 order: 2
 date: 2026-12-04
+updated: 2026-12-18
 ---
 In Chinese, a **measure word 量词** goes between a number and a noun: 一**本**书, 两**只**猫.
 
@@ -40,6 +41,20 @@ In Chinese, a **measure word 量词** goes between a number and a noun: 一**本
 
 - Using 个 for everything.
 - Using 只 for 鱼 (use 条).
+
+## Frequently asked questions
+
+### What are measure words (量词) in Chinese?
+
+量词 are words used between a number and a noun, such as 一张纸 (a sheet of paper), 一本书 (a book) and 一只猫 (a cat).
+
+### When do you use 张 as a measure word?
+
+张 is used for flat things with a surface, such as 一张纸 (a sheet of paper), 一张桌子 (a table), 一张床 (a bed) and 一张照片 (a photo).
+
+### What are common Chinese measure words?
+
+个 (general), 只 (animals), 本 (books), 张 (flat things), 条 (long things like fish and roads), 支 or 枝 (pens and flowers) and 件 (clothes and matters).
 
 ## Try these
 

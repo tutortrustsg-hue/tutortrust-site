@@ -1,0 +1,21 @@
+{
+ "order": 65,
+ "group": "Secondary",
+ "subject": "poa",
+ "level": "secondary",
+ "short": "Sec 3–4 POA",
+ "color": "#0f766e",
+ "icon": "📒",
+ "fullPdf": true,
+ "subjectLink": ["subjects/secondary/poa/", "POA tuition"],
+ "educationalLevel": "Secondary 3, Secondary 4",
+ "about": "Principles of Accounts",
+ "title": "Secondary 3–4 Principles of Accounts (POA) Notes",
+ "seo_title": "Sec 3–4 POA Notes: Double Entry to Ratios | Tutor Trust SG",
+ "description": "Free Sec 3–4 Principles of Accounts (POA) notes for SEC / O-Level: the accounting equation, double entry, trial balance, financial statements, adjustments, bank reconciliation and ratio analysis.",
+ "intro": "Free notes for Secondary 3–4 Principles of Accounts (POA) in Singapore. Each topic has the key rules, a worked example with figures, common mistakes and practice with answers.",
+ "order_note": "Work through the topics in order: each one builds on double entry.",
+ "pdf_t1": "Secondary 3–4 POA",
+ "pdf_t2": "Topical Notes",
+ "pdf_sub": "Double entry to ratio analysis · Key rules, worked examples, common mistakes and practice with answers"
+}

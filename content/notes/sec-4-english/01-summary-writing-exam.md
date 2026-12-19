@@ -6,6 +6,7 @@ short: "Finding content points, paraphrasing, linking, word limits"
 icon: "Σ"
 order: 1
 date: 2026-12-03
+updated: 2026-12-18
 ---
 The summary rewards **finding the right points** and **expressing them in your own words**, clearly and concisely.
 
@@ -46,6 +47,20 @@ Use connectors such as *also, in addition, furthermore, as well as*, and combine
 - Lifting long phrases from the passage.
 - Including examples or your own opinions.
 - Running out of time: allocate about 20 minutes to the summary.
+
+## Frequently asked questions
+
+### How do you write a good summary in English?
+
+Find the relevant points for the question, rephrase them in your own words where you can, combine them into fluent sentences, and keep within the word limit. Leave out examples, repetition and minor details.
+
+### How many points should a summary have?
+
+Aim to include as many relevant content points as the passage allows, usually around 10 to 15 in a secondary-level summary, because marks are given for points as well as language.
+
+### Can I copy words from the passage in a summary?
+
+Keywords and technical terms can be kept, but rephrase the rest in your own words where possible. Copying long phrases can cost language marks.
 
 ## Try these
 

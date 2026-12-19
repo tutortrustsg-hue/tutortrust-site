@@ -5,7 +5,9 @@
     "sections": [
       {
         "h": "Who H2 Chemistry tuition helps most",
-        "p": ["Most students who ask us for an H2 Chemistry tutor are in one of three situations. Some JC1 students find the jump from O-Level Chemistry harder than expected, especially the mole concept, chemical energetics and equilibria. Some do well in physical chemistry but lose marks in organic chemistry because there are many reactions and mechanisms to keep straight. And many JC2 students want structured, timed practice in the months before prelims and the A-Level exams."],
+        "p": [
+          "Most students who ask us for an H2 Chemistry tutor are in one of three situations. Some JC1 students find the jump from O-Level Chemistry harder than expected, especially the mole concept, chemical energetics and equilibria. Some do well in physical chemistry but lose marks in organic chemistry because there are many reactions and mechanisms to keep straight. And many JC2 students want structured, timed practice in the months before prelims and the A-Level exams."
+        ],
         "ul": [
           "JC1: building strong foundations before promotional exams",
           "JC2: closing gaps topic by topic, then timed paper practice before prelims and A-Levels",
@@ -14,7 +16,9 @@
       },
       {
         "h": "The new 9476 syllabus from 2027",
-        "p": ["The A-Level H2 Chemistry syllabus 9729 had its last exam in 2026. Students taking the A-Levels from 2027 sit the revised syllabus 9476, which still covers physical, inorganic and organic chemistry, with written papers and a practical assessment. Our tutors teach to the syllabus your child's school is using and use the school's own notes, tutorials and past papers, so lessons line up with what is taught in class."]
+        "p": [
+          "The A-Level H2 Chemistry syllabus 9729 had its last exam in 2026. Students taking the A-Levels from 2027 sit the revised syllabus 9476, which still covers physical, inorganic and organic chemistry, with written papers and a practical assessment. Our tutors teach to the syllabus your child's school is using and use the school's own notes, tutorials and past papers, so lessons line up with what is taught in class."
+        ]
       },
       {
         "h": "A typical H2 Chemistry tuition plan",
@@ -37,8 +41,14 @@
       }
     ],
     "faqs": [
-      ["When should my child start H2 Chemistry tuition?", "The best time is early in JC1, before topics like the mole concept, energetics and equilibria pile up. Many students also start after their JC1 promotional exams or in early JC2, to fix weak topics before prelims."],
-      ["Do your tutors teach the new H2 Chemistry 9476 syllabus?", "Yes. Our tutors follow the syllabus your child's school is using, including the revised 9476 syllabus examined from 2027, and work from the school's own notes and past papers."]
+      [
+        "When should my child start H2 Chemistry tuition?",
+        "The best time is early in JC1, before topics like the mole concept, energetics and equilibria pile up. Many students also start after their JC1 promotional exams or in early JC2, to fix weak topics before prelims."
+      ],
+      [
+        "Do your tutors teach the new H2 Chemistry 9476 syllabus?",
+        "Yes. Our tutors follow the syllabus your child's school is using, including the revised 9476 syllabus examined from 2027, and work from the school's own notes and past papers."
+      ]
     ]
   },
   "subjects/jc/h2-physics/": {
@@ -46,7 +56,9 @@
     "sections": [
       {
         "h": "Who H2 Physics tuition helps most",
-        "p": ["H2 Physics moves quickly from familiar mechanics into fields, oscillations, electromagnetism and quantum physics, and many students who did well at O-Level find the maths and the written explanations harder. Tuition helps most when a student understands the lesson in class but struggles to apply it to new, unfamiliar questions under time pressure."],
+        "p": [
+          "H2 Physics moves quickly from familiar mechanics into fields, oscillations, electromagnetism and quantum physics, and many students who did well at O-Level find the maths and the written explanations harder. Tuition helps most when a student understands the lesson in class but struggles to apply it to new, unfamiliar questions under time pressure."
+        ],
         "ul": [
           "JC1: keeping up with mechanics, circular motion and gravitational fields before promotional exams",
           "JC2: electromagnetism, electromagnetic induction, A.C. and quantum and nuclear physics, then timed practice",
@@ -55,7 +67,9 @@
       },
       {
         "h": "The revised 9478 syllabus",
-        "p": ["H2 Physics is examined under the revised syllabus 9478. It covers measurement, mechanics, thermal physics, oscillations and waves, electricity and magnetism, and modern physics, with written papers and a practical assessment. Our tutors follow your child's school notes, tutorials and past papers, so lessons match what is taught in class."]
+        "p": [
+          "H2 Physics is examined under the revised syllabus 9478. It covers measurement, mechanics, thermal physics, oscillations and waves, electricity and magnetism, and modern physics, with written papers and a practical assessment. Our tutors follow your child's school notes, tutorials and past papers, so lessons match what is taught in class."
+        ]
       },
       {
         "h": "A typical H2 Physics tuition plan",
@@ -78,8 +92,14 @@
       }
     ],
     "faqs": [
-      ["When should my child start H2 Physics tuition?", "Ideally early in JC1, while mechanics topics are being taught, because later topics build on them. Many students also start after JC1 promotional exams, or in early JC2 to prepare for prelims and the A-Levels."],
-      ["Do your tutors cover the H2 Physics practical?", "Yes. Tutors help with practical skills such as recording data, drawing graphs, analysing uncertainty and answering planning questions, alongside the written papers."]
+      [
+        "When should my child start H2 Physics tuition?",
+        "Ideally early in JC1, while mechanics topics are being taught, because later topics build on them. Many students also start after JC1 promotional exams, or in early JC2 to prepare for prelims and the A-Levels."
+      ],
+      [
+        "Do your tutors cover the H2 Physics practical?",
+        "Yes. Tutors help with practical skills such as recording data, drawing graphs, analysing uncertainty and answering planning questions, alongside the written papers."
+      ]
     ]
   },
   "subjects/primary/maths/": {
@@ -87,7 +107,9 @@
     "sections": [
       {
         "h": "What PSLE Maths tests",
-        "p": ["PSLE Mathematics has two papers: Paper 1 without a calculator and Paper 2 with a calculator, 100 marks in total. Paper 2 is mostly problem sums, where students must work out what the question is asking, choose a method and show clear working. This is where many students lose marks, and where 1-to-1 tuition helps most."]
+        "p": [
+          "PSLE Mathematics has two papers: Paper 1 without a calculator and Paper 2 with a calculator, 100 marks in total. Paper 2 is mostly problem sums, where students must work out what the question is asking, choose a method and show clear working. This is where many students lose marks, and where 1-to-1 tuition helps most."
+        ]
       },
       {
         "h": "When to start PSLE Maths tuition",
@@ -99,7 +121,9 @@
       },
       {
         "h": "How our tutors teach problem sums",
-        "p": ["Tutors teach the heuristics used in Singapore schools and help your child recognise which one fits each question."],
+        "p": [
+          "Tutors teach the heuristics used in Singapore schools and help your child recognise which one fits each question."
+        ],
         "ul": [
           "Model drawing for fractions, ratio and before-and-after questions",
           "Guess and check, working backwards and listing systematically",
@@ -119,8 +143,71 @@
       }
     ],
     "faqs": [
-      ["When should my child start PSLE Maths tuition?", "Many families start in Primary 4 or Primary 5, when problem sums get much harder. If your child is already struggling with fractions or word problems in Primary 3, starting earlier helps fix the basics before P5."],
-      ["Is PSLE Maths tuition at home better than a tuition centre?", "Home tuition gives your child the tutor's full attention on their own weak topics and question types. A tuition centre teaches a group at a fixed pace. Many families choose 1-to-1 tuition for Primary 5 and 6, when weaknesses in problem sums need targeted help."]
+      [
+        "When should my child start PSLE Maths tuition?",
+        "Many families start in Primary 4 or Primary 5, when problem sums get much harder. If your child is already struggling with fractions or word problems in Primary 3, starting earlier helps fix the basics before P5."
+      ],
+      [
+        "Is PSLE Maths tuition at home better than a tuition centre?",
+        "Home tuition gives your child the tutor's full attention on their own weak topics and question types. A tuition centre teaches a group at a fixed pace. Many families choose 1-to-1 tuition for Primary 5 and 6, when weaknesses in problem sums need targeted help."
+      ]
+    ]
+  },
+  "subjects/secondary/e-maths/": {
+    "title": "E-Maths tuition in Singapore: a guide for Sec 1 to Sec 4",
+    "sections": [
+      {
+        "h": "Who E-Maths tuition helps most",
+        "p": [
+          "Elementary Mathematics (E-Maths) is compulsory for every secondary student, so it is the subject parents ask us about most. Students usually need help at three points: the jump from PSLE Maths to algebra in Sec 1, the heavier load of topics in Sec 3, and timed paper practice in the year of the national exam."
+        ],
+        "ul": [
+          "Sec 1–2: algebra, equations and graphs, before gaps build up",
+          "Sec 3: trigonometry, coordinate geometry, vectors and statistics",
+          "Sec 4: topic-by-topic revision, then full timed papers before prelims and the SEC (O-Level) exam",
+          "Students taking E-Maths at G1, G2 or G3 under Full Subject-Based Banding"
+        ]
+      },
+      {
+        "h": "What E-Maths covers",
+        "p": [
+          "The E-Maths syllabus is organised into three strands: Number and Algebra, Geometry and Measurement, and Statistics and Probability. Exam questions often mix several topics and include real-world problems, so students need both accurate working and the ability to explain their reasoning. From 2027, Sec 4 students sit the Singapore-Cambridge Secondary Education Certificate (SEC), which replaces the O-Level and N-Level exams; E-Maths at G3 follows the former O-Level standard."
+        ]
+      },
+      {
+        "h": "Where students usually lose marks",
+        "ul": [
+          "Careless algebra: sign errors and expanding or factorising brackets wrongly",
+          "Not showing enough working, which loses method marks even when the answer is right",
+          "Rounding too early, or giving answers to the wrong number of significant figures",
+          "Reading word problems too quickly and answering a different question",
+          "Running out of time in long problem-solving questions"
+        ]
+      },
+      {
+        "h": "How our E-Maths tutors work",
+        "p": [
+          "Every tutor starts by finding the weak topics from recent tests and school worksheets. Lessons then follow your child's school pace: new topics are taught clearly, practised until they stick, and revisited in mixed questions later. In the exam year, lessons move to timed papers and marking against the mark scheme. Tutors can also cover A-Maths if your child takes both."
+        ]
+      }
+    ],
+    "faqs": [
+      [
+        "Is E-Maths the same as O-Level Maths?",
+        "Yes. Elementary Mathematics (E-Maths) is the compulsory maths subject for secondary students, often called O-Level Maths. From 2027 it is examined under the new SEC, where E-Maths at G3 follows the former O-Level standard."
+      ],
+      [
+        "How many hours of E-Maths tuition does my child need?",
+        "Most students start with one 1.5-hour lesson a week. Students who are far behind, or in their exam year, often take two lessons a week for a few months before going back to one."
+      ],
+      [
+        "Can one tutor teach both E-Maths and A-Maths?",
+        "Yes. Many of our secondary maths tutors teach both, which helps because A-Maths builds on the algebra in E-Maths. Tell us both subjects when you request a tutor."
+      ],
+      [
+        "How much does E-Maths tuition cost in Singapore?",
+        "Secondary E-Maths home tuition costs about $30 to $50 an hour with a part-time tutor, $55 to $65 with a full-time tutor and $70 to $90 with a current or ex-MOE teacher in 2026/2027. Parents pay $0 agency fee."
+      ]
     ]
   }
 }

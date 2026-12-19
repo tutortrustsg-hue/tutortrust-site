@@ -81,7 +81,7 @@ module.exports = function buildLocations(h) {
   const legend = () => `<div class="lm-legend" aria-hidden="true"><span>Fewer tutors</span>${[0, 1, 2, 3, 4].map(i => `<i class="b${i}"></i>`).join("")}<span>More tutors</span></div>`;
 
   const CSS = `<style>
-.loc-hero .lead{max-width:760px}.loc-stats{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0;padding:0;list-style:none}.loc-stats li{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 14px;font-weight:600;font-size:.92rem}.loc-stats b{color:var(--gold)}
+.loc-hero .lead{max-width:760px}.loc-how{background:#f6f9ff;border:1px solid var(--line);border-radius:18px;padding:20px 22px;align-self:start}.loc-how h3{margin:0 0 10px}.loc-how ol{margin:0;padding-left:20px;line-height:1.6}.loc-how li{margin:0 0 8px}.loc-stats{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0;padding:0;list-style:none}.loc-stats li{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 14px;font-weight:600;font-size:.92rem}.loc-stats b{color:var(--gold)}
 .lmap-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:14px}
 .lmap{width:100%;height:auto;display:block}.lmap a{outline:none}.lm-x{fill:#eef1f6;stroke:#fff;stroke-width:1.2}
 .lm-p{stroke:#fff;stroke-width:1.2;transition:fill .15s,opacity .15s;cursor:pointer}.lm-p.b0{fill:#cfdaf3}.lm-p.b1{fill:#a9bde8}.lm-p.b2{fill:#7f9bd8}.lm-p.b3{fill:#4f72c0}.lm-p.b4{fill:#1f3c88}
@@ -160,7 +160,7 @@ module.exports = function buildLocations(h) {
       ["Do you have home tutors near me?", `Yes. Tutor Trust SG has 35,000+ tutors spread across ${AREAS.length} towns, from ${tutorRank[0].name} (about ${num(tutorRank[0].tutors)}) and ${tutorRank[1].name} to smaller central areas like ${list(tutorRank.slice(-3).map(a => a.name))}. Pick your town above, or WhatsApp us your address and your child's level, and we will send profiles of tutors who can travel to you.`],
       ["Does home tuition cost more in some towns?", `No. Our rates are the same across Singapore. Home tuition costs about ${$(allRate[0])}–${$(allRate[1])} an hour depending on the level and the tutor type, with $0 agency fees for parents. See the full <a href="${up(d)}tuition-rates/">2026/2027 tuition rates</a>.`],
       ["What if no tutor lives close to us?", "Most tutors travel 20 to 40 minutes for a regular student, so families in every town are usually matched within a few days. If you prefer, lessons can also be held online with the same tutor."],
-      ["How are the tutor numbers on this map worked out?", `They are estimates of how many tutors in our database of 35,000+ live in or near each town, based on where Singapore residents live (Department of Statistics, General Household Survey 2025). They are rounded and updated from time to time. Town boundaries follow the URA Master Plan 2019 planning areas.`],
+      ["How are the tutor numbers on this map worked out?", `They are estimates of how many tutors in our database of 35,000+ live in or near each town, based on where Singapore residents live (Department of Statistics, General Household Survey 2025). They are rounded and updated from time to time.`],
     ];
     const main = `${CSS}
   <section class="page-hero loc-hero"><div class="wrap">
@@ -193,8 +193,8 @@ i.addEventListener("input",function(){var v=i.value.trim().toLowerCase(),k=0;c.f
 n.textContent=v?(k?k+" town"+(k>1?"s":"")+" found":"No match. WhatsApp us your address instead."):""})})();</script>
 `;
     writeOut("tutors/locations/index.html", page({ depth: d, nav: "locations", url,
-      title: "Tutor Near Me in Singapore: Find a Home Tutor by Town | Tutor Trust SG",
-      desc: `Looking for a tutor near you? 35,000+ home tutors across ${AREAS.length} Singapore towns, from Tampines to Jurong West. $0 agency fee, tutor profiles in 24 hours.`,
+      title: "Tutor Near Me Singapore | Home Tutors by Town, $0 Agency Fee",
+      desc: `Find a home tutor near you in all ${AREAS.length} Singapore towns, from Tampines to Jurong West. Free tutor profiles in 24 hours, $0 agency fee, pay after the 2nd lesson.`,
       lds: [crumbLD([["Tutors", "/tutors/"], ["Tutors by location", url]]), faqLD(faqs),
         { "@context": "https://schema.org", "@type": "CollectionPage", url: BASE + url, name: "Home tutors by location in Singapore", isPartOf: { "@id": BASE + "/#website" },
           mainEntity: { "@type": "ItemList", itemListElement: AREAS.map((a, i) => ({ "@type": "ListItem", position: i + 1, url: `${BASE}/tutors/locations/${a.slug}/`, name: `Home tutors in ${a.name}` })) } }],
@@ -286,20 +286,24 @@ n.textContent=v?(k?k+" town"+(k>1?"s":"")+" found":"No match. WhatsApp us your a
     <p class="lead">${esc(lead)}</p>
     ${ESTATE_GUIDE[a.key] ? `<p><a href="${up(d)}${ESTATE_GUIDE[a.key][0]}">${esc(ESTATE_GUIDE[a.key][1])}</a> covers the neighbourhoods, the schools families name, and what to send us.</p>` : ""}
     ${PAIR_GUIDE[a.key] && (!ESTATE_GUIDE[a.key] || PAIR_GUIDE[a.key][0] !== ESTATE_GUIDE[a.key][0]) ? `<p><a href="${up(d)}${PAIR_GUIDE[a.key][0]}">${esc(PAIR_GUIDE[a.key][1])}</a> covers both towns in this pair, with schools and what to send us.</p>` : ""}
-    <ul class="loc-stats"><li><b>~${num(a.tutors)}</b> tutors in or near ${esc(a.name)}</li>${nP + nS ? `<li><b>${nP + nS + nJ}</b> schools in ${esc(a.name)}</li>` : ""}<li><b>${num(a.kids)}</b> residents aged 5–19</li>${a.mrt.length ? `<li><b>${a.mrt.length}</b> MRT/LRT stations</li>` : ""}</ul>
+    <ul class="loc-stats"><li><b>~${num(a.tutors)}</b> tutors in or near ${esc(a.name)}</li>${nP + nS ? `<li><b>${nP + nS + nJ}</b> schools in ${esc(a.name)}</li>` : ""}<li><b>$0</b> agency fee</li>${a.mrt.length ? `<li><b>${a.mrt.length}</b> MRT/LRT stations</li>` : ""}</ul>
     <div class="btn-row" style="margin-top:20px"><a class="btn btn-wa" href="${waArea(a)}" target="_blank" rel="noopener" data-cta="location-hero">${WA_ICON}<span>Find a tutor in ${esc(a.name)}</span></a></div>
   </div></section>
 
   <section class="section"><div class="wrap loc-grid">
     <div>
-      <h2>Where our ${esc(a.name)} tutors teach</h2>
-      <p>Lessons take place at your home anywhere in ${esc(a.name)}, or online if you prefer. ${a.name} has about ${num(a.pop)} residents, and ${num(a.kids)} of them are aged 5 to 19${kRank <= 10 ? `, ${kRank === 1 ? "the largest" : `the ${ord(kRank)}-largest`} school-age population of any town in Singapore` : ""}, so tuition demand here is ${kRank <= 8 ? "high" : "steady"} and tutors who live nearby tend to be booked early in the year.</p>
-      <h3>Neighbourhoods</h3>
+      <h2>Home tutors across ${esc(a.name)}</h2>
+      <p>Your tutor comes to your home anywhere in ${esc(a.name)}, or teaches online if you prefer. Tell us your estate or nearest MRT station and we match a tutor who lives nearby, so lessons start on time and fit around school and CCA. ${kRank <= 8 ? `${esc(a.name)} is one of our busiest towns, so we suggest asking early, especially before the new school term.` : `Most ${esc(a.name)} families receive tutor profiles within 24 hours.`}</p>
+      <h3>Estates we cover</h3>
       <ul class="loc-chips">${subz.map(z => `<li id="${slug(z)}">${esc(z)}</li>`).join("")}</ul>
       ${a.mrt.length ? `<h3>MRT and LRT stations</h3><ul class="loc-chips mrt">${a.mrt.map(m => `<li>${esc(m.replace(/ (MRT|LRT)$/, ""))} <i>${m.slice(-3)}</i></li>`).join("")}</ul>` : ""}
       <p class="muted" style="font-size:.9rem">Nearby towns: ${a.near.map(n => `<a href="../${n.slug}/">${esc(n.name)}</a>`).join(" · ")}</p>
     </div>
-    <div class="lmap-card zoom">${mapSVG(d, { current: a, viewBox: vb, labels: "near", scale: zoom })}<p class="loc-note" style="margin-top:6px">${esc(a.name)} is highlighted. Tap a nearby town to see its tutors.</p></div>
+    <div class="loc-how"><h3>How it works</h3><ol>
+      <li><b>Tell us what you need.</b> Your estate in ${esc(a.name)}, your child's level, the subject and preferred days.</li>
+      <li><b>Get tutor profiles in 24 hours.</b> We shortlist vetted tutors who live near ${esc(a.name)} and know the local schools.</li>
+      <li><b>Choose and start.</b> You pick the tutor. Parents pay $0 agency fee, and only pay the tutor after the 2nd lesson.</li></ol>
+      <p style="margin:14px 0 0"><a class="btn btn-gold" href="${waArea(a)}" target="_blank" rel="noopener" data-cta="location-how">WhatsApp us</a> <a class="side-more" href="${up(d)}get-a-tutor/">Get a tutor in 24h →</a></p></div>
   </div></section>
 
   ${nP + nS + nJ ? `<section class="section white"><div class="wrap">

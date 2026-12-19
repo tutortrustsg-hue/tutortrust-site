@@ -256,11 +256,14 @@ const GA4_TAG = GA4 ? `<script async src="https://www.googletagmanager.com/gtag/
 const OAI_PIXEL = (() => { try { const id = String(readJSON("content/settings/analytics.json").openai_pixel_id || "").trim(); return /^[A-Za-z0-9_-]{8,64}$/.test(id) ? id : ""; } catch (e) { return ""; } })();
 const OAI_TAG = OAI_PIXEL ? `<script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");window.ttOaiPixel="${OAI_PIXEL}";oaiq("init",{pixelId:"${OAI_PIXEL}",user:{country:"SG"}});</script>\n` : "";
 function injectTracking(html, depth) {
-  const block = `${OAI_TAG}<script src="${up(depth)}assets/oai-match.js"></script>\n<script src="${up(depth)}assets/track.js"></script>\n`;
+  const block = `${OAI_TAG}<script src="${up(depth)}assets/oai-match.js" defer></script>\n<script src="${up(depth)}assets/track.js" defer></script>\n`;
   if (/<meta name="viewport"[^>]*>/.test(html)) return html.replace(/<meta name="viewport"[^>]*>/, m => m + "\n" + block);
   return html.replace("<head>", "<head>\n" + block);
 }
 function finish(html, depth, cmsEntry) {   // editor hooks + award badge in the footer of every page
+  // Logo: reserve its box before it loads (no layout shift)
+  html = html.replace(/(<img src="[^"]*blue-minimalist-building-logo[^"]*" alt="Tutor Trust SG logo")>/g, '$1 width="146" height="70">')
+    .replace(/(<img src="[^"]*blue-minimalist-building-logo[^"]*" alt="Tutor Trust SG")>/g, '$1 width="117" height="56" loading="lazy">');
   html = injectTracking(html, depth);
   html = html.replace("</head>", `${GA4_TAG}<meta name="cms-entry" content="${cmsEntry}">\n</head>`);
   // Footer: link the budget calculator next to Tuition Rates on every page
@@ -270,10 +273,20 @@ function finish(html, depth, cmsEntry) {   // editor hooks + award badge in the 
   html = html.replace(/(<li><a href="([^"]*)faq\/" data-zh="常见问题"[^>]*>FAQ<\/a><\/li>)/, `$1\n          <li><a href="$2become-a-tutor/" data-zh="成为老师" data-ms="Jadi Tutor" data-ta="ஆசிரியராக சேருங்கள்">Become a Tutor</a></li>`);
   // Footer only (the nav link has data-nav between href and data-zh, so it does not match).
   html = html.replace(/(<li><a href="([^"]*)resources\/" data-zh="免费笔记"[^>]*>Free Notes<\/a><\/li>)/, `$1\n          <li><a href="$2guides/psle-sec-2027-term-1-checklist/" data-zh="2027学年第一学期清单" data-ms="Senarai Semak Penggal 1 2027" data-ta="2027 முதல் கால சரிபார்ப்பு">2027 Term 1 Checklist</a></li>`);
+  // Speed: Chinese/Tamil web fonts (~450KB of CSS) load only for visitors who pick 中文 or தமிழ்
+  html = html.replace(`<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;800&family=Noto+Sans+Tamil:wght@400;600;700;800&display=swap" media="print" onload="this.media='all'">`,
+    `<script>(function(){var d=0;function L(){if(d)return;d=1;var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;800&family=Noto+Sans+Tamil:wght@400;600;700;800&display=swap";document.head.appendChild(l)}try{if(/zh|ta/.test(localStorage.getItem("tt-lang")||""))L()}catch(e){}document.addEventListener("change",function(e){if(e.target&&e.target.id==="langSel"&&/zh|ta/.test(e.target.value))L()})})();</script>`);
+  // Free exam papers: a bright nav item in place of the Feedback anchor (Feedback stays on the homepage and in the footer)
+  html = html.replace(/<li><a href="([^"]*)#feedback" data-nav="feedback"[^>]*>Feedback<\/a><\/li>/, `<li><a href="$1resources/sec-1-maths-practice-papers/" data-nav="papers" class="nav-papers" data-cta="nav-papers">📝 <span class="np-x">Exam </span>Papers</a></li>`);
+  // Learn with Tutu: a bright nav item next to Free Notes on every page
+  html = html.replace(/(<li><a href="([^"]*)resources\/" data-nav="resources"[^>]*>Free Notes<\/a><\/li>)/, `$1\n          <li><a href="$2learn/" data-nav="learn" class="nav-games" data-cta="nav-learn">🐥 Kids Games</a></li>`);
+  if (!html.includes(".nav-games{")) html = html.replace("</head>", `<style>.nav-games{background:#ffd23f!important;color:#1d2b53!important;border-radius:99px;padding:6px 12px!important;font-weight:700}.nav-papers{background:#e8eefc!important;color:#1f3c88!important;border-radius:99px;padding:6px 12px!important;font-weight:700}@media(max-width:1180px){.nav-papers .np-x{display:none}}.pp-banner{flex-wrap:wrap}@media(max-width:640px){.pp-banner>span:last-child{width:100%;text-align:center}}.topbar a.tb-papers{font-weight:700}.topbar a.tb-papers span{color:#ffd23f}.topbar a.tb-games span{color:#ffd23f}.topbar a.tb-s1{font-weight:700}.topbar a.tb-s1 span{color:#ffd23f}@media(max-width:640px){.topbar a[data-cta="topbar-report"],.topbar a.tb-games{display:none}}</style>\n</head>`);
+  // Speed: below-the-fold logos load lazily
+  html = html.replace(/<img (src="[^"]*images\/schools\/[^"]+")(?![^>]*loading=)/g, '<img loading="lazy" $1');
   // Top strip on every page: the two pages parents and AI answers should find first
-  html = html.replace('<div class="topbar">Pass with <span>flying colours</span></div>', `<div class="topbar"><a href="${up(depth)}get-a-tutor/" data-cta="topbar-get-a-tutor">Free tutor profiles in 24h · <span>$0 agency fee</span></a><a href="${up(depth)}tuition-rates/2027-report/" data-cta="topbar-report">New: <span>2027 tuition rates report</span></a></div>`);
+  html = html.replace('<div class="topbar">Pass with <span>flying colours</span></div>', `<div class="topbar"><a href="${up(depth)}get-a-tutor/" data-cta="topbar-get-a-tutor">Free tutor profiles in 24h · <span>$0 agency fee</span></a><a href="${up(depth)}tuition-rates/2027-report/" data-cta="topbar-report">New: <span>2027 tuition rates report</span></a><a class="tb-s1" href="${up(depth)}resources/preparing-for-secondary-1-after-posting-results/" data-cta="topbar-s1">S1 posting results out: <span>what to do next</span></a><a class="tb-papers" href="${up(depth)}resources/sec-1-maths-practice-papers/" data-cta="topbar-papers">📝 Free: <span>Sec 1 Maths exam papers + answers</span></a></div>`);
   // Footer: Get a Tutor and the 2027 report beside the budget calculator
-  html = html.replace(/(<li><a href="([^"]*)tuition-budget-calculator\/">Budget Calculator<\/a><\/li>)/, `$1\n          <li><a href="$2tuition-rates/2027-report/">2027 Rates Report</a></li>\n          <li><a href="$2get-a-tutor/">Get a Tutor in 24h</a></li>`);
+  html = html.replace(/(<li><a href="([^"]*)tuition-budget-calculator\/">Budget Calculator<\/a><\/li>)/, `$1\n          <li><a href="$2tuition-rates/2027-report/">2027 Rates Report</a></li>\n          <li><a href="$2get-a-tutor/">Get a Tutor in 24h</a></li>\n          <li><a href="$2learn/">Free Learning Games</a></li>\n          <li><a href="$2resources/sec-1-maths-practice-papers/">Free Exam Papers</a></li>`);
   return html.replace("</body>", `<script src="${up(depth)}assets/cms-edit.js" defer></script>\n</body>`);
 }
 
@@ -592,7 +605,7 @@ function homeAnswers(h) {
 .ha .ha-answer{background:var(--blue-soft);border-radius:12px;padding:12px 16px;margin:0 0 16px;font-size:.98rem;line-height:1.55}
 @media (max-width:640px){.ha table{font-size:.84rem}.ha th,.ha td{padding:9px 7px}.ha tbody th{min-width:96px}.ha .hr{display:none}}.ha .ha-tw{overflow-x:auto}.ha .ha-note{font-size:.85rem;color:var(--muted);margin:10px 0 0}
 .ha details{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 10px;background:#fbfcff}.ha summary{font-weight:700;cursor:pointer;list-style-position:outside}
-.ha details p{margin:10px 0 0;line-height:1.6}.ha .ha-promo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:26px 0 0}.ha .ha-promo a{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:#fff;color:inherit;text-decoration:none;box-shadow:0 6px 18px rgba(15,40,90,.06)}.ha .ha-promo a:hover{border-color:var(--blue)}.ha .ha-promo b{font-size:1.12rem}.ha .ha-promo span:not(.eyebrow){color:var(--muted);font-size:.95rem;line-height:1.5}.ha .ha-promo em{font-style:normal;font-weight:700;color:var(--blue);margin-top:2px}@media (max-width:700px){.ha .ha-promo{grid-template-columns:minmax(0,1fr)}}@media (max-width:1060px){.ha .ha-grid{grid-template-columns:minmax(0,1fr)}}</style>`;
+.ha details p{margin:10px 0 0;line-height:1.6}.ha .ha-promo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:26px 0 0}@media (max-width:1060px){.ha .ha-promo{grid-template-columns:repeat(2,minmax(0,1fr))}}.ha .ha-promo a{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:#fff;color:inherit;text-decoration:none;box-shadow:0 6px 18px rgba(15,40,90,.06)}.ha .ha-promo a:hover{border-color:var(--blue)}.ha .ha-promo b{font-size:1.12rem}.ha .ha-promo span:not(.eyebrow){color:var(--muted);font-size:.95rem;line-height:1.5}.ha .ha-promo em{font-style:normal;font-weight:700;color:var(--blue);margin-top:2px}@media (max-width:700px){.ha .ha-promo{grid-template-columns:minmax(0,1fr)}}@media (max-width:1060px){.ha .ha-grid{grid-template-columns:minmax(0,1fr)}}</style>`;
   const block = `${css}<section class="ha" id="rates-summary" aria-labelledby="haH"><div class="wrap">
     <div class="section-head" style="text-align:left;margin:0 0 22px"><span class="eyebrow">2026/2027 rates</span><h2 id="haH">2026/2027 Singapore Tuition Rates Summary</h2>
       <p class="lead">Hourly home tuition rates for the local syllabus, by level and tutor type. $0 agency fee for parents.</p></div>
@@ -605,6 +618,8 @@ function homeAnswers(h) {
     <div class="ha-promo">
       <a href="get-a-tutor/" data-cta="home-promo-get-a-tutor"><span class="eyebrow">Get a tutor</span><b>Free tutor profiles in 24 hours</b><span>$0 agency fee, no deposit. Tell us the level, subject and area, and we send a shortlist of vetted tutors.</span><em>Get tutor profiles →</em></a>
       <a href="tuition-rates/2027-report/" data-cta="home-promo-report"><span class="eyebrow">New data</span><b>Singapore Home Tuition Rates Report 2027</b><span>Hourly, monthly and yearly costs by level and tutor type, with a free CSV download.</span><em>Read the 2027 report →</em></a>
+      <a href="learn/p1-english/" data-cta="home-promo-learn" style="background:#fff6d6"><span class="eyebrow">New · free for kids</span><b>🐥 P1 English game with Tutu</b><span>A tap-along phonics lesson and 4 mini games on the short a sound. Free, no sign-up, works on phones.</span><em>Play now →</em></a>
+      <a href="resources/sec-1-maths-practice-papers/" data-cta="home-promo-papers" style="background:#e8eefc"><span class="eyebrow">New · free PDFs</span><b>📝 Sec 1 Maths exam papers</b><span>G1, G2 and G3 practice papers in the school exam format, with answer keys and worked solutions.</span><em>Download free →</em></a>
     </div></div></section>
   `;
   const ldf = ld({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: strip(a) } })) });
@@ -1044,6 +1059,32 @@ writeOut("faq/index.html", page({ depth: 1, nav: "faq", url: "/faq/",
 
 /* ------------------------------------------------------------------ 4. Blog (articles keep their /resources/<slug>/ addresses) and Free Notes (/resources/) */
 const postCard = postCardHTML;
+// Blog newsletter signup (Netlify Forms "newsletter"; subscribers are visible in Netlify → Forms)
+function newsletterBox(d, source) {
+  return `<div class="nl-box" id="newsletter">
+    <div><span class="eyebrow">Free parent newsletter</span><h2>Get new guides by email</h2>
+      <p>One email when we publish a new guide: exam dates, PSLE and SEC tips, and what tuition costs. No spam, and you can unsubscribe anytime.</p></div>
+    <form class="nl-form" name="newsletter" method="POST" action="${up(d)}blog/?subscribed=1#newsletter" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="newsletter"><input type="hidden" name="source" value="${esc(source)}">
+      <p hidden><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <label class="nl-f"><span>Email</span><input name="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+      <label class="nl-f"><span>Child's level <small>(optional)</small></span><select name="level"><option value="">Choose</option><option>Preschool</option><option>Primary</option><option>Secondary</option><option>JC</option><option>IB / IGCSE</option></select></label>
+      <label class="nl-c"><input type="checkbox" name="consent" value="yes" required> I agree to receive emails from Tutor Trust SG about new guides. I can unsubscribe anytime.</label>
+      <button class="btn btn-gold" type="submit">Subscribe</button>
+      <p class="nl-msg" role="status" hidden></p>
+    </form>
+  </div>
+  <style>.nl-box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px 34px;align-items:center;background:#f6f9ff;border:1px solid var(--line);border-radius:20px;padding:26px 28px;margin:40px 0 0}
+  .nl-box h2{margin:6px 0 8px;font-size:1.45rem}.nl-box p{margin:0;color:var(--muted)}.nl-form{display:grid;gap:10px}.nl-f{display:grid;gap:4px;font-weight:700;font-size:.9rem}
+  .nl-f input,.nl-f select{font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fff}.nl-c{font-size:.85rem;color:var(--muted);display:flex;gap:8px;align-items:flex-start}
+  .nl-msg{font-weight:700;color:#15803d}@media (max-width:760px){.nl-box{grid-template-columns:minmax(0,1fr);padding:20px}}</style>
+  <script>document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll("form.nl-form").forEach(function(f){var m=f.querySelector(".nl-msg");
+    if(/subscribed=1/.test(location.search)&&m){m.hidden=false;m.textContent="Thank you! You're subscribed."}
+    f.addEventListener("submit",function(e){if(!window.fetch)return;e.preventDefault();var b=f.querySelector("button");b.disabled=true;
+      fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(f)).toString()})
+      .then(function(r){if(!r.ok)throw 0;m.hidden=false;m.textContent="Thank you! You're subscribed. Look out for our next guide.";f.reset();if(window.gtag)gtag("event","sign_up",{method:"newsletter"})})
+      .catch(function(){m.hidden=false;m.style.color="#b91c1c";m.textContent="Sorry, that didn't go through. Please try again or WhatsApp us at 9388 8700."}).finally(function(){b.disabled=false})})})});</script>`;
+}
 const RSS_LINK = `\n<link rel="alternate" type="application/rss+xml" title="Tutor Trust SG Blog" href="${BASE}/resources/feed.xml">`;
 // Topical notes written as pages (content/notes/<set>/NN-topic.md) – each topic gets its own address under /resources/<set>/
 const NI = {   // small line icons (24×24, stroke)
@@ -1096,6 +1137,9 @@ const pdfSize = ns => { try { return (fs.statSync(path.join(ROOT, ns.pdf)).size 
 const pdfCard = (ns, d) => ns.hasPdf ? `<div class="dl-card" style="--c:${ns.color}"><span class="dl-ico">${nsvg("download", 26)}</span>
       <div><b>Download the full ${esc(ns.short)} notes (PDF)</b><small>All ${ns.topics.length} topics in one printable file${pdfSize(ns) ? ` · ${pdfSize(ns)}` : ""} · free, no sign-up</small></div>
       <a class="btn btn-gold" href="${up(d)}${ns.pdf}" download>Download PDF</a></div>` : "";
+const papersCard = (ns, d) => ns.papers ? `<div class="dl-card" style="--c:#b45309"><span class="dl-ico">${nsvg("award", 26)}</span>
+      <div><b>${esc(ns.papers[1])}</b><small>${esc(ns.papers[2])}</small></div>
+      <a class="btn btn-outline" href="${up(d)}${ns.papers[0]}" data-cta="notes-papers">See the papers</a></div>` : "";
 const topicPdfCard = (ns, t, d) => t.pdf ? `<div class="dl-card" style="--c:${t.color}"><span class="dl-ico">${nsvg("download", 26)}</span>
       <div><b>Download these notes (PDF)</b><small>${esc(t.title)} · printable A4${fileSize(t.pdf) ? ` · ${fileSize(t.pdf)}` : ""} · free, no sign-up</small></div>
       <a class="btn btn-gold" href="${up(d)}${t.pdf}" download>Download PDF</a></div>` : "";
@@ -1138,8 +1182,53 @@ writeOut("blog/index.html", page({ depth: 1, nav: "blog", url: "/blog/",
   lds: [crumbLD([["Blog", "/blog/"]]), { "@context": "https://schema.org", "@type": "Blog", url: BASE + "/blog/", name: "Tutor Trust SG Blog", publisher: ORG,
     blogPost: POSTS.slice(0, 20).map(p => ({ "@type": "BlogPosting", headline: p.title, url: `${BASE}/resources/${p.slug}/`, datePublished: isoSG(p.date) })) }],
   main: tpl("blog").replace("{{POSTS}}", POSTS.length ? `<div class="post-grid">${POSTS.map(p => postCard(p, 1)).join("")}</div>`
-    : `<div class="post-empty">New articles are on the way. In the meantime, browse our <a href="../resources/">free notes</a>.</div>`) + `<section class="section white"><div class="wrap">${leadCTA(1, "Need a home tutor?", "Tell us your child's level and subject, and we'll send a free shortlist of suitable tutors, usually within 24 hours. $0 agency fees.", "Hi Tutor Trust SG, I read your blog and I'd like to find a tutor for my child.", "blog", 0)}</div></section>`,
+    : `<div class="post-empty">New articles are on the way. In the meantime, browse our <a href="../resources/">free notes</a>.</div>`) + `<section class="section"><div class="wrap">${newsletterBox(1, "blog")}</div></section>` + `<section class="section white"><div class="wrap">${leadCTA(1, "Need a home tutor?", "Tell us your child's level and subject, and we'll send a free shortlist of suitable tutors, usually within 24 hours. $0 agency fees.", "Hi Tutor Trust SG, I read your blog and I'd like to find a tutor for my child.", "blog", 0)}</div></section>`,
   extraHead: RSS_LINK, cms: "collections/posts" }), ["templates/blog.html", ...POSTS.map(p => p._file)]);
+// Notes finder: level → year → subject filter on /resources/ (all cards stay in the HTML for search engines)
+const NF_SUBJECT = { pmath: "Maths", emath: "Maths", amath: "Maths", jcmaths: "Maths", penglish: "English", english: "English",
+  pscience: "Science", science: "Science", jcphysics: "Science", jcchemistry: "Science", jcbiology: "Science",
+  pchinese: "Chinese", pmalay: "Malay", ptamil: "Tamil", history: "History", jchistory: "History", gp: "General Paper", jceconomics: "Economics",
+  schinese: "Chinese", smalay: "Malay", stamil: "Tamil", geography: "Geography", jcgeography: "Geography", literature: "Literature", jcliterature: "Literature", ss: "Social Studies", poa: "POA" };
+const nfSubject = ns => NF_SUBJECT[ns.subject] || "Other";
+const nfYears = ns => {
+  const t = ns.short || "";
+  let m = t.match(/\bP([1-6])\b/); if (m) return ["P" + m[1]];
+  m = t.match(/Sec\s*([1-4])\s*[–-]\s*([1-4])/); if (m) { const a = []; for (let i = +m[1]; i <= +m[2]; i++) a.push("Sec " + i); return a; }
+  m = t.match(/Sec\s*([1-4])/); if (m) return ["Sec " + m[1]];
+  m = t.match(/JC\s*([12])/); if (m) return ["JC" + m[1]];
+  return ns.group === "Junior College" ? ["JC1", "JC2"] : [];
+};
+const notesPicker = () => {
+  const groups = ["Primary", "Secondary", "Junior College"].filter(g => NOTE_SETS.some(ns => ns.group === g));
+  const years = { Primary: ["P1", "P2", "P3", "P4", "P5", "P6"], Secondary: ["Sec 1", "Sec 2", "Sec 3", "Sec 4"], "Junior College": ["JC1", "JC2"] };
+  const subjects = [...new Set(NOTE_SETS.map(nfSubject))];
+  const order = ["Maths", "English", "Science", "Chinese", "Malay", "Tamil", "History", "Geography", "Social Studies", "Literature", "POA", "General Paper", "Economics", "Other"];
+  subjects.sort((a, b) => order.indexOf(a) - order.indexOf(b));
+  const btn = (k, v, label, on) => `<button type="button" class="nf-b${on ? " on" : ""}" data-k="${k}" data-v="${esc(v)}" aria-pressed="${on ? "true" : "false"}">${esc(label)}</button>`;
+  return `<div class="nf" id="nf" role="search" aria-label="Find notes by level, year and subject">
+        <div class="nf-row"><span class="nf-l">1. Level</span>${btn("g", "", "All levels", true)}${groups.map(g => btn("g", g, g === "Junior College" ? "JC" : g)).join("")}</div>
+        <div class="nf-row" data-for="years"><span class="nf-l">2. Year</span>${btn("y", "", "All years", true)}${groups.map(g => years[g].map(y => btn("y", y, y).replace('class="nf-b"', `class="nf-b" data-in="${g}"`)).join("")).join("")}</div>
+        <div class="nf-row"><span class="nf-l">3. Subject</span>${btn("s", "", "All subjects", true)}${subjects.map(x => btn("s", x, x)).join("")}</div>
+        <p class="nf-count" aria-live="polite"></p>
+      </div>
+      <style>.nf{background:#f6f9ff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:0 0 26px;position:sticky;top:64px;z-index:5;box-shadow:0 8px 22px rgba(15,40,90,.06)}
+      .nf-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}.nf-l{font-weight:800;font-size:.85rem;min-width:76px;color:var(--muted)}
+      .nf-b{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;color:var(--ink)}
+      .nf-b.on{background:var(--blue);border-color:var(--blue);color:#fff}.nf-b[hidden]{display:none}.nf-count{margin:2px 0 0;font-size:.9rem;color:var(--muted)}
+      .nf-empty{padding:18px;border:1px dashed var(--line);border-radius:14px;text-align:center}
+      @media (max-width:700px){.nf{position:static;padding:14px}.nf-row{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch}.nf-b{flex:0 0 auto}.nf-l{min-width:auto;flex:0 0 auto}}</style>
+      <script>document.addEventListener("DOMContentLoaded",function(){var f=document.getElementById("nf");if(!f)return;var st={g:"",y:"",s:""};try{var sv=JSON.parse(localStorage.getItem("tt-nf")||"{}");st.g=sv.g||"";st.y=sv.y||"";st.s=sv.s||""}catch(e){}
+      var cards=[].slice.call(document.querySelectorAll(".ns-card[data-g]")),blocks=[].slice.call(document.querySelectorAll(".ns-block")),empty=document.querySelector(".nf-empty"),cnt=f.querySelector(".nf-count");
+      function apply(){f.querySelectorAll(".nf-b[data-in]").forEach(function(b){b.hidden=!!st.g&&b.dataset.in!==st.g});
+      f.querySelectorAll(".nf-b").forEach(function(b){var on=st[b.dataset.k]===b.dataset.v;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false")});
+      var n=0;cards.forEach(function(c){var ok=(!st.g||c.dataset.g===st.g)&&(!st.y||(","+c.dataset.y+",").indexOf(","+st.y+",")>=0)&&(!st.s||c.dataset.s===st.s);c.hidden=!ok;if(ok)n++});
+      blocks.forEach(function(b){b.hidden=!b.querySelector(".ns-card:not([hidden])")});if(empty)empty.hidden=n>0;
+      cnt.textContent=(st.g||st.y||st.s)?n+" note set"+(n===1?"":"s")+" found":"Showing all "+cards.length+" note sets. Pick a level, year or subject to narrow it down.";
+      try{localStorage.setItem("tt-nf",JSON.stringify(st))}catch(e){}}
+      f.addEventListener("click",function(e){var b=e.target.closest(".nf-b");if(!b)return;var k=b.dataset.k,v=b.dataset.v;st[k]=st[k]===v?"":v;
+      if(k==="g"){st.y=""}if(k==="y"&&v){var yb=b.dataset.in;if(yb)st.g=yb}apply()});
+      document.addEventListener("click",function(e){if(e.target.closest("[data-nf-reset]")){st={g:"",y:"",s:""};apply()}});apply()});</script>`;
+};
 writeOut("resources/index.html", page({ depth: 1, nav: "resources", url: "/resources/",
   title: "Free Study Notes for Singapore Students | Tutor Trust SG",
   desc: "Free topical notes with PDF downloads for Primary, Secondary and JC students in Singapore: Maths, English, Science, GP and more, written by Tutor Trust SG tutors.",
@@ -1149,8 +1238,12 @@ writeOut("resources/index.html", page({ depth: 1, nav: "resources", url: "/resou
     <div class="wrap">
       <div class="section-head"><span class="eyebrow">Topical notes · free PDFs</span><h2>Notes by level and subject</h2>
         <p class="lead">Pick your level and subject. Every topic has key ideas, worked examples and practice questions, with a free PDF to download.</p></div>
-      ${["Primary", "Secondary", "Junior College"].filter(g => NOTE_SETS.some(ns => ns.group === g)).map(g => `<h3 class="ns-group">${g}</h3>
-      <div class="ns-grid">${NOTE_SETS.filter(ns => ns.group === g).map(ns => `<a class="ns-card" href="${ns.id}/" style="--c:${ns.color}">${tile(ns.icon, ns.color, "nt-ico")}<span><b>${esc(ns.short)}</b><small>${ns.topics.length} topics${ns.topics.some(t => t.pdf) ? " · free PDFs" : ""}</small></span></a>`).join("")}</div>`).join("")}
+      <a class="pp-banner" href="sec-1-maths-practice-papers/" data-cta="resources-papers" style="display:flex;align-items:center;gap:16px;margin:0 0 14px;padding:16px 20px;border-radius:16px;background:linear-gradient(135deg,#1f3c88,#2d55c4);color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(31,60,136,.25)"><span style="font-size:2rem">📝</span><span style="flex:1;min-width:200px"><b style="display:block;font-size:1.12rem">New: free Sec 1 Maths exam practice papers</b><span style="opacity:.9">G1, G2 and G3 · Paper 1 and 2 with answer keys · printable PDFs</span></span><span style="background:#ffd23f;color:#1d2b53;font-weight:800;padding:9px 16px;border-radius:99px;white-space:nowrap">Get the papers →</span></a>
+      <p class="tl-promo" style="margin:0 0 18px;padding:12px 16px;border-radius:14px;background:#fff6d6"><b>New for P1:</b> a free phonics lesson and game with Tutu the chick. <a href="../learn/p1-english/" data-cta="resources-learn-p1">Play P1 English →</a></p>
+      ${notesPicker()}
+      ${["Primary", "Secondary", "Junior College"].filter(g => NOTE_SETS.some(ns => ns.group === g)).map(g => `<div class="ns-block" data-g="${g}"><h3 class="ns-group">${g}</h3>
+      <div class="ns-grid">${NOTE_SETS.filter(ns => ns.group === g).map(ns => `<a class="ns-card" href="${ns.id}/" style="--c:${ns.color}" data-g="${g}" data-y="${nfYears(ns).join(",")}" data-s="${nfSubject(ns)}">${tile(ns.icon, ns.color, "nt-ico")}<span><b>${esc(ns.short)}</b><small>${ns.topics.length} topics${ns.topics.some(t => t.pdf) ? " · free PDFs" : ""}</small></span></a>`).join("")}</div></div>`).join("")}
+      <p class="nf-empty" hidden>No notes for this combination yet. <a href="#topical-notes" data-nf-reset>Show all notes</a> or <a href="../get-a-tutor/">ask a tutor for help</a>.</p>
     </div>
   </div>` : "") + `<section class="section"><div class="wrap">${leadCTA(1, "Want 1-to-1 help with these topics?", "Our tutors teach at home or online and use notes like these in lessons. Tell us the level and subject, and we'll send suitable tutor profiles, usually within 24 hours.", "Hi Tutor Trust SG, I found your free notes and I'd like a tutor for my child.", "notes-index", 0)}</div></section>`, cms: "collections/pages/entries/page-resources" }), ["templates/resources.html", "content/pages/page-resources.json", "templates/notes.json", ...NOTE_SETS.flatMap(ns => ns.topics.map(t => t._file))]);
 
@@ -1178,6 +1271,7 @@ for (const ns of NOTE_SETS) {
       <p class="lead">${esc(ns.order)}</p></div>
     ${topicGrid(ns, 2, "")}
     ${pdfCard(ns, 2)}
+    ${papersCard(ns, 2)}
     ${pdfList(ns, 2)}
   </div></section>
   <section class="section white"><div class="wrap narrow">
@@ -1199,7 +1293,7 @@ for (const ns of NOTE_SETS) {
     const body = decorateNotes(relativize(markdown(src), d));
     writeOut(`resources/${ns.id}/${t.slug}/index.html`, page({ depth: d, nav: "resources", url, ogType: "article",
       title: (t.seo_title || `${ns.short}: ${t.title}`) + ((t.seo_title || "").length <= 45 ? " | Tutor Trust SG" : ""), desc: t.description || strip(markdown(t.body)).slice(0, 155),
-      lds: [crumbLD([["Free Notes", "/resources/"], [ns.short, hubUrl], [t.title, url]]), { "@context": "https://schema.org", "@type": "LearningResource",
+      lds: [crumbLD([["Free Notes", "/resources/"], [ns.short, hubUrl], [t.title, url]]), ...(postFaqLD(t.body).length ? postFaqLD(t.body) : practiceFaqLD(t.body)), { "@context": "https://schema.org", "@type": "LearningResource",
         ...(t.pdf ? { encoding: { "@type": "MediaObject", contentUrl: `${BASE}/${t.pdf}`, encodingFormat: "application/pdf", name: `${t.title} (PDF)` } } : {}),
         name: `${ns.short}: ${t.title}`, description: t.description || "", url: BASE + url, inLanguage: ns.lang ? ["en-SG", ns.lang] : "en-SG", isAccessibleForFree: true,
         educationalLevel: ns.educationalLevel, learningResourceType: ["Study notes", "Worked examples", "Practice questions"], teaches: t.short || t.title,
@@ -1219,6 +1313,7 @@ for (const ns of NOTE_SETS) {
       <div class="article-body">${body}</div>
       ${topicPdfCard(ns, t, d)}
       ${pdfCard(ns, d)}
+      ${papersCard(ns, d)}
       <nav class="note-nav" aria-label="More ${esc(ns.short)} topics">
         ${prev ? `<a class="nn-prev" href="../${prev.slug}/"><small>← Previous topic</small><b>${esc(prev.title)}</b></a>` : "<span></span>"}
         ${next ? `<a class="nn-next" href="../${next.slug}/"><small>Next topic →</small><b>${esc(next.title)}</b></a>` : `<a class="nn-next" href="../"><small>All topics →</small><b>${esc(ns.title)}</b></a>`}
@@ -1364,6 +1459,7 @@ for (const p of POSTS) {
       <div class="article-body">${body}</div>
       <div class="callout" style="margin-top:40px"><div><h3>Need a home tutor?</h3><p>Tell us your child's level and subject, and we'll send a free shortlist of suitable tutors, usually within 24 hours.</p></div>
         <div class="btn-row"><a class="btn btn-gold" href="${up(d)}contact/" data-cta="article-form">Request a Tutor</a><a class="btn btn-wa" href="${waLink(`Hi Tutor Trust SG, I read "${p.title}" and I'd like to find a tutor for my child.`)}" target="_blank" rel="noopener" data-cta="article">${WA_ICON}WhatsApp us</a></div></div>
+      ${newsletterBox(d, "post:" + p.slug)}
     </article>
   </div></section>
   ${related.length ? `<section class="section white"><div class="wrap"><div class="section-head"><span class="eyebrow">Keep reading</span><h2>More articles</h2></div><div class="post-grid">${related.map(o => postCard(o, d)).join("")}</div></div></section>` : ""}`;
@@ -1379,6 +1475,21 @@ for (const p of POSTS) {
 }
 
 // "## Frequently asked questions" + "### Question" blocks in an article become FAQPage schema
+// Notes pages: the "Try these" / "Practice" questions and their model answers (shown on the page in
+// "Show answers") become Q&A structured data. Only real questions are used, not fill-in-the-blank drills.
+function practiceFaqLD(body) {
+  const m = body.match(/\n## (?:Try these|Practice)[^\n]*\n([\s\S]*?)<details class="note-ans"><summary>[^<]*<\/summary>([\s\S]*?)<\/details>/);
+  if (!m) return [];
+  const qs = [...m[1].matchAll(/^\s*\d+\.\s+(.+)$/gm)].map(x => x[1]);
+  const as = [...m[2].matchAll(/<li>([\s\S]*?)<\/li>/g)].map(x => x[1]);
+  if (!qs.length || qs.length !== as.length) return [];
+  const clean = t => t.replace(/<[^>]+>/g, " ").replace(/\*\*|__|`/g, "").replace(/(^|\s)\*([^*]+)\*/g, "$1$2").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\s+/g, " ").trim();
+  const PQ_START = /^(what|why|how|which|when|where|who|is|are|can|does|do|define|explain|describe|state|give|name|list|suggest|calculate|find|solve|work out|compare|identify|write|show|simplify|expand|factorise|convert|express)\b/i;
+  const items = qs.map((q, i) => [clean(q).replace(/^\(?(challenge|bonus)\)?\s*:?\s*/i, ""), clean(as[i])])
+    .filter(([q, a]) => q.length >= 18 && a.length >= 2 && !/___|_{3,}|→|<svg|!\[|\b(the picture|in the picture|the diagram|figure \d|shown above|shown below|table below|the graph)\b/i.test(q) && (q.endsWith("?") || PQ_START.test(q)));
+  if (items.length < 2) return [];
+  return [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: items.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }];
+}
 function postFaqLD(body) {
   const m = body.match(/\n## (?:Frequently asked questions|FAQs?)\s*\n([\s\S]*?)(?=\n## |$)/i); if (!m) return [];
   const qs = [...m[1].matchAll(/### (.+)\n([\s\S]*?)(?=\n### |$)/g)].map(x => [x[1].trim(), strip(markdown(x[2].trim()))]).filter(x => x[1]);
@@ -1633,7 +1744,7 @@ ${FAQS.map(([q, a]) => `        <details class="faq-d"><summary>${esc(q)}</summa
     .replaceAll("{{WA}}", waLink(waText));
   main = relativize(main, 2);
   writeOut("guides/psle-sec-2027-term-1-checklist/index.html", page({
-    depth: 2, nav: "", url, title, desc, ogType: "article",
+    depth: 2, nav: "", url, title: "PSLE & SEC 2027 Term 1 Checklist | Free Singapore Parent Guide", desc, ogType: "article",
     extraHead: `\n<meta name="keywords" content="PSLE 2027, SEC 2027, O-Level, N-Level, Singapore Term 1 checklist, WA1, Full SBB, parent guide">\n<meta property="article:published_time" content="2026-12-11">\n<meta property="article:modified_time" content="2026-12-11">`,
     lds: [
       crumbLD([["2027 Term 1 Checklist", url]]),
@@ -1789,6 +1900,9 @@ ${FAQS.map(([q, a]) => `        <details class="faq-d"><summary>${esc(q)}</summa
     }), ["build.js", spec.template, "templates/parent-guide.css", "templates/parent-guide.js"], PUBLISHED);
   }
 }
+require("./tools/build-learn.js")({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG, GA4_TAG });
+const PAPERS = require("./tools/build-papers.js")({ ROOT, BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG });
+
 /* ------------------------------------------------------------------ 6. sitemap, redirects */
 const seen = new Set();
 const urls = outputs.filter(o => !o.url.startsWith("/admin") && !seen.has(o.url) && seen.add(o.url)).map(o => {
@@ -1816,6 +1930,30 @@ fs.writeFileSync(path.join(OUT, "llms.txt"), `# Tutor Trust SG
 
 ## Get a tutor
 - [Get a Home Tutor in Singapore](${BASE}/get-a-tutor/): request free tutor profiles on WhatsApp; $0 agency fee, no deposit, profiles usually within 24 hours, pay only after the 2nd lesson
+
+## Secondary 1 posting 2026 (results released 18 Dec 2026)
+- [After S1 posting results: what to do next](${BASE}/resources/preparing-for-secondary-1-after-posting-results/): results day checklist, Parents Gateway, booklists, appeals, December holiday plan before Sec 1 starts on 4 Jan 2027
+- [How to appeal S1 posting](${BASE}/resources/how-to-appeal-secondary-school-posting/): apply directly to the school you want; PSLE Score must meet its cut-off point; school deadlines; report to the posted school meanwhile
+- [How S1 posting works](${BASE}/resources/secondary-1-posting-explained/): Posting Groups, 6 school choices, cut-off points and tie-breakers
+- [What are G1, G2 and G3?](${BASE}/resources/full-subject-based-banding-sec-guide/): Full Subject-Based Banding subject levels, PSLE Score to Posting Group table, taking subjects at a higher level
+- [When to start Sec 1 tuition](${BASE}/resources/when-to-start-sec-1-tuition/): timing, signs a child needs help, 2027 Lower Secondary tuition rates
+
+${PAPERS.llms}
+## Free learning games for kids (Learn with Tutu)
+Free, no sign-up, interactive lessons followed by 4 mini games each, with Tutu the chick. Works on phones, tablets and computers.
+- [Learn with Tutu: all courses](${BASE}/learn/)
+- [P1 English Chapter 1: short a](${BASE}/learn/p1-english/): cat, hat, bag, fan
+- [P1 English Chapter 2: short e](${BASE}/learn/p1-english/short-e/): pen, bed, hen, net
+- [P1 English Chapter 3: short i](${BASE}/learn/p1-english/short-i/): pig, pin, bin, lip
+- [P1 English Chapter 4: short o](${BASE}/learn/p1-english/short-o/): dog, pot, box, mop
+- [P1 Maths Chapter 1: numbers to 10](${BASE}/learn/p1-maths/): counting and ordering 1 to 10
+- [P1 Maths Chapter 2: addition within 10](${BASE}/learn/p1-maths/addition/): putting together, counting on, number bonds
+- [P1 Maths Chapter 3: subtraction within 10](${BASE}/learn/p1-maths/subtraction/): taking away, counting back
+- [P1 Maths Chapter 4: numbers to 20](${BASE}/learn/p1-maths/numbers-to-20/): tens and ones
+- [P1 Maths Chapter 5: shapes and patterns](${BASE}/learn/p1-maths/shapes/): circle, square, triangle, rectangle
+- [Early Science Chapter 1: living and non-living things](${BASE}/learn/p1-science/) (MOE Science starts in P3; these build the basics)
+- [Early Science Chapter 2: my five senses](${BASE}/learn/p1-science/five-senses/)
+- [P1 Chinese Chapter 1: numbers 一 to 十 with hanyu pinyin](${BASE}/learn/p1-chinese/)
 
 ## Costs and budget
 - [Singapore Home Tuition Rates Report 2027](${BASE}/tuition-rates/2027-report/): hourly, monthly and yearly costs by level and tutor type, with a free CSV download (${BASE}/data/singapore-home-tuition-rates-2027.csv, CC BY 4.0)

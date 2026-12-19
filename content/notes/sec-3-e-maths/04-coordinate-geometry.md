@@ -6,6 +6,7 @@ short: "Gradient, length of a line segment, equation of a line, parallel lines"
 icon: "(x,y)"
 order: 4
 date: 2026-12-03
+updated: 2026-12-18
 ---
 Coordinate geometry uses algebra to answer questions about points and lines on a graph.
 
@@ -48,6 +49,20 @@ So the line meets the y-axis at **(0, −6)** and the x-axis at **(4, 0)**.
 - Subtracting coordinates in a different order on the top and bottom of the gradient formula.
 - Forgetting to square-root when finding the length.
 - Reading the gradient of 2y = 3x − 12 as 3 instead of 1.5.
+
+## Frequently asked questions
+
+### What is the length formula in coordinate geometry?
+
+The distance between (x₁, y₁) and (x₂, y₂) is √[(x₂ − x₁)² + (y₂ − y₁)²]. It comes from Pythagoras' theorem.
+
+### What is the gradient formula?
+
+Gradient m = (y₂ − y₁) ÷ (x₂ − x₁), the change in y divided by the change in x.
+
+### How do you find the equation of a straight line?
+
+Find the gradient m, then use y = mx + c and substitute a known point to find c, or use y − y₁ = m(x − x₁).
 
 ## Try these
 

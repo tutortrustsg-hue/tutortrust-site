@@ -6,6 +6,7 @@ short: "Expanding (a + b)ⁿ, nCr, the general term, constant terms"
 icon: "ⁿCᵣ"
 order: 5
 date: 2026-12-03
+updated: 2026-12-18
 ---
 The binomial theorem expands powers of brackets, like (1 + 2x)⁶, without multiplying out by hand.
 
@@ -38,6 +39,20 @@ T₍ᵣ₊₁₎ = ⁶Cᵣ x⁶⁻ʳ (2/x)ʳ = ⁶Cᵣ 2ʳ x⁶⁻²ʳ. Constant
 - Forgetting to raise the coefficient: (2x)² = 4x², not 2x².
 - Losing the negative sign in terms like (−x)ʳ.
 - Using r instead of r + 1 when naming the term number.
+
+## Frequently asked questions
+
+### What is the general term of the binomial expansion?
+
+For (a + b)ⁿ, the general term is Tᵣ₊₁ = ⁿCᵣ · aⁿ⁻ʳ · bʳ, for r = 0, 1, 2, …, n. Use it to find a specific term or the term independent of x.
+
+### How do you find the term independent of x?
+
+Write the general term, collect the powers of x, set the total power of x equal to 0, solve for r, then substitute r back into the general term.
+
+### How many terms are in the expansion of (a + b)ⁿ?
+
+There are n + 1 terms.
 
 ## Try these
 

@@ -6,6 +6,7 @@ short: "What makes something living: needs, growth, response, reproduction"
 icon: "🐞"
 order: 1
 date: 2026-12-04
+updated: 2026-12-18
 ---
 Living things share certain **characteristics** that non-living things do not have. Primary 3 Science starts by sorting things into living and non-living.
 
@@ -50,6 +51,20 @@ It **responds** to touch.
 | "A car is living because it moves and needs fuel." | Fuel isn't food; it doesn't grow or reproduce |
 | Writing "it breathes" for every living thing | Use "needs air" |
 | Listing only one characteristic to prove something is living | Give two or more |
+
+## Frequently asked questions
+
+### What are the characteristics of living things?
+
+Living things need food, water and air, grow, respond to changes around them, reproduce and eventually die. Non-living things do not have all of these characteristics.
+
+### Is fire a living thing?
+
+No. Fire needs air and can grow and spread, but it does not reproduce, respond to changes or need food and water in the same way, so it is non-living.
+
+### Are seeds living things?
+
+Yes. A seed is living even when it looks inactive, because it can grow into a new plant when it has water, air and a suitable temperature.
 
 ## Practice
 

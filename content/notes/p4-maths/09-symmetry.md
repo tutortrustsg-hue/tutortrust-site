@@ -6,6 +6,7 @@ short: "Lines of symmetry and completing figures"
 icon: "🦋"
 order: 9
 date: 2026-12-04
+updated: 2026-12-18
 ---
 ## Key ideas
 
@@ -34,6 +35,20 @@ A point is 3 squares to the **left** of a vertical line of symmetry and 2 square
 
 - Thinking a rectangle's diagonal is a line of symmetry (it isn't).
 - Shifting points instead of reflecting them: distances to the line must match.
+
+## Frequently asked questions
+
+### What is a line of symmetry?
+
+A line of symmetry divides a figure into two identical halves that are mirror images of each other. If you fold the figure along the line, the two halves match exactly.
+
+### Which shapes have 4 lines of symmetry?
+
+A square has 4 lines of symmetry: 2 diagonals and 2 lines through the midpoints of opposite sides. A rectangle has only 2, and an equilateral triangle has 3.
+
+### How do I complete a symmetric figure?
+
+Reflect each point across the line of symmetry, keeping the same distance from the line on the other side, then join the points.
 
 ## Try these
 

@@ -1,0 +1,50 @@
+{
+  "url_name": "arushi",
+  "name": "Teacher Arushi",
+  "photo": "/images/tutors/arushi.jpg",
+  "headline": "Maths, Science & Physics Home Tutor in Singapore",
+  "category": "part",
+  "years": 3,
+  "qualification": "National University of Singapore (NUS) undergraduate · A-Level: A in Maths and Physics (Victoria Junior College) · Cedar Girls' Secondary School",
+  "schools": [
+    "nus"
+  ],
+  "teaches": [
+    "primary/maths",
+    "primary/science",
+    "secondary/e-maths",
+    "secondary/a-maths",
+    "secondary/physics",
+    "jc/h2-physics"
+  ],
+  "levels_text": "Primary Maths & Science · Secondary E-Maths, A-Maths & Physics · JC Physics",
+  "locations": [],
+  "about": "I am an NUS undergraduate and have been tutoring part-time throughout university, for 3 years. I scored A for both Maths and Physics at A-Level (Victoria Junior College), so I know the syllabus and the exam demands well.\n\nI start by finding the gaps in my student's understanding, so they have a complete grasp of the content, and I explain each topic in a way that works for them. Then I help them find the way of learning that suits them best, and we practise until good habits become consistent. I use assessment books from Popular as well as my own materials, customised to each student's needs. WhatsApp us to check her availability for 1-to-1 home or online lessons.",
+  "lessons": [
+    {
+      "title": "Find the gaps first",
+      "text": "Identify the topics and concepts your child has not fully understood before moving on."
+    },
+    {
+      "title": "Explain it their way",
+      "text": "Re-teach each concept in a way that suits how your child learns best."
+    },
+    {
+      "title": "Customised materials",
+      "text": "Popular assessment books plus her own worksheets, tailored to your child's weak areas."
+    },
+    {
+      "title": "Practise until it's a habit",
+      "text": "Regular practice and consistent routines so improvement lasts through to the exams."
+    }
+  ],
+  "record": [
+    "P6 Maths: A in prelims to A* in PSLE.",
+    "P6 Hindi: C in prelims to A in PSLE.",
+    "Sec 4 E-Maths and A-Maths: B to B+.",
+    "Sec 3 Physics: C to B."
+  ],
+  "proof": [],
+  "published": true,
+  "order": 99
+}

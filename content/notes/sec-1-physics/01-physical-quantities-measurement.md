@@ -6,6 +6,7 @@ short: "SI units, prefixes, instruments, errors"
 icon: "📏"
 order: 1
 date: 2026-12-04
+updated: 2026-12-18
 ---
 ## Key ideas: SI base units
 
@@ -52,6 +53,20 @@ Time **20 oscillations** (e.g. 32.0 s), then divide: 32.0 ÷ 20 = **1.60 s** per
 - Forgetting units in answers.
 - Reading the top of the meniscus.
 - Mixing up mass (kg) and weight (N).
+
+## Frequently asked questions
+
+### What are physical quantities and SI units?
+
+A physical quantity is something that can be measured, made of a number and a unit. SI units are the international standard units, for example metre (m) for length, kilogram (kg) for mass, second (s) for time, kelvin (K) for temperature and ampere (A) for current.
+
+### What are the 7 SI base units?
+
+Metre (length), kilogram (mass), second (time), ampere (electric current), kelvin (temperature), mole (amount of substance) and candela (luminous intensity).
+
+### What is the difference between mass and weight?
+
+Mass is the amount of matter in an object, measured in kilograms, and does not change. Weight is the gravitational force on the object, measured in newtons, and changes with gravity.
 
 ## Try these
 

@@ -1,0 +1,860 @@
+{
+ "G3": {
+  "papers": [
+   {
+    "name": "Paper 1",
+    "qs": [
+     {
+      "n": 1,
+      "marks": 2,
+      "topic": "Prime factorisation and perfect squares",
+      "slug": "primes-hcf-lcm"
+     },
+     {
+      "n": 2,
+      "marks": 2,
+      "topic": "HCF and LCM",
+      "slug": "primes-hcf-lcm"
+     },
+     {
+      "n": 3,
+      "marks": 3,
+      "topic": "Real numbers: ordering and irrational numbers",
+      "slug": "integers-rational-real-numbers"
+     },
+     {
+      "n": 4,
+      "marks": 2,
+      "topic": "Negative numbers in context",
+      "slug": "integers-rational-real-numbers"
+     },
+     {
+      "n": 5,
+      "marks": 3,
+      "topic": "Significant figures and estimation",
+      "slug": "approximation-estimation"
+     },
+     {
+      "n": 6,
+      "marks": 4,
+      "topic": "Simplifying expressions and algebraic fractions",
+      "slug": "basic-algebra"
+     },
+     {
+      "n": 7,
+      "marks": 3,
+      "topic": "Factorisation by grouping",
+      "slug": "basic-algebra"
+     },
+     {
+      "n": 8,
+      "marks": 4,
+      "topic": "Linear equations with brackets and fractions",
+      "slug": "linear-equations"
+     },
+     {
+      "n": 9,
+      "marks": 4,
+      "topic": "Number patterns and the nth term",
+      "slug": "number-patterns"
+     },
+     {
+      "n": 10,
+      "marks": 4,
+      "topic": "Percentage: GST and percentage increase",
+      "slug": "percentage"
+     },
+     {
+      "n": 11,
+      "marks": 3,
+      "topic": "Average speed",
+      "slug": "ratio-rate-speed"
+     },
+     {
+      "n": 12,
+      "marks": 3,
+      "topic": "Angles with parallel lines",
+      "slug": "angles-triangles-polygons"
+     },
+     {
+      "n": 13,
+      "marks": 4,
+      "topic": "Interior and exterior angles of polygons",
+      "slug": "angles-triangles-polygons"
+     },
+     {
+      "n": 14,
+      "marks": 2,
+      "topic": "Gradient and y-intercept",
+      "slug": "linear-graphs-gradient"
+     },
+     {
+      "n": 15,
+      "marks": 4,
+      "topic": "Perimeter and area with a semicircle",
+      "slug": "mensuration"
+     },
+     {
+      "n": 16,
+      "marks": 3,
+      "topic": "Pie charts",
+      "slug": "data-handling"
+     }
+    ]
+   },
+   {
+    "name": "Paper 2",
+    "qs": [
+     {
+      "n": 1,
+      "marks": 6,
+      "topic": "Calculator work, HCF and LCM in context",
+      "slug": "primes-hcf-lcm"
+     },
+     {
+      "n": 2,
+      "marks": 6,
+      "topic": "Substitution, expansion and forming expressions",
+      "slug": "basic-algebra"
+     },
+     {
+      "n": 3,
+      "marks": 6,
+      "topic": "Fractional equations and a word problem",
+      "slug": "linear-equations"
+     },
+     {
+      "n": 4,
+      "marks": 6,
+      "topic": "Ratio and repeated percentage change",
+      "slug": "ratio-rate-speed"
+     },
+     {
+      "n": 5,
+      "marks": 6,
+      "topic": "Drawing the graph of y = 2x − 3",
+      "slug": "linear-graphs-gradient"
+     },
+     {
+      "n": 6,
+      "marks": 6,
+      "topic": "Geometrical construction: triangle and bisectors",
+      "slug": null
+     },
+     {
+      "n": 7,
+      "marks": 6,
+      "topic": "Volume and surface area of a prism; cylinder capacity",
+      "slug": "mensuration"
+     },
+     {
+      "n": 8,
+      "marks": 8,
+      "topic": "Real-life problem: choosing a mobile plan",
+      "slug": "data-handling"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Paper 1",
+    "n": 1,
+    "text": "",
+    "fig": "",
+    "topic": "Prime factorisation and perfect squares",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Express 2520 as a product of its prime factors, giving your answer in index notation.",
+      "marks": 1,
+      "ans": "2<sup>3</sup> × 3<sup>2</sup> × 5 × 7",
+      "work": "2520 = 2 × 1260 = 2<sup>2</sup> × 630 = 2<sup>3</sup> × 315 = 2<sup>3</sup> × 3<sup>2</sup> × 35"
+     },
+     {
+      "label": "(b)",
+      "text": "Hence, find the smallest positive integer <i>k</i> such that 2520<i>k</i> is a perfect square.",
+      "marks": 1,
+      "ans": "<i>k</i> = 70",
+      "work": "Every index must be even, so multiply by 2 × 5 × 7 = 70."
+     }
+    ]
+   },
+   {
+    "paper": "Paper 1",
+    "n": 12,
+    "text": "In the diagram, <i>AB</i> is parallel to <i>CD</i>. ∠<i>ABE</i> = 48° and ∠<i>CDE</i> = 35°. Find ∠<i>BED</i>, giving reasons for your answer.",
+    "fig": "<svg class=\"fig\" viewBox=\"0 0 320 256\" width=\"95mm\" height=\"76.0mm\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\" font-size=\"13\" stroke-linecap=\"round\"><line x1=\"25.0\" y1=\"40.0\" x2=\"300.0\" y2=\"40.0\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"25.0\" y1=\"200.0\" x2=\"300.0\" y2=\"200.0\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"260.0\" y1=\"40.0\" x2=\"171.7\" y2=\"138.1\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"260.0\" y1=\"200.0\" x2=\"171.7\" y2=\"138.1\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"104.0,34.0 110.0,40.0 104.0,46.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"104.0,194.0 110.0,200.0 104.0,206.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><text x=\"18.0\" y=\"45.0\" text-anchor=\"end\" font-size=\"13\" fill=\"#111\" font-style=\"italic\" font-family=\"DejaVu Serif, serif\">A</text><text x=\"262.0\" y=\"30.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-style=\"italic\" font-family=\"DejaVu Serif, serif\">B</text><text x=\"18.0\" y=\"205.0\" text-anchor=\"end\" font-size=\"13\" fill=\"#111\" font-style=\"italic\" font-family=\"DejaVu Serif, serif\">C</text><text x=\"262.0\" y=\"220.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-style=\"italic\" font-family=\"DejaVu Serif, serif\">D</text><text x=\"161.7\" y=\"143.1\" text-anchor=\"end\" font-size=\"13\" fill=\"#111\" font-style=\"italic\" font-family=\"DejaVu Serif, serif\">E</text><path d=\"M234.0,40.0 A26,26 0 0 0 242.6,59.3\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"216.0\" y=\"60.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#111\">48°</text><path d=\"M238.7,185.1 A26,26 0 0 0 234.0,200.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"214.0\" y=\"192.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#111\">35°</text><!--NTS--><text x=\"316\" y=\"251\" text-anchor=\"end\" font-size=\"10\" fill=\"#555\">Diagram not drawn to scale</text></svg>",
+    "topic": "Angles with parallel lines",
+    "parts": [
+     {
+      "label": "",
+      "text": "",
+      "marks": 3,
+      "ans": "83°",
+      "work": "Draw a line through <i>E</i> parallel to <i>AB</i>. Upper angle = 48° (alt. ∠s, <i>AB</i> // line) [B1]; lower angle = 35° (alt. ∠s, <i>CD</i> // line) [B1]; ∠<i>BED</i> = 48° + 35° = 83° [A1]"
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": 8,
+    "text": "Mr Lim is choosing a mobile plan for his daughter. The bar chart shows her mobile data usage over six months.",
+    "fig": "<svg class=\"fig\" viewBox=\"0 0 330 220\" width=\"92mm\" height=\"61.3mm\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\" font-size=\"13\" stroke-linecap=\"round\"><line x1=\"52.0\" y1=\"178.0\" x2=\"318.0\" y2=\"178.0\" stroke=\"#bbb\" stroke-width=\"0.8\"/><text x=\"46.0\" y=\"182.0\" text-anchor=\"end\" font-size=\"11\" fill=\"#111\">0</text><line x1=\"52.0\" y1=\"174.4\" x2=\"318.0\" y2=\"174.4\" stroke=\"#ddd\" stroke-width=\"0.4\"/><line x1=\"52.0\" y1=\"170.7\" x2=\"318.0\" y2=\"170.7\" stroke=\"#ddd\" stroke-width=\"0.4\"/><line x1=\"52.0\" y1=\"167.1\" x2=\"318.0\" y2=\"167.1\" stroke=\"#ddd\" stroke-width=\"0.4\"/><line x1=\"52.0\" y1=\"163.4\" x2=\"318.0\" y2=\"163.4\" stroke=\"#ddd\" stroke-width=\"0.4\"/><line x1=\"52.0\" y1=\"159.8\" x2=\"318.0\" y2=\"159.8\" stroke=\"#bbb\" stroke-width=\"0.8\"/><text x=\"46.0\" y=\"163.8\" text-anchor=\"end\" font-size=\"11\" fill=\"#111\">5</text><line x1=\"52.0\" y1=\"156.1\" x2=\"318.0\" y2=\"156.1\" stroke=\"#ddd\" stroke-width=\"0.4\"/><line x1=\"52.0\" y1=\"152.5\" x2=\"318.0\" y2=\"152.5\" stroke=\"#ddd\" stroke-width=\"0.4\"/><line x1=\"52.0\" y1=\"148.8\" x2=\"318.0\" y2=\"148.8\" stroke=\"#ddd\" stroke-width=\"0.4\"/><line x1=\"52.0\" y1=\"145.2\" x2=\"318.0\" y2=\"145.2\" stroke=\"#ddd\" stroke-width=\"0.4\"/><line x1=\"52.0\" y1=\"141.6\" x2=\"318.0\" y2=\"141.6\" stroke=\"#bbb\" stroke-width=\"0.8\"/><text x=\"46.0\" y=\"145.6\" text-anchor=\"end\" font-size=\"11\" fill=\"#111\">10</text><line x1=\"52.0\" y1=\"137.9\" x2=\"318.0\" y2=\"137.9\" stroke=\"#ddd\" stroke-width=\"0.4\"/><line x1=\"52.0\" y1=\"134.3\" x2=\"318.0\" y2=\"134.3\" stroke=\"#ddd\" stroke-width=\"0.4\"/><line x1=\"52.0\" y1=\"130.6\" x2=\"318.0\" y2=\"130.6\" stroke=\"#ddd\" stroke-width=\"0.4\"/><line x1=\"52.0\" y1=\"127.0\" x2=\"318.0\" y2=\"127.0\" stroke=\"#ddd\" stroke-width=\"0.4\"/><line x1=\"52.0\" y1=\"123.3\" x2=\"318.0\" y2=\"123.3\" stroke=\"#bbb\" stroke-width=\"0.8\"/><text x=\"46.0\" y=\"127.3\" text-anchor=\"end\" font-size=\"11\" fill=\"#111\">15</text><line x1=\"52.0\" y1=\"119.7\" x2=\"318.0\" y2=\"119.7\" stroke=\"#ddd\" stroke-width=\"0.4\"/><line x1=\"52.0\" y1=\"116.0\" x2=\"318.0\" y2=\"116.0\" stroke=\"#ddd\" stroke-width=\"0.4\"/><line x1=\"52.0\" y1=\"112.4\" x2=\"318.0\" y2=\"112.4\" stroke=\"#ddd\" stroke-width=\"0.4\"/><line x1=\"52.0\" y1=\"108.8\" x2=\"318.0\" y2=\"108.8\" stroke=\"#ddd\" stroke-width=\"0.4\"/><line x1=\"52.0\" y1=\"105.1\" x2=\"318.0\" y2=\"105.1\" stroke=\"#bbb\" stroke-width=\"0.8\"/><text x=\"46.0\" y=\"109.1\" text-anchor=\"end\" font-size=\"11\" fill=\"#111\">20</text><line x1=\"52.0\" y1=\"101.5\" x2=\"318.0\" y2=\"101.5\" stroke=\"#ddd\" stroke-width=\"0.4\"/><line x1=\"52.0\" y1=\"97.8\" x2=\"318.0\" y2=\"97.8\" stroke=\"#ddd\" stroke-width=\"0.4\"/><line x1=\"52.0\" y1=\"94.2\" x2=\"318.0\" y2=\"94.2\" stroke=\"#ddd\" stroke-width=\"0.4\"/><line x1=\"52.0\" y1=\"90.5\" x2=\"318.0\" y2=\"90.5\" stroke=\"#ddd\" stroke-width=\"0.4\"/><line x1=\"52.0\" y1=\"86.9\" x2=\"318.0\" y2=\"86.9\" stroke=\"#bbb\" stroke-width=\"0.8\"/><text x=\"46.0\" y=\"90.9\" text-anchor=\"end\" font-size=\"11\" fill=\"#111\">25</text><line x1=\"52.0\" y1=\"83.2\" x2=\"318.0\" y2=\"83.2\" stroke=\"#ddd\" stroke-width=\"0.4\"/><line x1=\"52.0\" y1=\"79.6\" x2=\"318.0\" y2=\"79.6\" stroke=\"#ddd\" stroke-width=\"0.4\"/><line x1=\"52.0\" y1=\"76.0\" x2=\"318.0\" y2=\"76.0\" stroke=\"#ddd\" stroke-width=\"0.4\"/><line x1=\"52.0\" y1=\"72.3\" x2=\"318.0\" y2=\"72.3\" stroke=\"#ddd\" stroke-width=\"0.4\"/><line x1=\"52.0\" y1=\"68.7\" x2=\"318.0\" y2=\"68.7\" stroke=\"#bbb\" stroke-width=\"0.8\"/><text x=\"46.0\" y=\"72.7\" text-anchor=\"end\" font-size=\"11\" fill=\"#111\">30</text><line x1=\"52.0\" y1=\"65.0\" x2=\"318.0\" y2=\"65.0\" stroke=\"#ddd\" stroke-width=\"0.4\"/><line x1=\"52.0\" y1=\"61.4\" x2=\"318.0\" y2=\"61.4\" stroke=\"#ddd\" stroke-width=\"0.4\"/><line x1=\"52.0\" y1=\"57.7\" x2=\"318.0\" y2=\"57.7\" stroke=\"#ddd\" stroke-width=\"0.4\"/><line x1=\"52.0\" y1=\"54.1\" x2=\"318.0\" y2=\"54.1\" stroke=\"#ddd\" stroke-width=\"0.4\"/><line x1=\"52.0\" y1=\"50.4\" x2=\"318.0\" y2=\"50.4\" stroke=\"#bbb\" stroke-width=\"0.8\"/><text x=\"46.0\" y=\"54.4\" text-anchor=\"end\" font-size=\"11\" fill=\"#111\">35</text><line x1=\"52.0\" y1=\"46.8\" x2=\"318.0\" y2=\"46.8\" stroke=\"#ddd\" stroke-width=\"0.4\"/><line x1=\"52.0\" y1=\"43.2\" x2=\"318.0\" y2=\"43.2\" stroke=\"#ddd\" stroke-width=\"0.4\"/><line x1=\"52.0\" y1=\"39.5\" x2=\"318.0\" y2=\"39.5\" stroke=\"#ddd\" stroke-width=\"0.4\"/><line x1=\"52.0\" y1=\"35.9\" x2=\"318.0\" y2=\"35.9\" stroke=\"#ddd\" stroke-width=\"0.4\"/><line x1=\"52.0\" y1=\"32.2\" x2=\"318.0\" y2=\"32.2\" stroke=\"#bbb\" stroke-width=\"0.8\"/><text x=\"46.0\" y=\"36.2\" text-anchor=\"end\" font-size=\"11\" fill=\"#111\">40</text><line x1=\"52.0\" y1=\"28.6\" x2=\"318.0\" y2=\"28.6\" stroke=\"#ddd\" stroke-width=\"0.4\"/><line x1=\"52.0\" y1=\"24.9\" x2=\"318.0\" y2=\"24.9\" stroke=\"#ddd\" stroke-width=\"0.4\"/><line x1=\"52.0\" y1=\"21.3\" x2=\"318.0\" y2=\"21.3\" stroke=\"#ddd\" stroke-width=\"0.4\"/><line x1=\"52.0\" y1=\"17.6\" x2=\"318.0\" y2=\"17.6\" stroke=\"#ddd\" stroke-width=\"0.4\"/><line x1=\"52.0\" y1=\"14.0\" x2=\"318.0\" y2=\"14.0\" stroke=\"#bbb\" stroke-width=\"0.8\"/><text x=\"46.0\" y=\"18.0\" text-anchor=\"end\" font-size=\"11\" fill=\"#111\">45</text><rect x=\"60.9\" y=\"76.0\" width=\"26.6\" height=\"102.0\" fill=\"#cfd9ea\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"74.2\" y=\"194.0\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#111\">Jan</text><rect x=\"105.2\" y=\"50.4\" width=\"26.6\" height=\"127.6\" fill=\"#cfd9ea\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"118.5\" y=\"194.0\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#111\">Feb</text><rect x=\"149.5\" y=\"65.0\" width=\"26.6\" height=\"113.0\" fill=\"#cfd9ea\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"162.8\" y=\"194.0\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#111\">Mar</text><rect x=\"193.9\" y=\"32.2\" width=\"26.6\" height=\"145.8\" fill=\"#cfd9ea\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"207.2\" y=\"194.0\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#111\">Apr</text><rect x=\"238.2\" y=\"83.2\" width=\"26.6\" height=\"94.8\" fill=\"#cfd9ea\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"251.5\" y=\"194.0\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#111\">May</text><rect x=\"282.5\" y=\"39.5\" width=\"26.6\" height=\"138.5\" fill=\"#cfd9ea\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"295.8\" y=\"194.0\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#111\">Jun</text><line x1=\"52.0\" y1=\"10.0\" x2=\"52.0\" y2=\"178.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"52.0\" y1=\"178.0\" x2=\"318.0\" y2=\"178.0\" stroke=\"#111\" stroke-width=\"1.3\"/><text x=\"185.0\" y=\"210.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#111\">Month</text><text x=\"14\" y=\"96\" transform=\"rotate(-90 14 96)\" text-anchor=\"middle\" font-size=\"12\">Data used (GB)</text></svg>",
+    "topic": "Real-life problem: choosing a mobile plan",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Find her average monthly data usage.",
+      "marks": 2,
+      "ans": "33 GB",
+      "work": "28 + 35 + 31 + 40 + 26 + 38 = 198 [M1]; 198 ÷ 6 = 33"
+     },
+     {
+      "label": "(b)",
+      "text": "In what percentage of these months did she use more than 30 GB?",
+      "marks": 1,
+      "ans": "66.7%",
+      "work": "4 out of 6 months"
+     },
+     {
+      "label": "(c)",
+      "text": "The two plans are:<table class=\"plans\"><tr><th>Plan A</th><td>$18 per month for 30 GB. Each extra 1 GB above 30 GB costs $2.</td></tr><tr><th>Plan B</th><td>$25 per month for unlimited data, with a 12% discount on the monthly fee.</td></tr></table>Calculate the total cost for these six months under each plan.",
+      "marks": 3,
+      "ans": "Plan A $156, Plan B $132",
+      "work": "Plan A: 6 × 18 = 108; extra GB = 5 + 1 + 10 + 8 = 24 → 24 × 2 = 48 [M1]; 108 + 48 = 156 [A1]. Plan B: 6 × 25 × 0.88 = 132 [B1]"
+     },
+     {
+      "label": "(d)",
+      "text": "Which plan should Mr Lim choose? Give a reason for your answer.",
+      "marks": 2,
+      "ans": "Plan B",
+      "work": "Plan B is $24 cheaper over the six months, and she often uses more than 30 GB. [B1 choice with reason based on (c), B1 for second supporting reason or the $24 saving]"
+     }
+    ]
+   }
+  ]
+ },
+ "G2": {
+  "papers": [
+   {
+    "name": "Paper 1",
+    "qs": [
+     {
+      "n": 1,
+      "marks": 2,
+      "topic": "Prime numbers and cube roots",
+      "slug": "primes-hcf-lcm"
+     },
+     {
+      "n": 2,
+      "marks": 2,
+      "topic": "Prime factorisation",
+      "slug": "primes-hcf-lcm"
+     },
+     {
+      "n": 3,
+      "marks": 2,
+      "topic": "HCF and LCM",
+      "slug": "primes-hcf-lcm"
+     },
+     {
+      "n": 4,
+      "marks": 2,
+      "topic": "Operations with negative numbers",
+      "slug": "integers-rational-real-numbers"
+     },
+     {
+      "n": 5,
+      "marks": 2,
+      "topic": "Ordering fractions and decimals",
+      "slug": "integers-rational-real-numbers"
+     },
+     {
+      "n": 6,
+      "marks": 2,
+      "topic": "Negative numbers in context",
+      "slug": "integers-rational-real-numbers"
+     },
+     {
+      "n": 7,
+      "marks": 2,
+      "topic": "Decimal places and significant figures",
+      "slug": "approximation-estimation"
+     },
+     {
+      "n": 8,
+      "marks": 2,
+      "topic": "Estimation",
+      "slug": "approximation-estimation"
+     },
+     {
+      "n": 9,
+      "marks": 3,
+      "topic": "Simplifying and expanding",
+      "slug": "basic-algebra"
+     },
+     {
+      "n": 10,
+      "marks": 2,
+      "topic": "Substitution",
+      "slug": "basic-algebra"
+     },
+     {
+      "n": 11,
+      "marks": 2,
+      "topic": "Factorisation",
+      "slug": "basic-algebra"
+     },
+     {
+      "n": 12,
+      "marks": 3,
+      "topic": "Linear equations",
+      "slug": "linear-equations"
+     },
+     {
+      "n": 13,
+      "marks": 2,
+      "topic": "Equations with fractions",
+      "slug": "linear-equations"
+     },
+     {
+      "n": 14,
+      "marks": 3,
+      "topic": "Number patterns",
+      "slug": "number-patterns"
+     },
+     {
+      "n": 15,
+      "marks": 3,
+      "topic": "Percentage and discount",
+      "slug": "percentage"
+     },
+     {
+      "n": 16,
+      "marks": 3,
+      "topic": "Ratio",
+      "slug": "ratio-rate-speed"
+     },
+     {
+      "n": 17,
+      "marks": 2,
+      "topic": "Speed and unit conversion",
+      "slug": "ratio-rate-speed"
+     },
+     {
+      "n": 18,
+      "marks": 2,
+      "topic": "Angles on a straight line",
+      "slug": "angles-triangles-polygons"
+     },
+     {
+      "n": 19,
+      "marks": 2,
+      "topic": "Isosceles triangles",
+      "slug": "angles-triangles-polygons"
+     },
+     {
+      "n": 20,
+      "marks": 3,
+      "topic": "Area of a trapezium; circumference",
+      "slug": "mensuration"
+     },
+     {
+      "n": 21,
+      "marks": 4,
+      "topic": "Bar graphs",
+      "slug": "data-handling"
+     }
+    ]
+   },
+   {
+    "name": "Paper 2",
+    "qs": [
+     {
+      "n": 1,
+      "marks": 2,
+      "topic": "Calculator evaluation",
+      "slug": "approximation-estimation"
+     },
+     {
+      "n": 2,
+      "marks": 3,
+      "topic": "LCM word problem",
+      "slug": "primes-hcf-lcm"
+     },
+     {
+      "n": 3,
+      "marks": 3,
+      "topic": "HCF word problem",
+      "slug": "primes-hcf-lcm"
+     },
+     {
+      "n": 4,
+      "marks": 2,
+      "topic": "Negative numbers in context",
+      "slug": "integers-rational-real-numbers"
+     },
+     {
+      "n": 5,
+      "marks": 4,
+      "topic": "Simplifying expressions and algebraic fractions",
+      "slug": "basic-algebra"
+     },
+     {
+      "n": 6,
+      "marks": 4,
+      "topic": "Forming and solving equations",
+      "slug": "linear-equations"
+     },
+     {
+      "n": 7,
+      "marks": 3,
+      "topic": "Linear equations with brackets",
+      "slug": "linear-equations"
+     },
+     {
+      "n": 8,
+      "marks": 4,
+      "topic": "Service charge, GST and percentage increase",
+      "slug": "percentage"
+     },
+     {
+      "n": 9,
+      "marks": 2,
+      "topic": "Time and average speed",
+      "slug": "ratio-rate-speed"
+     },
+     {
+      "n": 10,
+      "marks": 3,
+      "topic": "Ratio in a recipe",
+      "slug": "ratio-rate-speed"
+     },
+     {
+      "n": 11,
+      "marks": 3,
+      "topic": "Angles with parallel lines",
+      "slug": "angles-triangles-polygons"
+     },
+     {
+      "n": 12,
+      "marks": 2,
+      "topic": "Exterior angle of a triangle",
+      "slug": "angles-triangles-polygons"
+     },
+     {
+      "n": 13,
+      "marks": 4,
+      "topic": "Composite figure: perimeter and area",
+      "slug": "mensuration"
+     },
+     {
+      "n": 14,
+      "marks": 7,
+      "topic": "Cylinder: volume, surface area and packing",
+      "slug": "mensuration"
+     },
+     {
+      "n": 15,
+      "marks": 4,
+      "topic": "Pie charts",
+      "slug": "data-handling"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Paper 1",
+    "n": 12,
+    "text": "Solve",
+    "fig": "",
+    "topic": "Linear equations",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "4<i>x</i> − 7 = 21,",
+      "marks": 1,
+      "ans": "<i>x</i> = 7",
+      "work": ""
+     },
+     {
+      "label": "(b)",
+      "text": "3(<i>x</i> + 2) = <i>x</i> − 10.",
+      "marks": 2,
+      "ans": "<i>x</i> = −8",
+      "work": "3<i>x</i> + 6 = <i>x</i> − 10 → 2<i>x</i> = −16  [M1]"
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": 11,
+    "text": "In the diagram, <i>AB</i> is parallel to <i>CD</i>. The line <i>EF</i> cuts <i>AB</i> at <i>P</i> and <i>CD</i> at <i>Q</i>. ∠<i>EPB</i> = 118°. Find, giving reasons,",
+    "fig": "<svg class=\"fig\" viewBox=\"0 0 320 231\" width=\"90mm\" height=\"65.0mm\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\" font-size=\"13\" stroke-linecap=\"round\"><line x1=\"20.0\" y1=\"60.0\" x2=\"300.0\" y2=\"60.0\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"20.0\" y1=\"170.0\" x2=\"300.0\" y2=\"170.0\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"100.3\" y1=\"22.9\" x2=\"198.2\" y2=\"207.1\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"244.0,54.0 250.0,60.0 244.0,66.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polyline points=\"244.0,164.0 250.0,170.0 244.0,176.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><text x=\"14.0\" y=\"65.0\" text-anchor=\"end\" font-size=\"13\" fill=\"#111\" font-style=\"italic\" font-family=\"DejaVu Serif, serif\">A</text><text x=\"306.0\" y=\"65.0\" text-anchor=\"start\" font-size=\"13\" fill=\"#111\" font-style=\"italic\" font-family=\"DejaVu Serif, serif\">B</text><text x=\"14.0\" y=\"175.0\" text-anchor=\"end\" font-size=\"13\" fill=\"#111\" font-style=\"italic\" font-family=\"DejaVu Serif, serif\">C</text><text x=\"306.0\" y=\"175.0\" text-anchor=\"start\" font-size=\"13\" fill=\"#111\" font-style=\"italic\" font-family=\"DejaVu Serif, serif\">D</text><text x=\"94.3\" y=\"20.9\" text-anchor=\"end\" font-size=\"13\" fill=\"#111\" font-style=\"italic\" font-family=\"DejaVu Serif, serif\">E</text><text x=\"204.2\" y=\"211.1\" text-anchor=\"start\" font-size=\"13\" fill=\"#111\" font-style=\"italic\" font-family=\"DejaVu Serif, serif\">F</text><text x=\"110.0\" y=\"76.0\" text-anchor=\"end\" font-size=\"13\" fill=\"#111\" font-style=\"italic\" font-family=\"DejaVu Serif, serif\">P</text><text x=\"166.5\" y=\"186.0\" text-anchor=\"end\" font-size=\"13\" fill=\"#111\" font-style=\"italic\" font-family=\"DejaVu Serif, serif\">Q</text><path d=\"M140.0,60.0 A20,20 0 0 0 110.6,42.3\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"138.0\" y=\"40.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#111\">118°</text><text x=\"154.0\" y=\"78.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#111\">x°</text><text x=\"200.5\" y=\"160.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#111\">y°</text><!--NTS--><text x=\"316\" y=\"226\" text-anchor=\"end\" font-size=\"10\" fill=\"#555\">Diagram not drawn to scale</text></svg>",
+    "topic": "Angles with parallel lines",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "the value of <i>x</i>,",
+      "marks": 1,
+      "ans": "<i>x</i> = 62",
+      "work": "180 − 118 (adj. ∠s on a str. line)"
+     },
+     {
+      "label": "(b)",
+      "text": "the value of <i>y</i>.",
+      "marks": 2,
+      "ans": "<i>y</i> = 118",
+      "work": "<i>x</i>° + <i>y</i>° = 180° (int. ∠s, <i>AB</i> // <i>CD</i>) [M1]"
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": 14,
+    "text": "A closed cylindrical can has a radius of 4 cm and a height of 11 cm.",
+    "fig": "<svg class=\"fig\" viewBox=\"0 0 240 216\" width=\"60mm\" height=\"54.0mm\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\" font-size=\"13\" stroke-linecap=\"round\"><ellipse cx=\"100\" cy=\"30\" rx=\"60\" ry=\"16\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"40.0\" y1=\"30.0\" x2=\"40.0\" y2=\"170.0\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"160.0\" y1=\"30.0\" x2=\"160.0\" y2=\"170.0\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M40,170 A60,16 0 0 0 160,170\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M40,170 A60,16 0 0 1 160,170\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"100.0\" y1=\"30.0\" x2=\"160.0\" y2=\"30.0\" stroke=\"#111\" stroke-width=\"1.2\"/><circle cx=\"100\" cy=\"30\" r=\"2\" fill=\"#111\"/><text x=\"130.0\" y=\"24.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#111\">4 cm</text><text x=\"168.0\" y=\"100.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#111\">11 cm</text><!--NTS--><text x=\"236\" y=\"211\" text-anchor=\"end\" font-size=\"10\" fill=\"#555\">Diagram not drawn to scale</text></svg>",
+    "topic": "Cylinder: volume, surface area and packing",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Calculate the volume of the can.",
+      "marks": 2,
+      "ans": "553 cm<sup>3</sup>",
+      "work": "π × 4<sup>2</sup> × 11 = 552.9…  [M1]"
+     },
+     {
+      "label": "(b)",
+      "text": "Calculate the total surface area of the can.",
+      "marks": 2,
+      "ans": "377 cm<sup>2</sup>",
+      "work": "2 × π × 4<sup>2</sup> + 2 × π × 4 × 11 = 32π + 88π = 120π  [M1]"
+     },
+     {
+      "label": "(c)",
+      "text": "The cans are packed upright in a box measuring 32 cm by 24 cm by 11 cm. Find the greatest number of cans that can fit in the box.",
+      "marks": 1,
+      "ans": "12",
+      "work": "Diameter 8 cm: 32 ÷ 8 = 4, 24 ÷ 8 = 3, 4 × 3 = 12"
+     },
+     {
+      "label": "(d)",
+      "text": "Find the volume of the space in the box that is not taken up by the cans.",
+      "marks": 2,
+      "ans": "1810 cm<sup>3</sup>",
+      "work": "32 × 24 × 11 = 8448 [M1]; 8448 − 12 × 552.92 = 1813.0 ≈ 1810"
+     }
+    ]
+   }
+  ]
+ },
+ "G1": {
+  "papers": [
+   {
+    "name": "Paper 1",
+    "qs": [
+     {
+      "n": 1,
+      "marks": 2,
+      "topic": "Place value",
+      "slug": "integers-rational-real-numbers"
+     },
+     {
+      "n": 2,
+      "marks": 2,
+      "topic": "Rounding",
+      "slug": "approximation-estimation"
+     },
+     {
+      "n": 3,
+      "marks": 2,
+      "topic": "Fractions and decimals",
+      "slug": null
+     },
+     {
+      "n": 4,
+      "marks": 2,
+      "topic": "Negative numbers",
+      "slug": "integers-rational-real-numbers"
+     },
+     {
+      "n": 5,
+      "marks": 2,
+      "topic": "Order of operations",
+      "slug": null
+     },
+     {
+      "n": 6,
+      "marks": 2,
+      "topic": "Fraction of a quantity",
+      "slug": null
+     },
+     {
+      "n": 7,
+      "marks": 2,
+      "topic": "Fractions, decimals and percentages",
+      "slug": "percentage"
+     },
+     {
+      "n": 8,
+      "marks": 3,
+      "topic": "Percentage and discount",
+      "slug": "percentage"
+     },
+     {
+      "n": 9,
+      "marks": 3,
+      "topic": "Ratio",
+      "slug": "ratio-rate-speed"
+     },
+     {
+      "n": 10,
+      "marks": 2,
+      "topic": "Simplifying algebra",
+      "slug": "basic-algebra"
+     },
+     {
+      "n": 11,
+      "marks": 2,
+      "topic": "Substitution",
+      "slug": "basic-algebra"
+     },
+     {
+      "n": 12,
+      "marks": 2,
+      "topic": "Writing algebraic expressions",
+      "slug": "basic-algebra"
+     },
+     {
+      "n": 13,
+      "marks": 2,
+      "topic": "Types of angles; angles on a straight line",
+      "slug": "angles-triangles-polygons"
+     },
+     {
+      "n": 14,
+      "marks": 2,
+      "topic": "Angles at a point",
+      "slug": "angles-triangles-polygons"
+     },
+     {
+      "n": 15,
+      "marks": 4,
+      "topic": "Line and rotational symmetry",
+      "slug": null
+     },
+     {
+      "n": 16,
+      "marks": 3,
+      "topic": "Perimeter and area of a rectangle",
+      "slug": "mensuration"
+     },
+     {
+      "n": 17,
+      "marks": 2,
+      "topic": "Area of a triangle and parallelogram",
+      "slug": "mensuration"
+     },
+     {
+      "n": 18,
+      "marks": 2,
+      "topic": "Area of a circle",
+      "slug": "mensuration"
+     },
+     {
+      "n": 19,
+      "marks": 2,
+      "topic": "Volume of a cuboid and cube",
+      "slug": "mensuration"
+     },
+     {
+      "n": 20,
+      "marks": 3,
+      "topic": "Pictograms",
+      "slug": "data-handling"
+     },
+     {
+      "n": 21,
+      "marks": 2,
+      "topic": "Money",
+      "slug": null
+     },
+     {
+      "n": 22,
+      "marks": 2,
+      "topic": "Rate",
+      "slug": "ratio-rate-speed"
+     }
+    ]
+   },
+   {
+    "name": "Paper 2",
+    "qs": [
+     {
+      "n": 1,
+      "marks": 3,
+      "topic": "Calculator work and rounding",
+      "slug": "approximation-estimation"
+     },
+     {
+      "n": 2,
+      "marks": 3,
+      "topic": "Factors, multiples and primes",
+      "slug": "primes-hcf-lcm"
+     },
+     {
+      "n": 3,
+      "marks": 3,
+      "topic": "Money",
+      "slug": null
+     },
+     {
+      "n": 4,
+      "marks": 2,
+      "topic": "Percentage",
+      "slug": "percentage"
+     },
+     {
+      "n": 5,
+      "marks": 2,
+      "topic": "Percentage increase",
+      "slug": "percentage"
+     },
+     {
+      "n": 6,
+      "marks": 2,
+      "topic": "GST",
+      "slug": "percentage"
+     },
+     {
+      "n": 7,
+      "marks": 3,
+      "topic": "Ratio: mixing a drink",
+      "slug": "ratio-rate-speed"
+     },
+     {
+      "n": 8,
+      "marks": 3,
+      "topic": "Rate and speed",
+      "slug": "ratio-rate-speed"
+     },
+     {
+      "n": 9,
+      "marks": 3,
+      "topic": "Algebra: perimeter of a rectangle",
+      "slug": "basic-algebra"
+     },
+     {
+      "n": 10,
+      "marks": 3,
+      "topic": "Angles in triangles",
+      "slug": "angles-triangles-polygons"
+     },
+     {
+      "n": 11,
+      "marks": 2,
+      "topic": "Angles on a straight line; vertically opposite angles",
+      "slug": "angles-triangles-polygons"
+     },
+     {
+      "n": 12,
+      "marks": 2,
+      "topic": "Symmetry of letters",
+      "slug": null
+     },
+     {
+      "n": 13,
+      "marks": 7,
+      "topic": "Floor plan: perimeter, area and tiling cost",
+      "slug": "mensuration"
+     },
+     {
+      "n": 14,
+      "marks": 7,
+      "topic": "Fish tank: volume and surface area",
+      "slug": "mensuration"
+     },
+     {
+      "n": 15,
+      "marks": 5,
+      "topic": "Bar graphs",
+      "slug": "data-handling"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Paper 1",
+    "n": 6,
+    "text": "Siti has $60. She spends <span class=\"fr\"><span>2</span><span>5</span></span> of it on food and <span class=\"fr\"><span>1</span><span>4</span></span> of it on transport. How much money does she have left?",
+    "fig": "",
+    "topic": "Fraction of a quantity",
+    "parts": [
+     {
+      "label": "",
+      "text": "",
+      "marks": 2,
+      "ans": "$21",
+      "work": "Food $24, transport $15 [M1]; 60 − 24 − 15"
+     }
+    ]
+   },
+   {
+    "paper": "Paper 1",
+    "n": 14,
+    "text": "The diagram shows three angles at a point. Find the value of <i>x</i>.",
+    "fig": "<svg class=\"fig\" viewBox=\"0 0 270 231\" width=\"72mm\" height=\"61.6mm\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\" font-size=\"13\" stroke-linecap=\"round\"><line x1=\"150.0\" y1=\"110.0\" x2=\"245.0\" y2=\"110.0\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"150.0\" y1=\"110.0\" x2=\"150.0\" y2=\"15.0\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"150.0\" y1=\"110.0\" x2=\"88.9\" y2=\"182.8\" stroke=\"#111\" stroke-width=\"1.6\"/><polyline points=\"162.0,110.0 162.0,98.0 150.0,98.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/><path d=\"M150.0,88.0 A22,22 0 0 0 135.9,126.9\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.2\"/><path d=\"M130.7,133.0 A30,30 0 0 0 180.0,110.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"106.8\" y=\"94.3\" text-anchor=\"middle\" font-size=\"12\" fill=\"#111\">140°</text><text x=\"175.0\" y=\"153.3\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\">x°</text><!--NTS--><text x=\"266\" y=\"226\" text-anchor=\"end\" font-size=\"10\" fill=\"#555\">Diagram not drawn to scale</text></svg>",
+    "topic": "Angles at a point",
+    "parts": [
+     {
+      "label": "",
+      "text": "",
+      "marks": 2,
+      "ans": "<i>x</i> = 130",
+      "work": "360 − 90 − 140 (∠s at a point) [M1]"
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": 13,
+    "text": "The diagram shows the floor plan of a room. All corners are right angles.",
+    "fig": "<svg class=\"fig\" viewBox=\"0 0 250 221\" width=\"72mm\" height=\"63.6mm\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\" font-size=\"13\" stroke-linecap=\"round\"><polygon points=\"30.0,30.0 140.0,30.0 140.0,74.0 206.0,74.0 206.0,162.0 30.0,162.0\" fill=\"#eef3fa\" stroke=\"#111\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><text x=\"118.0\" y=\"180.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\">8 m</text><text x=\"22.0\" y=\"101.0\" text-anchor=\"end\" font-size=\"13\" fill=\"#111\">6 m</text><text x=\"173.0\" y=\"66.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\">3 m</text><text x=\"132.0\" y=\"57.0\" text-anchor=\"end\" font-size=\"13\" fill=\"#111\">2 m</text><!--NTS--><text x=\"246\" y=\"216\" text-anchor=\"end\" font-size=\"10\" fill=\"#555\">Diagram not drawn to scale</text></svg>",
+    "topic": "Floor plan: perimeter, area and tiling cost",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Find the perimeter of the room.",
+      "marks": 2,
+      "ans": "28 m",
+      "work": "8 + 6 + 3 + 2 + 5 + 4 = 28 [M1 for finding missing sides 5 m and 4 m]"
+     },
+     {
+      "label": "(b)",
+      "text": "Find the area of the floor.",
+      "marks": 2,
+      "ans": "42 m<sup>2</sup>",
+      "work": "8 × 6 − 3 × 2 = 48 − 6  [M1]"
+     },
+     {
+      "label": "(c)",
+      "text": "The floor is covered with square tiles of side 0.5 m. How many tiles are needed?",
+      "marks": 1,
+      "ans": "168",
+      "work": "Each tile 0.25 m<sup>2</sup>; 42 ÷ 0.25"
+     },
+     {
+      "label": "(d)",
+      "text": "Tiles are sold in boxes of 10. Each box costs $36. Find the cost of buying enough boxes of tiles.",
+      "marks": 2,
+      "ans": "$612",
+      "work": "168 ÷ 10 = 16.8 → 17 boxes [M1]; 17 × 36"
+     }
+    ]
+   }
+  ]
+ }
+}

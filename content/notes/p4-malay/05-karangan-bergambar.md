@@ -6,6 +6,7 @@ short: "Pendahuluan, isi, penutup, using the pictures"
 icon: "🖼"
 order: 5
 date: 2026-12-04
+updated: 2026-12-18
 ---
 ## Key ideas: understand each picture
 
@@ -40,6 +41,20 @@ Picture: a girl drops her purse; a boy picks it up and returns it.
 - Only describing the pictures without a story.
 - Forgetting the pengajaran in the ending.
 - Mixing tenses or using English words.
+
+## Frequently asked questions
+
+### How do you write a karangan bergambar?
+
+Look at each picture in order, plan what happens at the start, middle and end, use the given words, and write in paragraphs with a clear introduction, story and ending, using peribahasa and descriptive words where they fit.
+
+### How long should a P4 karangan bergambar be?
+
+Follow the word count stated in the question. Plan for a clear beginning, middle and end rather than writing as much as possible.
+
+### How can my child improve their Malay composition?
+
+Read Malay storybooks, keep a list of useful phrases and peribahasa, practise planning with the pictures, and check spelling and imbuhan after writing.
 
 ## Try these
 

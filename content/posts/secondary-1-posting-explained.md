@@ -1,12 +1,17 @@
 ---
 title: "Secondary 1 Posting Explained: PSLE Score, Choice Order and Tie-Breakers"
-seo_title: "S1 Posting Explained: How Secondary School Posting Works"
-description: "How Secondary 1 posting works: Posting Groups, your 6 school choices, cut-off points, tie-breakers, affiliation and what to do after the posting results."
+seo_title: "S1 Posting Results 2026: 18 Dec Date, How to Check & How Posting Works"
+description: "2026 S1 posting results are out on Friday 18 December 2026 at 9am. How secondary school posting works: Posting Groups, 6 choices, cut-off points and tie-breakers."
 date: 2026-12-03
+updated: 2026-12-18
 category: PSLE
 author: Tutor Trust SG
 draft: false
 ---
+> **Results are out:** see [what to do after the 2026 S1 posting results](/resources/preparing-for-secondary-1-after-posting-results/), [how to appeal for a school transfer](/resources/how-to-appeal-secondary-school-posting/), [what G1, G2 and G3 mean](/resources/full-subject-based-banding-sec-guide/) and [when to start Sec 1 tuition](/resources/when-to-start-sec-1-tuition/).
+>
+> **2026 S1 posting results date:** MOE released the 2026 Secondary 1 posting results on **Friday 18 December 2026 at 9am**. Check them on the [S1 Portal](https://www.moe.gov.sg/s1-posting) with a parent's Singpass, by SMS (if you gave a local mobile number when applying), or at your child's primary school. Students do not need to report to their posted school on results day; posted schools send instructions through Parents Gateway from the afternoon of 18 December. Source: [MOE, Date of 2026 Secondary 1 Posting Results](https://www.moe.gov.sg/news/press-releases/20261211-date-of-2026-secondary-1-posting-results).
+
 Your child has their PSLE results, and the next big step is **Secondary 1 (S1) posting**. This guide explains how MOE decides which secondary school your child goes to, why the order of your choices matters, and what you can do after the results are out.
 
 ## The three things that decide S1 posting
@@ -73,7 +78,7 @@ If your child's primary school is affiliated to a secondary school, they can get
 For students who sat the PSLE in 2026, MOE has announced these dates:
 
 - **S1 Option exercise:** 24 November to 30 November 2026 (now closed).
-- **S1 Posting results:** tentatively **Friday, 18 December 2026**. MOE will confirm the date.
+- **S1 Posting results:** **Friday, 18 December 2026, 9am** (confirmed by MOE on 11 December 2026).
 
 ## After the posting results: what to do next
 
@@ -89,6 +94,24 @@ For students who sat the PSLE in 2026, MOE has announced these dates:
 - **Review weak PSLE topics.** Gaps in fractions, ratio and problem-solving carry straight into secondary Maths.
 - **Preview Sec 1 Maths and Science.** Algebra and the more detailed secondary Science topics are where many students struggle in Term 1.
 - **Build routines.** Secondary school has more subjects and more independent work, so steady weekly revision habits make a big difference.
+
+## Frequently asked questions
+
+### When are the 2026 S1 posting results released?
+
+MOE releases the 2026 Secondary 1 posting results on Friday, 18 December 2026, at 9am. These students start Secondary 1 in January 2027.
+
+### How do I check my child's S1 posting results?
+
+Log in to the S1 Portal on MOE's website with a parent's Singpass from 9am on 18 December 2026. You will also get an SMS if you gave a local mobile number when applying, or you can collect the results at your child's primary school.
+
+### How does secondary school posting work?
+
+Students are posted by PSLE Score first, then by citizenship, then by the order of their 6 school choices, and finally by computerised balloting if there is still a tie. A student can only be posted to a school if their score meets that school's cut-off point for their Posting Group.
+
+### Can I appeal for a different secondary school?
+
+Yes. You apply directly to the school you want. Your child's PSLE Score must meet that school's cut-off point, a place must be available, and your child should report to the posted school until the appeal outcome is known.
 
 ## Need help preparing for Secondary 1?
 

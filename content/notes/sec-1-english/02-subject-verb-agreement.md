@@ -6,6 +6,7 @@ short: "Singular and plural subjects, tricky words, phrases in between"
 icon: "S=V"
 order: 2
 date: 2026-12-03
+updated: 2026-12-18
 ---
 A verb must **agree** with its subject: a singular subject takes a singular verb, and a plural subject takes a plural verb. This rule is tested often in grammar and editing questions.
 
@@ -31,6 +32,20 @@ A verb must **agree** with its subject: a singular subject takes a singular verb
 - Matching the verb to the nearest noun instead of the subject: ✗ *The list of names are long.* ✓ *The list of names **is** long.*
 - Using a plural verb with "each" or "everyone".
 - Forgetting that "news", "mathematics" and "physics" are singular.
+
+## Frequently asked questions
+
+### What is subject-verb agreement?
+
+The verb must match its subject in number: a singular subject takes a singular verb (The boy runs) and a plural subject takes a plural verb (The boys run).
+
+### What are examples of tricky subject-verb agreement?
+
+'Each of the students has a book' (each is singular). 'Neither the teacher nor the students were late' (the verb agrees with the nearer subject). 'The news is good' (news is singular).
+
+### Does 'everyone' take a singular or plural verb?
+
+Singular: 'Everyone is here.' Words like everyone, everybody, someone, nobody and each take singular verbs.
 
 ## Try these
 

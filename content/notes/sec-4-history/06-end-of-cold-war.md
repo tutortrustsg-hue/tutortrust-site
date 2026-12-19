@@ -1,12 +1,15 @@
 ---
 title: "The End of the Cold War"
-seo_title: "Sec 4 History: Why the Cold War Ended, Gorbachev and 1989"
-description: "Free Secondary 4 History notes on the end of the Cold War: Gorbachev's reforms, economic problems in the USSR, the fall of the Berlin Wall in 1989, and the collapse of the USSR in 1991."
+seo_title: "Why Did the Cold War End? Gorbachev, 1989 and 1991 | Sec 4 History"
+description: "Why did the Cold War end? Gorbachev's reforms, the USSR's economic problems, the fall of the Berlin Wall in 1989 and the collapse of the USSR in 1991. Free Sec 4 History notes."
 short: "Gorbachev, 1989, collapse of the USSR"
 icon: "🧱"
 order: 6
 date: 2026-12-04
+updated: 2026-12-16
 ---
+**In short:** The Cold War ended between 1989 and 1991. A failing Soviet economy, the cost of the arms race, Gorbachev's reforms (glasnost and perestroika) and his decision not to use force in Eastern Europe led to the fall of the Berlin Wall in November 1989 and the break-up of the USSR in December 1991.
+
 ## Key events
 
 | Date | Event |
@@ -34,6 +37,20 @@ The Soviet economy was **inefficient** and growing slowly, while huge sums were 
 
 - Thinking the Berlin Wall fell in 1991 (it fell in **1989**).
 - Giving credit to only one person or factor.
+
+## Frequently asked questions
+
+### Why did the Cold War end?
+
+The main reasons were: the Soviet economy could not keep up with military spending; Gorbachev's reforms loosened the Communist Party's control; he abandoned the Brezhnev Doctrine, so Eastern European countries could leave communism; pressure from the USA under Reagan; and nationalist movements inside the Soviet republics.
+
+### When did the Cold War end?
+
+Most historians date the end to 1989–1991. The Berlin Wall fell on 9 November 1989, and the USSR was dissolved on 26 December 1991.
+
+### What role did Gorbachev play in ending the Cold War?
+
+Gorbachev became Soviet leader in 1985. He introduced glasnost (openness) and perestroika (restructuring), signed arms-reduction agreements with the USA such as the 1987 INF Treaty, and did not send troops to stop the 1989 revolutions in Eastern Europe.
 
 ## Try these
 

@@ -6,6 +6,7 @@ short: "Reactivity series, displacement, extraction, rusting"
 icon: "🔩"
 order: 4
 date: 2026-12-04
+updated: 2026-12-18
 ---
 ## Key ideas: reactivity series (most to least reactive)
 
@@ -41,6 +42,20 @@ Aluminium is **more reactive than carbon**, so carbon **cannot remove oxygen** f
 
 - Saying copper reacts with dilute acid.
 - Saying alloys are compounds (they are **mixtures**).
+
+## Frequently asked questions
+
+### What is the reactivity series of metals?
+
+It is a list of metals in order of how reactive they are. A common order is potassium, sodium, calcium, magnesium, aluminium, (carbon), zinc, iron, lead, (hydrogen), copper, silver, gold. Metals higher up react more vigorously and form more stable compounds.
+
+### How do you remember the reactivity series?
+
+Use a mnemonic for K, Na, Ca, Mg, Al, C, Zn, Fe, Pb, H, Cu, Ag, Au, for example: 'Please Send Cats, Monkeys And Cute Zebras Into Lead Hot Countries Signed Gordon'. Make up your own if it is easier to remember.
+
+### How does the reactivity series predict displacement reactions?
+
+A more reactive metal displaces a less reactive metal from a solution of its salt. For example, zinc displaces copper from copper(II) sulfate solution, but copper cannot displace zinc.
 
 ## Try these
 

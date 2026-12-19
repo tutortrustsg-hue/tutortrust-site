@@ -1,0 +1,21 @@
+{
+ "order": 88,
+ "group": "Junior College",
+ "subject": "jcliterature",
+ "level": "jc",
+ "short": "JC Literature (H1 & H2)",
+ "color": "#6d28d9",
+ "icon": "📚",
+ "fullPdf": true,
+ "subjectLink": ["subjects/jc/h2-humanities/", "JC Humanities tuition"],
+ "educationalLevel": "Junior College 1, Junior College 2",
+ "about": "Literature in English",
+ "title": "JC Literature in English Notes (H1 & H2 A-Level)",
+ "seo_title": "JC Literature Notes (H1/H2 A-Level): Free Notes | Tutor Trust SG",
+ "description": "Free JC H1 and H2 Literature in English notes for A-Level: close critical reading, unseen analysis, comparing texts, context and critical perspectives, and writing an argued A-Level essay.",
+ "intro": "Free notes for JC H1 and H2 Literature in English (A-Level) in Singapore. Each topic has the key method, a worked example, common mistakes and practice with answers. Examples are original or from public-domain works.",
+ "order_note": "Start with close reading and the essay method, then practise comparison and context.",
+ "pdf_t1": "JC Literature (H1 & H2)",
+ "pdf_t2": "Topical Notes",
+ "pdf_sub": "Close reading, unseen, comparison, context and essays · Methods, worked examples, common mistakes and practice with answers"
+}
