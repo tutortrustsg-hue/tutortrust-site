@@ -93,15 +93,25 @@ assert.match(sub, /ttCaptureLead/);
 const INTENT_SLUGS = [
   "psle-english-tuition",
   "psle-science-tuition",
+  "psle-math-tuition",
   "primary-chinese-tuition",
   "sec-1-2-science-tuition",
+  "sec-emath-amath-tuition",
+  "secondary-science-tuition",
   "secondary-humanities-tuition",
   "jc-gp-tuition",
+  "jc-h2-math-chemistry-tuition",
   "home-tuition-tampines",
   "home-tuition-bishan",
+  "home-tuition-bishan-toa-payoh",
   "home-tuition-bukit-timah",
+  "home-tuition-bukit-timah-clementi",
   "home-tuition-jurong",
+  "home-tuition-tampines-pasir-ris",
+  "home-tuition-punggol-sengkang",
   "home-tuition-woodlands",
+  "home-tuition-woodlands-yishun",
+  "tuition",
 ];
 const INTENT_URLS = INTENT_SLUGS.map(s => `https://tutortrust.sg/${s}/`);
 const INTENT_PATHS = INTENT_SLUGS.map(s => `${s}/index.html`);
@@ -111,8 +121,8 @@ const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
 const before = fs.readFileSync(path.join(root, "tests/fixtures/sitemap-urls.txt"), "utf8").trim().split("\n");
 assert.equal(before.length, 704);
 const NEW_NOTE_URLS = ["https://tutortrust.sg/resources/sec-3-4-social-studies/", "https://tutortrust.sg/resources/sec-3-4-social-studies/source-based-case-study/", "https://tutortrust.sg/resources/sec-3-4-social-studies/structured-response-questions/", "https://tutortrust.sg/resources/sec-3-4-social-studies/citizenship-and-governance/", "https://tutortrust.sg/resources/sec-3-4-social-studies/living-in-a-diverse-society/", "https://tutortrust.sg/resources/sec-3-4-social-studies/being-part-of-a-globalised-world/", "https://tutortrust.sg/resources/sec-3-4-poa/", "https://tutortrust.sg/resources/sec-3-4-poa/accounting-equation-double-entry/", "https://tutortrust.sg/resources/sec-3-4-poa/ledger-trial-balance/", "https://tutortrust.sg/resources/sec-3-4-poa/financial-statements/", "https://tutortrust.sg/resources/sec-3-4-poa/adjustments/", "https://tutortrust.sg/resources/sec-3-4-poa/bank-reconciliation-errors/", "https://tutortrust.sg/resources/sec-3-4-poa/ratio-analysis/", "https://tutortrust.sg/resources/sec-3-4-geography/", "https://tutortrust.sg/resources/sec-3-4-geography/plate-tectonics/", "https://tutortrust.sg/resources/sec-3-4-geography/earthquakes-volcanoes/", "https://tutortrust.sg/resources/sec-3-4-geography/weather-and-climate/", "https://tutortrust.sg/resources/sec-3-4-geography/climate-change/", "https://tutortrust.sg/resources/sec-3-4-geography/tourism/", "https://tutortrust.sg/resources/sec-3-4-geography/geographical-investigation/", "https://tutortrust.sg/resources/sec-3-4-literature/", "https://tutortrust.sg/resources/sec-3-4-literature/literary-devices/", "https://tutortrust.sg/resources/sec-3-4-literature/unseen-poetry/", "https://tutortrust.sg/resources/sec-3-4-literature/prose-analysis/", "https://tutortrust.sg/resources/sec-3-4-literature/drama/", "https://tutortrust.sg/resources/sec-3-4-literature/writing-literature-essay/", "https://tutortrust.sg/resources/sec-chinese/", "https://tutortrust.sg/resources/sec-chinese/secondary-chinese-strategy/", "https://tutortrust.sg/resources/sec-chinese/composition-narrative-argumentative/", "https://tutortrust.sg/resources/sec-chinese/email-practical-writing/", "https://tutortrust.sg/resources/sec-chinese/comprehension-techniques/", "https://tutortrust.sg/resources/sec-chinese/oral-reading-conversation/", "https://tutortrust.sg/resources/sec-malay/", "https://tutortrust.sg/resources/sec-malay/secondary-malay-strategy/", "https://tutortrust.sg/resources/sec-malay/karangan-structure/", "https://tutortrust.sg/resources/sec-malay/email-writing/", "https://tutortrust.sg/resources/sec-malay/kefahaman/", "https://tutortrust.sg/resources/sec-malay/lisan/", "https://tutortrust.sg/resources/sec-tamil/", "https://tutortrust.sg/resources/sec-tamil/secondary-tamil-strategy/", "https://tutortrust.sg/resources/sec-tamil/katturai-structure/", "https://tutortrust.sg/resources/sec-tamil/email-writing/", "https://tutortrust.sg/resources/sec-tamil/karuththarithal/", "https://tutortrust.sg/resources/sec-tamil/vaaimozhi/", "https://tutortrust.sg/resources/jc-geography/", "https://tutortrust.sg/resources/jc-geography/essay-data-response-skills/", "https://tutortrust.sg/resources/jc-geography/tropical-climates-landforms/", "https://tutortrust.sg/resources/jc-geography/drainage-basins-hydrology/", "https://tutortrust.sg/resources/jc-geography/global-production-development/", "https://tutortrust.sg/resources/jc-geography/urbanisation-sustainable-cities/", "https://tutortrust.sg/resources/jc-literature/", "https://tutortrust.sg/resources/jc-literature/close-critical-reading/", "https://tutortrust.sg/resources/jc-literature/unseen-analysis/", "https://tutortrust.sg/resources/jc-literature/comparing-texts/", "https://tutortrust.sg/resources/jc-literature/context-critical-perspectives/", "https://tutortrust.sg/resources/jc-literature/a-level-essay/"];
-assert.equal(locs.length, 798);
-assert.equal(new Set(locs).size, 798);
+assert.equal(locs.length, 808);
+assert.equal(new Set(locs).size, 808);
 const extra = locs.filter(u => !before.includes(u));
 assert.deepEqual([...extra].sort(), [GUIDE_URL, POST_URL, "https://tutortrust.sg/get-a-tutor/", ...MAGNETS.map(([, url]) => url), ...INTENT_URLS, ...NEW_NOTE_URLS, "https://tutortrust.sg/learn/", "https://tutortrust.sg/learn/p1-english/", "https://tutortrust.sg/learn/p1-english/short-e/", "https://tutortrust.sg/tutors/arushi/", "https://tutortrust.sg/learn/p1-english/short-i/", "https://tutortrust.sg/learn/p1-english/short-o/", "https://tutortrust.sg/learn/p1-maths/", "https://tutortrust.sg/learn/p1-maths/addition/", "https://tutortrust.sg/learn/p1-science/", "https://tutortrust.sg/learn/p1-science/five-senses/", "https://tutortrust.sg/learn/p1-maths/subtraction/", "https://tutortrust.sg/learn/p1-maths/numbers-to-20/", "https://tutortrust.sg/learn/p1-maths/shapes/", "https://tutortrust.sg/learn/p1-chinese/", "https://tutortrust.sg/resources/when-to-start-sec-1-tuition/", "https://tutortrust.sg/resources/how-to-appeal-secondary-school-posting/", "https://tutortrust.sg/resources/psle-science-open-ended-questions-experimental-design/", "https://tutortrust.sg/resources/sec-1-maths-practice-papers/", "https://tutortrust.sg/resources/sec-1-maths-practice-papers/g1/", "https://tutortrust.sg/resources/sec-1-maths-practice-papers/g2/", "https://tutortrust.sg/resources/sec-1-maths-practice-papers/g3/"].sort());
 for (const u of before) assert.ok(locs.includes(u), `missing previous sitemap URL ${u}`);
@@ -275,4 +285,4 @@ assert.equal(sha(path.join(dist, "robots.txt")), "0c39319c3594fd357a84015254362b
 assert.equal(sha(path.join(dist, "_redirects")), "7386c8cb33689e5ae297045cacfbad3be70d440bdefc6ada0bd94f191da4d4e4");
 assert.doesNotMatch(fs.readFileSync(path.join(dist, "_redirects"), "utf8"), /psle-sec-2027-term-1-checklist/);
 
-console.log("✓ parent guides, the get-a-tutor page, and the 11 subject and neighbourhood guides build together");
+console.log("✓ parent guides, the get-a-tutor page, and the subject and neighbourhood guides build together");
