@@ -451,14 +451,14 @@ def two_tangents(mm=62):
     b += T(Tp[0]-34, Tp[1]+4, '50°', 'middle', 12)
     return svg(310, 220, b + NTS(310, 220), 72)
 
-def bearings_fig(mm=78):
-    A = (60, 170); Bp = at(*A, 150, 90-70); C = at(*Bp, 106, 90-160)
+def bearings_fig(mm=78, b1=70, b2=160, l1='120 m', l2='85 m', n1=150, n2=106, names=('A', 'B', 'C')):
+    A = (60, 170); Bp = at(*A, n1, 90-b1); C = at(*Bp, n2, 90-b2)
     b = L(*A, *Bp) + L(*Bp, *C) + L(*A, *C, 1.2, '5 4')
     for p in (A, Bp):
         b += L(p[0], p[1], p[0], p[1]-50, 1) + P([(p[0]-4, p[1]-42), (p[0], p[1]-52), (p[0]+4, p[1]-42)], 1, close=False) + T(p[0], p[1]-56, 'N', size=10, bold=True)
-    b += T(A[0]-8, A[1]+4, 'A', 'end', it=True) + T(Bp[0]+8, Bp[1]-2, 'B', 'start', it=True) + T(C[0]+8, C[1]+6, 'C', 'start', it=True)
-    b += T((A[0]+Bp[0])/2+6, (A[1]+Bp[1])/2+18, '120 m', 'start', 12) + T((Bp[0]+C[0])/2+8, (Bp[1]+C[1])/2, '85 m', 'start', 12)
-    b += T(A[0]+16, A[1]-30, '070°', 'start', 11) + T(Bp[0]+14, Bp[1]-24, '160°', 'start', 11)
+    b += T(A[0]-8, A[1]+4, names[0], 'end', it=True) + T(Bp[0]+8, Bp[1]-2, names[1], 'start', it=True) + T(C[0]+8, C[1]+6, names[2], 'start', it=True)
+    b += T((A[0]+Bp[0])/2+6, (A[1]+Bp[1])/2+18, l1, 'start', 12) + T((Bp[0]+C[0])/2+8, (Bp[1]+C[1])/2, l2, 'start', 12)
+    b += T(A[0]+16, A[1]-30, f'{b1:03d}°', 'start', 11) + T(Bp[0]+14, Bp[1]-24, f'{b2:03d}°', 'start', 11)
     return svg(330, 240, b + NTS(330, 240), mm)
 
 def travel_graph(pts, xticks, ymax, ystep, xlab='Time', ylab='Distance from home (km)', mm=100):
@@ -505,3 +505,74 @@ def trig_axes(fn=None, ymin=-3, ymax=5, mm=110, label=''):
         pts = [(x0 + d*sx, yz(fn(d))) for d in [i*0.5 for i in range(361)]]
         b += P(pts, 1.8, close=False, c='#c0262d') + T(x1 - 4, yz(ymax) + 14, label, 'end', 12, True, c='#c0262d')
     return svg(w, h, b, mm)
+
+# ---------- Sec 4 helpers ----------
+def cyclic_quad(labels=('A', 'B', 'C', 'D'), angs=(115, 200, 300, 40), notes=(), centre=True, chords=(), mm=62):
+    O = (130, 110); r = 90
+    pts = [at(*O, r, a) for a in angs]
+    b = f'<circle cx="{O[0]}" cy="{O[1]}" r="{r}" fill="none" stroke="{INK}" stroke-width="1.6"/>' + P(pts)
+    for i, j in chords: b += L(*pts[i], *pts[j], 1.3)
+    if centre: b += f'<circle cx="{O[0]}" cy="{O[1]}" r="2.5" fill="{INK}"/>' + T(O[0]+8, O[1]+4, 'O', 'start', it=True)
+    for (x, y), t, a in zip(pts, labels, angs):
+        lx, ly = at(*O, r+14, a); b += T(lx, ly+4, t, it=True)
+    for i, t, dx, dy in notes: b += T(pts[i][0]+dx, pts[i][1]+dy, t, size=12)
+    return svg(260, 225, b + NTS(260, 225), mm)
+
+def parallelogram_vec(mm=80):
+    O, A, Bq, C = (40, 160), (230, 160), (290, 50), (100, 50)
+    M = ((A[0]+Bq[0])/2, (A[1]+Bq[1])/2)
+    b = P([O, A, Bq, C]) + L(*O, *Bq, 1.1, '5 4') + L(*C, *M, 1.1, '5 4')
+    b += T(O[0]-8, O[1]+6, 'O', 'end', it=True) + T(A[0]+8, A[1]+6, 'A', 'start', it=True) + T(Bq[0]+8, Bq[1], 'B', 'start', it=True) + T(C[0]-8, C[1], 'C', 'end', it=True) + T(M[0]+8, M[1]+4, 'M', 'start', it=True)
+    b += T((O[0]+A[0])/2, O[1]+18, '<tspan font-weight="700">a</tspan>', size=13) + T((O[0]+C[0])/2-12, (O[1]+C[1])/2, '<tspan font-weight="700">c</tspan>', 'end', 13)
+    return svg(330, 190, b + NTS(330, 190), mm)
+
+def triangle_vec(mm=80):
+    O, A, Bq = (40, 170), (190, 170), (120, 30)
+    Pp = (A[0] + (Bq[0]-A[0])/3, A[1] + (Bq[1]-A[1])/3); Qq = ((O[0]+Bq[0])/2, (O[1]+Bq[1])/2); R = (O[0] + 2*(A[0]-O[0]), O[1])
+    b = P([O, A, Bq]) + L(*A, *R, 1.2) + L(*Qq, *R, 1.1, '5 4')
+    for (x, y), t, dx, dy in ((O, 'O', -8, 6), (A, 'A', 0, 18), (Bq, 'B', 0, -8), (Pp, 'P', 10, 0), (Qq, 'Q', -10, 0), (R, 'R', 8, 6)):
+        b += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="2.5" fill="{INK}"/>' + T(x+dx, y+dy, t, 'end' if dx < 0 else ('start' if dx > 0 else 'middle'), it=True)
+    b += T((O[0]+A[0])/2, O[1]+18, '<tspan font-weight="700">a</tspan>', size=13) + T((O[0]+Bq[0])/2-16, (O[1]+Bq[1])/2+20, '<tspan font-weight="700">b</tspan>', 'end', 13)
+    return svg(360, 200, b + NTS(360, 200), mm)
+
+def tangent_secant(mm=66):
+    O = (110, 115); r = 75
+    A = at(*O, r, 90); Bq = at(*O, r, 160); C = at(*O, r, 290)
+    # tangent at A, meets line CB extended at T
+    tx, ty = -math.sin(math.radians(90)), -math.cos(math.radians(90))  # tangent direction in svg coords
+    import itertools
+    # line through C and B: C + s(B - C)
+    dxl, dyl = Bq[0]-C[0], Bq[1]-C[1]
+    # solve A + u*(tx,ty) = C + s*(dxl,dyl)
+    det = tx*(-dyl) - ty*(-dxl)
+    u = ((C[0]-A[0])*(-dyl) - (C[1]-A[1])*(-dxl)) / det
+    Tp = (A[0]+u*tx, A[1]+u*ty)
+    b = f'<circle cx="{O[0]}" cy="{O[1]}" r="{r}" fill="none" stroke="{INK}" stroke-width="1.6"/>' + L(*A, *Tp) + L(*C, *Tp) + L(*A, *Bq, 1.3) + L(*A, *C, 1.3)
+    for (x, y), t, dx, dy in ((A, 'A', 0, -8), (Bq, 'B', -6, 16), (C, 'C', 10, 8), (Tp, 'T', -8, 4)):
+        b += T(x+dx, y+dy, t, 'end' if dx < 0 else ('start' if dx > 0 else 'middle'), it=True)
+    xs = [p[0] for p in (A, Bq, C, Tp)] + [O[0]-r, O[0]+r]; ys = [p[1] for p in (A, Bq, C, Tp)] + [O[1]-r, O[1]+r]
+    ox, oy = min(xs) - 30, min(ys) - 30; w, h = max(xs) - ox + 30, max(ys) - oy + 30
+    return f'<svg class="fig" viewBox="{ox:.0f} {oy:.0f} {w:.0f} {h+16:.0f}" width="{mm}mm" xmlns="http://www.w3.org/2000/svg" font-family="Inter, DejaVu Sans, sans-serif" font-size="13">{b}<text x="{ox+w-4:.0f}" y="{oy+h+10:.0f}" text-anchor="end" font-size="10" fill="#555">Diagram not drawn to scale</text></svg>'
+
+def lin_grid(xmin, xmax, xstep, ymin, ymax, ystep, w_mm, h_mm, xname, yname, line=None, label=''):
+    pad_l, pad_t = 14, 6
+    sx = w_mm/(xmax-xmin); sy = h_mm/(ymax-ymin)
+    X = lambda x: pad_l + (x-xmin)*sx; Yv = lambda y: pad_t + (ymax-y)*sy
+    b = ''
+    for i in range(0, int(round(w_mm))+1, 2):
+        b += L(pad_l+i, pad_t, pad_l+i, pad_t+h_mm, 0.35 if i % 10 else 0.6, c='#7a9cc6' if i % 10 else '#3d6aa6')
+    for j in range(0, int(round(h_mm))+1, 2):
+        b += L(pad_l, pad_t+j, pad_l+w_mm, pad_t+j, 0.35 if j % 10 else 0.6, c='#7a9cc6' if j % 10 else '#3d6aa6')
+    b += L(X(xmin), Yv(max(ymin, 0)), X(xmax)+3, Yv(max(ymin, 0)), 0.9) + L(X(xmin), Yv(ymin), X(xmin), Yv(ymax)-3, 0.9)
+    v = xmin
+    while v <= xmax + 1e-9:
+        b += T(X(v), Yv(max(ymin, 0))+5, f'{v:g}', 'middle', 3.4); v += xstep
+    v = ymin
+    while v <= ymax + 1e-9:
+        b += T(X(xmin)-1.8, Yv(v)+1.2, f'{v:g}', 'end', 3.4); v += ystep
+    b += T(X(xmax)+4, Yv(max(ymin, 0))+1.5, xname, 'start', 4.2, True) + T(X(xmin)+2, Yv(ymax)-2, yname, 'start', 4.2, True)
+    if line:
+        (x1, y1), (x2, y2) = line
+        b += L(X(x1), Yv(y1), X(x2), Yv(y2), 0.7, c='#c0262d') + T(X(x2)-2, Yv(y2)+5, label, 'end', 4, True, c='#c0262d')
+    W = w_mm + pad_l + 16
+    return svg(W, h_mm + pad_t + 10, b, W, 'fig grid')

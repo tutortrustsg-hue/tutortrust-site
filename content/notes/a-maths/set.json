@@ -22,8 +22,14 @@
   "pdf_t2": "Topical Notes (Sec 3–4)",
   "pdf_sub": "For Sec 3 and Sec 4 A-Maths · Key ideas, worked examples, common mistakes and practice questions with answers",
   "papers": [
-    "resources/sec-3-maths-practice-papers/a-maths/",
-    "Free A-Maths practice paper (Sec 3, G3)",
-    "100-mark exam-style paper with a full answer key · printable PDF · free"
+    "resources/sec-4-maths-practice-papers/a-maths/",
+    "Free A-Maths practice papers (Sec 3 and Sec 4)",
+    "Sec 4 prelim-style Paper 1 and 2, plus a Sec 3 paper · with answer keys · free"
+  ],
+  "related": [
+    [
+      "resources/sec-3-maths-practice-papers/a-maths/",
+      "Sec 3 A-Maths practice paper"
+    ]
   ]
 }
