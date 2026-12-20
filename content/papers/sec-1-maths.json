@@ -1,8 +1,10 @@
 {
- "G3": {
+ "sec-1-g3-maths": {
   "papers": [
    {
     "name": "Paper 1",
+    "dur": "1 hour 15 minutes",
+    "marks": 50,
     "qs": [
      {
       "n": 1,
@@ -104,6 +106,8 @@
    },
    {
     "name": "Paper 2",
+    "dur": "1 hour 15 minutes",
+    "marks": 50,
     "qs": [
      {
       "n": 1,
@@ -235,10 +239,12 @@
    }
   ]
  },
- "G2": {
+ "sec-1-g2-maths": {
   "papers": [
    {
     "name": "Paper 1",
+    "dur": "1 hour 15 minutes",
+    "marks": 50,
     "qs": [
      {
       "n": 1,
@@ -370,6 +376,8 @@
    },
    {
     "name": "Paper 2",
+    "dur": "1 hour 15 minutes",
+    "marks": 50,
     "qs": [
      {
       "n": 1,
@@ -550,10 +558,12 @@
    }
   ]
  },
- "G1": {
+ "sec-1-g1-maths": {
   "papers": [
    {
     "name": "Paper 1",
+    "dur": "1 hour 15 minutes",
+    "marks": 50,
     "qs": [
      {
       "n": 1,
@@ -691,6 +701,8 @@
    },
    {
     "name": "Paper 2",
+    "dur": "1 hour 15 minutes",
+    "marks": 50,
     "qs": [
      {
       "n": 1,

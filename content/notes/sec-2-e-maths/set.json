@@ -25,6 +25,15 @@
     [
       "resources/e-maths-cheat-sheets/sec-2-e-maths-cheat-sheet/",
       "Sec 2 E-Maths cheat sheet"
+    ],
+    [
+      "resources/sec-2-maths-practice-papers/",
+      "Sec 2 Maths practice papers with answers"
     ]
+  ],
+  "papers": [
+    "resources/sec-2-maths-practice-papers/",
+    "Free Sec 2 Maths practice papers (G1, G2, G3)",
+    "Exam-style Paper 1 and Paper 2 with answer keys · printable PDFs · free"
   ]
 }
