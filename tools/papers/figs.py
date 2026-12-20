@@ -397,3 +397,111 @@ def line_on_grid(xmin, xmax, ymin, ymax, xs_mm, ys_mm, p1, p2, label):
     X = lambda x: pad_l + (x-xmin)*xs_mm; Yv = lambda y: pad_t + (ymax-y)*ys_mm
     extra = L(X(p1[0]), Yv(p1[1]), X(p2[0]), Yv(p2[1]), 0.7, c='#c0262d') + T(X(p2[0])-2, Yv(p2[1])+5, label, 'end', 4.2, True, c='#c0262d')
     return g.replace('</svg>', extra + '</svg>')
+
+# ---------- Sec 3+ helpers ----------
+def tri_gen(V=('A', 'B', 'C'), side_labels=(), ang_labels=(), pts=((60, 170), (270, 170), (120, 30)), mm=78, extra=''):
+    """General triangle. side_labels: [(i, j, text, dx, dy)], ang_labels: [(i, text, dx, dy)]"""
+    b = P(list(pts)) + extra
+    cx = sum(p[0] for p in pts)/3; cy = sum(p[1] for p in pts)/3
+    for (x, y), t in zip(pts, V):
+        dx, dy = x - cx, y - cy; n = math.hypot(dx, dy)
+        b += T(x + dx/n*14, y + dy/n*14 + 4, t, it=True)
+    for i, j, t, dx, dy in side_labels:
+        b += T((pts[i][0]+pts[j][0])/2 + dx, (pts[i][1]+pts[j][1])/2 + dy, t, size=12)
+    for i, t, dx, dy in ang_labels:
+        b += T(pts[i][0] + dx, pts[i][1] + dy, t, size=12)
+    return svg(330, 200, b + NTS(330, 200), mm)
+
+def sector(r_lab, ang_lab, ang=70, mm=60):
+    O = (40, 170); r = 160
+    A = at(*O, r, 0); Bq = at(*O, r, ang)
+    b = L(*O, *A) + L(*O, *Bq) + f'<path d="M{A[0]:.1f},{A[1]:.1f} A{r},{r} 0 0 0 {Bq[0]:.1f},{Bq[1]:.1f}" fill="none" stroke="{INK}" stroke-width="1.6"/>'
+    b += arc(*O, 26, 0, ang) + T(O[0]+34, O[1]-12, ang_lab, 'start', 12) + T(O[0]+r/2, O[1]+16, r_lab, size=12)
+    b += T(O[0]-8, O[1]+4, 'O', 'end', it=True) + T(A[0]+6, A[1]+4, 'A', 'start', it=True) + T(Bq[0]+4, Bq[1]-6, 'B', 'start', it=True)
+    return svg(230, 195, b + NTS(230, 195), mm)
+
+def circle_semi(mm=62):
+    """AB diameter, C on circle, D on the other side (cyclic quadrilateral ABCD... ACBD order)."""
+    O = (130, 110); r = 90
+    A = at(*O, r, 180); Bq = at(*O, r, 0); C = at(*O, r, 62); D = at(*O, r, 240)
+    b = f'<circle cx="{O[0]}" cy="{O[1]}" r="{r}" fill="none" stroke="{INK}" stroke-width="1.6"/>' + L(*A, *Bq) + L(*A, *C) + L(*C, *Bq) + L(*A, *D) + L(*D, *Bq)
+    b += f'<circle cx="{O[0]}" cy="{O[1]}" r="2.5" fill="{INK}"/>' + T(O[0], O[1]+16, 'O', it=True)
+    b += T(A[0]-8, A[1]+4, 'A', 'end', it=True) + T(Bq[0]+8, Bq[1]+4, 'B', 'start', it=True) + T(C[0]+4, C[1]-8, 'C', 'start', it=True) + T(D[0]-6, D[1]+14, 'D', 'end', it=True)
+    b += T(A[0]+38, A[1]-8, '34°', size=12)
+    return svg(260, 220, b + NTS(260, 220), mm)
+
+def tangent_fig(mm=62):
+    O = (80, 110); r = 55; Tt = at(*O, r, 60)
+    # P on tangent at T
+    d = (math.cos(math.radians(-30)), -math.sin(math.radians(-30)))
+    Pp = (Tt[0] + d[0]*150, Tt[1] + d[1]*150)
+    b = f'<circle cx="{O[0]}" cy="{O[1]}" r="{r}" fill="none" stroke="{INK}" stroke-width="1.6"/>' + L(*O, *Tt) + L(Tt[0]-d[0]*40, Tt[1]-d[1]*40, *Pp) + L(*O, *Pp)
+    b += f'<circle cx="{O[0]}" cy="{O[1]}" r="2.5" fill="{INK}"/>' + T(O[0]-8, O[1]+4, 'O', 'end', it=True) + T(Tt[0]-4, Tt[1]-8, 'T', 'end', it=True) + T(Pp[0]+6, Pp[1]+4, 'P', 'start', it=True)
+    b += T((O[0]+Tt[0])/2-10, (O[1]+Tt[1])/2, '5 cm', 'end', 12) + T((Tt[0]+Pp[0])/2+4, (Tt[1]+Pp[1])/2-8, '12 cm', 'start', 12)
+    return svg(290, 200, b + NTS(290, 200), mm)
+
+def two_tangents(mm=62):
+    O = (90, 110); r = 60; Tp = (280, 110)
+    dist = Tp[0]-O[0]; a = math.degrees(math.acos(r/dist))
+    A = at(*O, r, a); Bq = at(*O, r, -a)
+    b = f'<circle cx="{O[0]}" cy="{O[1]}" r="{r}" fill="none" stroke="{INK}" stroke-width="1.6"/>' + L(*A, *Tp) + L(*Bq, *Tp) + L(*O, *A, 1.2) + L(*O, *Bq, 1.2)
+    C = at(*O, r, 180)
+    b += L(*A, *C, 1.2) + L(*Bq, *C, 1.2)
+    b += f'<circle cx="{O[0]}" cy="{O[1]}" r="2.5" fill="{INK}"/>' + T(O[0]+10, O[1]+4, 'O', 'start', it=True) + T(A[0], A[1]-8, 'A', it=True) + T(Bq[0], Bq[1]+18, 'B', it=True) + T(Tp[0]+8, Tp[1]+4, 'T', 'start', it=True) + T(C[0]-8, C[1]+4, 'C', 'end', it=True)
+    b += T(Tp[0]-34, Tp[1]+4, '50°', 'middle', 12)
+    return svg(310, 220, b + NTS(310, 220), 72)
+
+def bearings_fig(mm=78):
+    A = (60, 170); Bp = at(*A, 150, 90-70); C = at(*Bp, 106, 90-160)
+    b = L(*A, *Bp) + L(*Bp, *C) + L(*A, *C, 1.2, '5 4')
+    for p in (A, Bp):
+        b += L(p[0], p[1], p[0], p[1]-50, 1) + P([(p[0]-4, p[1]-42), (p[0], p[1]-52), (p[0]+4, p[1]-42)], 1, close=False) + T(p[0], p[1]-56, 'N', size=10, bold=True)
+    b += T(A[0]-8, A[1]+4, 'A', 'end', it=True) + T(Bp[0]+8, Bp[1]-2, 'B', 'start', it=True) + T(C[0]+8, C[1]+6, 'C', 'start', it=True)
+    b += T((A[0]+Bp[0])/2+6, (A[1]+Bp[1])/2+18, '120 m', 'start', 12) + T((Bp[0]+C[0])/2+8, (Bp[1]+C[1])/2, '85 m', 'start', 12)
+    b += T(A[0]+16, A[1]-30, '070°', 'start', 11) + T(Bp[0]+14, Bp[1]-24, '160°', 'start', 11)
+    return svg(330, 240, b + NTS(330, 240), mm)
+
+def travel_graph(pts, xticks, ymax, ystep, xlab='Time', ylab='Distance from home (km)', mm=100):
+    """pts: list of (hours from start, km). xticks: list of (hours, label)"""
+    w, h = 360, 240; x0, y0, x1, y1 = 54, 14, w-14, h-44
+    xmax = xticks[-1][0]; sx = (x1-x0)/xmax; sy = (y1-y0)/ymax
+    b = ''
+    v = 0
+    while v <= ymax + 1e-9:
+        y = y1 - v*sy; b += L(x0, y, x1, y, 0.6, c='#ccc') + T(x0-6, y+4, f'{v:g}', 'end', 11); v += ystep
+    for hx, lab in xticks:
+        x = x0 + hx*sx; b += L(x, y0, x, y1, 0.6, c='#e3e3e3') + T(x, y1+16, lab, size=10.5)
+    b += P([(x0 + px*sx, y1 - py*sy) for px, py in pts], 2, close=False, c='#1f3c88')
+    b += L(x0, y0-4, x0, y1, 1.3) + L(x0, y1, x1, y1, 1.3) + T((x0+x1)/2, h-10, xlab, size=12)
+    b += f'<text x="14" y="{(y0+y1)/2:.0f}" transform="rotate(-90 14 {(y0+y1)/2:.0f})" text-anchor="middle" font-size="12">{ylab}</text>'
+    return svg(w, h, b, mm)
+
+def hourglass(mm=70):
+    A, Bq, C, D, E = (40, 30), (40, 120), (130, 85), (260, 30), (260, 170)
+    # AB parallel DE (both vertical), lines A-C-E and B-C-D
+    b = L(*A, *Bq) + L(*D, *E) + L(*A, *E) + L(*Bq, *D) + chevron(40, 70, 1, 5).replace('points', 'transform="rotate(90 40 70)" points') + chevron(260, 100, 1, 5).replace('points', 'transform="rotate(90 260 100)" points')
+    b += T(A[0]-8, A[1]+4, 'A', 'end', it=True) + T(Bq[0]-8, Bq[1]+4, 'B', 'end', it=True) + T(C[0], C[1]+20, 'C', it=True) + T(D[0]+8, D[1]+4, 'D', 'start', it=True) + T(E[0]+8, E[1]+4, 'E', 'start', it=True)
+    b += T(80, 44, '6 cm', size=12) + T(200, 118, '9 cm', size=12) + T(28, 80, '8 cm', 'end', 12)
+    return svg(310, 190, b + NTS(310, 190), mm)
+
+def altitude_tri(mm=72):
+    A, Bq, D, C = (120, 25), (40, 170), (120, 170), (260, 170)
+    b = P([A, Bq, C]) + L(*A, *D, 1.3) + P([(120, 158), (132, 158), (132, 170)], 1.1, close=False)
+    b += T(A[0], A[1]-8, 'A', it=True) + T(Bq[0]-8, Bq[1]+4, 'B', 'end', it=True) + T(D[0], D[1]+18, 'D', it=True) + T(C[0]+8, C[1]+4, 'C', 'start', it=True)
+    b += T(70, 92, '13 cm', 'end', 12) + T(126, 100, '12 cm', 'start', 12) + T(190, 188, '9 cm', size=12)
+    return svg(300, 200, b + NTS(300, 200), mm)
+
+def trig_axes(fn=None, ymin=-3, ymax=5, mm=110, label=''):
+    w, h = 400, 260; x0, x1 = 50, 380; yz = lambda v: 20 + (ymax - v) * (h - 50) / (ymax - ymin)
+    sx = (x1 - x0) / 180
+    b = ''
+    for v in range(ymin, ymax + 1):
+        b += L(x0, yz(v), x1, yz(v), 0.5, c='#e3e3e3') + T(x0 - 6, yz(v) + 4, str(v).replace('-', '−'), 'end', 11)
+    for d in range(0, 181, 15):
+        b += L(x0 + d*sx, yz(ymax), x0 + d*sx, yz(ymin), 0.5, c='#e3e3e3')
+        if d % 45 == 0: b += T(x0 + d*sx, yz(0) + 16, f'{d}°', size=11)
+    b += L(x0, yz(0), x1 + 6, yz(0), 1.3) + L(x0, yz(ymin), x0, yz(ymax) - 6, 1.3) + T(x1 + 10, yz(0) + 4, 'x', 'start', 13, True) + T(x0, yz(ymax) - 10, 'y', size=13, it=True)
+    if fn:
+        pts = [(x0 + d*sx, yz(fn(d))) for d in [i*0.5 for i in range(361)]]
+        b += P(pts, 1.8, close=False, c='#c0262d') + T(x1 - 4, yz(ymax) + 14, label, 'end', 12, True, c='#c0262d')
+    return svg(w, h, b, mm)
