@@ -1,0 +1,2261 @@
+{
+ "sec-4-g3-physics": {
+  "papers": [
+   {
+    "name": "Paper 1",
+    "title": "Multiple Choice",
+    "dur": "1 hour",
+    "marks": 40,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 1,
+      "topic": "Physical quantities",
+      "slug": "sec-1-physics:physical-quantities-measurement"
+     },
+     {
+      "n": 2,
+      "marks": 1,
+      "topic": "Measurement",
+      "slug": "sec-1-physics:physical-quantities-measurement"
+     },
+     {
+      "n": 3,
+      "marks": 1,
+      "topic": "Kinematics",
+      "slug": "sec-3-physics:kinematics"
+     },
+     {
+      "n": 4,
+      "marks": 1,
+      "topic": "Kinematics",
+      "slug": "sec-3-physics:kinematics"
+     },
+     {
+      "n": 5,
+      "marks": 1,
+      "topic": "Kinematics",
+      "slug": "sec-3-physics:kinematics"
+     },
+     {
+      "n": 6,
+      "marks": 1,
+      "topic": "Dynamics",
+      "slug": "sec-3-physics:dynamics"
+     },
+     {
+      "n": 7,
+      "marks": 1,
+      "topic": "Dynamics",
+      "slug": "sec-3-physics:dynamics"
+     },
+     {
+      "n": 8,
+      "marks": 1,
+      "topic": "Mass and weight",
+      "slug": "sec-3-physics:dynamics"
+     },
+     {
+      "n": 9,
+      "marks": 1,
+      "topic": "Turning effect of forces",
+      "slug": "sec-3-physics:turning-effect-stability"
+     },
+     {
+      "n": 10,
+      "marks": 1,
+      "topic": "Stability",
+      "slug": "sec-3-physics:turning-effect-stability"
+     },
+     {
+      "n": 11,
+      "marks": 1,
+      "topic": "Pressure",
+      "slug": "sec-3-physics:pressure"
+     },
+     {
+      "n": 12,
+      "marks": 1,
+      "topic": "Pressure",
+      "slug": "sec-3-physics:pressure"
+     },
+     {
+      "n": 13,
+      "marks": 1,
+      "topic": "Energy",
+      "slug": "sec-3-physics:energy-work-power"
+     },
+     {
+      "n": 14,
+      "marks": 1,
+      "topic": "Power",
+      "slug": "sec-3-physics:energy-work-power"
+     },
+     {
+      "n": 15,
+      "marks": 1,
+      "topic": "Kinetic particle model",
+      "slug": "sec-4-physics:thermal-properties"
+     },
+     {
+      "n": 16,
+      "marks": 1,
+      "topic": "Kinetic particle model",
+      "slug": "sec-4-physics:thermal-properties"
+     },
+     {
+      "n": 17,
+      "marks": 1,
+      "topic": "Thermal processes",
+      "slug": "sec-4-physics:thermal-properties"
+     },
+     {
+      "n": 18,
+      "marks": 1,
+      "topic": "Thermal processes",
+      "slug": "sec-4-physics:thermal-properties"
+     },
+     {
+      "n": 19,
+      "marks": 1,
+      "topic": "Thermal properties",
+      "slug": "sec-4-physics:thermal-properties"
+     },
+     {
+      "n": 20,
+      "marks": 1,
+      "topic": "Thermal properties",
+      "slug": "sec-4-physics:thermal-properties"
+     },
+     {
+      "n": 21,
+      "marks": 1,
+      "topic": "General wave properties",
+      "slug": "sec-4-physics:waves-em-spectrum"
+     },
+     {
+      "n": 22,
+      "marks": 1,
+      "topic": "Sound",
+      "slug": "sec-4-physics:waves-em-spectrum"
+     },
+     {
+      "n": 23,
+      "marks": 1,
+      "topic": "General wave properties",
+      "slug": "sec-4-physics:waves-em-spectrum"
+     },
+     {
+      "n": 24,
+      "marks": 1,
+      "topic": "Electromagnetic spectrum",
+      "slug": "sec-4-physics:waves-em-spectrum"
+     },
+     {
+      "n": 25,
+      "marks": 1,
+      "topic": "Electromagnetic spectrum",
+      "slug": "sec-4-physics:waves-em-spectrum"
+     },
+     {
+      "n": 26,
+      "marks": 1,
+      "topic": "Light",
+      "slug": "sec-4-physics:light-refraction-lenses"
+     },
+     {
+      "n": 27,
+      "marks": 1,
+      "topic": "Light",
+      "slug": "sec-4-physics:light-refraction-lenses"
+     },
+     {
+      "n": 28,
+      "marks": 1,
+      "topic": "Lenses",
+      "slug": "sec-4-physics:light-refraction-lenses"
+     },
+     {
+      "n": 29,
+      "marks": 1,
+      "topic": "Static electricity",
+      "slug": "sec-4-physics:current-electricity"
+     },
+     {
+      "n": 30,
+      "marks": 1,
+      "topic": "Current electricity",
+      "slug": "sec-4-physics:current-electricity"
+     },
+     {
+      "n": 31,
+      "marks": 1,
+      "topic": "Resistance",
+      "slug": "sec-4-physics:current-electricity"
+     },
+     {
+      "n": 32,
+      "marks": 1,
+      "topic": "D.C. circuits",
+      "slug": "sec-4-physics:current-electricity"
+     },
+     {
+      "n": 33,
+      "marks": 1,
+      "topic": "D.C. circuits",
+      "slug": "sec-4-physics:current-electricity"
+     },
+     {
+      "n": 34,
+      "marks": 1,
+      "topic": "Practical electricity",
+      "slug": "sec-4-physics:current-electricity"
+     },
+     {
+      "n": 35,
+      "marks": 1,
+      "topic": "Practical electricity",
+      "slug": "sec-4-physics:current-electricity"
+     },
+     {
+      "n": 36,
+      "marks": 1,
+      "topic": "Magnetism",
+      "slug": "sec-4-physics:electromagnetism"
+     },
+     {
+      "n": 37,
+      "marks": 1,
+      "topic": "Electromagnetism",
+      "slug": "sec-4-physics:electromagnetism"
+     },
+     {
+      "n": 38,
+      "marks": 1,
+      "topic": "Electromagnetic induction",
+      "slug": "sec-4-physics:electromagnetism"
+     },
+     {
+      "n": 39,
+      "marks": 1,
+      "topic": "Radioactivity",
+      "slug": ""
+     },
+     {
+      "n": 40,
+      "marks": 1,
+      "topic": "Radioactivity",
+      "slug": ""
+     }
+    ]
+   },
+   {
+    "name": "Paper 2",
+    "title": "Structured and Free Response",
+    "dur": "1 hour 45 minutes",
+    "marks": 80,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 7,
+      "topic": "Kinematics: speed–time graph",
+      "slug": "sec-3-physics:kinematics"
+     },
+     {
+      "n": 2,
+      "marks": 6,
+      "topic": "Dynamics: friction and Newton’s laws",
+      "slug": "sec-3-physics:dynamics"
+     },
+     {
+      "n": 3,
+      "marks": 6,
+      "topic": "Turning effect of forces",
+      "slug": "sec-3-physics:turning-effect-stability"
+     },
+     {
+      "n": 4,
+      "marks": 7,
+      "topic": "Thermal properties: specific heat capacity",
+      "slug": "sec-4-physics:thermal-properties"
+     },
+     {
+      "n": 5,
+      "marks": 8,
+      "topic": "Light: refraction and total internal reflection",
+      "slug": "sec-4-physics:light-refraction-lenses"
+     },
+     {
+      "n": 6,
+      "marks": 9,
+      "topic": "D.C. circuits",
+      "slug": "sec-4-physics:current-electricity"
+     },
+     {
+      "n": 7,
+      "marks": 7,
+      "topic": "Electromagnetic induction",
+      "slug": "sec-4-physics:electromagnetism"
+     },
+     {
+      "n": 8,
+      "marks": 12,
+      "topic": "Data-based question: half-life",
+      "slug": ""
+     },
+     {
+      "n": 9,
+      "marks": 8,
+      "topic": "Practical electricity: power transmission",
+      "slug": "sec-4-physics:current-electricity"
+     },
+     {
+      "n": "10 or 11",
+      "marks": 10,
+      "topic": "Section B, choose one: Kinetic particle model and evaporation or Waves: sound and the electromagnetic spectrum",
+      "slug": "sec-4-physics:thermal-properties"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Paper 1",
+    "n": 26,
+    "topic": "Light",
+    "fig": "",
+    "block": true,
+    "text": "<p>Light travels from air into glass of refractive index 1.50. The angle of incidence is 40°. What is the angle of refraction?</p><p><b>A</b>&nbsp; 15°<br><b>B</b>&nbsp; 25°<br><b>C</b>&nbsp; 40°<br><b>D</b>&nbsp; 60°</p>",
+    "parts": [
+     {
+      "label": "",
+      "text": "Choose A, B, C or D.",
+      "marks": 1,
+      "ans": "B",
+      "work": "sin r = sin 40° ÷ 1.50 = 0.429, so r = 25°."
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": 1,
+    "topic": "Kinematics: speed–time graph",
+    "fig": "<svg class=\"fig\" viewBox=\"0 0 360 250\" width=\"92mm\" height=\"63.9mm\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\" font-size=\"13\" stroke-linecap=\"round\"><line x1=\"58.0\" y1=\"204.0\" x2=\"342.0\" y2=\"204.0\" stroke=\"#ddd\" stroke-width=\"0.6\"/><text x=\"52.0\" y=\"208.0\" text-anchor=\"end\" font-size=\"11\" fill=\"#111\">0</text><line x1=\"58.0\" y1=\"180.2\" x2=\"342.0\" y2=\"180.2\" stroke=\"#ddd\" stroke-width=\"0.6\"/><text x=\"52.0\" y=\"184.2\" text-anchor=\"end\" font-size=\"11\" fill=\"#111\">1</text><line x1=\"58.0\" y1=\"156.5\" x2=\"342.0\" y2=\"156.5\" stroke=\"#ddd\" stroke-width=\"0.6\"/><text x=\"52.0\" y=\"160.5\" text-anchor=\"end\" font-size=\"11\" fill=\"#111\">2</text><line x1=\"58.0\" y1=\"132.8\" x2=\"342.0\" y2=\"132.8\" stroke=\"#ddd\" stroke-width=\"0.6\"/><text x=\"52.0\" y=\"136.8\" text-anchor=\"end\" font-size=\"11\" fill=\"#111\">3</text><line x1=\"58.0\" y1=\"109.0\" x2=\"342.0\" y2=\"109.0\" stroke=\"#ddd\" stroke-width=\"0.6\"/><text x=\"52.0\" y=\"113.0\" text-anchor=\"end\" font-size=\"11\" fill=\"#111\">4</text><line x1=\"58.0\" y1=\"85.2\" x2=\"342.0\" y2=\"85.2\" stroke=\"#ddd\" stroke-width=\"0.6\"/><text x=\"52.0\" y=\"89.2\" text-anchor=\"end\" font-size=\"11\" fill=\"#111\">5</text><line x1=\"58.0\" y1=\"61.5\" x2=\"342.0\" y2=\"61.5\" stroke=\"#ddd\" stroke-width=\"0.6\"/><text x=\"52.0\" y=\"65.5\" text-anchor=\"end\" font-size=\"11\" fill=\"#111\">6</text><line x1=\"58.0\" y1=\"37.8\" x2=\"342.0\" y2=\"37.8\" stroke=\"#ddd\" stroke-width=\"0.6\"/><text x=\"52.0\" y=\"41.8\" text-anchor=\"end\" font-size=\"11\" fill=\"#111\">7</text><line x1=\"58.0\" y1=\"14.0\" x2=\"342.0\" y2=\"14.0\" stroke=\"#ddd\" stroke-width=\"0.6\"/><text x=\"52.0\" y=\"18.0\" text-anchor=\"end\" font-size=\"11\" fill=\"#111\">8</text><line x1=\"58.0\" y1=\"14.0\" x2=\"58.0\" y2=\"204.0\" stroke=\"#eee\" stroke-width=\"0.6\"/><text x=\"58.0\" y=\"220.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#111\">0</text><line x1=\"86.4\" y1=\"14.0\" x2=\"86.4\" y2=\"204.0\" stroke=\"#eee\" stroke-width=\"0.6\"/><text x=\"86.4\" y=\"220.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#111\">2</text><line x1=\"114.8\" y1=\"14.0\" x2=\"114.8\" y2=\"204.0\" stroke=\"#eee\" stroke-width=\"0.6\"/><text x=\"114.8\" y=\"220.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#111\">4</text><line x1=\"143.2\" y1=\"14.0\" x2=\"143.2\" y2=\"204.0\" stroke=\"#eee\" stroke-width=\"0.6\"/><text x=\"143.2\" y=\"220.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#111\">6</text><line x1=\"171.6\" y1=\"14.0\" x2=\"171.6\" y2=\"204.0\" stroke=\"#eee\" stroke-width=\"0.6\"/><text x=\"171.6\" y=\"220.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#111\">8</text><line x1=\"200.0\" y1=\"14.0\" x2=\"200.0\" y2=\"204.0\" stroke=\"#eee\" stroke-width=\"0.6\"/><text x=\"200.0\" y=\"220.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#111\">10</text><line x1=\"228.4\" y1=\"14.0\" x2=\"228.4\" y2=\"204.0\" stroke=\"#eee\" stroke-width=\"0.6\"/><text x=\"228.4\" y=\"220.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#111\">12</text><line x1=\"256.8\" y1=\"14.0\" x2=\"256.8\" y2=\"204.0\" stroke=\"#eee\" stroke-width=\"0.6\"/><text x=\"256.8\" y=\"220.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#111\">14</text><line x1=\"285.2\" y1=\"14.0\" x2=\"285.2\" y2=\"204.0\" stroke=\"#eee\" stroke-width=\"0.6\"/><text x=\"285.2\" y=\"220.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#111\">16</text><line x1=\"313.6\" y1=\"14.0\" x2=\"313.6\" y2=\"204.0\" stroke=\"#eee\" stroke-width=\"0.6\"/><text x=\"313.6\" y=\"220.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#111\">18</text><line x1=\"342.0\" y1=\"14.0\" x2=\"342.0\" y2=\"204.0\" stroke=\"#eee\" stroke-width=\"0.6\"/><text x=\"342.0\" y=\"220.0\" text-anchor=\"middle\" font-size=\"11\" fill=\"#111\">20</text><polyline points=\"58.0,204.0 114.8,61.5 256.8,61.5 342.0,204.0\" fill=\"none\" stroke=\"#1f3c88\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"58.0\" y1=\"10.0\" x2=\"58.0\" y2=\"204.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"58.0\" y1=\"204.0\" x2=\"346.0\" y2=\"204.0\" stroke=\"#111\" stroke-width=\"1.3\"/><text x=\"200.0\" y=\"240.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#111\">time / s</text><text x=\"14\" y=\"109\" transform=\"rotate(-90 14 109)\" text-anchor=\"middle\" font-size=\"12\">speed / (m/s)</text></svg>",
+    "block": true,
+    "text": "The graph shows how the speed of a cyclist changes during a 20 s journey along a straight road.",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Calculate the acceleration of the cyclist in the first 4.0 s.",
+      "marks": 2,
+      "ans": "1.5 m/s²",
+      "work": "a = (6.0 − 0) ÷ 4.0 [M1] = 1.5 m/s² [A1]"
+     },
+     {
+      "label": "(b)",
+      "text": "Calculate the total distance travelled.",
+      "marks": 3,
+      "ans": "90 m",
+      "work": "Area under graph [M1]: ½(4)(6) + (10)(6) + ½(6)(6) = 12 + 60 + 18 [M1] = 90 m [A1]"
+     },
+     {
+      "label": "(c)",
+      "text": "Calculate the average speed for the whole journey.",
+      "marks": 2,
+      "ans": "4.5 m/s",
+      "work": "average speed = total distance ÷ total time = 90 ÷ 20 [M1] = 4.5 m/s [A1]"
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": 6,
+    "topic": "D.C. circuits",
+    "fig": "<svg class=\"fig\" viewBox=\"0 0 400 232\" width=\"88mm\" height=\"51.0mm\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\" font-size=\"13\" stroke-linecap=\"round\"><line x1=\"40.0\" y1=\"40.0\" x2=\"300.0\" y2=\"40.0\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"40.0\" y1=\"40.0\" x2=\"40.0\" y2=\"190.0\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"40.0\" y1=\"190.0\" x2=\"120.0\" y2=\"190.0\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"180.0\" y1=\"190.0\" x2=\"300.0\" y2=\"190.0\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"300.0\" y1=\"40.0\" x2=\"300.0\" y2=\"70.0\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"300.0\" y1=\"160.0\" x2=\"300.0\" y2=\"190.0\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"114\" y=\"174\" width=\"72\" height=\"32\" fill=\"#fff\" stroke=\"none\"/><line x1=\"120.0\" y1=\"190.0\" x2=\"146.0\" y2=\"190.0\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"146.0\" y1=\"176.0\" x2=\"146.0\" y2=\"204.0\" stroke=\"#111\" stroke-width=\"2\"/><line x1=\"154.0\" y1=\"183.0\" x2=\"154.0\" y2=\"197.0\" stroke=\"#111\" stroke-width=\"4\"/><line x1=\"154.0\" y1=\"190.0\" x2=\"180.0\" y2=\"190.0\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"150.0\" y=\"220.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#111\">12 V</text><rect x=\"98\" y=\"32\" width=\"44\" height=\"16\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"120.0\" y=\"26.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#111\">4.0 Ω</text><circle cx=\"220\" cy=\"40\" r=\"11\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"220.0\" y=\"44.5\" text-anchor=\"middle\" font-size=\"12\" fill=\"#111\" font-weight=\"700\">A</text><line x1=\"300.0\" y1=\"70.0\" x2=\"250.0\" y2=\"70.0\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"300.0\" y1=\"70.0\" x2=\"350.0\" y2=\"70.0\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"250.0\" y1=\"70.0\" x2=\"250.0\" y2=\"160.0\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"350.0\" y1=\"70.0\" x2=\"350.0\" y2=\"160.0\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"250.0\" y1=\"160.0\" x2=\"350.0\" y2=\"160.0\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"300.0\" y1=\"160.0\" x2=\"300.0\" y2=\"160.0\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"242\" y=\"93\" width=\"16\" height=\"44\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"264.0\" y=\"119.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#111\">6.0 Ω</text><rect x=\"342\" y=\"93\" width=\"16\" height=\"44\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"364.0\" y=\"119.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#111\">12 Ω</text></svg>",
+    "block": true,
+    "text": "The diagram shows a circuit. The battery has an e.m.f. of 12 V and negligible internal resistance.",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Calculate the effective resistance of the 6.0 Ω and 12 Ω resistors in parallel.",
+      "marks": 2,
+      "ans": "4.0 Ω",
+      "work": "1/R = 1/6 + 1/12 [M1]; R = 4.0 Ω [A1]"
+     },
+     {
+      "label": "(b)",
+      "text": "Calculate the reading on the ammeter.",
+      "marks": 2,
+      "ans": "1.5 A",
+      "work": "total R = 4.0 + 4.0 = 8.0 Ω [M1]; I = 12 ÷ 8.0 = 1.5 A [A1]"
+     },
+     {
+      "label": "(c)",
+      "text": "Calculate the current in the 6.0 Ω resistor.",
+      "marks": 2,
+      "ans": "1.0 A",
+      "work": "p.d. across parallel part = 1.5 × 4.0 = 6.0 V [M1]; I = 6.0 ÷ 6.0 = 1.0 A [A1]"
+     },
+     {
+      "label": "(d)",
+      "text": "Calculate the power dissipated in the 12 Ω resistor.",
+      "marks": 2,
+      "ans": "3.0 W",
+      "work": "P = V²/R = 6.0² ÷ 12 [M1] = 3.0 W [A1]"
+     },
+     {
+      "label": "(e)",
+      "text": "The 6.0 Ω resistor is removed. State and explain what happens to the ammeter reading.",
+      "marks": 1,
+      "ans": "It decreases (to 0.75 A) because the total resistance increases to 16 Ω.",
+      "work": "Direction with reason"
+     }
+    ]
+   }
+  ]
+ },
+ "sec-4-g3-chemistry": {
+  "papers": [
+   {
+    "name": "Paper 1",
+    "title": "Multiple Choice",
+    "dur": "1 hour",
+    "marks": 40,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 1,
+      "topic": "Experimental chemistry",
+      "slug": "sec-1-chemistry:separation-techniques"
+     },
+     {
+      "n": 2,
+      "marks": 1,
+      "topic": "Separation techniques",
+      "slug": "sec-1-chemistry:separation-techniques"
+     },
+     {
+      "n": 3,
+      "marks": 1,
+      "topic": "Chromatography",
+      "slug": "sec-1-chemistry:separation-techniques"
+     },
+     {
+      "n": 4,
+      "marks": 1,
+      "topic": "Kinetic particle theory",
+      "slug": "sec-1-chemistry:particle-model-states"
+     },
+     {
+      "n": 5,
+      "marks": 1,
+      "topic": "Atomic structure",
+      "slug": "sec-3-chemistry:atomic-structure-periodic-table"
+     },
+     {
+      "n": 6,
+      "marks": 1,
+      "topic": "Atomic structure",
+      "slug": "sec-3-chemistry:atomic-structure-periodic-table"
+     },
+     {
+      "n": 7,
+      "marks": 1,
+      "topic": "Periodic table",
+      "slug": "sec-3-chemistry:atomic-structure-periodic-table"
+     },
+     {
+      "n": 8,
+      "marks": 1,
+      "topic": "Chemical bonding",
+      "slug": "sec-3-chemistry:chemical-bonding"
+     },
+     {
+      "n": 9,
+      "marks": 1,
+      "topic": "Chemical bonding",
+      "slug": "sec-3-chemistry:chemical-bonding"
+     },
+     {
+      "n": 10,
+      "marks": 1,
+      "topic": "Structure and properties",
+      "slug": "sec-3-chemistry:chemical-bonding"
+     },
+     {
+      "n": 11,
+      "marks": 1,
+      "topic": "Structure and properties",
+      "slug": "sec-3-chemistry:chemical-bonding"
+     },
+     {
+      "n": 12,
+      "marks": 1,
+      "topic": "Chemical formulae",
+      "slug": "sec-3-chemistry:formulae-equations"
+     },
+     {
+      "n": 13,
+      "marks": 1,
+      "topic": "The mole",
+      "slug": "sec-3-chemistry:the-mole"
+     },
+     {
+      "n": 14,
+      "marks": 1,
+      "topic": "Stoichiometry",
+      "slug": "sec-3-chemistry:the-mole"
+     },
+     {
+      "n": 15,
+      "marks": 1,
+      "topic": "Molar gas volume",
+      "slug": "sec-3-chemistry:the-mole"
+     },
+     {
+      "n": 16,
+      "marks": 1,
+      "topic": "Concentration",
+      "slug": "sec-3-chemistry:the-mole"
+     },
+     {
+      "n": 17,
+      "marks": 1,
+      "topic": "Titration calculation",
+      "slug": "sec-3-chemistry:the-mole"
+     },
+     {
+      "n": 18,
+      "marks": 1,
+      "topic": "Acids and bases",
+      "slug": "sec-3-chemistry:acids-bases-salts"
+     },
+     {
+      "n": 19,
+      "marks": 1,
+      "topic": "Salts",
+      "slug": "sec-3-chemistry:acids-bases-salts"
+     },
+     {
+      "n": 20,
+      "marks": 1,
+      "topic": "Salts",
+      "slug": "sec-3-chemistry:acids-bases-salts"
+     },
+     {
+      "n": 21,
+      "marks": 1,
+      "topic": "Ammonia",
+      "slug": "sec-3-chemistry:acids-bases-salts"
+     },
+     {
+      "n": 22,
+      "marks": 1,
+      "topic": "Oxides",
+      "slug": "sec-3-chemistry:acids-bases-salts"
+     },
+     {
+      "n": 23,
+      "marks": 1,
+      "topic": "Qualitative analysis",
+      "slug": "sec-3-chemistry:acids-bases-salts"
+     },
+     {
+      "n": 24,
+      "marks": 1,
+      "topic": "Qualitative analysis",
+      "slug": "sec-3-chemistry:acids-bases-salts"
+     },
+     {
+      "n": 25,
+      "marks": 1,
+      "topic": "Qualitative analysis",
+      "slug": "sec-3-chemistry:acids-bases-salts"
+     },
+     {
+      "n": 26,
+      "marks": 1,
+      "topic": "Redox",
+      "slug": "sec-4-chemistry:redox-electrolysis"
+     },
+     {
+      "n": 27,
+      "marks": 1,
+      "topic": "Redox",
+      "slug": "sec-4-chemistry:redox-electrolysis"
+     },
+     {
+      "n": 28,
+      "marks": 1,
+      "topic": "Electrolysis",
+      "slug": "sec-4-chemistry:redox-electrolysis"
+     },
+     {
+      "n": 29,
+      "marks": 1,
+      "topic": "Reactivity series",
+      "slug": "sec-4-chemistry:metals-reactivity"
+     },
+     {
+      "n": 30,
+      "marks": 1,
+      "topic": "Periodic table trends",
+      "slug": "sec-3-chemistry:atomic-structure-periodic-table"
+     },
+     {
+      "n": 31,
+      "marks": 1,
+      "topic": "Transition elements",
+      "slug": "sec-3-chemistry:atomic-structure-periodic-table"
+     },
+     {
+      "n": 32,
+      "marks": 1,
+      "topic": "Chemical energetics",
+      "slug": "sec-4-chemistry:energy-changes"
+     },
+     {
+      "n": 33,
+      "marks": 1,
+      "topic": "Chemical energetics",
+      "slug": "sec-4-chemistry:energy-changes"
+     },
+     {
+      "n": 34,
+      "marks": 1,
+      "topic": "Rate of reaction",
+      "slug": "sec-4-chemistry:rate-of-reaction"
+     },
+     {
+      "n": 35,
+      "marks": 1,
+      "topic": "Rate of reaction",
+      "slug": "sec-4-chemistry:rate-of-reaction"
+     },
+     {
+      "n": 36,
+      "marks": 1,
+      "topic": "Organic chemistry",
+      "slug": "sec-4-chemistry:organic-chemistry"
+     },
+     {
+      "n": 37,
+      "marks": 1,
+      "topic": "Organic chemistry",
+      "slug": "sec-4-chemistry:organic-chemistry"
+     },
+     {
+      "n": 38,
+      "marks": 1,
+      "topic": "Polymers",
+      "slug": "sec-4-chemistry:organic-chemistry"
+     },
+     {
+      "n": 39,
+      "marks": 1,
+      "topic": "Maintaining air quality",
+      "slug": "sec-2-chemistry:air-environment"
+     },
+     {
+      "n": 40,
+      "marks": 1,
+      "topic": "Maintaining air quality",
+      "slug": "sec-2-chemistry:air-environment"
+     }
+    ]
+   },
+   {
+    "name": "Paper 2",
+    "title": "Structured and Free Response",
+    "dur": "1 hour 45 minutes",
+    "marks": 80,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 6,
+      "topic": "Bonding and structure",
+      "slug": "sec-3-chemistry:chemical-bonding"
+     },
+     {
+      "n": 2,
+      "marks": 7,
+      "topic": "The mole and stoichiometry",
+      "slug": "sec-3-chemistry:the-mole"
+     },
+     {
+      "n": 3,
+      "marks": 8,
+      "topic": "Salt preparation and tests for ions",
+      "slug": "sec-3-chemistry:acids-bases-salts"
+     },
+     {
+      "n": 4,
+      "marks": 7,
+      "topic": "Electrolysis",
+      "slug": "sec-4-chemistry:redox-electrolysis"
+     },
+     {
+      "n": 5,
+      "marks": 7,
+      "topic": "The halogens",
+      "slug": "sec-3-chemistry:atomic-structure-periodic-table"
+     },
+     {
+      "n": 6,
+      "marks": 8,
+      "topic": "Rate of reaction",
+      "slug": "sec-4-chemistry:rate-of-reaction"
+     },
+     {
+      "n": 7,
+      "marks": 7,
+      "topic": "Organic chemistry: ethene, ethanol and ethanoic acid",
+      "slug": "sec-4-chemistry:organic-chemistry"
+     },
+     {
+      "n": 8,
+      "marks": 12,
+      "topic": "Data-based question: alcohols as fuels",
+      "slug": "sec-4-chemistry:energy-changes"
+     },
+     {
+      "n": 9,
+      "marks": 8,
+      "topic": "Maintaining air quality",
+      "slug": "sec-2-chemistry:air-environment"
+     },
+     {
+      "n": "10 or 11",
+      "marks": 10,
+      "topic": "Section B, choose one: Acids and bases or Organic chemistry: alkanes, alkenes and polymers",
+      "slug": "sec-3-chemistry:acids-bases-salts"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Paper 1",
+    "n": 33,
+    "topic": "Chemical energetics",
+    "fig": "",
+    "block": true,
+    "text": "<p>Bond energies (kJ/mol): H–H 436, Cl–Cl 242, H–Cl 431. What is the enthalpy change for H<sub>2</sub> + Cl<sub>2</sub> → 2HCl?</p><p><b>A</b>&nbsp; −862 kJ/mol<br><b>B</b>&nbsp; −184 kJ/mol<br><b>C</b>&nbsp; +184 kJ/mol<br><b>D</b>&nbsp; +247 kJ/mol</p>",
+    "parts": [
+     {
+      "label": "",
+      "text": "Choose A, B, C or D.",
+      "marks": 1,
+      "ans": "B",
+      "work": "Bonds broken 436 + 242 = 678; bonds made 2 × 431 = 862; ΔH = 678 − 862 = −184 kJ/mol."
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": 2,
+    "topic": "The mole and stoichiometry",
+    "fig": "",
+    "block": true,
+    "text": "Propane burns completely in oxygen: C<sub>3</sub>H<sub>8</sub> + 5O<sub>2</sub> → 3CO<sub>2</sub> + 4H<sub>2</sub>O",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Calculate the relative molecular mass of propane.",
+      "marks": 1,
+      "ans": "44",
+      "work": "3(12) + 8(1)"
+     },
+     {
+      "label": "(b)",
+      "text": "Calculate the number of moles in 11 g of propane.",
+      "marks": 1,
+      "ans": "0.25 mol",
+      "work": "11 ÷ 44"
+     },
+     {
+      "label": "(c)",
+      "text": "Calculate the volume of oxygen, at r.t.p., needed to burn 11 g of propane completely.",
+      "marks": 2,
+      "ans": "30 dm³",
+      "work": "n(O₂) = 5 × 0.25 = 1.25 mol [M1]; 1.25 × 24 = 30 dm³ [A1]"
+     },
+     {
+      "label": "(d)",
+      "text": "Calculate the mass of water formed.",
+      "marks": 2,
+      "ans": "18 g",
+      "work": "n(H₂O) = 4 × 0.25 = 1.0 mol [M1]; 1.0 × 18 = 18 g [A1]"
+     },
+     {
+      "label": "(e)",
+      "text": "In a poorly ventilated room, propane can burn incompletely. Explain why this is dangerous.",
+      "marks": 1,
+      "ans": "Carbon monoxide is produced, which is toxic because it combines with haemoglobin and reduces the oxygen carried by the blood.",
+      "work": ""
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": 8,
+    "topic": "Data-based question: alcohols as fuels",
+    "fig": "",
+    "block": true,
+    "text": "The table shows the energy released when one mole of some alcohols burns completely.<table class=\"dt\"><tr><th>alcohol</th><th>formula</th><th>M<sub>r</sub></th><th>energy released on complete combustion / (kJ/mol)</th></tr>\n<tr><td>methanol</td><td>CH<sub>3</sub>OH</td><td>32</td><td>726</td></tr><tr><td>ethanol</td><td>C<sub>2</sub>H<sub>5</sub>OH</td><td>46</td><td>1367</td></tr>\n<tr><td>propan-1-ol</td><td>C<sub>3</sub>H<sub>7</sub>OH</td><td>60</td><td>2021</td></tr><tr><td>butan-1-ol</td><td>C<sub>4</sub>H<sub>9</sub>OH</td><td>74</td><td>2676</td></tr></table>",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Describe the trend in energy released as the number of carbon atoms increases.",
+      "marks": 1,
+      "ans": "The energy released increases.",
+      "work": ""
+     },
+     {
+      "label": "(b)",
+      "text": "The energy released increases by about the same amount from one alcohol to the next. Explain why.",
+      "marks": 2,
+      "ans": "Each alcohol has one more CH₂ group than the one before; so a similar extra number of bonds is broken and formed, releasing a similar extra amount of energy (about 650 kJ/mol).",
+      "work": ""
+     },
+     {
+      "label": "(c)",
+      "text": "Predict the energy released by one mole of pentan-1-ol, C<sub>5</sub>H<sub>11</sub>OH.",
+      "marks": 1,
+      "ans": "about 3330 kJ/mol",
+      "work": "Accept 3300 to 3350"
+     },
+     {
+      "label": "(d)",
+      "text": "Calculate the energy released per gram for ethanol and for butan-1-ol. State which is the better fuel per gram.",
+      "marks": 2,
+      "ans": "Ethanol 29.7 kJ/g; butan-1-ol 36.2 kJ/g; butan-1-ol is better.",
+      "work": "1 mark both values; 1 mark conclusion"
+     },
+     {
+      "label": "(e)",
+      "text": "A student burns 0.92 g of ethanol in a spirit burner to heat 200 g of water. The temperature of the water rises by 25 °C. Calculate the energy released per mole of ethanol from her results.",
+      "marks": 3,
+      "ans": "1050 kJ/mol",
+      "work": "energy = 200 × 4.2 × 25 = 21 000 J [M1]; n = 0.92 ÷ 46 = 0.020 mol [M1]; 21 ÷ 0.020 = 1050 kJ/mol [A1]"
+     },
+     {
+      "label": "(f)",
+      "text": "Suggest two reasons why her value is lower than the value in the table.",
+      "marks": 2,
+      "ans": "Heat lost to the surroundings / to the can; incomplete combustion of ethanol; evaporation of ethanol from the wick.",
+      "work": "Any two"
+     },
+     {
+      "label": "(g)",
+      "text": "State whether the combustion of alcohols is exothermic or endothermic.",
+      "marks": 1,
+      "ans": "Exothermic",
+      "work": ""
+     }
+    ]
+   }
+  ]
+ },
+ "sec-4-g3-biology": {
+  "papers": [
+   {
+    "name": "Paper 1",
+    "title": "Multiple Choice",
+    "dur": "1 hour",
+    "marks": 40,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 1,
+      "topic": "Cell structure",
+      "slug": "sec-3-biology:cell-structure-organisation"
+     },
+     {
+      "n": 2,
+      "marks": 1,
+      "topic": "Cell structure",
+      "slug": "sec-3-biology:cell-structure-organisation"
+     },
+     {
+      "n": 3,
+      "marks": 1,
+      "topic": "Cell structure",
+      "slug": "sec-3-biology:cell-structure-organisation"
+     },
+     {
+      "n": 4,
+      "marks": 1,
+      "topic": "Osmosis",
+      "slug": "sec-3-biology:movement-of-substances"
+     },
+     {
+      "n": 5,
+      "marks": 1,
+      "topic": "Active transport",
+      "slug": "sec-3-biology:movement-of-substances"
+     },
+     {
+      "n": 6,
+      "marks": 1,
+      "topic": "Cell division",
+      "slug": "sec-4-biology:reproduction"
+     },
+     {
+      "n": 7,
+      "marks": 1,
+      "topic": "Food tests",
+      "slug": "sec-3-biology:biological-molecules-enzymes"
+     },
+     {
+      "n": 8,
+      "marks": 1,
+      "topic": "Food tests",
+      "slug": "sec-3-biology:biological-molecules-enzymes"
+     },
+     {
+      "n": 9,
+      "marks": 1,
+      "topic": "Enzymes",
+      "slug": "sec-3-biology:biological-molecules-enzymes"
+     },
+     {
+      "n": 10,
+      "marks": 1,
+      "topic": "Enzymes",
+      "slug": "sec-3-biology:biological-molecules-enzymes"
+     },
+     {
+      "n": 11,
+      "marks": 1,
+      "topic": "Human nutrition",
+      "slug": "sec-3-biology:human-nutrition"
+     },
+     {
+      "n": 12,
+      "marks": 1,
+      "topic": "Human nutrition",
+      "slug": "sec-3-biology:human-nutrition"
+     },
+     {
+      "n": 13,
+      "marks": 1,
+      "topic": "Human nutrition",
+      "slug": "sec-3-biology:human-nutrition"
+     },
+     {
+      "n": 14,
+      "marks": 1,
+      "topic": "Transport in humans",
+      "slug": "sec-3-biology:transport-plants-humans"
+     },
+     {
+      "n": 15,
+      "marks": 1,
+      "topic": "Transport in humans",
+      "slug": "sec-3-biology:transport-plants-humans"
+     },
+     {
+      "n": 16,
+      "marks": 1,
+      "topic": "Transport in humans",
+      "slug": "sec-3-biology:transport-plants-humans"
+     },
+     {
+      "n": 17,
+      "marks": 1,
+      "topic": "Transport in humans",
+      "slug": "sec-3-biology:transport-plants-humans"
+     },
+     {
+      "n": 18,
+      "marks": 1,
+      "topic": "Respiration",
+      "slug": "sec-4-biology:respiration-gas-exchange"
+     },
+     {
+      "n": 19,
+      "marks": 1,
+      "topic": "Respiration",
+      "slug": "sec-4-biology:respiration-gas-exchange"
+     },
+     {
+      "n": 20,
+      "marks": 1,
+      "topic": "Gas exchange",
+      "slug": "sec-4-biology:respiration-gas-exchange"
+     },
+     {
+      "n": 21,
+      "marks": 1,
+      "topic": "Excretion",
+      "slug": "sec-4-biology:coordination-homeostasis"
+     },
+     {
+      "n": 22,
+      "marks": 1,
+      "topic": "Excretion",
+      "slug": "sec-4-biology:coordination-homeostasis"
+     },
+     {
+      "n": 23,
+      "marks": 1,
+      "topic": "Homeostasis",
+      "slug": "sec-4-biology:coordination-homeostasis"
+     },
+     {
+      "n": 24,
+      "marks": 1,
+      "topic": "Homeostasis",
+      "slug": "sec-4-biology:coordination-homeostasis"
+     },
+     {
+      "n": 25,
+      "marks": 1,
+      "topic": "Coordination",
+      "slug": "sec-4-biology:coordination-homeostasis"
+     },
+     {
+      "n": 26,
+      "marks": 1,
+      "topic": "Coordination",
+      "slug": "sec-4-biology:coordination-homeostasis"
+     },
+     {
+      "n": 27,
+      "marks": 1,
+      "topic": "Infectious diseases",
+      "slug": "sec-3-biology:transport-plants-humans"
+     },
+     {
+      "n": 28,
+      "marks": 1,
+      "topic": "Infectious diseases",
+      "slug": "sec-3-biology:transport-plants-humans"
+     },
+     {
+      "n": 29,
+      "marks": 1,
+      "topic": "Photosynthesis",
+      "slug": "sec-1-biology:photosynthesis"
+     },
+     {
+      "n": 30,
+      "marks": 1,
+      "topic": "Leaf structure",
+      "slug": "sec-1-biology:photosynthesis"
+     },
+     {
+      "n": 31,
+      "marks": 1,
+      "topic": "Transport in plants",
+      "slug": "sec-3-biology:transport-plants-humans"
+     },
+     {
+      "n": 32,
+      "marks": 1,
+      "topic": "Transport in plants",
+      "slug": "sec-3-biology:transport-plants-humans"
+     },
+     {
+      "n": 33,
+      "marks": 1,
+      "topic": "Ecology",
+      "slug": "sec-4-biology:ecology-human-impact"
+     },
+     {
+      "n": 34,
+      "marks": 1,
+      "topic": "Carbon cycle",
+      "slug": "sec-4-biology:ecology-human-impact"
+     },
+     {
+      "n": 35,
+      "marks": 1,
+      "topic": "Human impact",
+      "slug": "sec-4-biology:ecology-human-impact"
+     },
+     {
+      "n": 36,
+      "marks": 1,
+      "topic": "Molecular genetics",
+      "slug": "sec-4-biology:inheritance"
+     },
+     {
+      "n": 37,
+      "marks": 1,
+      "topic": "Molecular genetics",
+      "slug": "sec-4-biology:inheritance"
+     },
+     {
+      "n": 38,
+      "marks": 1,
+      "topic": "Plant reproduction",
+      "slug": "sec-4-biology:reproduction"
+     },
+     {
+      "n": 39,
+      "marks": 1,
+      "topic": "Human reproduction",
+      "slug": "sec-4-biology:reproduction"
+     },
+     {
+      "n": 40,
+      "marks": 1,
+      "topic": "Inheritance",
+      "slug": "sec-4-biology:inheritance"
+     }
+    ]
+   },
+   {
+    "name": "Paper 2",
+    "title": "Structured and Free Response",
+    "dur": "1 hour 45 minutes",
+    "marks": 80,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 7,
+      "topic": "Osmosis in potato tissue",
+      "slug": "sec-3-biology:movement-of-substances"
+     },
+     {
+      "n": 2,
+      "marks": 7,
+      "topic": "Enzymes: amylase and temperature",
+      "slug": "sec-3-biology:biological-molecules-enzymes"
+     },
+     {
+      "n": 3,
+      "marks": 8,
+      "topic": "The heart and circulation",
+      "slug": "sec-3-biology:transport-plants-humans"
+     },
+     {
+      "n": 4,
+      "marks": 6,
+      "topic": "Protein digestion",
+      "slug": "sec-3-biology:human-nutrition"
+     },
+     {
+      "n": 5,
+      "marks": 8,
+      "topic": "The kidney",
+      "slug": "sec-4-biology:coordination-homeostasis"
+     },
+     {
+      "n": 6,
+      "marks": 7,
+      "topic": "Photosynthesis: light intensity",
+      "slug": "sec-1-biology:photosynthesis"
+     },
+     {
+      "n": 7,
+      "marks": 7,
+      "topic": "Inheritance: coat colour",
+      "slug": "sec-4-biology:inheritance"
+     },
+     {
+      "n": 8,
+      "marks": 12,
+      "topic": "Data-based question: exercise",
+      "slug": "sec-4-biology:respiration-gas-exchange"
+     },
+     {
+      "n": 9,
+      "marks": 8,
+      "topic": "Infectious diseases: antibiotic resistance",
+      "slug": "sec-3-biology:transport-plants-humans"
+     },
+     {
+      "n": "10 or 11",
+      "marks": 10,
+      "topic": "Section B, choose one: Ecosystems and human impact or Cell division and protein synthesis",
+      "slug": "sec-4-biology:ecology-human-impact"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Paper 1",
+    "n": 36,
+    "topic": "Molecular genetics",
+    "fig": "",
+    "block": true,
+    "text": "<p>In a DNA molecule, 20% of the bases are adenine. What percentage are guanine?</p><p><b>A</b>&nbsp; 20%<br><b>B</b>&nbsp; 30%<br><b>C</b>&nbsp; 40%<br><b>D</b>&nbsp; 60%</p>",
+    "parts": [
+     {
+      "label": "",
+      "text": "Choose A, B, C or D.",
+      "marks": 1,
+      "ans": "B",
+      "work": "A = T = 20%, so C + G = 60% and G = 30%."
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": 1,
+    "topic": "Osmosis in potato tissue",
+    "fig": "",
+    "block": true,
+    "text": "Potato cylinders were weighed, left in sucrose solutions for two hours, then weighed again.<table class=\"dt\"><tr><th>sucrose concentration / (mol/dm³)</th><td>0.0</td><td>0.2</td><td>0.4</td><td>0.6</td><td>0.8</td></tr>\n<tr><th>percentage change in mass / %</th><td>+12</td><td>+5</td><td>−3</td><td>−10</td><td>−15</td></tr></table>",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Explain the change in mass in 0.0 mol/dm³ sucrose (distilled water).",
+      "marks": 2,
+      "ans": "Water potential of the water is higher than that of the potato cells; so water enters the cells by osmosis through the partially permeable membrane, increasing the mass.",
+      "work": ""
+     },
+     {
+      "label": "(b)",
+      "text": "Estimate the sucrose concentration that has the same water potential as the potato cells.",
+      "marks": 1,
+      "ans": "about 0.33 mol/dm³",
+      "work": "Accept 0.30 to 0.35"
+     },
+     {
+      "label": "(c)",
+      "text": "Explain the change in mass in 0.8 mol/dm³ sucrose.",
+      "marks": 2,
+      "ans": "The solution has a lower water potential than the cells; water leaves the cells by osmosis, so mass decreases.",
+      "work": ""
+     },
+     {
+      "label": "(d)",
+      "text": "Suggest why percentage change in mass is used rather than change in mass.",
+      "marks": 1,
+      "ans": "The cylinders had different starting masses, so percentage change allows a fair comparison.",
+      "work": ""
+     },
+     {
+      "label": "(e)",
+      "text": "Explain why the potato cells in distilled water do not burst.",
+      "marks": 1,
+      "ans": "The cellulose cell wall is strong and resists further expansion.",
+      "work": ""
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": 5,
+    "topic": "The kidney",
+    "fig": "",
+    "block": true,
+    "text": "The table shows the concentrations of three substances at different places in a kidney nephron.<table class=\"dt\"><tr><th>substance</th><th>blood plasma</th><th>filtrate in Bowman’s capsule</th><th>urine</th></tr>\n<tr><td>protein</td><td>7.0</td><td>0</td><td>0</td></tr><tr><td>glucose</td><td>0.10</td><td>0.10</td><td>0</td></tr><tr><td>urea</td><td>0.03</td><td>0.03</td><td>2.0</td></tr></table><p style=\"text-align:center;margin:0;font-size:9pt\">concentrations in g per 100 cm³</p>",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Explain why protein is absent from the filtrate.",
+      "marks": 2,
+      "ans": "Protein molecules are too large; to pass through the walls of the glomerulus and capsule during ultrafiltration.",
+      "work": ""
+     },
+     {
+      "label": "(b)",
+      "text": "Explain why glucose is present in the filtrate but absent from the urine.",
+      "marks": 2,
+      "ans": "Glucose is small enough to be filtered; but all of it is reabsorbed into the blood in the proximal tubule (selective reabsorption).",
+      "work": ""
+     },
+     {
+      "label": "(c)",
+      "text": "Explain why the concentration of urea is higher in the urine than in the filtrate.",
+      "marks": 1,
+      "ans": "Water is reabsorbed from the filtrate, but urea is not.",
+      "work": ""
+     },
+     {
+      "label": "(d)",
+      "text": "A person with untreated diabetes may have glucose in the urine. Explain why.",
+      "marks": 2,
+      "ans": "Their blood glucose is very high, so the filtrate contains more glucose; than the tubules can reabsorb.",
+      "work": ""
+     },
+     {
+      "label": "(e)",
+      "text": "Name the organ in which urea is made.",
+      "marks": 1,
+      "ans": "Liver",
+      "work": ""
+     }
+    ]
+   }
+  ]
+ },
+ "sec-4-g3-science-physics-chemistry": {
+  "papers": [
+   {
+    "name": "Paper 1",
+    "title": "Multiple Choice",
+    "dur": "1 hour",
+    "marks": 40,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 1,
+      "topic": "Physical quantities",
+      "slug": "sec-1-physics:physical-quantities-measurement"
+     },
+     {
+      "n": 2,
+      "marks": 1,
+      "topic": "Kinematics",
+      "slug": "sec-3-physics:kinematics"
+     },
+     {
+      "n": 3,
+      "marks": 1,
+      "topic": "Kinematics",
+      "slug": "sec-3-physics:kinematics"
+     },
+     {
+      "n": 4,
+      "marks": 1,
+      "topic": "Dynamics",
+      "slug": "sec-3-physics:dynamics"
+     },
+     {
+      "n": 5,
+      "marks": 1,
+      "topic": "Dynamics",
+      "slug": "sec-3-physics:dynamics"
+     },
+     {
+      "n": 6,
+      "marks": 1,
+      "topic": "Mass and weight",
+      "slug": "sec-3-physics:dynamics"
+     },
+     {
+      "n": 7,
+      "marks": 1,
+      "topic": "Turning effect of forces",
+      "slug": "sec-3-physics:turning-effect-stability"
+     },
+     {
+      "n": 8,
+      "marks": 1,
+      "topic": "Pressure",
+      "slug": "sec-3-physics:pressure"
+     },
+     {
+      "n": 9,
+      "marks": 1,
+      "topic": "Energy",
+      "slug": "sec-3-physics:energy-work-power"
+     },
+     {
+      "n": 10,
+      "marks": 1,
+      "topic": "Power",
+      "slug": "sec-3-physics:energy-work-power"
+     },
+     {
+      "n": 11,
+      "marks": 1,
+      "topic": "Kinetic particle model",
+      "slug": "sec-4-physics:thermal-properties"
+     },
+     {
+      "n": 12,
+      "marks": 1,
+      "topic": "Thermal properties",
+      "slug": "sec-4-physics:thermal-properties"
+     },
+     {
+      "n": 13,
+      "marks": 1,
+      "topic": "General wave properties",
+      "slug": "sec-4-physics:waves-em-spectrum"
+     },
+     {
+      "n": 14,
+      "marks": 1,
+      "topic": "Sound",
+      "slug": "sec-4-physics:waves-em-spectrum"
+     },
+     {
+      "n": 15,
+      "marks": 1,
+      "topic": "Electromagnetic spectrum",
+      "slug": "sec-4-physics:waves-em-spectrum"
+     },
+     {
+      "n": 16,
+      "marks": 1,
+      "topic": "Light",
+      "slug": "sec-4-physics:light-refraction-lenses"
+     },
+     {
+      "n": 17,
+      "marks": 1,
+      "topic": "Lenses",
+      "slug": "sec-4-physics:light-refraction-lenses"
+     },
+     {
+      "n": 18,
+      "marks": 1,
+      "topic": "Current electricity",
+      "slug": "sec-4-physics:current-electricity"
+     },
+     {
+      "n": 19,
+      "marks": 1,
+      "topic": "D.C. circuits",
+      "slug": "sec-4-physics:current-electricity"
+     },
+     {
+      "n": 20,
+      "marks": 1,
+      "topic": "Practical electricity",
+      "slug": "sec-4-physics:current-electricity"
+     },
+     {
+      "n": 21,
+      "marks": 1,
+      "topic": "Separation techniques",
+      "slug": "sec-1-chemistry:separation-techniques"
+     },
+     {
+      "n": 22,
+      "marks": 1,
+      "topic": "Chromatography",
+      "slug": "sec-1-chemistry:separation-techniques"
+     },
+     {
+      "n": 23,
+      "marks": 1,
+      "topic": "Atomic structure",
+      "slug": "sec-3-chemistry:atomic-structure-periodic-table"
+     },
+     {
+      "n": 24,
+      "marks": 1,
+      "topic": "Atomic structure",
+      "slug": "sec-3-chemistry:atomic-structure-periodic-table"
+     },
+     {
+      "n": 25,
+      "marks": 1,
+      "topic": "Chemical bonding",
+      "slug": "sec-3-chemistry:chemical-bonding"
+     },
+     {
+      "n": 26,
+      "marks": 1,
+      "topic": "Chemical bonding",
+      "slug": "sec-3-chemistry:chemical-bonding"
+     },
+     {
+      "n": 27,
+      "marks": 1,
+      "topic": "Structure and properties",
+      "slug": "sec-3-chemistry:chemical-bonding"
+     },
+     {
+      "n": 28,
+      "marks": 1,
+      "topic": "The mole",
+      "slug": "sec-3-chemistry:the-mole"
+     },
+     {
+      "n": 29,
+      "marks": 1,
+      "topic": "Stoichiometry",
+      "slug": "sec-3-chemistry:the-mole"
+     },
+     {
+      "n": 30,
+      "marks": 1,
+      "topic": "Molar gas volume",
+      "slug": "sec-3-chemistry:the-mole"
+     },
+     {
+      "n": 31,
+      "marks": 1,
+      "topic": "Acids and bases",
+      "slug": "sec-3-chemistry:acids-bases-salts"
+     },
+     {
+      "n": 32,
+      "marks": 1,
+      "topic": "Salts",
+      "slug": "sec-3-chemistry:acids-bases-salts"
+     },
+     {
+      "n": 33,
+      "marks": 1,
+      "topic": "Ammonia",
+      "slug": "sec-3-chemistry:acids-bases-salts"
+     },
+     {
+      "n": 34,
+      "marks": 1,
+      "topic": "Qualitative analysis",
+      "slug": "sec-3-chemistry:acids-bases-salts"
+     },
+     {
+      "n": 35,
+      "marks": 1,
+      "topic": "Qualitative analysis",
+      "slug": "sec-3-chemistry:acids-bases-salts"
+     },
+     {
+      "n": 36,
+      "marks": 1,
+      "topic": "Periodic table trends",
+      "slug": "sec-3-chemistry:atomic-structure-periodic-table"
+     },
+     {
+      "n": 37,
+      "marks": 1,
+      "topic": "Chemical energetics",
+      "slug": "sec-4-chemistry:energy-changes"
+     },
+     {
+      "n": 38,
+      "marks": 1,
+      "topic": "Rate of reaction",
+      "slug": "sec-4-chemistry:rate-of-reaction"
+     },
+     {
+      "n": 39,
+      "marks": 1,
+      "topic": "Rate of reaction",
+      "slug": "sec-4-chemistry:rate-of-reaction"
+     },
+     {
+      "n": 40,
+      "marks": 1,
+      "topic": "Maintaining air quality",
+      "slug": "sec-2-chemistry:air-environment"
+     }
+    ]
+   },
+   {
+    "name": "Paper 2",
+    "title": "Physics",
+    "dur": "1 hour 15 minutes",
+    "marks": 65,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 7,
+      "topic": "Kinematics: speed–time graph",
+      "slug": "sec-3-physics:kinematics"
+     },
+     {
+      "n": 2,
+      "marks": 6,
+      "topic": "Dynamics: friction and Newton’s laws",
+      "slug": "sec-3-physics:dynamics"
+     },
+     {
+      "n": 3,
+      "marks": 6,
+      "topic": "Turning effect of forces",
+      "slug": "sec-3-physics:turning-effect-stability"
+     },
+     {
+      "n": 4,
+      "marks": 7,
+      "topic": "Thermal properties: specific heat capacity",
+      "slug": "sec-4-physics:thermal-properties"
+     },
+     {
+      "n": 5,
+      "marks": 9,
+      "topic": "D.C. circuits",
+      "slug": "sec-4-physics:current-electricity"
+     },
+     {
+      "n": 6,
+      "marks": 6,
+      "topic": "Pressure in liquids",
+      "slug": "sec-3-physics:pressure"
+     },
+     {
+      "n": 7,
+      "marks": 4,
+      "topic": "Wave properties",
+      "slug": "sec-4-physics:waves-em-spectrum"
+     },
+     {
+      "n": 8,
+      "marks": 10,
+      "topic": "Energy conversion: roller coaster",
+      "slug": "sec-3-physics:energy-work-power"
+     },
+     {
+      "n": "9 or 10",
+      "marks": 10,
+      "topic": "Section B, choose one: Kinetic particle model and evaporation or Waves: sound and the electromagnetic spectrum",
+      "slug": "sec-4-physics:thermal-properties"
+     }
+    ]
+   },
+   {
+    "name": "Paper 3",
+    "title": "Chemistry",
+    "dur": "1 hour 15 minutes",
+    "marks": 65,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 8,
+      "topic": "Chromatography and purity",
+      "slug": "sec-1-chemistry:separation-techniques"
+     },
+     {
+      "n": 2,
+      "marks": 7,
+      "topic": "The mole and stoichiometry",
+      "slug": "sec-3-chemistry:the-mole"
+     },
+     {
+      "n": 3,
+      "marks": 8,
+      "topic": "Salt preparation and tests for ions",
+      "slug": "sec-3-chemistry:acids-bases-salts"
+     },
+     {
+      "n": 4,
+      "marks": 7,
+      "topic": "The halogens",
+      "slug": "sec-3-chemistry:atomic-structure-periodic-table"
+     },
+     {
+      "n": 5,
+      "marks": 8,
+      "topic": "Rate of reaction",
+      "slug": "sec-4-chemistry:rate-of-reaction"
+     },
+     {
+      "n": 6,
+      "marks": 7,
+      "topic": "Organic chemistry: ethene, ethanol and ethanoic acid",
+      "slug": "sec-4-chemistry:organic-chemistry"
+     },
+     {
+      "n": 7,
+      "marks": 10,
+      "topic": "Maintaining air quality",
+      "slug": "sec-2-chemistry:air-environment"
+     },
+     {
+      "n": "8 or 9",
+      "marks": 10,
+      "topic": "Section B, choose one: Acids and bases or Organic chemistry: alkanes, alkenes and polymers",
+      "slug": "sec-3-chemistry:acids-bases-salts"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Paper 1",
+    "n": 3,
+    "topic": "Kinematics",
+    "fig": "",
+    "block": true,
+    "text": "<p>A stone is dropped from rest. Air resistance is negligible. What is its speed after 3.0 s?</p><p><b>A</b>&nbsp; 3.3 m/s<br><b>B</b>&nbsp; 10 m/s<br><b>C</b>&nbsp; 30 m/s<br><b>D</b>&nbsp; 45 m/s</p>",
+    "parts": [
+     {
+      "label": "",
+      "text": "Choose A, B, C or D.",
+      "marks": 1,
+      "ans": "C",
+      "work": "v = u + at = 0 + 10 × 3.0 = 30 m/s."
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": 8,
+    "topic": "Energy conversion: roller coaster",
+    "fig": "",
+    "block": true,
+    "text": "A roller coaster car of mass 500 kg starts from rest at the top of a slope 20 m high and runs down to the bottom.",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Calculate the gravitational potential energy lost by the car.",
+      "marks": 2,
+      "ans": "100 000 J",
+      "work": "mgh = 500 × 10 × 20 [M1] = 1.0 × 10⁵ J [A1]"
+     },
+     {
+      "label": "(b)",
+      "text": "Calculate the speed at the bottom if there were no friction or air resistance.",
+      "marks": 2,
+      "ans": "20 m/s",
+      "work": "½mv² = mgh, v² = 2gh = 400 [M1]; v = 20 m/s [A1]"
+     },
+     {
+      "label": "(c)",
+      "text": "The actual speed at the bottom is 18 m/s. Calculate the work done against friction and air resistance.",
+      "marks": 3,
+      "ans": "19 000 J",
+      "work": "KE = ½ × 500 × 18² = 81 000 J [M1]; 100 000 − 81 000 [M1] = 19 000 J [A1]"
+     },
+     {
+      "label": "(d)",
+      "text": "Calculate the efficiency of the conversion from gravitational potential energy to kinetic energy.",
+      "marks": 1,
+      "ans": "81%",
+      "work": "81 000 ÷ 100 000 × 100"
+     },
+     {
+      "label": "(e)",
+      "text": "State the principle of conservation of energy.",
+      "marks": 2,
+      "ans": "Energy cannot be created or destroyed; it can only be converted from one form to another (the total energy stays constant).",
+      "work": ""
+     }
+    ]
+   },
+   {
+    "paper": "Paper 3",
+    "n": 1,
+    "topic": "Chromatography and purity",
+    "fig": "",
+    "block": true,
+    "text": "A student uses paper chromatography to find out which dyes are in a food colouring X.<table class=\"dt\"><tr><th>sample</th><th>distance moved by spot(s) / cm</th></tr><tr><td>food colouring X</td><td>2.4 and 5.6</td></tr>\n<tr><td>dye A</td><td>2.4</td></tr><tr><td>dye B</td><td>4.0</td></tr><tr><td>dye C</td><td>5.6</td></tr></table><p style=\"text-align:center;margin:0;font-size:9pt\">The solvent front moved 8.0 cm from the baseline.</p>",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Explain why the baseline is drawn in pencil, not ink.",
+      "marks": 1,
+      "ans": "Pencil (graphite) does not dissolve in the solvent and run, whereas ink would.",
+      "work": ""
+     },
+     {
+      "label": "(b)",
+      "text": "Explain why the baseline must be above the level of the solvent.",
+      "marks": 1,
+      "ans": "Otherwise the dyes would dissolve into the solvent in the beaker instead of moving up the paper.",
+      "work": ""
+     },
+     {
+      "label": "(c)",
+      "text": "Which dyes are present in X?",
+      "marks": 1,
+      "ans": "A and C",
+      "work": ""
+     },
+     {
+      "label": "(d)",
+      "text": "Calculate the R<sub>f</sub> value of dye B.",
+      "marks": 1,
+      "ans": "0.50",
+      "work": "4.0 ÷ 8.0"
+     },
+     {
+      "label": "(e)",
+      "text": "Amino acids are colourless. State how their spots can be seen on a chromatogram.",
+      "marks": 1,
+      "ans": "Spray with a locating agent (e.g. ninhydrin) and dry.",
+      "work": ""
+     },
+     {
+      "label": "(f)",
+      "text": "Describe how melting point can be used to show whether a solid is pure.",
+      "marks": 2,
+      "ans": "A pure substance melts at a fixed, sharp temperature; an impure substance melts over a range of temperatures, lower than the pure value.",
+      "work": ""
+     },
+     {
+      "label": "(g)",
+      "text": "State one use of chromatography.",
+      "marks": 1,
+      "ans": "Testing food colourings for banned dyes / forensic tests on inks / testing drugs for purity.",
+      "work": ""
+     }
+    ]
+   }
+  ]
+ },
+ "sec-4-g3-science-chemistry-biology": {
+  "papers": [
+   {
+    "name": "Paper 1",
+    "title": "Multiple Choice",
+    "dur": "1 hour",
+    "marks": 40,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 1,
+      "topic": "Separation techniques",
+      "slug": "sec-1-chemistry:separation-techniques"
+     },
+     {
+      "n": 2,
+      "marks": 1,
+      "topic": "Chromatography",
+      "slug": "sec-1-chemistry:separation-techniques"
+     },
+     {
+      "n": 3,
+      "marks": 1,
+      "topic": "Atomic structure",
+      "slug": "sec-3-chemistry:atomic-structure-periodic-table"
+     },
+     {
+      "n": 4,
+      "marks": 1,
+      "topic": "Atomic structure",
+      "slug": "sec-3-chemistry:atomic-structure-periodic-table"
+     },
+     {
+      "n": 5,
+      "marks": 1,
+      "topic": "Chemical bonding",
+      "slug": "sec-3-chemistry:chemical-bonding"
+     },
+     {
+      "n": 6,
+      "marks": 1,
+      "topic": "Chemical bonding",
+      "slug": "sec-3-chemistry:chemical-bonding"
+     },
+     {
+      "n": 7,
+      "marks": 1,
+      "topic": "Structure and properties",
+      "slug": "sec-3-chemistry:chemical-bonding"
+     },
+     {
+      "n": 8,
+      "marks": 1,
+      "topic": "The mole",
+      "slug": "sec-3-chemistry:the-mole"
+     },
+     {
+      "n": 9,
+      "marks": 1,
+      "topic": "Stoichiometry",
+      "slug": "sec-3-chemistry:the-mole"
+     },
+     {
+      "n": 10,
+      "marks": 1,
+      "topic": "Molar gas volume",
+      "slug": "sec-3-chemistry:the-mole"
+     },
+     {
+      "n": 11,
+      "marks": 1,
+      "topic": "Acids and bases",
+      "slug": "sec-3-chemistry:acids-bases-salts"
+     },
+     {
+      "n": 12,
+      "marks": 1,
+      "topic": "Salts",
+      "slug": "sec-3-chemistry:acids-bases-salts"
+     },
+     {
+      "n": 13,
+      "marks": 1,
+      "topic": "Ammonia",
+      "slug": "sec-3-chemistry:acids-bases-salts"
+     },
+     {
+      "n": 14,
+      "marks": 1,
+      "topic": "Qualitative analysis",
+      "slug": "sec-3-chemistry:acids-bases-salts"
+     },
+     {
+      "n": 15,
+      "marks": 1,
+      "topic": "Qualitative analysis",
+      "slug": "sec-3-chemistry:acids-bases-salts"
+     },
+     {
+      "n": 16,
+      "marks": 1,
+      "topic": "Periodic table trends",
+      "slug": "sec-3-chemistry:atomic-structure-periodic-table"
+     },
+     {
+      "n": 17,
+      "marks": 1,
+      "topic": "Chemical energetics",
+      "slug": "sec-4-chemistry:energy-changes"
+     },
+     {
+      "n": 18,
+      "marks": 1,
+      "topic": "Rate of reaction",
+      "slug": "sec-4-chemistry:rate-of-reaction"
+     },
+     {
+      "n": 19,
+      "marks": 1,
+      "topic": "Rate of reaction",
+      "slug": "sec-4-chemistry:rate-of-reaction"
+     },
+     {
+      "n": 20,
+      "marks": 1,
+      "topic": "Maintaining air quality",
+      "slug": "sec-2-chemistry:air-environment"
+     },
+     {
+      "n": 21,
+      "marks": 1,
+      "topic": "Cell structure",
+      "slug": "sec-3-biology:cell-structure-organisation"
+     },
+     {
+      "n": 22,
+      "marks": 1,
+      "topic": "Cell structure",
+      "slug": "sec-3-biology:cell-structure-organisation"
+     },
+     {
+      "n": 23,
+      "marks": 1,
+      "topic": "Osmosis",
+      "slug": "sec-3-biology:movement-of-substances"
+     },
+     {
+      "n": 24,
+      "marks": 1,
+      "topic": "Active transport",
+      "slug": "sec-3-biology:movement-of-substances"
+     },
+     {
+      "n": 25,
+      "marks": 1,
+      "topic": "Food tests",
+      "slug": "sec-3-biology:biological-molecules-enzymes"
+     },
+     {
+      "n": 26,
+      "marks": 1,
+      "topic": "Enzymes",
+      "slug": "sec-3-biology:biological-molecules-enzymes"
+     },
+     {
+      "n": 27,
+      "marks": 1,
+      "topic": "Human nutrition",
+      "slug": "sec-3-biology:human-nutrition"
+     },
+     {
+      "n": 28,
+      "marks": 1,
+      "topic": "Human nutrition",
+      "slug": "sec-3-biology:human-nutrition"
+     },
+     {
+      "n": 29,
+      "marks": 1,
+      "topic": "Transport in humans",
+      "slug": "sec-3-biology:transport-plants-humans"
+     },
+     {
+      "n": 30,
+      "marks": 1,
+      "topic": "Transport in humans",
+      "slug": "sec-3-biology:transport-plants-humans"
+     },
+     {
+      "n": 31,
+      "marks": 1,
+      "topic": "Respiration",
+      "slug": "sec-4-biology:respiration-gas-exchange"
+     },
+     {
+      "n": 32,
+      "marks": 1,
+      "topic": "Gas exchange",
+      "slug": "sec-4-biology:respiration-gas-exchange"
+     },
+     {
+      "n": 33,
+      "marks": 1,
+      "topic": "Homeostasis",
+      "slug": "sec-4-biology:coordination-homeostasis"
+     },
+     {
+      "n": 34,
+      "marks": 1,
+      "topic": "Coordination",
+      "slug": "sec-4-biology:coordination-homeostasis"
+     },
+     {
+      "n": 35,
+      "marks": 1,
+      "topic": "Infectious diseases",
+      "slug": "sec-3-biology:transport-plants-humans"
+     },
+     {
+      "n": 36,
+      "marks": 1,
+      "topic": "Photosynthesis",
+      "slug": "sec-1-biology:photosynthesis"
+     },
+     {
+      "n": 37,
+      "marks": 1,
+      "topic": "Transport in plants",
+      "slug": "sec-3-biology:transport-plants-humans"
+     },
+     {
+      "n": 38,
+      "marks": 1,
+      "topic": "Ecology",
+      "slug": "sec-4-biology:ecology-human-impact"
+     },
+     {
+      "n": 39,
+      "marks": 1,
+      "topic": "Carbon cycle",
+      "slug": "sec-4-biology:ecology-human-impact"
+     },
+     {
+      "n": 40,
+      "marks": 1,
+      "topic": "Human impact",
+      "slug": "sec-4-biology:ecology-human-impact"
+     }
+    ]
+   },
+   {
+    "name": "Paper 3",
+    "title": "Chemistry",
+    "dur": "1 hour 15 minutes",
+    "marks": 65,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 8,
+      "topic": "Chromatography and purity",
+      "slug": "sec-1-chemistry:separation-techniques"
+     },
+     {
+      "n": 2,
+      "marks": 7,
+      "topic": "The mole and stoichiometry",
+      "slug": "sec-3-chemistry:the-mole"
+     },
+     {
+      "n": 3,
+      "marks": 8,
+      "topic": "Salt preparation and tests for ions",
+      "slug": "sec-3-chemistry:acids-bases-salts"
+     },
+     {
+      "n": 4,
+      "marks": 7,
+      "topic": "The halogens",
+      "slug": "sec-3-chemistry:atomic-structure-periodic-table"
+     },
+     {
+      "n": 5,
+      "marks": 8,
+      "topic": "Rate of reaction",
+      "slug": "sec-4-chemistry:rate-of-reaction"
+     },
+     {
+      "n": 6,
+      "marks": 7,
+      "topic": "Organic chemistry: ethene, ethanol and ethanoic acid",
+      "slug": "sec-4-chemistry:organic-chemistry"
+     },
+     {
+      "n": 7,
+      "marks": 10,
+      "topic": "Maintaining air quality",
+      "slug": "sec-2-chemistry:air-environment"
+     },
+     {
+      "n": "8 or 9",
+      "marks": 10,
+      "topic": "Section B, choose one: Acids and bases or Organic chemistry: alkanes, alkenes and polymers",
+      "slug": "sec-3-chemistry:acids-bases-salts"
+     }
+    ]
+   },
+   {
+    "name": "Paper 4",
+    "title": "Biology",
+    "dur": "1 hour 15 minutes",
+    "marks": 65,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 3,
+      "topic": "Cell structure",
+      "slug": "sec-3-biology:cell-structure-organisation"
+     },
+     {
+      "n": 2,
+      "marks": 7,
+      "topic": "Osmosis in potato tissue",
+      "slug": "sec-3-biology:movement-of-substances"
+     },
+     {
+      "n": 3,
+      "marks": 7,
+      "topic": "Enzymes: amylase and temperature",
+      "slug": "sec-3-biology:biological-molecules-enzymes"
+     },
+     {
+      "n": 4,
+      "marks": 8,
+      "topic": "The heart and circulation",
+      "slug": "sec-3-biology:transport-plants-humans"
+     },
+     {
+      "n": 5,
+      "marks": 6,
+      "topic": "Protein digestion",
+      "slug": "sec-3-biology:human-nutrition"
+     },
+     {
+      "n": 6,
+      "marks": 7,
+      "topic": "Photosynthesis: light intensity",
+      "slug": "sec-1-biology:photosynthesis"
+     },
+     {
+      "n": 7,
+      "marks": 7,
+      "topic": "Inheritance: coat colour",
+      "slug": "sec-4-biology:inheritance"
+     },
+     {
+      "n": 8,
+      "marks": 10,
+      "topic": "Data-based question: exercise",
+      "slug": "sec-4-biology:respiration-gas-exchange"
+     },
+     {
+      "n": "9 or 10",
+      "marks": 10,
+      "topic": "Section B, choose one: Ecosystems and human impact or Infectious diseases: antibiotic resistance",
+      "slug": "sec-4-biology:ecology-human-impact"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Paper 1",
+    "n": 23,
+    "topic": "Osmosis",
+    "fig": "",
+    "block": true,
+    "text": "<p>Potato strips are left in a concentrated sugar solution for an hour. They become shorter and softer. Why?</p><p><b>A</b>&nbsp; Sugar enters the cells by diffusion.<br><b>B</b>&nbsp; Water leaves the cells by osmosis.<br><b>C</b>&nbsp; Water enters the cells by osmosis.<br><b>D</b>&nbsp; The cell walls are digested.</p>",
+    "parts": [
+     {
+      "label": "",
+      "text": "Choose A, B, C or D.",
+      "marks": 1,
+      "ans": "B",
+      "work": "The solution has a lower water potential, so water moves out of the cells by osmosis."
+     }
+    ]
+   },
+   {
+    "paper": "Paper 4",
+    "n": 8,
+    "topic": "Data-based question: exercise",
+    "fig": "",
+    "block": true,
+    "text": "An athlete’s heart rate and blood lactic acid concentration were measured during and after exercise.<table class=\"dt\"><tr><th>time / min</th><td>0</td><td>2</td><td>5</td><td>8</td><td>10</td><td>12</td><td>15</td><td>20</td></tr>\n<tr><th>heart rate / (beats per min)</th><td>70</td><td>120</td><td>150</td><td>160</td><td>160</td><td>130</td><td>100</td><td>75</td></tr>\n<tr><th>blood lactic acid / (mmol/dm³)</th><td>1.0</td><td>2.0</td><td>5.0</td><td>8.0</td><td>9.0</td><td>7.5</td><td>5.0</td><td>2.5</td></tr></table><p style=\"text-align:center;margin:0;font-size:9pt\">The athlete runs hard from 0 to 10 minutes, then rests.</p>",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Describe how the heart rate changes from 0 to 10 minutes.",
+      "marks": 2,
+      "ans": "Increases rapidly from 70 to 150 beats per min in the first 5 min; then levels off at 160 beats per min.",
+      "work": "Must quote data for 2 marks"
+     },
+     {
+      "label": "(b)",
+      "text": "Explain why the heart rate increases during exercise.",
+      "marks": 3,
+      "ans": "Muscles respire faster to release more energy; they need more oxygen and glucose delivered; and more carbon dioxide removed, so the heart pumps blood faster.",
+      "work": ""
+     },
+     {
+      "label": "(c)",
+      "text": "Explain why the concentration of lactic acid rises during exercise.",
+      "marks": 2,
+      "ans": "Oxygen cannot be supplied fast enough for aerobic respiration alone; so muscles also respire anaerobically, producing lactic acid.",
+      "work": ""
+     },
+     {
+      "label": "(d)",
+      "text": "Explain why the lactic acid concentration falls after exercise, even though the athlete is resting.",
+      "marks": 2,
+      "ans": "The athlete keeps breathing deeply to repay the oxygen debt; the lactic acid is taken to the liver and broken down (oxidised) or converted back to glucose.",
+      "work": ""
+     },
+     {
+      "label": "(e)",
+      "text": "Suggest why a trained athlete usually has a lower resting heart rate than an untrained person.",
+      "marks": 1,
+      "ans": "A stronger heart pumps a larger volume of blood per beat, so fewer beats are needed.",
+      "work": ""
+     }
+    ]
+   },
+   {
+    "paper": "Paper 3",
+    "n": 7,
+    "topic": "Maintaining air quality",
+    "fig": "",
+    "block": true,
+    "text": "Car engines release pollutants into the air.",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Explain how carbon monoxide is formed in a car engine and why it is harmful.",
+      "marks": 2,
+      "ans": "Formed by incomplete combustion of the fuel in limited oxygen; it is toxic because it binds to haemoglobin and reduces the oxygen carried in the blood.",
+      "work": ""
+     },
+     {
+      "label": "(b)",
+      "text": "Write a balanced equation for the removal of carbon monoxide and nitrogen monoxide in a catalytic converter.",
+      "marks": 2,
+      "ans": "2CO + 2NO → 2CO₂ + N₂",
+      "work": "1 mark formulae; 1 mark balancing"
+     },
+     {
+      "label": "(c)",
+      "text": "Explain how nitrogen monoxide is formed in a car engine.",
+      "marks": 2,
+      "ans": "At the high temperature in the engine; nitrogen and oxygen from the air react together.",
+      "work": ""
+     },
+     {
+      "label": "(d)",
+      "text": "Explain how an increase in carbon dioxide in the atmosphere can lead to global warming.",
+      "marks": 2,
+      "ans": "CO₂ absorbs infrared radiation given off by the Earth; and re-emits it, so less heat escapes into space and the average temperature rises.",
+      "work": ""
+     },
+     {
+      "label": "(e)",
+      "text": "Describe two effects of acid rain on the environment.",
+      "marks": 2,
+      "ans": "Lowers the pH of lakes and rivers, killing fish; damages trees / leaches nutrients from soil; corrodes limestone buildings and metal structures.",
+      "work": "Any two"
+     }
+    ]
+   }
+  ]
+ }
+}
