@@ -1,0 +1,558 @@
+{
+ "sec-1-g3-science": {
+  "papers": [
+   {
+    "name": "Paper 1",
+    "title": "Multiple Choice",
+    "dur": "30 minutes",
+    "marks": 20,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 1,
+      "topic": "Laboratory safety",
+      "slug": "sec-1-chemistry:lab-safety-scientific-method"
+     },
+     {
+      "n": 2,
+      "marks": 1,
+      "topic": "Scientific method",
+      "slug": "sec-1-chemistry:lab-safety-scientific-method"
+     },
+     {
+      "n": 3,
+      "marks": 1,
+      "topic": "Measurement",
+      "slug": "sec-1-physics:physical-quantities-measurement"
+     },
+     {
+      "n": 4,
+      "marks": 1,
+      "topic": "Measurement",
+      "slug": "sec-1-physics:physical-quantities-measurement"
+     },
+     {
+      "n": 5,
+      "marks": 1,
+      "topic": "Density",
+      "slug": "sec-1-physics:density"
+     },
+     {
+      "n": 6,
+      "marks": 1,
+      "topic": "Density",
+      "slug": "sec-1-physics:density"
+     },
+     {
+      "n": 7,
+      "marks": 1,
+      "topic": "Mass and weight",
+      "slug": "sec-1-physics:mass-weight"
+     },
+     {
+      "n": 8,
+      "marks": 1,
+      "topic": "Forces",
+      "slug": "sec-1-physics:forces"
+     },
+     {
+      "n": 9,
+      "marks": 1,
+      "topic": "Pressure",
+      "slug": "sec-1-physics:pressure"
+     },
+     {
+      "n": 10,
+      "marks": 1,
+      "topic": "Particle model",
+      "slug": "sec-1-chemistry:particle-model-states"
+     },
+     {
+      "n": 11,
+      "marks": 1,
+      "topic": "Changes of state",
+      "slug": "sec-1-chemistry:particle-model-states"
+     },
+     {
+      "n": 12,
+      "marks": 1,
+      "topic": "Elements, compounds and mixtures",
+      "slug": "sec-1-chemistry:elements-compounds-mixtures"
+     },
+     {
+      "n": 13,
+      "marks": 1,
+      "topic": "Separation techniques",
+      "slug": "sec-1-chemistry:separation-techniques"
+     },
+     {
+      "n": 14,
+      "marks": 1,
+      "topic": "Separation techniques",
+      "slug": "sec-1-chemistry:separation-techniques"
+     },
+     {
+      "n": 15,
+      "marks": 1,
+      "topic": "Solutions",
+      "slug": "sec-1-chemistry:solutions-solubility"
+     },
+     {
+      "n": 16,
+      "marks": 1,
+      "topic": "Classification",
+      "slug": "sec-1-biology:classification-diversity"
+     },
+     {
+      "n": 17,
+      "marks": 1,
+      "topic": "Cells",
+      "slug": "sec-1-biology:cells-structure"
+     },
+     {
+      "n": 18,
+      "marks": 1,
+      "topic": "Cells",
+      "slug": "sec-1-biology:cells-structure"
+     },
+     {
+      "n": 19,
+      "marks": 1,
+      "topic": "Diffusion",
+      "slug": "sec-1-biology:diffusion-osmosis"
+     },
+     {
+      "n": 20,
+      "marks": 1,
+      "topic": "Photosynthesis",
+      "slug": "sec-1-biology:photosynthesis"
+     }
+    ]
+   },
+   {
+    "name": "Paper 2",
+    "title": "Structured and Free Response",
+    "dur": "1 hour 15 minutes",
+    "marks": 50,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 8,
+      "topic": "Density of a liquid",
+      "slug": "sec-1-physics:density"
+     },
+     {
+      "n": 2,
+      "marks": 7,
+      "topic": "Forces, mass and weight",
+      "slug": "sec-1-physics:forces"
+     },
+     {
+      "n": 3,
+      "marks": 8,
+      "topic": "States of matter",
+      "slug": "sec-1-chemistry:particle-model-states"
+     },
+     {
+      "n": 4,
+      "marks": 8,
+      "topic": "Separating mixtures",
+      "slug": "sec-1-chemistry:separation-techniques"
+     },
+     {
+      "n": 5,
+      "marks": 9,
+      "topic": "Cells and living things",
+      "slug": "sec-1-biology:cells-structure"
+     },
+     {
+      "n": "6 or 7",
+      "marks": 10,
+      "topic": "Section B, choose one: Photosynthesis or Elements, compounds and mixtures",
+      "slug": "sec-1-biology:photosynthesis"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Paper 1",
+    "n": 5,
+    "topic": "Density",
+    "fig": "",
+    "block": true,
+    "text": "<p>A block has a mass of 60 g and a volume of 20 cm³. What is its density?</p><p><b>A</b>&nbsp; 0.33 g/cm³<br><b>B</b>&nbsp; 3.0 g/cm³<br><b>C</b>&nbsp; 40 g/cm³<br><b>D</b>&nbsp; 1200 g/cm³</p>",
+    "parts": [
+     {
+      "label": "",
+      "text": "Choose A, B, C or D.",
+      "marks": 1,
+      "ans": "B",
+      "work": "Density = mass ÷ volume = 60 ÷ 20."
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": 3,
+    "topic": "States of matter",
+    "fig": "",
+    "block": true,
+    "text": "The table shows the melting and boiling points of three substances.<table class=\"dt\"><tr><th>substance</th><th>melting point / °C</th><th>boiling point / °C</th></tr>\n<tr><td>A</td><td>−20</td><td>60</td></tr><tr><td>B</td><td>80</td><td>300</td></tr><tr><td>C</td><td>−200</td><td>−180</td></tr></table>",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "State the physical state of A, B and C at room temperature (25 °C).",
+      "marks": 3,
+      "ans": "A: liquid; B: solid; C: gas",
+      "work": "1 mark each"
+     },
+     {
+      "label": "(b)",
+      "text": "Describe the arrangement and movement of particles in a solid.",
+      "marks": 2,
+      "ans": "Closely packed in a regular arrangement; they vibrate about fixed positions.",
+      "work": ""
+     },
+     {
+      "label": "(c)",
+      "text": "Use the particle model to explain why a gas can be compressed.",
+      "marks": 1,
+      "ans": "There are large spaces between gas particles.",
+      "work": ""
+     },
+     {
+      "label": "(d)",
+      "text": "A balloon left in the hot sun gets bigger. Explain why, using the particle model.",
+      "marks": 2,
+      "ans": "The air particles gain energy and move faster; they hit the inside of the balloon harder and more often, pushing it outwards.",
+      "work": ""
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": 4,
+    "topic": "Separating mixtures",
+    "fig": "",
+    "block": true,
+    "text": "A student has a mixture of sand, salt and water.",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Name the method used to remove the sand.",
+      "marks": 1,
+      "ans": "Filtration",
+      "work": ""
+     },
+     {
+      "label": "(b)",
+      "text": "Describe how to obtain salt crystals from the salt solution.",
+      "marks": 2,
+      "ans": "Heat the solution to evaporate some of the water until it is saturated; then leave it to cool so crystals form (crystallisation).",
+      "work": ""
+     },
+     {
+      "label": "(c)",
+      "text": "Pure water can be obtained from salt solution by distillation. Name the part of the apparatus that cools the steam, and state what happens there.",
+      "marks": 2,
+      "ans": "Condenser; the steam condenses back into liquid water.",
+      "work": ""
+     },
+     {
+      "label": "(d)",
+      "text": "Ink is separated by chromatography and three spots appear. Explain why the dyes separate.",
+      "marks": 2,
+      "ans": "The dyes have different solubilities in the solvent; so they travel up the paper at different speeds / distances.",
+      "work": ""
+     },
+     {
+      "label": "(e)",
+      "text": "Explain why the start line is drawn in pencil.",
+      "marks": 1,
+      "ans": "Pencil does not dissolve in the solvent.",
+      "work": ""
+     }
+    ]
+   }
+  ]
+ },
+ "sec-2-g3-science": {
+  "papers": [
+   {
+    "name": "Paper 1",
+    "title": "Multiple Choice",
+    "dur": "30 minutes",
+    "marks": 20,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 1,
+      "topic": "Energy",
+      "slug": "sec-2-physics:work-energy-power"
+     },
+     {
+      "n": 2,
+      "marks": 1,
+      "topic": "Energy",
+      "slug": "sec-2-physics:work-energy-power"
+     },
+     {
+      "n": 3,
+      "marks": 1,
+      "topic": "Work done",
+      "slug": "sec-2-physics:work-energy-power"
+     },
+     {
+      "n": 4,
+      "marks": 1,
+      "topic": "Heat transfer",
+      "slug": "sec-2-physics:heat-transfer"
+     },
+     {
+      "n": 5,
+      "marks": 1,
+      "topic": "Light",
+      "slug": "sec-2-physics:light"
+     },
+     {
+      "n": 6,
+      "marks": 1,
+      "topic": "Sound",
+      "slug": "sec-2-physics:sound-waves"
+     },
+     {
+      "n": 7,
+      "marks": 1,
+      "topic": "Electricity",
+      "slug": "sec-2-physics:electricity-basics"
+     },
+     {
+      "n": 8,
+      "marks": 1,
+      "topic": "Atoms and molecules",
+      "slug": "sec-2-chemistry:atoms-molecules"
+     },
+     {
+      "n": 9,
+      "marks": 1,
+      "topic": "Physical and chemical changes",
+      "slug": "sec-2-chemistry:physical-chemical-changes"
+     },
+     {
+      "n": 10,
+      "marks": 1,
+      "topic": "Acids and alkalis",
+      "slug": "sec-2-chemistry:acids-alkalis"
+     },
+     {
+      "n": 11,
+      "marks": 1,
+      "topic": "Neutralisation",
+      "slug": "sec-2-chemistry:acids-alkalis"
+     },
+     {
+      "n": 12,
+      "marks": 1,
+      "topic": "Chemical reactions",
+      "slug": "sec-2-chemistry:chemical-reactions"
+     },
+     {
+      "n": 13,
+      "marks": 1,
+      "topic": "Air",
+      "slug": "sec-2-chemistry:air-environment"
+     },
+     {
+      "n": 14,
+      "marks": 1,
+      "topic": "Digestion",
+      "slug": "sec-2-biology:digestion-enzymes"
+     },
+     {
+      "n": 15,
+      "marks": 1,
+      "topic": "Respiration",
+      "slug": "sec-2-biology:respiration"
+     },
+     {
+      "n": 16,
+      "marks": 1,
+      "topic": "Transport in humans",
+      "slug": "sec-2-biology:transport-humans"
+     },
+     {
+      "n": 17,
+      "marks": 1,
+      "topic": "Transport in plants",
+      "slug": "sec-2-biology:transport-plants"
+     },
+     {
+      "n": 18,
+      "marks": 1,
+      "topic": "Reproduction",
+      "slug": "sec-2-biology:reproduction"
+     },
+     {
+      "n": 19,
+      "marks": 1,
+      "topic": "Ecology",
+      "slug": "sec-2-biology:ecology"
+     },
+     {
+      "n": 20,
+      "marks": 1,
+      "topic": "Ecology",
+      "slug": "sec-2-biology:ecology"
+     }
+    ]
+   },
+   {
+    "name": "Paper 2",
+    "title": "Structured and Free Response",
+    "dur": "1 hour 15 minutes",
+    "marks": 50,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 8,
+      "topic": "Work, power and energy",
+      "slug": "sec-2-physics:work-energy-power"
+     },
+     {
+      "n": 2,
+      "marks": 8,
+      "topic": "Heat transfer",
+      "slug": "sec-2-physics:heat-transfer"
+     },
+     {
+      "n": 3,
+      "marks": 8,
+      "topic": "Light and sound",
+      "slug": "sec-2-physics:light"
+     },
+     {
+      "n": 4,
+      "marks": 8,
+      "topic": "Electric circuits",
+      "slug": "sec-2-physics:electricity-basics"
+     },
+     {
+      "n": 5,
+      "marks": 8,
+      "topic": "Acids, alkalis and chemical reactions",
+      "slug": "sec-2-chemistry:acids-alkalis"
+     },
+     {
+      "n": "6 or 7",
+      "marks": 10,
+      "topic": "Section B, choose one: Digestion and transport or Ecology",
+      "slug": "sec-2-biology:digestion-enzymes"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Paper 1",
+    "n": 5,
+    "topic": "Light",
+    "fig": "",
+    "block": true,
+    "text": "<p>A ray of light strikes a plane mirror with an angle of incidence of 35°. What is the angle of reflection?</p><p><b>A</b>&nbsp; 35°<br><b>B</b>&nbsp; 55°<br><b>C</b>&nbsp; 70°<br><b>D</b>&nbsp; 145°</p>",
+    "parts": [
+     {
+      "label": "",
+      "text": "Choose A, B, C or D.",
+      "marks": 1,
+      "ans": "A",
+      "work": "Angle of incidence = angle of reflection."
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": 1,
+    "topic": "Work, power and energy",
+    "fig": "",
+    "block": true,
+    "text": "A student lifts a box of weight 50 N onto a shelf 2.0 m high. It takes her 4.0 s.",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Calculate the work done on the box.",
+      "marks": 2,
+      "ans": "100 J",
+      "work": "W = F × d = 50 × 2.0 [M1] = 100 J [A1]"
+     },
+     {
+      "label": "(b)",
+      "text": "Calculate the power she develops.",
+      "marks": 2,
+      "ans": "25 W",
+      "work": "100 ÷ 4.0 [M1] = 25 W [A1]"
+     },
+     {
+      "label": "(c)",
+      "text": "A ball rolls down a slope from rest. State the main energy change.",
+      "marks": 2,
+      "ans": "Gravitational potential energy; is converted to kinetic energy.",
+      "work": ""
+     },
+     {
+      "label": "(d)",
+      "text": "The ball rolls up a second slope but does not reach its starting height. Explain why.",
+      "marks": 2,
+      "ans": "Some energy is converted to thermal energy (and sound) by friction and air resistance; so less energy is available to become gravitational potential energy.",
+      "work": ""
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": 3,
+    "topic": "Light and sound",
+    "fig": "",
+    "block": true,
+    "text": "",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "A ray strikes a plane mirror at 40° to the normal. State the angle of reflection.",
+      "marks": 1,
+      "ans": "40°",
+      "work": ""
+     },
+     {
+      "label": "(b)",
+      "text": "State two characteristics of an image formed in a plane mirror.",
+      "marks": 2,
+      "ans": "Same size as the object; upright; laterally inverted; virtual; as far behind the mirror as the object is in front.",
+      "work": "Any two"
+     },
+     {
+      "label": "(c)",
+      "text": "A swimming pool looks shallower than it really is. Explain why.",
+      "marks": 2,
+      "ans": "Light from the bottom bends away from the normal as it passes from water into air (refraction); so the eye traces the rays back to a point above the real bottom.",
+      "work": ""
+     },
+     {
+      "label": "(d)",
+      "text": "Thunder is heard 3.0 s after a flash of lightning. The speed of sound in air is 340 m/s. Calculate how far away the storm is.",
+      "marks": 2,
+      "ans": "1020 m",
+      "work": "distance = 340 × 3.0 [M1] = 1020 m [A1]"
+     },
+     {
+      "label": "(e)",
+      "text": "Explain why the lightning is seen before the thunder is heard.",
+      "marks": 1,
+      "ans": "Light travels much faster than sound.",
+      "work": ""
+     }
+    ]
+   }
+  ]
+ }
+}
