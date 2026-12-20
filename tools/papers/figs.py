@@ -576,3 +576,13 @@ def lin_grid(xmin, xmax, xstep, ymin, ymax, ystep, w_mm, h_mm, xname, yname, lin
         b += L(X(x1), Yv(y1), X(x2), Yv(y2), 0.7, c='#c0262d') + T(X(x2)-2, Yv(y2)+5, label, 'end', 4, True, c='#c0262d')
     W = w_mm + pad_l + 16
     return svg(W, h_mm + pad_t + 10, b, W, 'fig grid')
+
+# ---------- English visual texts ----------
+def poster(w, h, bg, parts, mm=150):
+    """parts: list of raw SVG strings (text, shapes) drawn on a rounded background"""
+    b = f'<rect x="2" y="2" width="{w-4}" height="{h-4}" rx="14" fill="{bg}" stroke="#111" stroke-width="2"/>' + ''.join(parts)
+    return f'<svg class="fig" viewBox="0 0 {w} {h}" width="{mm}mm" xmlns="http://www.w3.org/2000/svg" font-family="Inter, DejaVu Sans, sans-serif">{b}</svg>'
+def tx(x, y, s, size=16, fill='#111', anchor='middle', weight=400, style=''):
+    return f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-size="{size}" fill="{fill}" font-weight="{weight}" {style}>{s}</text>'
+def book(x, y, c, w=26, h=36, r=0):
+    return f'<g transform="rotate({r} {x+w/2} {y+h/2})"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3" fill="{c}" stroke="#111" stroke-width="1.5"/><line x1="{x+5}" y1="{y+3}" x2="{x+5}" y2="{y+h-3}" stroke="#111" stroke-width="1.2"/></g>'

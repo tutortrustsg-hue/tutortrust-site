@@ -7,7 +7,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'set
 OUT = 'out'
 LOGO = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ttsg-logo.png')
 ONLY = [a for a in sys.argv[2:]]   # optional slugs filter
-SETS = importlib.import_module(sys.argv[1]).SETS
+SETS = importlib.import_module(sys.argv[1]).SETS if __name__ == '__main__' else []
 os.makedirs(OUT, exist_ok=True)
 NAVY, GOLD = '#1f3c88', '#f5b800'
 
@@ -184,22 +184,26 @@ def key_html(cfg):
     out += '<div class="endbox" style="margin-top:6mm"><b>Want a tutor to go through the mistakes?</b> Tutor Trust SG matches secondary students with vetted 1-to-1 Maths tutors at home or online. Matching is free for parents. <b>tutortrust.sg/contact</b> · WhatsApp <b>+65 9388 8700</b></div>'
     return out
 
-os.makedirs(OUT, exist_ok=True)
-with sync_playwright() as p:
-    br = p.chromium.launch()
-    pg = br.new_page()
-    for cfg in SETS:
-        if ONLY and cfg['slug'] not in ONLY: continue
-        for kind, body, label in (('Practice Paper', papers_html(cfg), f'Secondary {cfg["sec"]} {cfg["name"]} · Practice Paper Set A'),
-                                  ('Answer Key', key_html(cfg), f'Secondary {cfg["sec"]} {cfg["name"]} · Answer Key')):
-            html = page(body)
-            pg.set_content(html, wait_until='load')
-            path = f'{OUT}/{cfg["stem"]} {kind}.pdf'
-            pg.pdf(path=path, format='A4', print_background=True, display_header_footer=True,
-                   header_template=header(label), footer_template=footer(),
-                   margin=dict(top='21mm', bottom='17mm', left='17mm', right='15mm'))
-            w = PdfWriter(clone_from=path)
-            w.add_metadata({'/Title': f'Secondary {cfg["sec"]} {cfg["name"]} {kind} (Set A) - Tutor Trust SG', '/Author': 'Tutor Trust SG (tutortrust.sg)', '/Subject': f'Sec {cfg["sec"]} {cfg["g"]} {cfg["subj"]} practice', '/Creator': 'Tutor Trust SG'})
-            w.write(path)
-            print(path, len(PdfReader(path).pages), 'pages', [pp['marks'] for pp in cfg['papers']])
-    br.close()
+def main():
+    os.makedirs(OUT, exist_ok=True)
+    with sync_playwright() as p:
+        br = p.chromium.launch()
+        pg = br.new_page()
+        for cfg in SETS:
+            if ONLY and cfg['slug'] not in ONLY: continue
+            for kind, body, label in (('Practice Paper', papers_html(cfg), f'Secondary {cfg["sec"]} {cfg["name"]} · Practice Paper Set A'),
+                                      ('Answer Key', key_html(cfg), f'Secondary {cfg["sec"]} {cfg["name"]} · Answer Key')):
+                html = page(body)
+                pg.set_content(html, wait_until='load')
+                path = f'{OUT}/{cfg["stem"]} {kind}.pdf'
+                pg.pdf(path=path, format='A4', print_background=True, display_header_footer=True,
+                       header_template=header(label), footer_template=footer(),
+                       margin=dict(top='21mm', bottom='17mm', left='17mm', right='15mm'))
+                w = PdfWriter(clone_from=path)
+                w.add_metadata({'/Title': f'Secondary {cfg["sec"]} {cfg["name"]} {kind} (Set A) - Tutor Trust SG', '/Author': 'Tutor Trust SG (tutortrust.sg)', '/Subject': f'Sec {cfg["sec"]} {cfg["g"]} {cfg["subj"]} practice', '/Creator': 'Tutor Trust SG'})
+                w.write(path)
+                print(path, len(PdfReader(path).pages), 'pages', [pp['marks'] for pp in cfg['papers']])
+        br.close()
+
+if __name__ == '__main__':
+    main()
