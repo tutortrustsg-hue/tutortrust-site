@@ -1,0 +1,82 @@
+/* Sec 3 Sciences practice papers (end-of-year style): Pure Physics, Chemistry, Biology and Combined Science. */
+const N = set => (slug, label) => `<a href="../${set}/${slug}/">${label}</a>`;
+const P1 = N("sec-1-physics"), P2 = N("sec-2-physics"), P3 = N("sec-3-physics"), P4 = N("sec-4-physics");
+const C1 = N("sec-1-chemistry"), C3 = N("sec-3-chemistry"), B1 = N("sec-1-biology"), B2 = N("sec-2-biology"), B3 = N("sec-3-biology");
+const pure = (key, subj, color, extra) => ({ key, g: "G3", short: subj, crumb: subj, subj, slug: `sec-3-g3-${key}`, syllabus: subj, about: subj,
+  name: `Sec 3 G3 ${subj}`, lvName: `Sec 3 G3 ${subj}`, was: "Express level", color, tutorWord: subj,
+  notes: `sec-3-${key}`, notesName: `Sec 3 ${subj} Notes`, ...extra });
+const PF = "Paper 1 (30 multiple-choice questions, 30 marks, 45 minutes) and Paper 2 (structured and free response, 70 marks, 1 hour 30 minutes: Section A 60 marks including a data-based question, and Section B 10 marks with a choice of one from two questions)";
+const CF = t => `Paper 1 (30 multiple-choice questions: 15 ${t[0]} and 15 ${t[1]}, 30 marks, 45 minutes) and a 50-mark paper for each science (1 hour each: Section A 40 marks, Section B 10 marks with a choice of one from two questions)`;
+module.exports = T => ({
+  id: "sec-3-science", sec: 3, label: "Sec 3 Science", subject: "Science", about: "Science", notes: "sec-3-physics", notesName: "Sec 3 Science Notes",
+  title: "Free Sec 3 Science Exam Papers: Physics, Chemistry, Biology | Tutor Trust SG",
+  desc: "Free Sec 3 end-of-year style Science papers with answer keys: Pure Physics, Chemistry and Biology, plus Combined Science (Phy/Chem, Chem/Bio). G3, printable PDFs.",
+  h1: "Free Sec 3 Science Practice Papers with Answers",
+  heroP: "End-of-year style papers for Sec 3 G3 Pure Physics, Chemistry and Biology, and G3 Combined Science (Physics/Chemistry and Chemistry/Biology), on the topics taught in Sec 3. Free, no sign-up.",
+  answer: `Free Sec 3 end-of-year style Science practice papers with answers, on Sec 3 topics. The Pure Physics, Chemistry and Biology sets each have ${PF}. The Combined Science sets have a 30-question multiple-choice paper (15 per science) and a 50-mark paper for each science. Every set has an answer key with the MCQ answers explained and a mark scheme for each structured question. The structure is modelled on the SEC papers, scaled down for Sec 3.`,
+  fmtLead: "Each set uses the same structure as the SEC science papers, scaled down to fit a Sec 3 end-of-year exam and the topics usually taught in Sec 3. School formats vary, so check the number of questions and marks in your school's paper.",
+  fmtCols: ["Pure Physics, Chemistry or Biology", "Combined Science"],
+  fmtRows: [["Paper 1", "30 MCQ · 30 marks · 45 min", "30 MCQ (15 per science) · 30 marks · 45 min"], ["Written papers", "Paper 2 · 70 marks · 1 h 30 min", "One paper per science · 50 marks · 1 h each"], ["Sections", "A: 60 marks (incl. data-based question) · B: 10 marks, 1 of 2", "A: 40 marks · B: 10 marks, 1 of 2"], ["Topics", "Sec 3 topics only", "Sec 3 topics only"]],
+  hubBlurb: "Pure Physics, Chemistry, Biology + Combined Science · end-of-year style",
+  examShort: "EOY", formatOf: "a Sec 3 end-of-year science paper", updated: "2026-12-21",
+  step1: "Print at 100% on A4. Sit each paper in one go, timed as stated on its cover, with a calculator and no notes.",
+  step2: "Check the MCQ with the answer key and read the reason for each wrong answer. Mark the structured questions point by point, then redo the questions you lost marks on.",
+  levels: [
+    pure("physics", "Physics", "#1f3c88", {
+      who: "For Sec 3 students taking G3 Pure Physics. Covers measurement, mechanics and thermal physics.",
+      heroP: "An end-of-year style paper for Sec 3 G3 Physics: Paper 1 multiple choice and Paper 2 structured and free response, on the topics taught in Sec 3. Print it, time it, then mark it with the answer key.",
+      answer: `The free Sec 3 G3 Physics practice paper by Tutor Trust SG has ${PF}. It covers measurement, kinematics, dynamics, density, turning effect of forces, pressure, energy, work and power, and thermal physics, with a cooling-curve graph to plot. The answer key explains every MCQ answer and gives the mark scheme for each structured question.`,
+      topics: [P1("physical-quantities-measurement", "Physical quantities and measurement"), P1("density", "Density"), P3("kinematics", "Kinematics"), P3("dynamics", "Dynamics"), P3("turning-effect-stability", "Turning effect of forces"), P3("pressure", "Pressure"), P3("energy-work-power", "Energy, work and power"), P2("heat-transfer", "Thermal processes"), P4("thermal-properties", "Kinetic particle model and thermal properties")],
+      style: "30 MCQ, then stopping distance, a wheelbarrow, a hydraulic jack, a cooling curve to plot and a skydiver." }),
+    pure("chemistry", "Chemistry", "#0f766e", {
+      who: "For Sec 3 students taking G3 Pure Chemistry. Covers atoms, bonding, the mole and acids, bases and salts.",
+      heroP: "An end-of-year style paper for Sec 3 G3 Chemistry: Paper 1 multiple choice and Paper 2 structured and free response, on the topics taught in Sec 3. Print it, time it, then mark it with the answer key.",
+      answer: `The free Sec 3 G3 Chemistry practice paper by Tutor Trust SG has ${PF}. It covers experimental techniques, separation, atomic structure, ionic, covalent and metallic bonding, formulae and equations, mole calculations, acids, bases and salts, and qualitative analysis, with a data-based question on identifying salts. Relative atomic masses are given on the cover.`,
+      topics: [C1("separation-techniques", "Experimental chemistry and separation"), C1("particle-model-states", "Kinetic particle theory"), C3("atomic-structure-periodic-table", "Atomic structure"), C3("chemical-bonding", "Chemical bonding and structure"), C3("formulae-equations", "Formulae and equations"), C3("the-mole", "The mole and stoichiometry"), C3("acids-bases-salts", "Acids, bases, salts and qualitative analysis")],
+      style: "30 MCQ, then bonding, mole calculations, empirical formula, salt preparation, ion tests and titration." }),
+    pure("biology", "Biology", "#b45309", {
+      who: "For Sec 3 students taking G3 Pure Biology. Covers cells, molecules, enzymes, nutrition and transport.",
+      heroP: "An end-of-year style paper for Sec 3 G3 Biology: Paper 1 multiple choice and Paper 2 structured and free response, on the topics taught in Sec 3. Print it, time it, then mark it with the answer key.",
+      answer: `The free Sec 3 G3 Biology practice paper by Tutor Trust SG has ${PF}. It covers cells, movement of substances, biological molecules, enzymes, human nutrition, photosynthesis and transport in plants and humans, with a data-based question on blood vessels. The answer key explains every MCQ answer and gives the marking points for each structured question.`,
+      topics: [B3("cell-structure-organisation", "Cell structure and organisation"), B3("movement-of-substances", "Movement of substances"), B3("biological-molecules-enzymes", "Biological molecules and enzymes"), B3("human-nutrition", "Human nutrition"), B1("photosynthesis", "Nutrition in plants"), B2("transport-plants", "Transport in plants"), B2("transport-humans", "Transport in humans")],
+      style: "30 MCQ, then agar cubes, food tests, enzymes and pH, villi, a potometer and blood vessel data." }),
+    { key: "combined-physics-chemistry", g: "G3", short: "Phy/Chem", crumb: "Combined Science (Phy/Chem)", subj: "Science", slug: "sec-3-g3-science-physics-chemistry", syllabus: "Science (Physics, Chemistry)", about: "Science",
+      name: "Sec 3 G3 Combined Science (Physics, Chemistry)", lvName: "Sec 3 G3 Combined Science (Physics, Chemistry)", was: "Express level", color: "#7c3aed", tutorWord: "Combined Science",
+      notes: "sec-3-physics", notesName: "Sec 3 Physics Notes",
+      title: "Free Sec 3 Combined Science (Physics, Chemistry) Paper with Answers",
+      who: "For Sec 3 students taking G3 Science (Physics, Chemistry).",
+      heroP: "An end-of-year style paper for Sec 3 G3 Combined Science (Physics, Chemistry): Paper 1 multiple choice, Paper 2 Physics and Paper 3 Chemistry. Print it, time it, then mark it with the answer key.",
+      answer: `The free Sec 3 G3 Combined Science (Physics, Chemistry) practice paper by Tutor Trust SG has ${CF(["Physics", "Chemistry"])}: Paper 2 Physics and Paper 3 Chemistry. The questions are taken from the Sec 3 pure Physics and Chemistry sets, as the topics overlap. The answer key explains every MCQ answer and gives the mark scheme.`,
+      topics: [P3("kinematics", "Kinematics"), P3("dynamics", "Dynamics"), P3("pressure", "Pressure"), P3("energy-work-power", "Energy"), P4("thermal-properties", "Thermal physics"), C3("atomic-structure-periodic-table", "Atomic structure"), C3("chemical-bonding", "Chemical bonding"), C3("the-mole", "The mole"), C3("acids-bases-salts", "Acids, bases and salts")],
+      style: "30 MCQ, a 50-mark Physics paper and a 50-mark Chemistry paper." },
+    { key: "combined-chemistry-biology", g: "G3", short: "Chem/Bio", crumb: "Combined Science (Chem/Bio)", subj: "Science", slug: "sec-3-g3-science-chemistry-biology", syllabus: "Science (Chemistry, Biology)", about: "Science",
+      name: "Sec 3 G3 Combined Science (Chemistry, Biology)", lvName: "Sec 3 G3 Combined Science (Chemistry, Biology)", was: "Express level", color: "#be185d", tutorWord: "Combined Science",
+      notes: "sec-3-biology", notesName: "Sec 3 Biology Notes",
+      title: "Free Sec 3 Combined Science (Chemistry, Biology) Paper with Answers",
+      who: "For Sec 3 students taking G3 Science (Chemistry, Biology).",
+      heroP: "An end-of-year style paper for Sec 3 G3 Combined Science (Chemistry, Biology): Paper 1 multiple choice, Paper 3 Chemistry and Paper 4 Biology. Print it, time it, then mark it with the answer key.",
+      answer: `The free Sec 3 G3 Combined Science (Chemistry, Biology) practice paper by Tutor Trust SG has ${CF(["Chemistry", "Biology"])}: Paper 3 Chemistry and Paper 4 Biology. The questions are taken from the Sec 3 pure Chemistry and Biology sets, as the topics overlap. The answer key explains every MCQ answer and gives the mark scheme.`,
+      topics: [C3("atomic-structure-periodic-table", "Atomic structure"), C3("chemical-bonding", "Chemical bonding"), C3("the-mole", "The mole"), C3("acids-bases-salts", "Acids, bases and salts"), B3("cell-structure-organisation", "Cells"), B3("movement-of-substances", "Movement of substances"), B3("biological-molecules-enzymes", "Enzymes"), B3("human-nutrition", "Human nutrition"), B2("transport-humans", "Transport in humans")],
+      style: "30 MCQ, a 50-mark Chemistry paper and a 50-mark Biology paper." },
+  ],
+  faqs: [
+    ["Are these real school exam papers?", "No. Every question was written by Tutor Trust SG. The papers follow the MOE G3 science syllabuses and use the structure of the SEC papers, scaled down for a Sec 3 end-of-year exam."],
+    ["Which topics do the Sec 3 papers cover?", "Only topics usually taught in Sec 3. Physics: measurement, mechanics and thermal physics. Chemistry: atoms, bonding, the mole, and acids, bases and salts. Biology: cells, molecules and enzymes, nutrition and transport. Schools teach in different orders, so skip any question on a topic your child has not learnt yet."],
+    ["Are the practical papers included?", "No. These sets cover the written papers only. Practical skills such as reading data and plotting graphs are tested in the data-based and structured questions."],
+    ["Are the answers included?", "Yes. Each set has a separate answer key with the MCQ answers and a short reason for each, plus the marking points for every structured question."],
+    ["Are there Sec 4 Science papers too?", "Yes. The Sec 4 prelim-style papers cover the full syllabus for Pure Physics, Chemistry, Biology and Combined Science, in the SEC format."],
+    ["Are the papers free?", "Yes. All the PDFs are free to download and print for personal practice, with no sign-up. Please don't resell them or share them as your own."],
+  ],
+  levelFaq: {
+    physics: [["What is in the Sec 3 Physics end-of-year exam?", "Most schools set a multiple-choice paper and a structured paper on mechanics and thermal physics. Marks and timings vary by school, so check your school's format."],
+              ["Which Sec 3 Physics topics are hardest?", "Students often lose marks on moments, pressure calculations with unit conversions (cm² to m²), and explaining motion with Newton’s laws. Practise writing full explanations, not just calculations."]],
+    chemistry: [["What is in the Sec 3 Chemistry end-of-year exam?", "Most schools set a multiple-choice paper and a structured paper on atomic structure, bonding, the mole and acids, bases and salts. Check your school's format for marks and timings."],
+                ["How can my child master mole calculations?", "Learn one method: find moles, use the ratio from the balanced equation, then convert to mass, volume or concentration. Write each step clearly, as most marks are for working."]],
+    biology: [["What is in the Sec 3 Biology end-of-year exam?", "Most schools set a multiple-choice paper and a structured paper on cells, transport across membranes, enzymes, nutrition and transport. Check your school's format for marks and timings."],
+              ["How do I write better Biology answers?", "Use the precise key terms (for example, partially permeable membrane, active site, concentration gradient), give one point per mark, and quote data when the question has a table."]],
+    "combined-physics-chemistry": [["What is in the Sec 3 Combined Science (Physics, Chemistry) exam?", "Most schools set a multiple-choice paper covering both sciences and a separate written paper for each. Check your school's format for marks and timings."],
+                                   ["Should my child do the pure Physics and Chemistry papers too?", "The combined papers reuse questions from the pure sets, so they are enough for most students. Strong students can try the remaining questions in the pure papers for extra practice."]],
+    "combined-chemistry-biology": [["What is in the Sec 3 Combined Science (Chemistry, Biology) exam?", "Most schools set a multiple-choice paper covering both sciences and a separate written paper for each. Check your school's format for marks and timings."],
+                                   ["Should my child do the pure Chemistry and Biology papers too?", "The combined papers reuse questions from the pure sets, so they are enough for most students. Strong students can try the remaining questions in the pure papers for extra practice."]],
+  },
+});

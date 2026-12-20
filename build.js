@@ -617,7 +617,7 @@ function homeAnswers(h) {
       <a href="get-a-tutor/" data-cta="home-promo-get-a-tutor"><span class="eyebrow">Get a tutor</span><b>Free tutor profiles in 24 hours</b><span>$0 agency fee, no deposit. Tell us the level, subject and area, and we send a shortlist of vetted tutors.</span><em>Get tutor profiles →</em></a>
       <a href="tuition-rates/2027-report/" data-cta="home-promo-report"><span class="eyebrow">New data</span><b>Singapore Home Tuition Rates Report 2027</b><span>Hourly, monthly and yearly costs by level and tutor type, with a free CSV download.</span><em>Read the 2027 report →</em></a>
       <a href="learn/p1-english/" data-cta="home-promo-learn" style="background:#fff6d6"><span class="eyebrow">New · free for kids</span><b>🐥 P1 English game with Tutu</b><span>A tap-along phonics lesson and 4 mini games on the short a sound. Free, no sign-up, works on phones.</span><em>Play now →</em></a>
-      <a href="resources/practice-papers/" data-cta="home-promo-papers" style="background:#e8eefc"><span class="eyebrow">New · free PDFs</span><b>📝 Free exam practice papers</b><span>Sec 1 to 4 Maths and English, plus Sec 4 Physics, Chemistry and Biology, with answer keys.</span><em>Download free →</em></a>
+      <a href="resources/practice-papers/" data-cta="home-promo-papers" style="background:#e8eefc"><span class="eyebrow">New · free PDFs</span><b>📝 Free exam practice papers</b><span>Sec 1 to 4 Maths and English, plus Sec 3 and 4 Physics, Chemistry and Biology, with answer keys.</span><em>Download free →</em></a>
     </div></div></section>
   `;
   const ldf = ld({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: strip(a) } })) });
