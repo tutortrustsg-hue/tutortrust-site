@@ -1,0 +1,359 @@
+{
+ "psle-maths": {
+  "papers": [
+   {
+    "name": "Paper 1",
+    "title": "Booklets A and B",
+    "dur": "1 hour 10 minutes",
+    "marks": 50,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 1,
+      "topic": "Whole numbers: place value",
+      "slug": "p5-maths:whole-numbers-order-of-operations"
+     },
+     {
+      "n": 2,
+      "marks": 1,
+      "topic": "Decimals",
+      "slug": "p5-maths:decimals"
+     },
+     {
+      "n": 3,
+      "marks": 1,
+      "topic": "Fractions and decimals",
+      "slug": "p5-maths:decimals"
+     },
+     {
+      "n": 4,
+      "marks": 1,
+      "topic": "Rounding",
+      "slug": "p5-maths:whole-numbers-order-of-operations"
+     },
+     {
+      "n": 5,
+      "marks": 1,
+      "topic": "Factors",
+      "slug": "p5-maths:whole-numbers-order-of-operations"
+     },
+     {
+      "n": 6,
+      "marks": 1,
+      "topic": "Fractions of a quantity",
+      "slug": "p6-maths:fractions-division"
+     },
+     {
+      "n": 7,
+      "marks": 1,
+      "topic": "Order of operations",
+      "slug": "p5-maths:whole-numbers-order-of-operations"
+     },
+     {
+      "n": 8,
+      "marks": 1,
+      "topic": "Ratio",
+      "slug": "p6-maths:ratio"
+     },
+     {
+      "n": 9,
+      "marks": 1,
+      "topic": "Angles on a straight line",
+      "slug": "p6-maths:geometry-unknown-angles"
+     },
+     {
+      "n": 10,
+      "marks": 1,
+      "topic": "Average",
+      "slug": "p5-maths:average"
+     },
+     {
+      "n": 11,
+      "marks": 2,
+      "topic": "Percentage: discount",
+      "slug": "p6-maths:percentage"
+     },
+     {
+      "n": 12,
+      "marks": 2,
+      "topic": "Fractions",
+      "slug": "p6-maths:fractions-division"
+     },
+     {
+      "n": 13,
+      "marks": 2,
+      "topic": "Speed",
+      "slug": "p6-maths:speed"
+     },
+     {
+      "n": 14,
+      "marks": 2,
+      "topic": "Algebra",
+      "slug": "p6-maths:algebra"
+     },
+     {
+      "n": 15,
+      "marks": 2,
+      "topic": "Circles",
+      "slug": "p6-maths:circles"
+     },
+     {
+      "n": 16,
+      "marks": 2,
+      "topic": "Volume",
+      "slug": "p6-maths:volume"
+     },
+     {
+      "n": 17,
+      "marks": 2,
+      "topic": "Patterns",
+      "slug": "p6-maths:algebra"
+     },
+     {
+      "n": 18,
+      "marks": 2,
+      "topic": "Percentage",
+      "slug": "p6-maths:percentage"
+     },
+     {
+      "n": 19,
+      "marks": 2,
+      "topic": "Fractions and decimals",
+      "slug": "p5-maths:decimals"
+     },
+     {
+      "n": 20,
+      "marks": 2,
+      "topic": "Fractions",
+      "slug": "p6-maths:fractions-division"
+     },
+     {
+      "n": 21,
+      "marks": 2,
+      "topic": "Decimals",
+      "slug": "p5-maths:decimals"
+     },
+     {
+      "n": 22,
+      "marks": 2,
+      "topic": "Fractions: remainder",
+      "slug": "p6-maths:fractions-division"
+     },
+     {
+      "n": 23,
+      "marks": 2,
+      "topic": "Ratio",
+      "slug": "p6-maths:ratio"
+     },
+     {
+      "n": 24,
+      "marks": 2,
+      "topic": "Percentage",
+      "slug": "p6-maths:percentage"
+     },
+     {
+      "n": 25,
+      "marks": 2,
+      "topic": "Angles in a triangle",
+      "slug": "p6-maths:geometry-unknown-angles"
+     },
+     {
+      "n": 26,
+      "marks": 2,
+      "topic": "Average",
+      "slug": "p5-maths:average"
+     },
+     {
+      "n": 27,
+      "marks": 2,
+      "topic": "Speed",
+      "slug": "p6-maths:speed"
+     },
+     {
+      "n": 28,
+      "marks": 2,
+      "topic": "Algebra",
+      "slug": "p6-maths:algebra"
+     },
+     {
+      "n": 29,
+      "marks": 2,
+      "topic": "Area and perimeter",
+      "slug": "p6-maths:algebra"
+     },
+     {
+      "n": 30,
+      "marks": 2,
+      "topic": "Volume and rate",
+      "slug": "p6-maths:volume"
+     }
+    ]
+   },
+   {
+    "name": "Paper 2",
+    "title": "Short-answer and Structured Questions",
+    "dur": "1 hour 20 minutes",
+    "marks": 50,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 2,
+      "topic": "Percentage",
+      "slug": "p6-maths:percentage"
+     },
+     {
+      "n": 2,
+      "marks": 2,
+      "topic": "Fractions and ratio",
+      "slug": "p6-maths:ratio"
+     },
+     {
+      "n": 3,
+      "marks": 2,
+      "topic": "Percentage: GST",
+      "slug": "p6-maths:percentage"
+     },
+     {
+      "n": 4,
+      "marks": 2,
+      "topic": "Fractions and percentage",
+      "slug": "p6-maths:percentage"
+     },
+     {
+      "n": 5,
+      "marks": 2,
+      "topic": "Circles",
+      "slug": "p6-maths:circles"
+     },
+     {
+      "n": 6,
+      "marks": 3,
+      "topic": "Fractions: profit",
+      "slug": "p6-maths:fractions-division"
+     },
+     {
+      "n": 7,
+      "marks": 3,
+      "topic": "Volume",
+      "slug": "p6-maths:volume"
+     },
+     {
+      "n": 8,
+      "marks": 4,
+      "topic": "Fractions",
+      "slug": "p6-maths:fractions-division"
+     },
+     {
+      "n": 9,
+      "marks": 4,
+      "topic": "Speed: meeting",
+      "slug": "p6-maths:speed"
+     },
+     {
+      "n": 10,
+      "marks": 4,
+      "topic": "Percentage: increase and discount",
+      "slug": "p6-maths:percentage"
+     },
+     {
+      "n": 11,
+      "marks": 4,
+      "topic": "Pie charts",
+      "slug": "p6-maths:pie-charts"
+     },
+     {
+      "n": 12,
+      "marks": 4,
+      "topic": "Geometry: angles",
+      "slug": "p6-maths:geometry-unknown-angles"
+     },
+     {
+      "n": 13,
+      "marks": 4,
+      "topic": "Patterns",
+      "slug": "p6-maths:algebra"
+     },
+     {
+      "n": 14,
+      "marks": 5,
+      "topic": "Circles: shaded area",
+      "slug": "p6-maths:circles"
+     },
+     {
+      "n": 15,
+      "marks": 5,
+      "topic": "Ratio: before and after",
+      "slug": "p6-maths:ratio"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Paper 1",
+    "n": 13,
+    "topic": "Speed",
+    "fig": "",
+    "block": true,
+    "text": "<p>A car travelled 162 km in 1 h 48 min. What was its average speed?</p><p><b>(1)</b>&nbsp; 81 km/h<br><b>(2)</b>&nbsp; 87 km/h<br><b>(3)</b>&nbsp; 90 km/h<br><b>(4)</b>&nbsp; 108 km/h</p>",
+    "parts": [
+     {
+      "label": "",
+      "text": "Choose (1), (2), (3) or (4).",
+      "marks": 2,
+      "ans": "(3) 90 km/h",
+      "work": "1 h 48 min = 1.8 h; 162 ÷ 1.8 = 90 km/h"
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": 12,
+    "topic": "Geometry: angles",
+    "fig": "<svg class=\"fig\" viewBox=\"0 0 260 320\" width=\"62mm\" height=\"76.3mm\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\" font-size=\"13\" stroke-linecap=\"round\"><polygon points=\"60.0,300.0 200.0,300.0 200.0,160.0 60.0,160.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"60.0,160.0 200.0,160.0 130.0,38.8\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"60.0\" y1=\"300.0\" x2=\"130.0\" y2=\"38.8\" stroke=\"#111\" stroke-width=\"1.4\"/><text x=\"48.0\" y=\"314.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\">A</text><text x=\"212.0\" y=\"314.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\">B</text><text x=\"214.0\" y=\"164.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\">C</text><text x=\"46.0\" y=\"164.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\">D</text><text x=\"130.0\" y=\"30.8\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\">E</text></svg>",
+    "block": true,
+    "text": "In the figure, <i>ABCD</i> is a square and <i>CDE</i> is an equilateral triangle. <i>A</i> and <i>E</i> are joined by a straight line. The figure is not drawn to scale.",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Find ∠<i>AED</i>.",
+      "marks": 2,
+      "ans": "15°",
+      "work": "∠ADE = 90° + 60° = 150° [M1]; AD = DE, so ∠AED = (180° − 150°) ÷ 2 = 15°"
+     },
+     {
+      "label": "(b)",
+      "text": "Find ∠<i>BAE</i>.",
+      "marks": 2,
+      "ans": "75°",
+      "work": "∠DAE = 15° (isosceles triangle) [M1]; 90° − 15° = 75°"
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": 14,
+    "topic": "Circles: shaded area",
+    "fig": "<svg class=\"fig\" viewBox=\"0 0 220 210\" width=\"52mm\" height=\"49.6mm\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\" font-size=\"13\" stroke-linecap=\"round\"><path d=\"M40,40 L180,40 L180,180 A140,140 0 0 0 40,40 Z\" fill=\"#c9d1de\" stroke=\"none\"/><polygon points=\"40.0,180.0 180.0,180.0 180.0,40.0 40.0,40.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><path d=\"M180,180 A140,140 0 0 0 40,40\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"110.0\" y=\"198.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#111\">14 cm</text><text x=\"34.0\" y=\"110.0\" text-anchor=\"end\" font-size=\"12\" fill=\"#111\">14 cm</text></svg>",
+    "block": true,
+    "text": "The figure shows a square of side 14 cm. A quarter circle with centre at the bottom left corner of the square is drawn inside it. (Take π = <span class=\"fr\"><span>22</span><span>7</span></span>.)",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Find the area of the shaded part.",
+      "marks": 3,
+      "ans": "42 cm²",
+      "work": "Square 196 cm² [M1]; quarter circle ¼ × <span class=\"fr\"><span>22</span><span>7</span></span> × 14 × 14 = 154 cm² [M1]; 196 − 154 = 42"
+     },
+     {
+      "label": "(b)",
+      "text": "Find the perimeter of the shaded part.",
+      "marks": 2,
+      "ans": "50 cm",
+      "work": "Arc = ¼ × 2 × <span class=\"fr\"><span>22</span><span>7</span></span> × 14 = 22 cm [M1]; 14 + 14 + 22 = 50"
+     }
+    ]
+   }
+  ]
+ }
+}
