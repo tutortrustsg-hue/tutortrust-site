@@ -355,5 +355,345 @@
     ]
    }
   ]
+ },
+ "psle-science": {
+  "papers": [
+   {
+    "name": "Booklets A and B",
+    "title": "Multiple-choice and Structured Questions",
+    "dur": "1 hour 45 minutes",
+    "marks": 100,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 2,
+      "topic": "Living things",
+      "slug": "p6-science:psle-science-answering"
+     },
+     {
+      "n": 2,
+      "marks": 2,
+      "topic": "Fungi",
+      "slug": "p6-science:psle-science-answering"
+     },
+     {
+      "n": 3,
+      "marks": 2,
+      "topic": "Materials",
+      "slug": "p6-science:psle-science-answering"
+     },
+     {
+      "n": 4,
+      "marks": 2,
+      "topic": "Materials",
+      "slug": "p6-science:psle-science-answering"
+     },
+     {
+      "n": 5,
+      "marks": 2,
+      "topic": "Life cycles",
+      "slug": "p6-science:psle-science-answering"
+     },
+     {
+      "n": 6,
+      "marks": 2,
+      "topic": "Life cycles",
+      "slug": "p6-science:psle-science-answering"
+     },
+     {
+      "n": 7,
+      "marks": 2,
+      "topic": "Plant reproduction",
+      "slug": "p6-science:psle-science-answering"
+     },
+     {
+      "n": 8,
+      "marks": 2,
+      "topic": "Seed dispersal",
+      "slug": "p6-science:psle-science-answering"
+     },
+     {
+      "n": 9,
+      "marks": 2,
+      "topic": "Human reproduction",
+      "slug": "p6-science:psle-science-answering"
+     },
+     {
+      "n": 10,
+      "marks": 2,
+      "topic": "Water cycle",
+      "slug": "p6-science:psle-science-answering"
+     },
+     {
+      "n": 11,
+      "marks": 2,
+      "topic": "Matter",
+      "slug": "p6-science:psle-science-answering"
+     },
+     {
+      "n": 12,
+      "marks": 2,
+      "topic": "Adaptations",
+      "slug": "p6-science:adaptations"
+     },
+     {
+      "n": 13,
+      "marks": 2,
+      "topic": "Plant transport",
+      "slug": "p6-science:psle-science-answering"
+     },
+     {
+      "n": 14,
+      "marks": 2,
+      "topic": "Digestive system",
+      "slug": "p6-science:psle-science-answering"
+     },
+     {
+      "n": 15,
+      "marks": 2,
+      "topic": "Respiratory system",
+      "slug": "p6-science:psle-science-answering"
+     },
+     {
+      "n": 16,
+      "marks": 2,
+      "topic": "Circulatory system",
+      "slug": "p6-science:psle-science-answering"
+     },
+     {
+      "n": 17,
+      "marks": 2,
+      "topic": "Cells",
+      "slug": "p6-science:psle-science-answering"
+     },
+     {
+      "n": 18,
+      "marks": 2,
+      "topic": "Electrical systems",
+      "slug": "p6-science:psle-science-answering"
+     },
+     {
+      "n": 19,
+      "marks": 2,
+      "topic": "Electrical systems",
+      "slug": "p6-science:psle-science-answering"
+     },
+     {
+      "n": 20,
+      "marks": 2,
+      "topic": "Magnets",
+      "slug": "p6-science:psle-science-answering"
+     },
+     {
+      "n": 21,
+      "marks": 2,
+      "topic": "Forces: friction",
+      "slug": "p6-science:forces"
+     },
+     {
+      "n": 22,
+      "marks": 2,
+      "topic": "Forces: elastic spring force",
+      "slug": "p6-science:forces"
+     },
+     {
+      "n": 23,
+      "marks": 2,
+      "topic": "Forces: gravity",
+      "slug": "p6-science:forces"
+     },
+     {
+      "n": 24,
+      "marks": 2,
+      "topic": "Light",
+      "slug": "p6-science:psle-science-answering"
+     },
+     {
+      "n": 25,
+      "marks": 2,
+      "topic": "Light",
+      "slug": "p6-science:psle-science-answering"
+     },
+     {
+      "n": 26,
+      "marks": 2,
+      "topic": "Heat",
+      "slug": "p6-science:psle-science-answering"
+     },
+     {
+      "n": 27,
+      "marks": 2,
+      "topic": "Heat",
+      "slug": "p6-science:psle-science-answering"
+     },
+     {
+      "n": 28,
+      "marks": 2,
+      "topic": "Photosynthesis",
+      "slug": "p6-science:photosynthesis"
+     },
+     {
+      "n": 29,
+      "marks": 2,
+      "topic": "Energy conversion",
+      "slug": "p6-science:energy-forms-conversion"
+     },
+     {
+      "n": 30,
+      "marks": 2,
+      "topic": "Food chains",
+      "slug": "p6-science:food-chains-webs"
+     },
+     {
+      "n": 31,
+      "marks": 3,
+      "topic": "Photosynthesis experiment",
+      "slug": "p6-science:photosynthesis"
+     },
+     {
+      "n": 32,
+      "marks": 4,
+      "topic": "Evaporation",
+      "slug": "p6-science:psle-science-answering"
+     },
+     {
+      "n": 33,
+      "marks": 4,
+      "topic": "Body systems",
+      "slug": "p6-science:psle-science-answering"
+     },
+     {
+      "n": 34,
+      "marks": 5,
+      "topic": "Electrical systems",
+      "slug": "p6-science:psle-science-answering"
+     },
+     {
+      "n": 35,
+      "marks": 4,
+      "topic": "Germination",
+      "slug": "p6-science:psle-science-answering"
+     },
+     {
+      "n": 36,
+      "marks": 3,
+      "topic": "Electromagnets",
+      "slug": "p6-science:psle-science-answering"
+     },
+     {
+      "n": 37,
+      "marks": 4,
+      "topic": "Friction",
+      "slug": "p6-science:forces"
+     },
+     {
+      "n": 38,
+      "marks": 4,
+      "topic": "Heat and colour",
+      "slug": "p6-science:psle-science-answering"
+     },
+     {
+      "n": 39,
+      "marks": 5,
+      "topic": "Food webs and the environment",
+      "slug": "p6-science:food-chains-webs"
+     },
+     {
+      "n": 40,
+      "marks": 4,
+      "topic": "Adaptations and energy",
+      "slug": "p6-science:adaptations"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Booklets A and B",
+    "n": 4,
+    "topic": "Materials",
+    "fig": "",
+    "block": true,
+    "text": "<p>Four materials, P, Q, R and S, were tested.<table class=\"dt\" style=\"border-collapse:collapse;margin:2mm 0;font-size:10pt\"><tr><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">material</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">floats on water?</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">conducts electricity?</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">attracted to a magnet?</th></tr><tr><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">P</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">no</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">yes</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">yes</td></tr><tr><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">Q</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">no</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">yes</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">no</td></tr><tr><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">R</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">yes</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">no</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">no</td></tr><tr><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">S</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">no</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">no</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">no</td></tr></table>Which material is most likely to be iron?</p><p><b>(1)</b>&nbsp; P<br><b>(2)</b>&nbsp; Q<br><b>(3)</b>&nbsp; R<br><b>(4)</b>&nbsp; S</p>",
+    "parts": [
+     {
+      "label": "",
+      "text": "Choose (1), (2), (3) or (4).",
+      "marks": 2,
+      "ans": "(1) P",
+      "work": "Iron sinks, conducts electricity and is magnetic."
+     }
+    ]
+   },
+   {
+    "paper": "Booklets A and B",
+    "n": 32,
+    "topic": "Evaporation",
+    "fig": "",
+    "block": true,
+    "text": "Siti hung identical wet towels in four different places. She recorded the time each towel took to dry.<table class=\"dt\" style=\"border-collapse:collapse;margin:2mm 0;font-size:10pt\"><tr><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">place</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">conditions</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">time to dry (min)</th></tr><tr><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">A</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">sunny and windy</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">30</td></tr><tr><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">B</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">sunny, no wind</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">50</td></tr><tr><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">C</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">shady and windy</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">60</td></tr><tr><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">D</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">shady, no wind</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">90</td></tr></table>",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "What was the aim of Siti’s experiment?",
+      "marks": 1,
+      "ans": "To find out how sunlight and wind affect the rate of evaporation (how fast the towel dries).",
+      "work": ""
+     },
+     {
+      "label": "(b)",
+      "text": "Explain why the towel at A dried fastest.",
+      "marks": 2,
+      "ans": "More heat from the sun made the water evaporate faster; wind moved the water vapour away from the towel, so more water could evaporate.",
+      "work": ""
+     },
+     {
+      "label": "(c)",
+      "text": "State one variable she must keep the same to make it a fair test.",
+      "marks": 1,
+      "ans": "Size / type of towel; amount of water in each towel; the time she started.",
+      "work": "Any one"
+     }
+    ]
+   },
+   {
+    "paper": "Booklets A and B",
+    "n": 39,
+    "topic": "Food webs and the environment",
+    "fig": "<svg class=\"fig\" viewBox=\"0 0 380 260\" width=\"82mm\" height=\"56.1mm\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\" font-size=\"13\" stroke-linecap=\"round\"><defs><marker id=\"ah\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 Z\" fill=\"#111\"/></marker></defs><line x1=\"182\" y1=\"231\" x2=\"114\" y2=\"169\" stroke=\"#111\" stroke-width=\"1.4\" marker-end=\"url(#ah)\"/><line x1=\"218\" y1=\"231\" x2=\"286\" y2=\"169\" stroke=\"#111\" stroke-width=\"1.4\" marker-end=\"url(#ah)\"/><line x1=\"83\" y1=\"145\" x2=\"69\" y2=\"85\" stroke=\"#111\" stroke-width=\"1.4\" marker-end=\"url(#ah)\"/><line x1=\"108\" y1=\"150\" x2=\"166\" y2=\"95\" stroke=\"#111\" stroke-width=\"1.4\" marker-end=\"url(#ah)\"/><line x1=\"82\" y1=\"67\" x2=\"280\" y2=\"33\" stroke=\"#111\" stroke-width=\"1.4\" marker-end=\"url(#ah)\"/><line x1=\"310\" y1=\"144\" x2=\"310\" y2=\"46\" stroke=\"#111\" stroke-width=\"1.4\" marker-end=\"url(#ah)\"/><line x1=\"210\" y1=\"78\" x2=\"283\" y2=\"37\" stroke=\"#111\" stroke-width=\"1.4\" marker-end=\"url(#ah)\"/><text x=\"200.0\" y=\"245.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-weight=\"700\">grass</text><text x=\"90.0\" y=\"165.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-weight=\"700\">grasshopper</text><text x=\"310.0\" y=\"165.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-weight=\"700\">rabbit</text><text x=\"60.0\" y=\"75.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-weight=\"700\">frog</text><text x=\"190.0\" y=\"90.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-weight=\"700\">bird</text><text x=\"310.0\" y=\"35.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-weight=\"700\">snake</text></svg>",
+    "block": true,
+    "text": "The diagram shows a food web in a field.",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Name the producer in the food web.",
+      "marks": 1,
+      "ans": "Grass",
+      "work": ""
+     },
+     {
+      "label": "(b)",
+      "text": "Name one prey and one predator of the frog.",
+      "marks": 1,
+      "ans": "Prey: grasshopper; predator: snake.",
+      "work": "Both needed"
+     },
+     {
+      "label": "(c)",
+      "text": "A farmer sprays a pesticide that kills most of the grasshoppers. Explain how this will affect the frogs.",
+      "marks": 2,
+      "ans": "The number of frogs will decrease; because they have less food (grasshoppers) to eat.",
+      "work": ""
+     },
+     {
+      "label": "(d)",
+      "text": "Explain how cutting down large areas of forest affects the amount of carbon dioxide in the air.",
+      "marks": 1,
+      "ans": "It increases, because there are fewer trees to take in carbon dioxide for photosynthesis.",
+      "work": ""
+     }
+    ]
+   }
+  ]
  }
 }

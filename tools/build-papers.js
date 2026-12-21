@@ -218,7 +218,7 @@ table.vt,table.plans{border-collapse:collapse;margin:8px 0}table.vt td,table.pla
   ${callout("Want a tutor to go through the mistakes?", "We match students with vetted tutors at home or online, usually within 24 hours. Free for parents, with $0 agency fees.", "Hi Tutor Trust SG, I used your free practice papers. I'd like a tutor for my child.\nLevel and subject: ", "papers-hub", "../../")}`;
   writeOut("resources/practice-papers/index.html", page({ depth: 2, nav: "resources", url: hubUrl, cms: "collections/pages/entries/page-resources",
     title: "Free Secondary Exam Practice Papers with Answers | Tutor Trust SG",
-    desc: "Free Singapore secondary exam practice papers with answer keys: Sec 1 to 4 Maths (G1, G2, G3), A-Maths, English, Chinese and Science (including Physics, Chemistry and Biology), plus PSLE Maths, in the exam format. Printable PDFs.",
+    desc: "Free Singapore secondary exam practice papers with answer keys: Sec 1 to 4 Maths (G1, G2, G3), A-Maths, English, Chinese and Science (including Physics, Chemistry and Biology), plus PSLE Maths and Science, in the exam format. Printable PDFs.",
     ogImage: BASE + "/" + built[built.length - 1].L[0].cover,
     lds: [crumbLD([["Resources", "/resources/"], ["Practice Papers", hubUrl]]),
       { "@context": "https://schema.org", "@type": "CollectionPage", name: "Free Secondary Exam Practice Papers", url: BASE + hubUrl, inLanguage: "en-SG", publisher: ORG,
