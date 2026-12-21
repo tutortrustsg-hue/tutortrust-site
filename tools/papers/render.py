@@ -29,7 +29,7 @@ body {{ font-family: Inter, "DejaVu Sans", sans-serif; font-size: 10.8pt; line-h
 i {{ font-family: "DejaVu Serif", serif; font-style: italic; }}
 .wm {{ position: fixed; left: 0; right: 0; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; z-index: 0; }}
 .wm > div {{ transform: rotate(-30deg); opacity: .07; display:flex; flex-direction:column; align-items:center; gap: 6mm; }}
-.wm .t {{ font-weight: 800; font-size: 30pt; color: {NAVY}; letter-spacing: .08em; white-space: nowrap; }}
+.wm .t {{ font-weight: 800; font-size: 22pt; text-align: center; line-height: 1.25; color: {NAVY}; letter-spacing: .08em; white-space: nowrap; }}
 .content {{ position: relative; z-index: 1; }}
 .fr {{ display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin: 0 .12em; line-height: 1.15; font-size: .95em; }}
 .fr > span:first-child {{ border-bottom: 1px solid #111; padding: 0 .2em .05em; }}
@@ -146,7 +146,7 @@ END = '''<div class="endwrap"><div class="endp">— END OF PAPER —</div><div c
 Free notes for every topic: <b>tutortrust.sg/resources/NOTESLINK</b> &nbsp;·&nbsp; Request a tutor: <b>tutortrust.sg/contact</b> &nbsp;·&nbsp; WhatsApp <b>+65 9388 8700</b></div></div>'''
 
 def wm():
-    return f'<div class="wm"><div>{LOGO_IMG("30mm")}<div class="t">TUTOR TRUST SG · tutortrust.sg</div></div></div>'
+    return f'<div class="wm"><div>{LOGO_IMG("30mm")}<div class="t">TUTOR TRUST SG<br>tutortrust.sg</div></div></div>'
 
 def page(body):
     return f'<!doctype html><html><head><meta charset="utf-8"><style>{CSS}</style></head><body>{wm()}<div class="content">{body}</div></body></html>'
