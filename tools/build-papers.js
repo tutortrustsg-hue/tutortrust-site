@@ -23,7 +23,7 @@ module.exports = ({ ROOT, BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA
 .pp-peek img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
 .pp-peek figcaption{font-size:.85rem;color:var(--muted);text-align:center;margin-top:4px}
 .pp-other{display:flex;flex-wrap:wrap;gap:10px}
-@media(max-width:640px){.pp-card{grid-template-columns:1fr}.pp-cover{max-width:200px}.pp-topics ul{columns:1}.pp-peek{grid-template-columns:1fr 1fr}}
+.dl-m{display:none}.pp-tbl{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:.95rem}.pp-tbl th,.pp-tbl td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.pp-tbl thead th{background:var(--navy,#1f3c88);color:#fff;font-weight:700}.pp-tbl tbody th{background:var(--bg);font-weight:700}.pp-tbl caption{caption-side:top;text-align:left;font-weight:700;padding:0 0 8px;color:var(--ink,#121a33)}@media(max-width:640px){.pp-card{grid-template-columns:72px 1fr;gap:6px 14px;padding:16px}.pp-body{display:contents}.pp-cover{grid-row:1/3;align-self:start}.pp-tag{grid-column:2;justify-self:start;align-self:end}.pp-body h2{grid-column:2;font-size:1.12rem;margin:2px 0 0}.pp-body>p,.pp-body>.pp-btns,.pp-body>.pp-more,.pp-body>.pp-topics{grid-column:1/-1}.pp-btns .btn{flex:1 1 100%;justify-content:center;text-align:center}.dl-d{display:none}.dl-m{display:inline}.pp-topics ul{columns:1}.pp-peek{grid-template-columns:1fr 1fr}.pp-tbl{font-size:.88rem}.pp-tbl th,.pp-tbl td{padding:7px 8px}}
 </style>`;
   const callout = (title, text, wa, tag, up) => `<section class="section"><div class="wrap">
     <div class="callout"><div><h3>${title}</h3><p>${text}</p></div>
@@ -60,14 +60,14 @@ module.exports = ({ ROOT, BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA
         <h2><a href="${p.l}/" style="color:inherit;text-decoration:none">${esc(p.name)} Practice Papers</a></h2>
         <p>${esc(p.who)} ${esc(p.style)}</p>
         <div class="pp-btns">
-          <a class="btn btn-gold" href="../../${p.pdf}" download data-cta="paper-${p.slug}">Download ${nPapers(p) > 1 ? paperWord(p) : "the paper"} (PDF, ${size(p.pdf)})</a>
+          <a class="btn btn-gold" href="../../${p.pdf}" download data-cta="paper-${p.slug}"><span>Download <span class="dl-d">${nPapers(p) > 1 ? paperWord(p) : "the paper"}</span><span class="dl-m">paper</span> (PDF, ${size(p.pdf)})</span></a>
           <a class="btn btn-outline" href="../../${p.ak}" download data-cta="paper-${p.slug}-key">Answer key (PDF, ${size(p.ak)})</a>
         </div>
         <a class="pp-more" href="${p.l}/" data-cta="paper-${p.slug}-page">See every question topic and 3 worked solutions →</a>
         <details class="pp-topics"><summary>Topics tested (${p.topics.length})</summary><ul>${p.topics.map(t => `<li>${t}</li>`).join("")}</ul></details>
       </div>
     </article>`;
-    const fmt = `<div class="pp-fmt"><table class="rate-table"><caption class="sr-only">Format of each practice paper</caption><thead><tr><th scope="col"></th>${M.fmtCols.map(c => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>
+    const fmt = `<div class="pp-fmt"><table class="pp-tbl"><caption class="sr-only">Format of each practice paper</caption><thead><tr><th scope="col"></th>${M.fmtCols.map(c => `<th scope="col">${esc(c)}</th>`).join("")}</tr></thead><tbody>
     ${M.fmtRows.map(r => `<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
     const notesName = M.notesName || `Sec ${M.sec} E-Maths Notes`;
     const main = `${STYLE_HUB}
@@ -120,7 +120,7 @@ module.exports = ({ ROOT, BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA
       const D = p.D; const lu = `${url}${p.l}/`;
       const others = L.filter(o => o !== p);
       const topicHref = s => { const [set, t] = s.includes(":") ? s.split(":") : [M.notes, s]; return `../../${set}/${t}/`; };
-      const qtable = pp => `<div class="pp-qt"><table class="rate-table"><caption>${esc(p.name)} practice ${pp.name}${pp.title ? " (" + esc(pp.title) + ")" : ""}: what each question tests</caption><thead><tr><th scope="col">Qn</th><th scope="col">Topic</th><th scope="col">Marks</th></tr></thead><tbody>${pp.qs.map(q => `<tr><td>${q.n}</td><td>${q.slug ? `<a href="${topicHref(q.slug)}">${esc(q.topic)}</a>` : esc(q.topic)}</td><td>${q.marks}</td></tr>`).join("")}<tr><th scope="row" colspan="2">Total</th><td><b>${pp.qs.reduce((a, q) => a + q.marks, 0)}</b></td></tr></tbody></table></div>`;
+      const qtable = (pp, k) => `<details class="pp-acc" open><summary><b>${esc(pp.name)}${pp.title ? ": " + esc(pp.title) : ""}</b><span>${pp.qs.length} questions · ${pp.marks} marks · ${esc(pp.dur)}</span></summary><div class="pp-qt"><table class="pp-tbl qt"><caption class="sr-only">${esc(p.name)} practice ${pp.name}${pp.title ? " (" + esc(pp.title) + ")" : ""}: what each question tests</caption><thead><tr><th scope="col">Qn</th><th scope="col">Topic</th><th scope="col">Marks</th></tr></thead><tbody>${pp.qs.map(q => `<tr><td>${q.n}</td><td>${q.slug ? `<a href="${topicHref(q.slug)}">${esc(q.topic)}</a>` : esc(q.topic)}</td><td>${q.marks}</td></tr>`).join("")}<tr><th scope="row" colspan="2">Total</th><td><b>${pp.qs.reduce((a, q) => a + q.marks, 0)}</b></td></tr></tbody></table></div></details>`;
       const sample = (s, i) => `<article class="pp-q"><h3>Question ${i + 1}: ${esc(s.topic)} <small>(${s.paper}, Q${s.n})</small></h3>
       ${s.text ? (s.block ? `<div class="pp-tx">${s.text}</div>` : `<p>${s.text}</p>`) : ""}${s.fig ? `<div class="pp-fig">${s.fig}</div>` : ""}
       ${s.parts.map(pt => `<div class="pp-pt">${pt.label ? `<b>${pt.label}</b> ` : ""}${pt.text} <span class="pp-mk">[${pt.marks}]</span></div>`).join("")}
@@ -137,7 +137,7 @@ module.exports = ({ ROOT, BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA
       const lmain = `<style>
 .pp-hero{display:grid;grid-template-columns:1fr 170px;gap:28px;align-items:center}.pp-hero img{width:100%;height:auto;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .pp-btns{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
-.pp-qt{overflow-x:auto;margin:0 0 22px}.pp-qt td,.pp-qt th{white-space:normal}.pp-qt td:first-child,.pp-qt td:last-child{text-align:center;width:60px}
+.pp-qt{overflow-x:auto;margin:10px 0 4px}.pp-tbl{width:100%;border-collapse:collapse;background:#fff;font-size:.95rem}.pp-tbl th,.pp-tbl td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:normal}.pp-tbl thead th{background:#1f3c88;color:#fff}.pp-tbl.qt td:first-child,.pp-tbl.qt td:last-child,.pp-tbl.qt thead th:first-child,.pp-tbl.qt thead th:last-child{text-align:center;width:56px}.pp-tbl tbody th{background:var(--bg)}.pp-acc{background:#fff;border:1px solid var(--line);border-radius:14px;margin:0 0 14px;overflow:hidden}.pp-acc>summary{cursor:pointer;list-style:none;padding:14px 18px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;justify-content:space-between}.pp-acc>summary::-webkit-details-marker{display:none}.pp-acc>summary span{color:var(--muted);font-size:.9rem}.pp-acc>summary::after{content:'＋';font-weight:800;color:${p.color}}.pp-acc[open]>summary::after{content:'－'}.pp-acc .pp-qt{margin:0}.pp-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 22px;padding:0;list-style:none}.pp-facts li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px}.pp-facts b{display:block;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}.pp-jump{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}.pp-jump a{font-weight:700;font-size:.9rem;padding:6px 12px;border-radius:99px;background:#fff;border:1px solid var(--line);text-decoration:none}.pp-sticky{display:none}.dl-m{display:none}
 .pp-q{background:#fff;border:1px solid var(--line);border-left:5px solid ${p.color};border-radius:var(--radius-sm);padding:18px 22px;margin:0 0 18px}
 .pp-q h3{margin:0 0 8px;font-size:1.1rem}.pp-q h3 small{color:var(--muted);font-weight:600}
 .pp-pt{margin:6px 0}.pp-tx{margin:0 0 10px;overflow-x:auto}.pp-tx p{margin:0 0 8px}.pp-mk{color:var(--muted);font-weight:700;white-space:nowrap}
@@ -146,20 +146,32 @@ module.exports = ({ ROOT, BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA
 .pp-q i{font-family:Georgia,serif}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.15;font-size:.92em}.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em}.ov{border-top:1px solid currentColor}
 table.vt,table.plans{border-collapse:collapse;margin:8px 0}table.vt td,table.plans td,table.plans th{border:1px solid var(--line);padding:4px 10px;text-align:left}
 .pp-other{display:flex;flex-wrap:wrap;gap:10px}
-@media(max-width:760px){.pp-hero{grid-template-columns:1fr}.pp-hero img{max-width:150px}}
+@media(max-width:760px){.pp-hero{grid-template-columns:1fr}.pp-hero>img{display:none}.pp-hero .pp-btns .btn{flex:1 1 100%;justify-content:center;text-align:center}.pp-hero .dl-d{display:none}.pp-hero .dl-m{display:inline}.pp-tbl{font-size:.88rem}.pp-tbl th,.pp-tbl td{padding:7px 8px}.pp-q{padding:14px 16px}.pp-sticky{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08);transform:translateY(110%);transition:transform .25s}.pp-sticky.on{transform:none}body.pp-st .wa-float{bottom:84px}.pp-sticky a{flex:1;justify-content:center;text-align:center;padding:10px 8px;font-size:.92rem}body{padding-bottom:0}}
 </style>
   <section class="page-hero"><div class="wrap pp-hero"><div>
     ${crumbs(3, [["Resources", "resources/"], [`${label} Practice Papers`, `resources/${id}-practice-papers/`], [p.crumb || p.short || p.g]])}
     <h1>Free ${esc(lvName)} ${p.paperNoun || M.paperNoun || "Practice Paper"} with Answers${paperLbl ? ` (${paperLbl.replace("&", "&amp;")})` : ""}</h1>
     <p>${esc(p.heroP || `${M.examA || "An end-of-year"} style exam paper for Secondary ${secOf(p)} ${p.syllabus || "Mathematics"} at ${p.g} (${p.was}). Print it, time it, then mark it with the answer key.`)}</p>
-    <div class="pp-btns"><a class="btn btn-gold" href="../../../${p.pdf}" download data-cta="paper-${p.slug}-lp">Download ${D.papers.length > 1 ? paperWord(p) : "the paper"} (PDF, ${size(p.pdf)})</a><a class="btn btn-outline" style="background:#fff" href="../../../${p.ak}" download data-cta="paper-${p.slug}-key-lp">Answer key (PDF, ${size(p.ak)})</a></div>
+    <div class="pp-btns"><a class="btn btn-gold" href="../../../${p.pdf}" download data-cta="paper-${p.slug}-lp"><span>Download <span class="dl-d">${D.papers.length > 1 ? paperWord(p) : "the paper"}</span><span class="dl-m">paper</span> (PDF, ${size(p.pdf)})</span></a><a class="btn btn-outline" style="background:#fff" href="../../../${p.ak}" download data-cta="paper-${p.slug}-key-lp">Answer key (PDF, ${size(p.ak)})</a></div>
   </div><img src="../../../${p.cover}" width="420" height="594" alt="Cover of the Tutor Trust SG ${esc(p.name)} practice paper"></div></section>
   <section class="section"><div class="wrap narrow">
     <div class="answer-box"><h2>About this ${esc(p.name)} paper</h2><p>${esc(ans)}</p></div>
-    <div class="section-head" style="margin-top:34px"><span class="eyebrow">Question by question</span><h2 id="topics">What each question tests</h2>
+    <ul class="pp-facts" aria-label="Key facts">
+      <li><b>Level</b>${esc(p.eduLevel || `Secondary ${secOf(p)} · ${p.g}`)}</li>
+      <li><b>Papers</b>${D.papers.length} · ${D.papers.reduce((a, x) => a + x.marks, 0)} marks</li>
+      <li><b>Questions</b>${nq}</li>
+      <li><b>Time</b>${esc(D.papers.every(x => x.dur === D.papers[0].dur) ? D.papers[0].dur + (D.papers.length > 1 ? " each" : "") : D.papers.map(x => x.dur).join(" + "))}</li>
+      <li><b>Answer key</b>Yes, free PDF</li>
+      <li><b>Updated</b>${esc(M.updated || "2026")}</li>
+    </ul>
+    <nav class="pp-jump" aria-label="On this page"><a href="#topics">Question topics</a><a href="#sample-questions">Worked solutions</a><a href="#faq">FAQ</a><a href="../">All ${esc(label)} papers</a></nav>
+    <div class="section-head" style="margin-top:10px"><span class="eyebrow">Question by question</span><h2 id="topics">What each question tests</h2>
       <p class="lead">Use this to see which ${esc(p.short || p.g)} topics are covered before your child starts. Most topics link to our free notes.</p></div>
     ${D.papers.map(qtable).join("")}
+    <script>if(matchMedia("(max-width:760px)").matches)document.querySelectorAll(".pp-acc").forEach(function(d){d.removeAttribute("open")})</script>
   </div></section>
+  <div class="pp-sticky" id="ppSticky"><a class="btn btn-gold" href="../../../${p.pdf}" download data-cta="paper-${p.slug}-sticky">Download paper</a><a class="btn btn-outline" href="../../../${p.ak}" download data-cta="paper-${p.slug}-key-sticky">Answer key</a></div>
+  <script>(function(){var b=document.querySelector(".pp-hero .pp-btns"),s=document.getElementById("ppSticky");if(!b||!s||!("IntersectionObserver" in window))return;new IntersectionObserver(function(e){var on=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;s.classList.toggle("on",on);document.body.classList.toggle("pp-st",on)}).observe(b)})()</script>
   <section class="section white"><div class="wrap narrow">
     <div class="section-head"><span class="eyebrow">Try it now</span><h2 id="sample-questions">3 questions from the paper, with worked solutions</h2>
       <p class="lead">Try each question on paper first, then open the solution. The full paper has ${nq} questions.</p></div>
@@ -176,7 +188,7 @@ table.vt,table.plans{border-collapse:collapse;margin:8px 0}table.vt td,table.pla
         title: p.title || `Free ${lvName} ${p.paperNoun || M.paperNoun || "Practice Paper"} with Answers${paperLbl ? ` (${paperLbl})` : ""}`,
         desc: p.desc || `Free ${lvName} exam practice paper with answers: ${D.papers.length > 1 ? `${paperLbl} (${same ? D.papers[0].marks + " marks each" : D.papers.map(x => x.marks).join(" + ") + " marks"})` : `${D.papers[0].marks} marks`} in the school ${M.examShort || "EOY"} format, topics for every question and worked solutions.`,
         lds: [crumbLD([["Resources", "/resources/"], [`${label} Practice Papers`, url], [p.crumb || p.short || p.g, lu]]),
-          { "@context": "https://schema.org", "@type": "LearningResource", "@id": BASE + lu + "#paper", name: `${p.name} Practice Paper with Answers`, url: BASE + lu, description: ans, image: BASE + "/" + p.cover,
+          { "@context": "https://schema.org", "@type": "LearningResource", "@id": BASE + lu + "#paper", datePublished: M.updated, dateModified: M.updated, name: `${p.name} Practice Paper with Answers`, url: BASE + lu, description: ans, image: BASE + "/" + p.cover,
             learningResourceType: "Practice exam", educationalLevel: p.eduLevel || `Secondary ${secOf(p)} (${p.g})`, about: p.about || M.about || "Mathematics", inLanguage: M.inLanguage || "en-SG", isAccessibleForFree: true,
             teaches: [...new Set(D.papers.flatMap(x => x.qs.map(q => q.topic)))], provider: ORG, author: ORG, publisher: ORG, dateModified: M.updated || "2026-12-19",
             educationalAlignment: { "@type": "AlignmentObject", alignmentType: "educationalSubject", targetName: p.target || `MOE Secondary ${secOf(p)} ${p.syllabus || "Mathematics"} (${p.g})` },
@@ -195,21 +207,29 @@ table.vt,table.plans{border-collapse:collapse;margin:8px 0}table.vt td,table.pla
   const hubUrl = "/resources/practice-papers/";
   const bl = b => b.M.label || `Sec ${b.M.sec} ${b.M.subject}`;
   const avail = built.map(b => `${bl(b)} (${b.L.map(p => p.short || p.g).join(", ")})`).join("; ");
+  const lvlOf = (b, p) => b.id === "psle" ? 0 : (p.sec || b.M.sec);
+  const chipOf = (b, p) => b.id === "psle" ? p.short : b.M.sec ? (b.M.subject === "Science" ? (String(p.short).includes("/") ? "Combined " + p.short : p.short) : (p.subj === "A-Maths" ? "A-Maths" : `Maths ${p.g}`)) : b.M.subject;
+  const rows = [0, 1, 2, 3, 4].map(n => ({ n, label: n ? `Sec ${n}` : "PSLE (P6)", items: built.flatMap(b => b.L.filter(p => lvlOf(b, p) === n).map(p => ({ t: chipOf(b, p), u: `../${b.id}-practice-papers/${p.l}/`, c: p.color }))) })).filter(r => r.items.length);
+  const finder = `<div class="pf" id="find"><h2>Find your paper</h2><p class="lead" style="margin:0 0 12px">Tap your child's level and subject. Every paper is a free PDF with an answer key.</p>${rows.map(r => `<div class="pf-row"><span class="pf-lv">${r.label}</span><div class="pf-chips">${r.items.map(i => `<a href="${i.u}" style="--c:${i.c}">${esc(i.t)}</a>`).join("")}</div></div>`).join("")}</div>`;
   const hubFaqs = [
     ["Are these real school exam papers?", "No. Every question is written by Tutor Trust SG. The papers follow the MOE syllabus for each level and the format of recent Singapore school exams, so they feel like the real thing without copying any school's paper."],
     ["Do the papers come with answers?", "Yes. Every paper has a separate answer key with final answers, short working and the mark scheme, so parents can mark at home."],
-    ["Which levels and subjects are available?", `Right now: ${avail}. We are adding more secondary Maths, A-Maths and English papers.`],
+    ["Which levels and subjects are available?", `Right now: ${avail}. New papers are added regularly.`],
+    ["Where can I download free PSLE and secondary exam papers in Singapore?", "On this page. Tutor Trust SG publishes free, original PSLE and Sec 1 to 4 practice papers as printable PDFs with answer keys, with no sign-up. Tap a level and subject under “Find your paper”."],
+    ["Which paper should my child start with?", "Start with the paper for your child's current level and subject, and do it timed, like the real exam. Then use the topic list on that paper's page to revise the topics where marks were lost."],
     ["Are the papers free?", "Yes. All papers are free to download and print for personal practice, with no sign-up."],
   ];
-  const hubMain = `${STYLE_HUB}<style>.ph-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin-top:22px}.ph-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);display:flex;gap:16px}.ph-card img{width:84px;height:auto;border:1px solid var(--line);border-radius:4px;flex:none;align-self:flex-start}.ph-card h2{font-size:1.2rem;margin:0 0 6px}.ph-card p{margin:0 0 12px;color:var(--muted);font-size:.95rem}.ph-lv{display:flex;flex-wrap:wrap;gap:8px}.ph-lv a{padding:6px 13px;border-radius:99px;background:var(--blue-soft);font-weight:700;text-decoration:none;font-size:.92rem}</style>
+  const hubMain = `${STYLE_HUB}<style>.pf{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-top:0;box-shadow:var(--shadow)}.pf h2{margin:0 0 4px;font-size:1.3rem}.pf-row{display:grid;grid-template-columns:110px 1fr;gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}.pf-lv{font-weight:800;padding-top:6px}.pf-chips{display:flex;flex-wrap:wrap;gap:8px}.pf-chips a{font-weight:700;font-size:.9rem;padding:6px 12px;border-radius:99px;text-decoration:none;color:var(--c);background:color-mix(in srgb,var(--c) 9%,#fff);border:1px solid color-mix(in srgb,var(--c) 25%,#fff)}@media(max-width:640px){.pf{padding:16px}.pf-row{grid-template-columns:1fr;gap:6px}.pf-lv{padding-top:0}.ph-card{padding:16px!important;gap:12px!important}.ph-card img{width:56px!important}.ph-card h2{font-size:1.08rem!important}.ph-lv a{padding:5px 10px!important;font-size:.85rem!important}}.ph-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin-top:22px}.ph-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);display:flex;gap:16px}.ph-card img{width:84px;height:auto;border:1px solid var(--line);border-radius:4px;flex:none;align-self:flex-start}.ph-card h2{font-size:1.2rem;margin:0 0 6px}.ph-card p{margin:0 0 12px;color:var(--muted);font-size:.95rem}.ph-lv{display:flex;flex-wrap:wrap;gap:8px}.ph-lv a{padding:6px 13px;border-radius:99px;background:var(--blue-soft);font-weight:700;text-decoration:none;font-size:.92rem}</style>
   <section class="page-hero"><div class="wrap">
     ${crumbs(2, [["Resources", "resources/"], ["Practice Papers"]])}
-    <h1>Free Exam Practice Papers with Answers (Secondary)</h1>
-    <p>Printable exam-style papers in the Singapore school format, with answer keys and mark schemes. Free, no sign-up.</p>
+    <h1>Free Exam Practice Papers with Answers: PSLE and Secondary</h1>
+    <p>Printable exam-style papers for PSLE and Sec 1 to 4, in the Singapore school format, with answer keys and mark schemes. Free, no sign-up.</p>
   </div></section>
   <section class="section"><div class="wrap">
-    <div class="answer-box"><h2>Free secondary practice papers</h2><p>Tutor Trust SG writes free exam practice papers for Singapore secondary students, level by level. Each set follows the MOE syllabus and the format of recent school exams, and comes with a separate answer key showing working and the mark scheme. Available now: ${esc(avail)}.</p></div>
-    <div class="ph-grid">${built.map(b => `<div class="ph-card"><img src="../../${b.L[0].cover}" width="420" height="594" loading="lazy" alt="Cover of the ${esc(bl(b))} practice paper"><div><h2><a href="../${b.id}-practice-papers/" style="color:inherit;text-decoration:none">${esc(bl(b))} papers</a></h2><p>${esc(b.M.hubBlurb || `${b.L.length} levels · with answer keys`)}</p><div class="ph-lv">${b.L.map(p => `<a href="../${b.id}-practice-papers/${p.l}/">${esc(p.short || p.g)}</a>`).join("")}</div></div></div>`).join("")}</div>
+    ${finder}
+    <div class="answer-box" style="margin-top:26px"><h2>Free PSLE and secondary practice papers</h2><p>Tutor Trust SG writes free exam practice papers for Singapore students: PSLE Maths and Science, and Sec 1 to 4 Maths (G1, G2, G3 and A-Maths), English, Chinese and Science (Physics, Chemistry, Biology and Combined Science). Each paper follows the MOE syllabus and the current exam format, and comes with a separate answer key showing working and the mark scheme. All questions are original.</p></div>
+    <h2 style="margin:34px 0 0">All paper sets</h2>
+    <div class="ph-grid">${built.map(b => `<div class="ph-card"><img src="../../${b.L[0].cover}" width="420" height="594" loading="lazy" alt="Cover of the ${esc(bl(b))} practice paper"><div><h2><a href="../${b.id}-practice-papers/" style="color:inherit;text-decoration:none">${esc(bl(b))} papers</a></h2><p>${esc(b.M.hubBlurb || `${b.L.length} levels · with answer keys`)}</p><div class="ph-lv">${b.L.map(p => `<a href="../${b.id}-practice-papers/${p.l}/">${esc(p.subj === "A-Maths" ? "A-Maths" : (p.short || p.g))}</a>`).join("")}</div></div></div>`).join("")}</div>
   </div></section>
   <section class="section white" id="faq"><div class="wrap narrow">
     <div class="section-head"><span class="eyebrow">FAQ</span><h2>Practice papers: common questions</h2></div>
@@ -217,17 +237,17 @@ table.vt,table.plans{border-collapse:collapse;margin:8px 0}table.vt td,table.pla
   </div></section>
   ${callout("Want a tutor to go through the mistakes?", "We match students with vetted tutors at home or online, usually within 24 hours. Free for parents, with $0 agency fees.", "Hi Tutor Trust SG, I used your free practice papers. I'd like a tutor for my child.\nLevel and subject: ", "papers-hub", "../../")}`;
   writeOut("resources/practice-papers/index.html", page({ depth: 2, nav: "resources", url: hubUrl, cms: "collections/pages/entries/page-resources",
-    title: "Free Secondary Exam Practice Papers with Answers | Tutor Trust SG",
+    title: "Free PSLE & Secondary Exam Practice Papers with Answers | Tutor Trust SG",
     desc: "Free Singapore secondary exam practice papers with answer keys: Sec 1 to 4 Maths (G1, G2, G3), A-Maths, English, Chinese and Science (including Physics, Chemistry and Biology), plus PSLE Maths and Science, in the exam format. Printable PDFs.",
     ogImage: BASE + "/" + built[built.length - 1].L[0].cover,
     lds: [crumbLD([["Resources", "/resources/"], ["Practice Papers", hubUrl]]),
-      { "@context": "https://schema.org", "@type": "CollectionPage", name: "Free Secondary Exam Practice Papers", url: BASE + hubUrl, inLanguage: "en-SG", publisher: ORG,
+      { "@context": "https://schema.org", "@type": "CollectionPage", name: "Free PSLE and Secondary Exam Practice Papers", url: BASE + hubUrl, dateModified: "2026-12-22", inLanguage: "en-SG", publisher: ORG,
         mainEntity: { "@type": "ItemList", itemListElement: built.map((b, i) => ({ "@type": "ListItem", position: i + 1, name: `${bl(b)} practice papers`, url: BASE + b.url })) } },
       faqLD(hubUrl, hubFaqs)],
     main: hubMain }), ["tools/build-papers.js", ...built.map(b => "content/papers/" + b.id + ".json")]);
 
   return { url: hubUrl, collections: built.map(b => ({ id: b.id, url: b.url, sec: b.M.sec, subject: b.M.subject })), llms: `## Free exam practice papers (with answers)
-- [All practice papers](${BASE}${hubUrl}): free printable secondary exam papers in the Singapore school format, with answer keys and mark schemes. Original questions following the MOE syllabus.
+- [All practice papers](${BASE}${hubUrl}): free printable PSLE and secondary exam papers in the Singapore exam format, with answer keys and mark schemes. Original questions following the MOE syllabus.
 ${built.map(b => `- [${bl(b)} practice papers](${BASE}${b.url})
 ${b.L.map(p => `  - [${p.name} practice paper](${BASE}${b.url}${p.l}/): every question's topic and 3 worked solutions · [paper PDF](${BASE}/${p.pdf}) · [answer key PDF](${BASE}/${p.ak})`).join("\n")}`).join("\n")}
 ` };

@@ -6,6 +6,7 @@ module.exports = T => ({
   h1: "Free Sec 1 Maths Exam Practice Papers (G1, G2, G3) with Answers",
   heroP: "End-of-year style papers for Secondary 1 Mathematics at every level. Download, print and time it like the real exam. Free, no sign-up.",
   answer: "Free Sec 1 Maths practice papers with answers, for G1, G2 and G3. Each level has Paper 1 and Paper 2 (50 marks each, 1 hour 15 minutes each, calculators allowed) in the format of recent Singapore school end-of-year exams, and a separate answer key with working and the mark scheme. All questions are original and follow the MOE Secondary 1 Mathematics syllabus.",
+  updated: "2026-12-20",
   fmtLead: "We modelled the papers on the Sec 1 end-of-year exam formats that schools published for 2025 and 2026. All three levels use this layout.",
   fmtRows: [["Marks", "50", "50"], ["Time", "1 h 15 min", "1 h 15 min"], ["Calculator", "Allowed", "Allowed"], ["Question type", "Short questions, 1 to 4 marks each", "Longer structured questions, ending with a real-life problem"]],
   fmtCols: ["Paper 1", "Paper 2"], minutes: "1 hour 15 minutes",
