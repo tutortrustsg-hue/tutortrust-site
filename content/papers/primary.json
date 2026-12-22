@@ -3284,5 +3284,596 @@
     ]
    }
   ]
+ },
+ "p3-english": {
+  "papers": [
+   {
+    "name": "Paper 1",
+    "title": "Writing",
+    "dur": "1 hour 10 minutes",
+    "marks": 50,
+    "qs": [
+     {
+      "n": "SW",
+      "marks": 14,
+      "topic": "Situational writing: email to your grandmother about Play Day (one point needs your own idea)",
+      "slug": "p3-english:composition"
+     },
+     {
+      "n": "CW",
+      "marks": 36,
+      "topic": "Continuous writing: “a happy surprise”, with three pictures (at least 120 words)",
+      "slug": "p3-english:composition"
+     }
+    ]
+   },
+   {
+    "name": "Paper 2",
+    "title": "Language Use and Comprehension",
+    "dur": "1 hour 50 minutes",
+    "marks": 90,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 1,
+      "topic": "Grammar: past tense",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 2,
+      "marks": 1,
+      "topic": "Grammar: articles",
+      "slug": "p3-english:subject-verb-agreement"
+     },
+     {
+      "n": 3,
+      "marks": 1,
+      "topic": "Grammar: simple present tense",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 4,
+      "marks": 1,
+      "topic": "Grammar: present continuous tense",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 5,
+      "marks": 1,
+      "topic": "Grammar: superlatives",
+      "slug": "p3-english:subject-verb-agreement"
+     },
+     {
+      "n": 6,
+      "marks": 1,
+      "topic": "Grammar: subject–verb agreement",
+      "slug": "p3-english:subject-verb-agreement"
+     },
+     {
+      "n": 7,
+      "marks": 1,
+      "topic": "Grammar: prepositions",
+      "slug": "p3-english:subject-verb-agreement"
+     },
+     {
+      "n": 8,
+      "marks": 1,
+      "topic": "Grammar: connectors",
+      "slug": "p3-english:subject-verb-agreement"
+     },
+     {
+      "n": 9,
+      "marks": 1,
+      "topic": "Grammar: pronouns",
+      "slug": "p3-english:subject-verb-agreement"
+     },
+     {
+      "n": 10,
+      "marks": 1,
+      "topic": "Grammar: quantifiers",
+      "slug": "p3-english:subject-verb-agreement"
+     },
+     {
+      "n": 11,
+      "marks": 1,
+      "topic": "Vocabulary",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 12,
+      "marks": 1,
+      "topic": "Vocabulary",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 13,
+      "marks": 1,
+      "topic": "Vocabulary",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 14,
+      "marks": 1,
+      "topic": "Vocabulary",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 15,
+      "marks": 1,
+      "topic": "Vocabulary",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 16,
+      "marks": 1,
+      "topic": "Vocabulary cloze",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 17,
+      "marks": 1,
+      "topic": "Vocabulary cloze",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 18,
+      "marks": 1,
+      "topic": "Vocabulary cloze",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 19,
+      "marks": 1,
+      "topic": "Vocabulary cloze",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 20,
+      "marks": 1,
+      "topic": "Vocabulary cloze",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 21,
+      "marks": 1,
+      "topic": "Visual text: purpose",
+      "slug": "p3-english:comprehension-open-ended"
+     },
+     {
+      "n": 22,
+      "marks": 1,
+      "topic": "Visual text: using both texts",
+      "slug": "p3-english:comprehension-open-ended"
+     },
+     {
+      "n": 23,
+      "marks": 1,
+      "topic": "Visual text: using both texts",
+      "slug": "p3-english:comprehension-open-ended"
+     },
+     {
+      "n": 24,
+      "marks": 1,
+      "topic": "Visual text: using both texts",
+      "slug": "p3-english:comprehension-open-ended"
+     },
+     {
+      "n": 25,
+      "marks": 1,
+      "topic": "Visual text: using both texts",
+      "slug": "p3-english:comprehension-open-ended"
+     },
+     {
+      "n": 26,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 27,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 28,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 29,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 30,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 31,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 32,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 33,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 34,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 35,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 36,
+      "marks": 1,
+      "topic": "Editing: grammar",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 37,
+      "marks": 1,
+      "topic": "Editing: grammar",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 38,
+      "marks": 1,
+      "topic": "Editing: grammar",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 39,
+      "marks": 1,
+      "topic": "Editing: grammar",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 40,
+      "marks": 1,
+      "topic": "Editing: spelling",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 41,
+      "marks": 1,
+      "topic": "Editing: spelling",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 42,
+      "marks": 1,
+      "topic": "Editing: spelling",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 43,
+      "marks": 1,
+      "topic": "Editing: spelling",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 44,
+      "marks": 1,
+      "topic": "Editing: grammar",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 45,
+      "marks": 1,
+      "topic": "Editing: spelling",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 46,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 47,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 48,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 49,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 50,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 51,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 52,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 53,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 54,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 55,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 56,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 57,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 58,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 59,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 60,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 61,
+      "marks": 2,
+      "topic": "Synthesis and transformation",
+      "slug": "p3-english:subject-verb-agreement"
+     },
+     {
+      "n": 62,
+      "marks": 2,
+      "topic": "Synthesis and transformation",
+      "slug": "p3-english:subject-verb-agreement"
+     },
+     {
+      "n": 63,
+      "marks": 2,
+      "topic": "Synthesis and transformation",
+      "slug": "p3-english:subject-verb-agreement"
+     },
+     {
+      "n": 64,
+      "marks": 2,
+      "topic": "Synthesis and transformation",
+      "slug": "p3-english:subject-verb-agreement"
+     },
+     {
+      "n": 65,
+      "marks": 2,
+      "topic": "Synthesis and transformation",
+      "slug": "p3-english:subject-verb-agreement"
+     },
+     {
+      "n": 66,
+      "marks": 2,
+      "topic": "Comprehension: literal",
+      "slug": "p3-english:comprehension-open-ended"
+     },
+     {
+      "n": 67,
+      "marks": 1,
+      "topic": "Comprehension: literal",
+      "slug": "p3-english:comprehension-open-ended"
+     },
+     {
+      "n": 68,
+      "marks": 1,
+      "topic": "Comprehension: vocabulary in context",
+      "slug": "p3-english:comprehension-open-ended"
+     },
+     {
+      "n": 69,
+      "marks": 2,
+      "topic": "Comprehension: literal",
+      "slug": "p3-english:comprehension-open-ended"
+     },
+     {
+      "n": 70,
+      "marks": 2,
+      "topic": "Comprehension: literal",
+      "slug": "p3-english:comprehension-open-ended"
+     },
+     {
+      "n": 71,
+      "marks": 2,
+      "topic": "Comprehension: literal",
+      "slug": "p3-english:comprehension-open-ended"
+     },
+     {
+      "n": 72,
+      "marks": 2,
+      "topic": "Comprehension: inference",
+      "slug": "p3-english:comprehension-open-ended"
+     },
+     {
+      "n": 73,
+      "marks": 3,
+      "topic": "Comprehension: feelings and evidence",
+      "slug": "p3-english:comprehension-open-ended"
+     },
+     {
+      "n": 74,
+      "marks": 2,
+      "topic": "Comprehension: true or false with reasons",
+      "slug": "p3-english:comprehension-open-ended"
+     },
+     {
+      "n": 75,
+      "marks": 3,
+      "topic": "Comprehension: inference",
+      "slug": "p3-english:comprehension-open-ended"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Paper 2",
+    "n": "21–25",
+    "topic": "Visual text comprehension (two texts)",
+    "block": true,
+    "fig": "<svg class=\"fig\" viewBox=\"0 0 640 420\" width=\"150mm\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><rect x=\"2\" y=\"2\" width=\"636\" height=\"416\" rx=\"14\" fill=\"#fefce8\" stroke=\"#111\" stroke-width=\"2\"/><text x=\"320\" y=\"46\" text-anchor=\"middle\" font-size=\"32\" fill=\"#a16207\" font-weight=\"800\" >GREENHILL ANIMAL PARK</text><text x=\"320\" y=\"74\" text-anchor=\"middle\" font-size=\"16\" fill=\"#111\" font-weight=\"700\" >Holiday Shows · Open daily, 9 am to 6 pm</text><rect x=\"30\" y=\"92\" width=\"580\" height=\"200\" rx=\"10\" fill=\"#fff\" stroke=\"#a16207\" stroke-width=\"1.5\"/><text x=\"50\" y=\"120\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"800\" >Show</text><text x=\"260\" y=\"120\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"800\" >Time</text><text x=\"420\" y=\"120\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"800\" >Note</text><line x1=\"40\" y1=\"130\" x2=\"600\" y2=\"130\" stroke=\"#a16207\"/><text x=\"50\" y=\"160\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >Elephant Bath</text><text x=\"260\" y=\"160\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >10 am</text><text x=\"420\" y=\"160\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >free</text><text x=\"50\" y=\"196\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >Parrot Show</text><text x=\"260\" y=\"196\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >11.30 am and 3 pm</text><text x=\"420\" y=\"196\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >free</text><text x=\"50\" y=\"232\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >Feed the Giraffes</text><text x=\"260\" y=\"232\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >2 pm</text><text x=\"420\" y=\"232\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >$4 per child</text><text x=\"50\" y=\"268\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >Night Walk</text><text x=\"260\" y=\"268\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >7.30 pm</text><text x=\"420\" y=\"268\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >ages 6 and up</text><text x=\"320\" y=\"326\" text-anchor=\"middle\" font-size=\"16\" fill=\"#b45309\" font-weight=\"800\" >Entry: Adults $20 · Children (3 to 12) $12 · Under 3 free</text><text x=\"320\" y=\"360\" text-anchor=\"middle\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >Picnic area next to the lake.</text><text x=\"320\" y=\"396\" text-anchor=\"middle\" font-size=\"17\" fill=\"#a16207\" font-weight=\"700\" font-style=\"italic\">Come and meet the animals these holidays!</text></svg>",
+    "text": "Study Text 1 (the poster) and Text 2 (the email), then answer the questions.<div class=\"stim\" style=\"font-size:10.4pt\"><h4>Text 2</h4>\n<p style=\"margin:0 0 2mm\">Dear Leon,</p>\n<p style=\"margin:0 0 2mm\">My mum is taking my sister Amy (4) and me to Greenhill Animal Park on Saturday! We will reach the park at 10.30 am, and we must leave by 4 pm. Mum says we will feed the giraffes after lunch. I can’t wait!</p>\n<p style=\"margin:0\">From Ken (8)</p></div>",
+    "parts": [
+     {
+      "label": "(21)",
+      "text": "What is Text 1 mainly about?<br>(1) how to look after elephants &nbsp; (2) a trip that Ken took last year &nbsp; (3) the shows at an animal park &nbsp; (4) how to get to the park",
+      "marks": 1,
+      "ans": "(3) the shows at an animal park",
+      "work": "It lists the holiday shows, times and prices."
+     },
+     {
+      "label": "(22)",
+      "text": "Which show will Ken miss because he arrives too late?<br>(1) Elephant Bath &nbsp; (2) Parrot Show &nbsp; (3) Feed the Giraffes &nbsp; (4) none of them",
+      "marks": 1,
+      "ans": "(1) Elephant Bath",
+      "work": "The Elephant Bath is at 10 am, and Ken arrives at 10.30 am."
+     },
+     {
+      "label": "(23)",
+      "text": "Why will Ken NOT go on the Night Walk?<br>(1) He is too young. &nbsp; (2) It starts after they have left the park. &nbsp; (3) It is too expensive. &nbsp; (4) It is only for adults.",
+      "marks": 1,
+      "ans": "(2) It starts after they have left the park.",
+      "work": "Ken is 8, old enough, but the Night Walk is at 7.30 pm and they leave by 4 pm."
+     },
+     {
+      "label": "(24)",
+      "text": "At what time will Ken and Amy feed the giraffes?<br>(1) 10 am &nbsp; (2) 11.30 am &nbsp; (3) 3 pm &nbsp; (4) 2 pm",
+      "marks": 1,
+      "ans": "(4) 2 pm",
+      "work": "Feed the Giraffes is at 2 pm, after lunch."
+     },
+     {
+      "label": "(25)",
+      "text": "How much will Ken’s mum pay for entry for herself, Ken and Amy?<br>(1) $32 &nbsp; (2) $52 &nbsp; (3) $44 &nbsp; (4) $24",
+      "marks": 1,
+      "ans": "(3) $44",
+      "work": "Adult $20 + Ken $12 + Amy (4) $12 = $44."
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": "61–65",
+    "topic": "Synthesis and transformation",
+    "block": true,
+    "fig": "",
+    "text": "Rewrite the given sentence(s) using the word(s) provided. Your answer must be one sentence and the meaning must stay the same.",
+    "parts": [
+     {
+      "label": "(61)",
+      "text": "Tom is tall. Ali is tall.<br><i>Both … </i>",
+      "marks": 2,
+      "ans": "Both Tom and Ali are tall.",
+      "work": ""
+     },
+     {
+      "label": "(62)",
+      "text": "I like apples. I do not like pears.<br><i>I like apples but … </i>",
+      "marks": 2,
+      "ans": "I like apples but I do not like pears. <i>(Accept: … but not pears.)</i>",
+      "work": ""
+     },
+     {
+      "label": "(63)",
+      "text": "Sam was tired. He went to bed early.<br><i>Sam was tired, so … </i>",
+      "marks": 2,
+      "ans": "Sam was tired, so he went to bed early.",
+      "work": ""
+     },
+     {
+      "label": "(64)",
+      "text": "The girl is singing. She is my sister.<br><i>The girl who … is my sister.</i>",
+      "marks": 2,
+      "ans": "The girl who is singing is my sister.",
+      "work": ""
+     },
+     {
+      "label": "(65)",
+      "text": "Ben did not finish his homework. He went out to play.<br><i>Although … </i>",
+      "marks": 2,
+      "ans": "Although Ben did not finish his homework, he went out to play.",
+      "work": ""
+     }
+    ]
+   },
+   {
+    "paper": "Paper 1",
+    "n": "SW",
+    "topic": "Situational writing",
+    "block": true,
+    "fig": "<svg class=\"fig\" viewBox=\"0 0 620 320\" width=\"150mm\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><rect x=\"2\" y=\"2\" width=\"616\" height=\"316\" rx=\"14\" fill=\"#eff6ff\" stroke=\"#111\" stroke-width=\"2\"/><text x=\"310\" y=\"50\" text-anchor=\"middle\" font-size=\"32\" fill=\"#1d4ed8\" font-weight=\"800\" >PLAY DAY FOR PRIMARY 3</text><text x=\"310\" y=\"82\" text-anchor=\"middle\" font-size=\"17\" fill=\"#111\" font-weight=\"700\" >Friday, 14 November · 8 am to 11 am · School field</text><rect x=\"50\" y=\"100\" width=\"520\" height=\"130\" rx=\"10\" fill=\"#fff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><text x=\"70\" y=\"132\" text-anchor=\"start\" font-size=\"15.5\" fill=\"#111\" font-weight=\"400\" >Games: sack race, three-legged race, tug of war</text><text x=\"70\" y=\"164\" text-anchor=\"start\" font-size=\"15.5\" fill=\"#111\" font-weight=\"400\" >Teams: Red, Blue, Green and Yellow</text><text x=\"70\" y=\"196\" text-anchor=\"start\" font-size=\"15.5\" fill=\"#111\" font-weight=\"400\" >Bring: a water bottle, a cap and your PE attire</text><text x=\"310\" y=\"274\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1d4ed8\" font-weight=\"700\" font-style=\"italic\">Have fun and play fair!</text></svg>",
+    "text": "<p>Your school held a Play Day for Primary 3 pupils. Your grandmother wanted to come and watch, but she was not able to.</p>\n<p>Write an email to your grandmother. Use the poster and your notes above. In your email, you should:</p>\n<ul><li>tell her when and where Play Day was held,</li>\n<li>tell her which games you played,</li>\n<li>tell her what your team won,</li>\n<li>describe the problem and what the teachers did, and</li>\n<li><b>suggest one new game for next year’s Play Day, and say why</b> (this is your own idea).</li></ul>\n<p>You are to write in complete sentences.</p>",
+    "parts": [
+     {
+      "label": "",
+      "text": "Write the email.",
+      "marks": 14,
+      "ans": "See the marking guide and model answer.",
+      "work": "<b>Task fulfilment:</b> all five points: (1) Friday 14 November, 8 am to 11 am, school field; (2) sack race, three-legged race, tug of war; (3) the Blue team won the tug of war; (4) it rained at 9 am, and the teachers moved the games into the hall; (5) a new game with a reason. <b>Language and organisation:</b> warm, polite tone for a grandparent, correct past tense, short paragraphs, greeting and closing.<br><br><b>Model answer:</b><br><b>Subject:</b> Our Play Day<br><br>Dear Grandma,<br><br>\nI am sorry you could not come to our Play Day. It was held on Friday, 14 November, from 8 am to 11 am in the school field.<br><br>\nWe played the sack race, the three-legged race and tug of war. I was in the Blue team, and we won the tug of war!<br><br>\nAt 9 am, it started to rain. The teachers moved the rest of the games into the school hall, so we could still play.<br><br>\nNext year, I hope there will be a water balloon game, because it would be very fun and it would keep us cool.<br><br>\nLove,<br>Jun<br><br>"
+     }
+    ]
+   }
+  ]
  }
 }

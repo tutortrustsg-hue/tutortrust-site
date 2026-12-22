@@ -49,7 +49,7 @@ def paper1(S):
     h += f'<div class="sec-i">Study the poster and the notes below carefully before you write.</div><div class="vt">{sw["poster"]}</div><div class="stim">{sw["notes"]}</div><div class="task">{sw["task"]}</div>'
     h += sech('CONTINUOUS WRITING', '[36 marks]', True)
     h += f'<p style="font-size:11.5pt;margin:2mm 0 1mm">{cw["topic"]}</p><div class="pics">' + ''.join(f'<figure>{S["pic"](k)}<figcaption>Picture {i}: {c}</figcaption></figure>' for i, (k, c) in enumerate(cw['pics'], 1)) + '</div>'
-    h += f'<div class="task">{cw["note"]}</div><div class="writehere">Your composition will be marked for content (18 marks) and for language (18 marks). Plan your composition before you start writing, and write at least 150 words.</div>'
+    h += f'<div class="task">{cw["note"]}</div><div class="writehere">Your composition will be marked for content (18 marks) and for language (18 marks). Plan your composition before you start writing, and write at least {S.get('minwords', 150)} words.</div>'
     return h + END.replace('NOTESLINK', S['notes'])
 
 def paper2(S):
