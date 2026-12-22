@@ -1286,5 +1286,401 @@
     ]
    }
   ]
+ },
+ "psle-chinese": {
+  "papers": [
+   {
+    "name": "Paper 1",
+    "title": "作文 Composition",
+    "dur": "50 minutes",
+    "marks": 40,
+    "qs": [
+     {
+      "n": "1",
+      "marks": 40,
+      "topic": "作文 Composition: choose 命题作文 (topic) or 看图作文 (4 pictures), at least 100 characters",
+      "slug": "p6-chinese:composition-openings-endings"
+     }
+    ]
+   },
+   {
+    "name": "Paper 2",
+    "title": "语文应用与阅读理解 Language Use and Comprehension",
+    "dur": "1 hour 40 minutes",
+    "marks": 90,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 2,
+      "topic": "语文应用 Language use (pinyin, characters, words, sentences)",
+      "slug": "p6-chinese:language-use-review"
+     },
+     {
+      "n": 2,
+      "marks": 2,
+      "topic": "语文应用 Language use (pinyin, characters, words, sentences)",
+      "slug": "p6-chinese:language-use-review"
+     },
+     {
+      "n": 3,
+      "marks": 2,
+      "topic": "语文应用 Language use (pinyin, characters, words, sentences)",
+      "slug": "p6-chinese:language-use-review"
+     },
+     {
+      "n": 4,
+      "marks": 2,
+      "topic": "语文应用 Language use (pinyin, characters, words, sentences)",
+      "slug": "p6-chinese:language-use-review"
+     },
+     {
+      "n": 5,
+      "marks": 2,
+      "topic": "语文应用 Language use (pinyin, characters, words, sentences)",
+      "slug": "p6-chinese:language-use-review"
+     },
+     {
+      "n": 6,
+      "marks": 2,
+      "topic": "语文应用 Language use (pinyin, characters, words, sentences)",
+      "slug": "p6-chinese:language-use-review"
+     },
+     {
+      "n": 7,
+      "marks": 2,
+      "topic": "语文应用 Language use (pinyin, characters, words, sentences)",
+      "slug": "p6-chinese:language-use-review"
+     },
+     {
+      "n": 8,
+      "marks": 2,
+      "topic": "语文应用 Language use (pinyin, characters, words, sentences)",
+      "slug": "p6-chinese:language-use-review"
+     },
+     {
+      "n": 9,
+      "marks": 2,
+      "topic": "语文应用 Language use (pinyin, characters, words, sentences)",
+      "slug": "p6-chinese:language-use-review"
+     },
+     {
+      "n": 10,
+      "marks": 2,
+      "topic": "语文应用 Language use (pinyin, characters, words, sentences)",
+      "slug": "p6-chinese:language-use-review"
+     },
+     {
+      "n": 11,
+      "marks": 2,
+      "topic": "语文应用 Language use (pinyin, characters, words, sentences)",
+      "slug": "p6-chinese:language-use-review"
+     },
+     {
+      "n": 12,
+      "marks": 2,
+      "topic": "语文应用 Language use (pinyin, characters, words, sentences)",
+      "slug": "p6-chinese:language-use-review"
+     },
+     {
+      "n": 13,
+      "marks": 2,
+      "topic": "语文应用 Language use (pinyin, characters, words, sentences)",
+      "slug": "p6-chinese:language-use-review"
+     },
+     {
+      "n": 14,
+      "marks": 2,
+      "topic": "语文应用 Language use (pinyin, characters, words, sentences)",
+      "slug": "p6-chinese:language-use-review"
+     },
+     {
+      "n": 15,
+      "marks": 2,
+      "topic": "语文应用 Language use (pinyin, characters, words, sentences)",
+      "slug": "p6-chinese:language-use-review"
+     },
+     {
+      "n": 16,
+      "marks": 2,
+      "topic": "短文填空 Cloze passage (MCQ)",
+      "slug": "p6-chinese:language-use-review"
+     },
+     {
+      "n": 17,
+      "marks": 2,
+      "topic": "短文填空 Cloze passage (MCQ)",
+      "slug": "p6-chinese:language-use-review"
+     },
+     {
+      "n": 18,
+      "marks": 2,
+      "topic": "短文填空 Cloze passage (MCQ)",
+      "slug": "p6-chinese:language-use-review"
+     },
+     {
+      "n": 19,
+      "marks": 2,
+      "topic": "短文填空 Cloze passage (MCQ)",
+      "slug": "p6-chinese:language-use-review"
+     },
+     {
+      "n": 20,
+      "marks": 2,
+      "topic": "短文填空 Cloze passage (MCQ)",
+      "slug": "p6-chinese:language-use-review"
+     },
+     {
+      "n": 21,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ)",
+      "slug": "p6-chinese:comprehension-advanced"
+     },
+     {
+      "n": 22,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ)",
+      "slug": "p6-chinese:comprehension-advanced"
+     },
+     {
+      "n": 23,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ)",
+      "slug": "p6-chinese:comprehension-advanced"
+     },
+     {
+      "n": 24,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ)",
+      "slug": "p6-chinese:comprehension-advanced"
+     },
+     {
+      "n": 25,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ)",
+      "slug": "p6-chinese:comprehension-advanced"
+     },
+     {
+      "n": 26,
+      "marks": 2,
+      "topic": "完成对话 Completing a dialogue (MCQ)",
+      "slug": "p6-chinese:comprehension-advanced"
+     },
+     {
+      "n": 27,
+      "marks": 2,
+      "topic": "完成对话 Completing a dialogue (MCQ)",
+      "slug": "p6-chinese:comprehension-advanced"
+     },
+     {
+      "n": 28,
+      "marks": 2,
+      "topic": "完成对话 Completing a dialogue (MCQ)",
+      "slug": "p6-chinese:comprehension-advanced"
+     },
+     {
+      "n": 29,
+      "marks": 2,
+      "topic": "完成对话 Completing a dialogue (MCQ)",
+      "slug": "p6-chinese:comprehension-advanced"
+     },
+     {
+      "n": 30,
+      "marks": 2,
+      "topic": "阅读理解二 Comprehension 2: notice",
+      "slug": "p6-chinese:comprehension-advanced"
+     },
+     {
+      "n": 31,
+      "marks": 2,
+      "topic": "阅读理解二 Comprehension 2: notice",
+      "slug": "p6-chinese:comprehension-advanced"
+     },
+     {
+      "n": 32,
+      "marks": 2,
+      "topic": "阅读理解二 Comprehension 2: notice",
+      "slug": "p6-chinese:comprehension-advanced"
+     },
+     {
+      "n": 33,
+      "marks": 2,
+      "topic": "阅读理解二 Comprehension 2: notice",
+      "slug": "p6-chinese:comprehension-advanced"
+     },
+     {
+      "n": 34,
+      "marks": 4,
+      "topic": "阅读理解二 Comprehension 2: notice + 书面互动 written reply",
+      "slug": "p6-chinese:comprehension-advanced"
+     },
+     {
+      "n": 35,
+      "marks": 2,
+      "topic": "阅读理解二 Comprehension 2: story (open-ended)",
+      "slug": "p6-chinese:comprehension-advanced"
+     },
+     {
+      "n": 36,
+      "marks": 3,
+      "topic": "阅读理解二 Comprehension 2: story (open-ended)",
+      "slug": "p6-chinese:comprehension-advanced"
+     },
+     {
+      "n": 37,
+      "marks": 3,
+      "topic": "阅读理解二 Comprehension 2: story (open-ended)",
+      "slug": "p6-chinese:comprehension-advanced"
+     },
+     {
+      "n": 38,
+      "marks": 3,
+      "topic": "阅读理解二 Comprehension 2: story (open-ended)",
+      "slug": "p6-chinese:comprehension-advanced"
+     },
+     {
+      "n": 39,
+      "marks": 4,
+      "topic": "阅读理解二 Comprehension 2: story (open-ended)",
+      "slug": "p6-chinese:comprehension-advanced"
+     },
+     {
+      "n": 40,
+      "marks": 5,
+      "topic": "阅读理解二 Comprehension 2: story (open-ended)",
+      "slug": "p6-chinese:comprehension-advanced"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Paper 2",
+    "n": "1–5",
+    "topic": "语文应用 Language use",
+    "fig": "",
+    "block": true,
+    "text": "选出最适当的答案。",
+    "parts": [
+     {
+      "label": "(1)",
+      "text": "选出句中画线词语的正确汉语拼音：<br>我们要爱护公共设施，不要随意<u>破坏</u>。<br>(1) pò huài　(2) bò huài　(3) pò kuài　(4) pò huái",
+      "marks": 2,
+      "ans": "(1) pò huài",
+      "work": "破 pò，坏 huài（第四声）。"
+     },
+     {
+      "label": "(2)",
+      "text": "选出句中画线词语的正确汉语拼音：<br>听说明天去动物园，弟弟<u>兴奋</u>得睡不着觉。<br>(1) xìng fèn　(2) xīng fèn　(3) xīng fēn　(4) xìng fēn",
+      "marks": 2,
+      "ans": "(2) xīng fèn",
+      "work": "“兴奋”读 xīng fèn；“高兴”的“兴”才读 xìng。"
+     },
+     {
+      "label": "(3)",
+      "text": "选出括号中应填的字：<br>老师（　）励我们多阅读课外书。<br>(1) 古　(2) 故　(3) 鼓　(4) 固",
+      "marks": 2,
+      "ans": "(3) 鼓",
+      "work": "“鼓励”是鼓舞、激励的意思。"
+     },
+     {
+      "label": "(4)",
+      "text": "选出括号中应填的字：<br>下雨了，同学们（　）忙把晾在外面的衣服收进来。<br>(1) 敢　(2) 感　(3) 杆　(4) 赶",
+      "marks": 2,
+      "ans": "(4) 赶",
+      "work": "“赶忙”是急忙的意思。"
+     },
+     {
+      "label": "(5)",
+      "text": "他做事一向很有（　），从来不会半途而废。<br>(1) 恒心　(2) 信心　(3) 爱心　(4) 良心",
+      "marks": 2,
+      "ans": "(1) 恒心",
+      "work": "“恒心”是长久坚持的决心，和“半途而废”相反。"
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": "30–34",
+    "topic": "阅读理解二 Notice + 书面互动",
+    "fig": "",
+    "block": true,
+    "text": "<div style=\"border:1px solid #ccc;border-radius:8px;padding:8px 12px\"><h4>义安社区中心 · 年终亲子烹饪班</h4>\n日期：12 月 5 日（星期六）<br>时间：上午 10 时至 12 时<br>地点：社区中心三楼厨房<br>对象：7 至 12 岁儿童和一位家长<br>\n费用：每对亲子 $20（社区中心会员 $15）<br>内容：学做娘惹糕和水果沙拉<br>报名：11 月 28 日前在柜台或上网报名（名额：20 对）<br>注意：请自备围裙；有食物过敏的参加者，请在报名时说明。</div>",
+    "parts": [
+     {
+      "label": "(30)",
+      "text": "烹饪班在哪里上课？在什么时候上课？",
+      "marks": 2,
+      "ans": "社区中心三楼厨房（1分）；12 月 5 日（星期六）上午 10 时至 12 时（1分）。",
+      "work": ""
+     },
+     {
+      "label": "(31)",
+      "text": "小美和妈妈一起报名。妈妈是社区中心会员，她们要付多少钱？",
+      "marks": 2,
+      "ans": "$15（每对亲子会员价）。",
+      "work": ""
+     },
+     {
+      "label": "(32)",
+      "text": "如果参加者对花生过敏，应该怎么做？",
+      "marks": 2,
+      "ans": "在报名时（向社区中心）说明自己对花生过敏。",
+      "work": ""
+     },
+     {
+      "label": "(33)",
+      "text": "为什么要尽早报名？写出两个原因。",
+      "marks": 2,
+      "ans": "名额只有 20 对（1分）；11 月 28 日就截止报名（1分）。",
+      "work": ""
+     },
+     {
+      "label": "(34)",
+      "text": "书面互动：你的朋友发来短信：<div class=\"mail\">小文：听说社区中心有亲子烹饪班，你要不要一起去？我不知道要带什么，也不知道怎么报名。</div>请你回复小文（不少于 40 个字）。你必须：<br>（1）告诉他你会不会参加，并说明原因；（2）告诉他要带什么；（3）告诉他怎么报名。",
+      "marks": 4,
+      "ans": "内容 3 分（三个要求各 1 分），语文 1 分。参考：“小文：我会参加，因为我很想和妈妈一起学做娘惹糕。记得带围裙哦！你可以在 11 月 28 日前到社区中心柜台或上网报名，名额只有 20 对，要快一点！”",
+      "work": ""
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": "26–29",
+    "topic": "完成对话 Completing a dialogue",
+    "fig": "",
+    "block": true,
+    "text": "（晚上十一点，小华还在客厅里写字。）<br>妈妈：小华，你怎么还没睡觉？<br>小华：（26）<br>妈妈：明天就要交了，为什么现在才做？<br>小华：（27）<br>妈妈：时间不早了，我陪你一起做吧。<br>小华：（28）<br>妈妈：以后要记得先做功课，再做其他的事情。<br>小华：（29）",
+    "parts": [
+     {
+      "label": "(26)",
+      "text": "(1) 我在做明天要交的华文功课。　(2) 我在看电视。　(3) 我已经做完功课了。　(4) 我明天不用上学。",
+      "marks": 2,
+      "ans": "(1) 我在做明天要交的华文功课。",
+      "work": ""
+     },
+     {
+      "label": "(27)",
+      "text": "(1) 因为老师今天没有给功课。　(2) 因为我已经做完了。　(3) 因为今天下午我和朋友去打球，忘了做功课。　(4) 因为我不喜欢华文。",
+      "marks": 2,
+      "ans": "(3) 因为今天下午我和朋友去打球，忘了做功课。",
+      "work": ""
+     },
+     {
+      "label": "(28)",
+      "text": "(1) 我不想做了。　(2) 谢谢妈妈！我会快一点完成的。　(3) 我要睡觉了。　(4) 妈妈，我们去打球吧。",
+      "marks": 2,
+      "ans": "(2) 谢谢妈妈！我会快一点完成的。",
+      "work": ""
+     },
+     {
+      "label": "(29)",
+      "text": "(1) 我知道，可是我不会改。　(2) 为什么？　(3) 我明天还要打球。　(4) 好的，妈妈，我明白了。",
+      "marks": 2,
+      "ans": "(4) 好的，妈妈，我明白了。",
+      "work": ""
+     }
+    ]
+   }
+  ]
  }
 }

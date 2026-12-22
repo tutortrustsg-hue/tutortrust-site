@@ -108,7 +108,7 @@ module.exports = ({ ROOT, BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA
         { "@context": "https://schema.org", "@type": "CollectionPage", name: M.h1.replace(/ with Answers$/, ""), url: BASE + url, description: M.answer, inLanguage: "en-SG", publisher: ORG,
           mainEntity: { "@type": "ItemList", itemListElement: L.map((p, i) => ({ "@type": "ListItem", position: i + 1, item: {
             "@type": "LearningResource", name: `${p.name} Practice Papers${nPapers(p) > 1 ? " (" + paperWord(p) + ")" : ""}`, url: `${BASE}${url}${p.l}/`, image: BASE + "/" + p.cover,
-            learningResourceType: "Practice exam", educationalLevel: p.eduLevel || `Secondary ${secOf(p)} (${p.g})`, about: p.about || M.about || "Mathematics", inLanguage: M.inLanguage || "en-SG", isAccessibleForFree: true,
+            learningResourceType: "Practice exam", educationalLevel: p.eduLevel || `Secondary ${secOf(p)} (${p.g})`, about: p.about || M.about || "Mathematics", inLanguage: p.inLanguage || M.inLanguage || "en-SG", isAccessibleForFree: true,
             teaches: p.topics.map(t => t.replace(/<[^>]+>/g, "")), provider: ORG, author: ORG,
             educationalAlignment: { "@type": "AlignmentObject", alignmentType: "educationalSubject", targetName: p.target || `MOE Secondary ${secOf(p)} ${p.syllabus || "Mathematics"} (${p.g})` },
             hasPart: [doc(`${p.name} Practice Paper`, p.pdf), doc(`${p.name} Answer Key`, p.ak)] } })) } },
@@ -191,7 +191,7 @@ table.vt,table.plans{border-collapse:collapse;margin:8px 0}table.vt td,table.pla
         desc: p.desc || `Free ${lvName} exam practice paper with answers: ${D.papers.length > 1 ? `${paperLbl} (${same ? D.papers[0].marks + " marks each" : D.papers.map(x => x.marks).join(" + ") + " marks"})` : `${D.papers[0].marks} marks`} in the school ${M.examShort || "EOY"} format, topics for every question and worked solutions.`,
         lds: [crumbLD([["Resources", "/resources/"], [`${label} Practice Papers`, url], [p.crumb || p.short || p.g, lu]]),
           { "@context": "https://schema.org", "@type": "LearningResource", "@id": BASE + lu + "#paper", datePublished: M.updated, dateModified: M.updated, name: `${p.name} Practice Paper with Answers`, url: BASE + lu, description: ans, image: BASE + "/" + p.cover,
-            learningResourceType: "Practice exam", educationalLevel: p.eduLevel || `Secondary ${secOf(p)} (${p.g})`, about: p.about || M.about || "Mathematics", inLanguage: M.inLanguage || "en-SG", isAccessibleForFree: true,
+            learningResourceType: "Practice exam", educationalLevel: p.eduLevel || `Secondary ${secOf(p)} (${p.g})`, about: p.about || M.about || "Mathematics", inLanguage: p.inLanguage || M.inLanguage || "en-SG", isAccessibleForFree: true,
             teaches: [...new Set(D.papers.flatMap(x => x.qs.map(q => q.topic)))], provider: ORG, author: ORG, publisher: ORG, dateModified: M.updated || "2026-12-19",
             educationalAlignment: { "@type": "AlignmentObject", alignmentType: "educationalSubject", targetName: p.target || `MOE Secondary ${secOf(p)} ${p.syllabus || "Mathematics"} (${p.g})` },
             hasPart: [doc(`${p.name} Practice Paper`, p.pdf), doc(`${p.name} Answer Key`, p.ak)] },
