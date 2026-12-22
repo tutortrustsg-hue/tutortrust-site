@@ -1914,6 +1914,7 @@ ${FAQS.map(([q, a]) => `        <details class="faq-d"><summary>${esc(q)}</summa
 }
 require("./tools/build-learn.js")({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG, GA4_TAG });
 require("./tools/build-jae.js")({ ROOT, BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG });
+require("./tools/build-calendar.js")({ ROOT, BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG });
 const COP = require("./tools/build-cop.js")({ ROOT, BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG });
 const PAPERS = require("./tools/build-papers.js")({ ROOT, BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG, stuckBox });
 
