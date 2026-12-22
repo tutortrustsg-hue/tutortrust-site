@@ -14,7 +14,7 @@ for q in S['grammar'] + S['vocab'] + S['vcloze'] + S['vt']:
     n += 1; p2.append({'n': n, 'marks': 1, 'topic': q['topic'], 'slug': q['slug']})
 for i in range(26, 36): p2.append({'n': i, 'marks': 1, 'topic': 'Grammar cloze (word box)', 'slug': SL.get('ed', N6 + 'editing-cloze-psle')})
 for i, (w, c, kind) in enumerate(S['ed_ans'], 36): p2.append({'n': i, 'marks': 1, 'topic': f'Editing: {kind}', 'slug': SL.get('ed', N6 + 'editing-cloze-psle')})
-for i in range(46, 61): p2.append({'n': i, 'marks': 1, 'topic': 'Comprehension cloze', 'slug': 'p5-english:cloze-passages'})
+for i in range(46, 61): p2.append({'n': i, 'marks': 1, 'topic': 'Comprehension cloze', 'slug': SL.get('cc', 'p5-english:cloze-passages')})
 for i in range(61, 66): p2.append({'n': i, 'marks': 2, 'topic': 'Synthesis and transformation', 'slug': SL.get('syn', N6 + 'synthesis-advanced')})
 for i, q in enumerate(S['oe'], 66): p2.append({'n': i, 'marks': q['m'], 'topic': q['topic'], 'slug': q['slug']})
 assert sum(q['marks'] for q in p2) == 90, sum(q['marks'] for q in p2)

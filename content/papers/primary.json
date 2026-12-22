@@ -1990,5 +1990,696 @@
     ]
    }
   ]
+ },
+ "p4-english": {
+  "papers": [
+   {
+    "name": "Paper 1",
+    "title": "Writing",
+    "dur": "1 hour 10 minutes",
+    "marks": 50,
+    "qs": [
+     {
+      "n": "SW",
+      "marks": 14,
+      "topic": "Situational writing: email to a classmate about the class Reading Corner (one point needs your own idea)",
+      "slug": "p4-english:composition-planning"
+     },
+     {
+      "n": "CW",
+      "marks": 36,
+      "topic": "Continuous writing: “something that was lost”, with three pictures (at least 150 words)",
+      "slug": "p4-english:composition-planning"
+     }
+    ]
+   },
+   {
+    "name": "Paper 2",
+    "title": "Language Use and Comprehension",
+    "dur": "1 hour 50 minutes",
+    "marks": 90,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 1,
+      "topic": "Grammar: subject–verb agreement",
+      "slug": "p4-english:grammar-tenses-agreement"
+     },
+     {
+      "n": 2,
+      "marks": 1,
+      "topic": "Grammar: articles",
+      "slug": "p4-english:grammar-tenses-agreement"
+     },
+     {
+      "n": 3,
+      "marks": 1,
+      "topic": "Grammar: simple present tense",
+      "slug": "p4-english:grammar-tenses-agreement"
+     },
+     {
+      "n": 4,
+      "marks": 1,
+      "topic": "Grammar: quantifiers",
+      "slug": "p4-english:grammar-tenses-agreement"
+     },
+     {
+      "n": 5,
+      "marks": 1,
+      "topic": "Grammar: comparatives",
+      "slug": "p4-english:grammar-tenses-agreement"
+     },
+     {
+      "n": 6,
+      "marks": 1,
+      "topic": "Grammar: subject–verb agreement",
+      "slug": "p4-english:grammar-tenses-agreement"
+     },
+     {
+      "n": 7,
+      "marks": 1,
+      "topic": "Grammar: prepositions",
+      "slug": "p4-english:grammar-tenses-agreement"
+     },
+     {
+      "n": 8,
+      "marks": 1,
+      "topic": "Grammar: connectors",
+      "slug": "p4-english:grammar-tenses-agreement"
+     },
+     {
+      "n": 9,
+      "marks": 1,
+      "topic": "Grammar: simple past tense",
+      "slug": "p4-english:grammar-tenses-agreement"
+     },
+     {
+      "n": 10,
+      "marks": 1,
+      "topic": "Grammar: pronouns",
+      "slug": "p4-english:grammar-tenses-agreement"
+     },
+     {
+      "n": 11,
+      "marks": 1,
+      "topic": "Vocabulary",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 12,
+      "marks": 1,
+      "topic": "Vocabulary",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 13,
+      "marks": 1,
+      "topic": "Vocabulary",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 14,
+      "marks": 1,
+      "topic": "Vocabulary",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 15,
+      "marks": 1,
+      "topic": "Vocabulary",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 16,
+      "marks": 1,
+      "topic": "Vocabulary cloze",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 17,
+      "marks": 1,
+      "topic": "Vocabulary cloze",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 18,
+      "marks": 1,
+      "topic": "Vocabulary cloze",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 19,
+      "marks": 1,
+      "topic": "Vocabulary cloze",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 20,
+      "marks": 1,
+      "topic": "Vocabulary cloze",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 21,
+      "marks": 1,
+      "topic": "Visual text: purpose",
+      "slug": "p4-english:comprehension-open-ended"
+     },
+     {
+      "n": 22,
+      "marks": 1,
+      "topic": "Visual text: using both texts",
+      "slug": "p4-english:comprehension-open-ended"
+     },
+     {
+      "n": 23,
+      "marks": 1,
+      "topic": "Visual text: using both texts",
+      "slug": "p4-english:comprehension-open-ended"
+     },
+     {
+      "n": 24,
+      "marks": 1,
+      "topic": "Visual text: using both texts",
+      "slug": "p4-english:comprehension-open-ended"
+     },
+     {
+      "n": 25,
+      "marks": 1,
+      "topic": "Visual text: using both texts",
+      "slug": "p4-english:comprehension-open-ended"
+     },
+     {
+      "n": 26,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p4-english:editing-spelling-grammar"
+     },
+     {
+      "n": 27,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p4-english:editing-spelling-grammar"
+     },
+     {
+      "n": 28,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p4-english:editing-spelling-grammar"
+     },
+     {
+      "n": 29,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p4-english:editing-spelling-grammar"
+     },
+     {
+      "n": 30,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p4-english:editing-spelling-grammar"
+     },
+     {
+      "n": 31,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p4-english:editing-spelling-grammar"
+     },
+     {
+      "n": 32,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p4-english:editing-spelling-grammar"
+     },
+     {
+      "n": 33,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p4-english:editing-spelling-grammar"
+     },
+     {
+      "n": 34,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p4-english:editing-spelling-grammar"
+     },
+     {
+      "n": 35,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p4-english:editing-spelling-grammar"
+     },
+     {
+      "n": 36,
+      "marks": 1,
+      "topic": "Editing: spelling",
+      "slug": "p4-english:editing-spelling-grammar"
+     },
+     {
+      "n": 37,
+      "marks": 1,
+      "topic": "Editing: grammar",
+      "slug": "p4-english:editing-spelling-grammar"
+     },
+     {
+      "n": 38,
+      "marks": 1,
+      "topic": "Editing: grammar",
+      "slug": "p4-english:editing-spelling-grammar"
+     },
+     {
+      "n": 39,
+      "marks": 1,
+      "topic": "Editing: spelling",
+      "slug": "p4-english:editing-spelling-grammar"
+     },
+     {
+      "n": 40,
+      "marks": 1,
+      "topic": "Editing: grammar",
+      "slug": "p4-english:editing-spelling-grammar"
+     },
+     {
+      "n": 41,
+      "marks": 1,
+      "topic": "Editing: grammar",
+      "slug": "p4-english:editing-spelling-grammar"
+     },
+     {
+      "n": 42,
+      "marks": 1,
+      "topic": "Editing: spelling",
+      "slug": "p4-english:editing-spelling-grammar"
+     },
+     {
+      "n": 43,
+      "marks": 1,
+      "topic": "Editing: grammar",
+      "slug": "p4-english:editing-spelling-grammar"
+     },
+     {
+      "n": 44,
+      "marks": 1,
+      "topic": "Editing: spelling",
+      "slug": "p4-english:editing-spelling-grammar"
+     },
+     {
+      "n": 45,
+      "marks": 1,
+      "topic": "Editing: spelling",
+      "slug": "p4-english:editing-spelling-grammar"
+     },
+     {
+      "n": 46,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 47,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 48,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 49,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 50,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 51,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 52,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 53,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 54,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 55,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 56,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 57,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 58,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 59,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 60,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 61,
+      "marks": 2,
+      "topic": "Synthesis and transformation",
+      "slug": "p4-english:grammar-tenses-agreement"
+     },
+     {
+      "n": 62,
+      "marks": 2,
+      "topic": "Synthesis and transformation",
+      "slug": "p4-english:grammar-tenses-agreement"
+     },
+     {
+      "n": 63,
+      "marks": 2,
+      "topic": "Synthesis and transformation",
+      "slug": "p4-english:grammar-tenses-agreement"
+     },
+     {
+      "n": 64,
+      "marks": 2,
+      "topic": "Synthesis and transformation",
+      "slug": "p4-english:grammar-tenses-agreement"
+     },
+     {
+      "n": 65,
+      "marks": 2,
+      "topic": "Synthesis and transformation",
+      "slug": "p4-english:grammar-tenses-agreement"
+     },
+     {
+      "n": 66,
+      "marks": 2,
+      "topic": "Comprehension: literal",
+      "slug": [
+       "Arif had been looking forward to the kite-flying festival for weeks. He and his grandfather had spent three Saturdays building a kite shaped like an eagle. It had brown paper wings, a long tail made of ribbons and two big yellow eyes that Arif had painted himself.",
+       "On the morning of the festival, the sky was clear and a strong breeze was blowing. “Perfect kite-flying weather,” Grandpa said with a smile.",
+       "When they reached the field, it was already crowded with families. Colourful kites of all shapes and sizes filled the sky. Arif quickly unrolled the string and ran across the grass. The eagle rose higher and higher until it was soaring above the other kites. Arif laughed with delight.",
+       "Suddenly, a gust of wind pulled the kite sideways. Its string got tangled with the string of a red dragon kite flown by a girl nearby. Both kites spun wildly and crashed onto the grass. When Arif reached his eagle, he saw that one of its wings was torn.",
+       "The girl, whose name was Lina, picked up her dragon. It was not damaged at all. “I’m so sorry,” she said. “I should have stood further away from you.”",
+       "Arif’s eyes filled with tears. He wanted to blame her, but he knew that it was just an accident. He kept quiet and stared at the torn wing.",
+       "Grandpa knelt beside him and examined the kite. Then he took a roll of tape and a pair of scissors out of his bag. “Every good kite-flyer is prepared,” he said with a wink. Lina offered to help. She held the wing steady while Grandpa taped it carefully.",
+       "Twenty minutes later, the eagle was flying again. It wobbled a little, but it stayed up in the air. This time, Arif and Lina flew their kites side by side, keeping a safe distance apart.",
+       "When it was time to go home, Lina waved goodbye. “See you at next year’s festival!” she called. Arif waved back. He realised that he had not only fixed his kite that day, but had also made a new friend."
+      ]
+     },
+     {
+      "n": 67,
+      "marks": 1,
+      "topic": "Comprehension: literal",
+      "slug": [
+       "Arif had been looking forward to the kite-flying festival for weeks. He and his grandfather had spent three Saturdays building a kite shaped like an eagle. It had brown paper wings, a long tail made of ribbons and two big yellow eyes that Arif had painted himself.",
+       "On the morning of the festival, the sky was clear and a strong breeze was blowing. “Perfect kite-flying weather,” Grandpa said with a smile.",
+       "When they reached the field, it was already crowded with families. Colourful kites of all shapes and sizes filled the sky. Arif quickly unrolled the string and ran across the grass. The eagle rose higher and higher until it was soaring above the other kites. Arif laughed with delight.",
+       "Suddenly, a gust of wind pulled the kite sideways. Its string got tangled with the string of a red dragon kite flown by a girl nearby. Both kites spun wildly and crashed onto the grass. When Arif reached his eagle, he saw that one of its wings was torn.",
+       "The girl, whose name was Lina, picked up her dragon. It was not damaged at all. “I’m so sorry,” she said. “I should have stood further away from you.”",
+       "Arif’s eyes filled with tears. He wanted to blame her, but he knew that it was just an accident. He kept quiet and stared at the torn wing.",
+       "Grandpa knelt beside him and examined the kite. Then he took a roll of tape and a pair of scissors out of his bag. “Every good kite-flyer is prepared,” he said with a wink. Lina offered to help. She held the wing steady while Grandpa taped it carefully.",
+       "Twenty minutes later, the eagle was flying again. It wobbled a little, but it stayed up in the air. This time, Arif and Lina flew their kites side by side, keeping a safe distance apart.",
+       "When it was time to go home, Lina waved goodbye. “See you at next year’s festival!” she called. Arif waved back. He realised that he had not only fixed his kite that day, but had also made a new friend."
+      ]
+     },
+     {
+      "n": 68,
+      "marks": 1,
+      "topic": "Comprehension: vocabulary in context",
+      "slug": [
+       "Arif had been looking forward to the kite-flying festival for weeks. He and his grandfather had spent three Saturdays building a kite shaped like an eagle. It had brown paper wings, a long tail made of ribbons and two big yellow eyes that Arif had painted himself.",
+       "On the morning of the festival, the sky was clear and a strong breeze was blowing. “Perfect kite-flying weather,” Grandpa said with a smile.",
+       "When they reached the field, it was already crowded with families. Colourful kites of all shapes and sizes filled the sky. Arif quickly unrolled the string and ran across the grass. The eagle rose higher and higher until it was soaring above the other kites. Arif laughed with delight.",
+       "Suddenly, a gust of wind pulled the kite sideways. Its string got tangled with the string of a red dragon kite flown by a girl nearby. Both kites spun wildly and crashed onto the grass. When Arif reached his eagle, he saw that one of its wings was torn.",
+       "The girl, whose name was Lina, picked up her dragon. It was not damaged at all. “I’m so sorry,” she said. “I should have stood further away from you.”",
+       "Arif’s eyes filled with tears. He wanted to blame her, but he knew that it was just an accident. He kept quiet and stared at the torn wing.",
+       "Grandpa knelt beside him and examined the kite. Then he took a roll of tape and a pair of scissors out of his bag. “Every good kite-flyer is prepared,” he said with a wink. Lina offered to help. She held the wing steady while Grandpa taped it carefully.",
+       "Twenty minutes later, the eagle was flying again. It wobbled a little, but it stayed up in the air. This time, Arif and Lina flew their kites side by side, keeping a safe distance apart.",
+       "When it was time to go home, Lina waved goodbye. “See you at next year’s festival!” she called. Arif waved back. He realised that he had not only fixed his kite that day, but had also made a new friend."
+      ]
+     },
+     {
+      "n": 69,
+      "marks": 2,
+      "topic": "Comprehension: cause and effect",
+      "slug": [
+       "Arif had been looking forward to the kite-flying festival for weeks. He and his grandfather had spent three Saturdays building a kite shaped like an eagle. It had brown paper wings, a long tail made of ribbons and two big yellow eyes that Arif had painted himself.",
+       "On the morning of the festival, the sky was clear and a strong breeze was blowing. “Perfect kite-flying weather,” Grandpa said with a smile.",
+       "When they reached the field, it was already crowded with families. Colourful kites of all shapes and sizes filled the sky. Arif quickly unrolled the string and ran across the grass. The eagle rose higher and higher until it was soaring above the other kites. Arif laughed with delight.",
+       "Suddenly, a gust of wind pulled the kite sideways. Its string got tangled with the string of a red dragon kite flown by a girl nearby. Both kites spun wildly and crashed onto the grass. When Arif reached his eagle, he saw that one of its wings was torn.",
+       "The girl, whose name was Lina, picked up her dragon. It was not damaged at all. “I’m so sorry,” she said. “I should have stood further away from you.”",
+       "Arif’s eyes filled with tears. He wanted to blame her, but he knew that it was just an accident. He kept quiet and stared at the torn wing.",
+       "Grandpa knelt beside him and examined the kite. Then he took a roll of tape and a pair of scissors out of his bag. “Every good kite-flyer is prepared,” he said with a wink. Lina offered to help. She held the wing steady while Grandpa taped it carefully.",
+       "Twenty minutes later, the eagle was flying again. It wobbled a little, but it stayed up in the air. This time, Arif and Lina flew their kites side by side, keeping a safe distance apart.",
+       "When it was time to go home, Lina waved goodbye. “See you at next year’s festival!” she called. Arif waved back. He realised that he had not only fixed his kite that day, but had also made a new friend."
+      ]
+     },
+     {
+      "n": 70,
+      "marks": 2,
+      "topic": "Comprehension: inference",
+      "slug": [
+       "Arif had been looking forward to the kite-flying festival for weeks. He and his grandfather had spent three Saturdays building a kite shaped like an eagle. It had brown paper wings, a long tail made of ribbons and two big yellow eyes that Arif had painted himself.",
+       "On the morning of the festival, the sky was clear and a strong breeze was blowing. “Perfect kite-flying weather,” Grandpa said with a smile.",
+       "When they reached the field, it was already crowded with families. Colourful kites of all shapes and sizes filled the sky. Arif quickly unrolled the string and ran across the grass. The eagle rose higher and higher until it was soaring above the other kites. Arif laughed with delight.",
+       "Suddenly, a gust of wind pulled the kite sideways. Its string got tangled with the string of a red dragon kite flown by a girl nearby. Both kites spun wildly and crashed onto the grass. When Arif reached his eagle, he saw that one of its wings was torn.",
+       "The girl, whose name was Lina, picked up her dragon. It was not damaged at all. “I’m so sorry,” she said. “I should have stood further away from you.”",
+       "Arif’s eyes filled with tears. He wanted to blame her, but he knew that it was just an accident. He kept quiet and stared at the torn wing.",
+       "Grandpa knelt beside him and examined the kite. Then he took a roll of tape and a pair of scissors out of his bag. “Every good kite-flyer is prepared,” he said with a wink. Lina offered to help. She held the wing steady while Grandpa taped it carefully.",
+       "Twenty minutes later, the eagle was flying again. It wobbled a little, but it stayed up in the air. This time, Arif and Lina flew their kites side by side, keeping a safe distance apart.",
+       "When it was time to go home, Lina waved goodbye. “See you at next year’s festival!” she called. Arif waved back. He realised that he had not only fixed his kite that day, but had also made a new friend."
+      ]
+     },
+     {
+      "n": 71,
+      "marks": 2,
+      "topic": "Comprehension: inference",
+      "slug": [
+       "Arif had been looking forward to the kite-flying festival for weeks. He and his grandfather had spent three Saturdays building a kite shaped like an eagle. It had brown paper wings, a long tail made of ribbons and two big yellow eyes that Arif had painted himself.",
+       "On the morning of the festival, the sky was clear and a strong breeze was blowing. “Perfect kite-flying weather,” Grandpa said with a smile.",
+       "When they reached the field, it was already crowded with families. Colourful kites of all shapes and sizes filled the sky. Arif quickly unrolled the string and ran across the grass. The eagle rose higher and higher until it was soaring above the other kites. Arif laughed with delight.",
+       "Suddenly, a gust of wind pulled the kite sideways. Its string got tangled with the string of a red dragon kite flown by a girl nearby. Both kites spun wildly and crashed onto the grass. When Arif reached his eagle, he saw that one of its wings was torn.",
+       "The girl, whose name was Lina, picked up her dragon. It was not damaged at all. “I’m so sorry,” she said. “I should have stood further away from you.”",
+       "Arif’s eyes filled with tears. He wanted to blame her, but he knew that it was just an accident. He kept quiet and stared at the torn wing.",
+       "Grandpa knelt beside him and examined the kite. Then he took a roll of tape and a pair of scissors out of his bag. “Every good kite-flyer is prepared,” he said with a wink. Lina offered to help. She held the wing steady while Grandpa taped it carefully.",
+       "Twenty minutes later, the eagle was flying again. It wobbled a little, but it stayed up in the air. This time, Arif and Lina flew their kites side by side, keeping a safe distance apart.",
+       "When it was time to go home, Lina waved goodbye. “See you at next year’s festival!” she called. Arif waved back. He realised that he had not only fixed his kite that day, but had also made a new friend."
+      ]
+     },
+     {
+      "n": 72,
+      "marks": 2,
+      "topic": "Comprehension: inference",
+      "slug": [
+       "Arif had been looking forward to the kite-flying festival for weeks. He and his grandfather had spent three Saturdays building a kite shaped like an eagle. It had brown paper wings, a long tail made of ribbons and two big yellow eyes that Arif had painted himself.",
+       "On the morning of the festival, the sky was clear and a strong breeze was blowing. “Perfect kite-flying weather,” Grandpa said with a smile.",
+       "When they reached the field, it was already crowded with families. Colourful kites of all shapes and sizes filled the sky. Arif quickly unrolled the string and ran across the grass. The eagle rose higher and higher until it was soaring above the other kites. Arif laughed with delight.",
+       "Suddenly, a gust of wind pulled the kite sideways. Its string got tangled with the string of a red dragon kite flown by a girl nearby. Both kites spun wildly and crashed onto the grass. When Arif reached his eagle, he saw that one of its wings was torn.",
+       "The girl, whose name was Lina, picked up her dragon. It was not damaged at all. “I’m so sorry,” she said. “I should have stood further away from you.”",
+       "Arif’s eyes filled with tears. He wanted to blame her, but he knew that it was just an accident. He kept quiet and stared at the torn wing.",
+       "Grandpa knelt beside him and examined the kite. Then he took a roll of tape and a pair of scissors out of his bag. “Every good kite-flyer is prepared,” he said with a wink. Lina offered to help. She held the wing steady while Grandpa taped it carefully.",
+       "Twenty minutes later, the eagle was flying again. It wobbled a little, but it stayed up in the air. This time, Arif and Lina flew their kites side by side, keeping a safe distance apart.",
+       "When it was time to go home, Lina waved goodbye. “See you at next year’s festival!” she called. Arif waved back. He realised that he had not only fixed his kite that day, but had also made a new friend."
+      ]
+     },
+     {
+      "n": 73,
+      "marks": 3,
+      "topic": "Comprehension: feelings and evidence",
+      "slug": [
+       "Arif had been looking forward to the kite-flying festival for weeks. He and his grandfather had spent three Saturdays building a kite shaped like an eagle. It had brown paper wings, a long tail made of ribbons and two big yellow eyes that Arif had painted himself.",
+       "On the morning of the festival, the sky was clear and a strong breeze was blowing. “Perfect kite-flying weather,” Grandpa said with a smile.",
+       "When they reached the field, it was already crowded with families. Colourful kites of all shapes and sizes filled the sky. Arif quickly unrolled the string and ran across the grass. The eagle rose higher and higher until it was soaring above the other kites. Arif laughed with delight.",
+       "Suddenly, a gust of wind pulled the kite sideways. Its string got tangled with the string of a red dragon kite flown by a girl nearby. Both kites spun wildly and crashed onto the grass. When Arif reached his eagle, he saw that one of its wings was torn.",
+       "The girl, whose name was Lina, picked up her dragon. It was not damaged at all. “I’m so sorry,” she said. “I should have stood further away from you.”",
+       "Arif’s eyes filled with tears. He wanted to blame her, but he knew that it was just an accident. He kept quiet and stared at the torn wing.",
+       "Grandpa knelt beside him and examined the kite. Then he took a roll of tape and a pair of scissors out of his bag. “Every good kite-flyer is prepared,” he said with a wink. Lina offered to help. She held the wing steady while Grandpa taped it carefully.",
+       "Twenty minutes later, the eagle was flying again. It wobbled a little, but it stayed up in the air. This time, Arif and Lina flew their kites side by side, keeping a safe distance apart.",
+       "When it was time to go home, Lina waved goodbye. “See you at next year’s festival!” she called. Arif waved back. He realised that he had not only fixed his kite that day, but had also made a new friend."
+      ]
+     },
+     {
+      "n": 74,
+      "marks": 2,
+      "topic": "Comprehension: true or false with reasons",
+      "slug": [
+       "Arif had been looking forward to the kite-flying festival for weeks. He and his grandfather had spent three Saturdays building a kite shaped like an eagle. It had brown paper wings, a long tail made of ribbons and two big yellow eyes that Arif had painted himself.",
+       "On the morning of the festival, the sky was clear and a strong breeze was blowing. “Perfect kite-flying weather,” Grandpa said with a smile.",
+       "When they reached the field, it was already crowded with families. Colourful kites of all shapes and sizes filled the sky. Arif quickly unrolled the string and ran across the grass. The eagle rose higher and higher until it was soaring above the other kites. Arif laughed with delight.",
+       "Suddenly, a gust of wind pulled the kite sideways. Its string got tangled with the string of a red dragon kite flown by a girl nearby. Both kites spun wildly and crashed onto the grass. When Arif reached his eagle, he saw that one of its wings was torn.",
+       "The girl, whose name was Lina, picked up her dragon. It was not damaged at all. “I’m so sorry,” she said. “I should have stood further away from you.”",
+       "Arif’s eyes filled with tears. He wanted to blame her, but he knew that it was just an accident. He kept quiet and stared at the torn wing.",
+       "Grandpa knelt beside him and examined the kite. Then he took a roll of tape and a pair of scissors out of his bag. “Every good kite-flyer is prepared,” he said with a wink. Lina offered to help. She held the wing steady while Grandpa taped it carefully.",
+       "Twenty minutes later, the eagle was flying again. It wobbled a little, but it stayed up in the air. This time, Arif and Lina flew their kites side by side, keeping a safe distance apart.",
+       "When it was time to go home, Lina waved goodbye. “See you at next year’s festival!” she called. Arif waved back. He realised that he had not only fixed his kite that day, but had also made a new friend."
+      ]
+     },
+     {
+      "n": 75,
+      "marks": 3,
+      "topic": "Comprehension: inference",
+      "slug": [
+       "Arif had been looking forward to the kite-flying festival for weeks. He and his grandfather had spent three Saturdays building a kite shaped like an eagle. It had brown paper wings, a long tail made of ribbons and two big yellow eyes that Arif had painted himself.",
+       "On the morning of the festival, the sky was clear and a strong breeze was blowing. “Perfect kite-flying weather,” Grandpa said with a smile.",
+       "When they reached the field, it was already crowded with families. Colourful kites of all shapes and sizes filled the sky. Arif quickly unrolled the string and ran across the grass. The eagle rose higher and higher until it was soaring above the other kites. Arif laughed with delight.",
+       "Suddenly, a gust of wind pulled the kite sideways. Its string got tangled with the string of a red dragon kite flown by a girl nearby. Both kites spun wildly and crashed onto the grass. When Arif reached his eagle, he saw that one of its wings was torn.",
+       "The girl, whose name was Lina, picked up her dragon. It was not damaged at all. “I’m so sorry,” she said. “I should have stood further away from you.”",
+       "Arif’s eyes filled with tears. He wanted to blame her, but he knew that it was just an accident. He kept quiet and stared at the torn wing.",
+       "Grandpa knelt beside him and examined the kite. Then he took a roll of tape and a pair of scissors out of his bag. “Every good kite-flyer is prepared,” he said with a wink. Lina offered to help. She held the wing steady while Grandpa taped it carefully.",
+       "Twenty minutes later, the eagle was flying again. It wobbled a little, but it stayed up in the air. This time, Arif and Lina flew their kites side by side, keeping a safe distance apart.",
+       "When it was time to go home, Lina waved goodbye. “See you at next year’s festival!” she called. Arif waved back. He realised that he had not only fixed his kite that day, but had also made a new friend."
+      ]
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Paper 2",
+    "n": "21–25",
+    "topic": "Visual text comprehension (two texts)",
+    "block": true,
+    "fig": "<svg class=\"fig\" viewBox=\"0 0 640 440\" width=\"150mm\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><rect x=\"2\" y=\"2\" width=\"636\" height=\"436\" rx=\"14\" fill=\"#f0fdf4\" stroke=\"#111\" stroke-width=\"2\"/><text x=\"320\" y=\"46\" text-anchor=\"middle\" font-size=\"34\" fill=\"#15803d\" font-weight=\"800\" >SUNNY MEADOW FARM</text><text x=\"320\" y=\"74\" text-anchor=\"middle\" font-size=\"14.5\" fill=\"#111\" font-weight=\"700\" >School Holiday Fun! · Open Tuesday to Sunday, 9 am to 5 pm (closed on Mondays)</text><rect x=\"30\" y=\"92\" width=\"580\" height=\"200\" rx=\"10\" fill=\"#fff\" stroke=\"#15803d\" stroke-width=\"1.5\"/><text x=\"50\" y=\"120\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"800\" >Activity</text><text x=\"250\" y=\"120\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"800\" >Who</text><text x=\"360\" y=\"120\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"800\" >When</text><text x=\"520\" y=\"120\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"800\" >Price</text><line x1=\"40\" y1=\"130\" x2=\"600\" y2=\"130\" stroke=\"#15803d\"/><text x=\"50\" y=\"160\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >Pony Ride</text><text x=\"250\" y=\"160\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >ages 4 to 10</text><text x=\"360\" y=\"160\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >all day</text><text x=\"520\" y=\"160\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >$6</text><text x=\"50\" y=\"196\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >Feed the Goats</text><text x=\"250\" y=\"196\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >all ages</text><text x=\"360\" y=\"196\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >all day</text><text x=\"520\" y=\"196\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >$3 a cup</text><text x=\"50\" y=\"232\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >Strawberry Picking</text><text x=\"250\" y=\"232\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >all ages</text><text x=\"360\" y=\"232\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >10 am to 12 noon</text><text x=\"520\" y=\"232\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >$10</text><text x=\"50\" y=\"268\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >Tractor Ride</text><text x=\"250\" y=\"268\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >all ages</text><text x=\"360\" y=\"268\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >every hour from 10 am</text><text x=\"520\" y=\"268\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"700\" >FREE</text><text x=\"320\" y=\"326\" text-anchor=\"middle\" font-size=\"16\" fill=\"#b45309\" font-weight=\"800\" >Entry: Adults $8 · Children $5 · Children aged 3 and below FREE</text><text x=\"320\" y=\"360\" text-anchor=\"middle\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >Remember to bring a hat and a water bottle!</text><text x=\"320\" y=\"410\" text-anchor=\"middle\" font-size=\"18\" fill=\"#15803d\" font-weight=\"700\" font-style=\"italic\">Come and meet our friendly animals!</text></svg>",
+    "text": "Study Text 1 (the poster) and Text 2 (the email), then answer the questions.<div class=\"stim\" style=\"font-size:10.4pt\"><h4>Text 2</h4>\n<p style=\"margin:0 0 2mm\"><b>From:</b> Wen Jie &nbsp;&nbsp;<b>To:</b> Kai</p>\n<p style=\"margin:0 0 2mm\">Hi Kai! My family is going to Sunny Meadow Farm this Saturday: my parents, my brother Ben (7), my sister Mei (3) and me. I’m 11, so I’m too old for one of the activities, but Ben is really excited about it.</p>\n<p style=\"margin:0\">We can only reach the farm at 12.30 pm, after my swimming lesson. Mum says the first thing we will do is take a tractor ride. Want to come along? 🚜</p></div>",
+    "parts": [
+     {
+      "label": "(21)",
+      "text": "What is the main purpose of Text 1?<br>(1) to explain how to look after goats &nbsp; (2) to describe a holiday that has ended &nbsp; (3) to sell strawberries &nbsp; (4) to attract visitors to the farm",
+      "marks": 1,
+      "ans": "(4) to attract visitors to the farm",
+      "work": "It lists activities, prices and opening hours and ends with an invitation to come."
+     },
+     {
+      "label": "(22)",
+      "text": "Why will Wen Jie’s family miss the Strawberry Picking?<br>(1) It is too expensive. &nbsp; (2) They will arrive after it has ended. &nbsp; (3) Mei is too young. &nbsp; (4) The farm is closed on Saturdays.",
+      "marks": 1,
+      "ans": "(2) They will arrive after it has ended.",
+      "work": "Strawberry Picking ends at 12 noon, and they arrive at 12.30 pm."
+     },
+     {
+      "label": "(23)",
+      "text": "Who in Wen Jie’s family can go on the Pony Ride?<br>(1) Wen Jie &nbsp; (2) Ben &nbsp; (3) Mei &nbsp; (4) Wen Jie’s father",
+      "marks": 1,
+      "ans": "(2) Ben",
+      "work": "The Pony Ride is for ages 4 to 10. Ben is 7; Mei is 3 and Wen Jie is 11."
+     },
+     {
+      "label": "(24)",
+      "text": "How much will the family pay for entry?<br>(1) $31 &nbsp; (2) $36 &nbsp; (3) $26 &nbsp; (4) $21",
+      "marks": 1,
+      "ans": "(3) $26",
+      "work": "Two adults: $16. Wen Jie and Ben: $10. Mei (3) is free. $16 + $10 = $26."
+     },
+     {
+      "label": "(25)",
+      "text": "At what time will the family most likely take their first tractor ride?<br>(1) 10 am &nbsp; (2) 12 noon &nbsp; (3) 1 pm &nbsp; (4) 12.30 pm",
+      "marks": 1,
+      "ans": "(3) 1 pm",
+      "work": "Rides run every hour from 10 am. They arrive at 12.30 pm, so the next ride is at 1 pm."
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": "61–65",
+    "topic": "Synthesis and transformation",
+    "block": true,
+    "fig": "",
+    "text": "Rewrite the given sentence(s) using the word(s) provided. Your answer must be one sentence and the meaning must stay the same.",
+    "parts": [
+     {
+      "label": "(61)",
+      "text": "Sam is taller than Ben.<br><i>Ben is not as … </i>",
+      "marks": 2,
+      "ans": "Ben is not as tall as Sam.",
+      "work": ""
+     },
+     {
+      "label": "(62)",
+      "text": "The girl is my cousin. She is wearing a red dress.<br><i>The girl who … is my cousin.</i>",
+      "marks": 2,
+      "ans": "The girl who is wearing a red dress is my cousin.",
+      "work": ""
+     },
+     {
+      "label": "(63)",
+      "text": "It was raining. We stayed at home.<br><i>Because … </i>",
+      "marks": 2,
+      "ans": "Because it was raining, we stayed at home.",
+      "work": ""
+     },
+     {
+      "label": "(64)",
+      "text": "Mother said to me, “Wash your hands before dinner.”<br><i>Mother told me … </i>",
+      "marks": 2,
+      "ans": "Mother told me to wash my hands before dinner.",
+      "work": ""
+     },
+     {
+      "label": "(65)",
+      "text": "Jane can sing. She can also dance.<br><i>Jane can both … </i>",
+      "marks": 2,
+      "ans": "Jane can both sing and dance.",
+      "work": ""
+     }
+    ]
+   },
+   {
+    "paper": "Paper 1",
+    "n": "SW",
+    "topic": "Situational writing",
+    "block": true,
+    "fig": "<svg class=\"fig\" viewBox=\"0 0 620 320\" width=\"150mm\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><rect x=\"2\" y=\"2\" width=\"616\" height=\"316\" rx=\"14\" fill=\"#fff7ed\" stroke=\"#111\" stroke-width=\"2\"/><text x=\"310\" y=\"48\" text-anchor=\"middle\" font-size=\"32\" fill=\"#c2410c\" font-weight=\"800\" >4 HOPE READING CORNER</text><text x=\"310\" y=\"80\" text-anchor=\"middle\" font-size=\"17\" fill=\"#111\" font-weight=\"700\" >Opens Monday, 6 October · Back of our classroom</text><rect x=\"50\" y=\"100\" width=\"520\" height=\"130\" rx=\"10\" fill=\"#fff\" stroke=\"#c2410c\" stroke-width=\"1.5\"/><text x=\"70\" y=\"130\" text-anchor=\"start\" font-size=\"15.5\" fill=\"#111\" font-weight=\"400\" >1.  Borrow one book at a time.</text><text x=\"70\" y=\"160\" text-anchor=\"start\" font-size=\"15.5\" fill=\"#111\" font-weight=\"400\" >2.  Write your name and the date in the record book.</text><text x=\"70\" y=\"190\" text-anchor=\"start\" font-size=\"15.5\" fill=\"#111\" font-weight=\"400\" >3.  Return the book within one week.</text><text x=\"70\" y=\"220\" text-anchor=\"start\" font-size=\"15.5\" fill=\"#111\" font-weight=\"700\" >4.  Donate a book and get a free bookmark!</text><text x=\"310\" y=\"280\" text-anchor=\"middle\" font-size=\"14\" fill=\"#333\" font-weight=\"400\" >Book monitors: Wei Ming and Aisha</text></svg>",
+    "text": "<p>Your class has started a Reading Corner. Your classmate, Priya, was away on a family holiday when it opened, and she will be back next week.</p>\n<p>Write an email to Priya. Use the poster and your notes above. In your email, you should:</p>\n<ul><li>tell her when the Reading Corner opened and where it is,</li>\n<li>explain how pupils can borrow a book,</li>\n<li>describe one problem and how the class solved it,</li>\n<li>tell her how she can get a free bookmark, and</li>\n<li><b>suggest one kind of book she could bring for the Reading Corner, and say why</b> (this is your own idea).</li></ul>\n<p>You are to write in complete sentences. Your answer will be marked for task fulfilment, and for language and organisation.</p>",
+    "parts": [
+     {
+      "label": "",
+      "text": "Write the email.",
+      "marks": 14,
+      "ans": "See the marking guide and model answer.",
+      "work": "<b>Task fulfilment:</b> all five points: (1) opened Monday 6 October, at the back of the classroom; (2) borrow one book at a time, write name and date in the record book, return within one week; (3) problem: books not returned on time; solution: reminder chart and Friday reminders by the book monitors; (4) donate a book to get a free bookmark; (5) a suggested kind of book with a reason. <b>Language and organisation:</b> friendly tone for a classmate, paragraphs, correct tenses, a subject line, greeting and closing.<br><br><b>Model answer:</b><br><b>Subject:</b> Our new Reading Corner!<br><br>Dear Priya,<br><br>\nI hope you are enjoying your holiday! I want to tell you about our class Reading Corner. It opened on Monday, 6 October, and it is at the back of our classroom.<br><br>\nTo borrow a book, you just choose one book and write your name and the date in the record book. You can borrow only one book at a time, and you must return it within one week.<br><br>\nIn the first week, many books were not returned on time. To solve this, we made a reminder chart on the notice board, and Wei Ming and Aisha, our book monitors, now remind everyone every Friday.<br><br>\nIf you donate a book, you will get a free bookmark. I think you could bring a comic book about science, because many of our classmates love comics and they could learn something too.<br><br>\nSee you next week!<br><br>Your friend,<br>Rachel<br><br>"
+     }
+    ]
+   }
+  ]
  }
 }
