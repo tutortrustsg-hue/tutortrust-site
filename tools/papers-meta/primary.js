@@ -3,22 +3,33 @@ const N = set => (slug, label) => `<a href="../${set}/${slug}/">${label}</a>`;
 const SF = "Booklet A (30 multiple-choice questions, 2 marks each) and Booklet B (10 structured questions worth 2 to 5 marks), 100 marks in 1 hour 45 minutes";
 const EF = "Paper 1 Writing (1 hour 10 minutes, 50 marks: situational writing 14 marks and continuous writing 36 marks) and Paper 2 Language Use and Comprehension (1 hour 50 minutes, 90 marks: 25 multiple-choice questions, grammar cloze, editing, comprehension cloze, synthesis and comprehension open-ended)";
 const MF4 = "Paper 1 (1 hour, 50 marks: Booklet A with 10 one-mark and 8 two-mark multiple-choice questions, and Booklet B with 12 two-mark short-answer questions) and Paper 2 (1 hour 15 minutes, 50 marks: 5 two-mark short-answer questions and 10 structured questions worth 3 to 5 marks), with no calculator for either paper";
+const MF3 = "one paper of 80 marks in 1 hour 30 minutes, with no calculator: Booklet A (10 one-mark and 10 two-mark multiple-choice questions) and Booklet B (10 two-mark short questions and 8 longer questions worth 3 or 4 marks)";
 const MF = "Paper 1 (no calculator, 1 hour 10 minutes, 50 marks: Booklet A with 10 one-mark and 8 two-mark multiple-choice questions, and Booklet B with 12 two-mark short-answer questions) and Paper 2 (calculator allowed, 1 hour 20 minutes, 50 marks: 5 two-mark short-answer questions and 10 structured questions worth 3 to 5 marks)";
 module.exports = T => ({
   id: "primary", label: "Primary", subject: "Primary", about: "Primary education", notes: "", notesName: "Free Primary Notes",
-  title: "Free Primary School Exam Papers with Answers (P4 & P5) | Tutor Trust SG",
-  desc: "Free primary school practice papers with answer keys: P4 and P5 English, Maths and Science end-of-year papers, with more levels and subjects being added. Printable PDFs.",
+  title: "Free Primary School Exam Papers with Answers (P3 to P5) | Tutor Trust SG",
+  desc: "Free primary school practice papers with answer keys: P3 Maths and P4 and P5 English, Maths and Science end-of-year papers, with more levels and subjects being added. Printable PDFs.",
   h1: "Free Primary School Practice Papers with Answers",
   heroP: "Original end-of-year style papers for Primary 3 to 5, written to the MOE syllabus, with full answer keys. Free, no sign-up.",
-  answer: `Free primary school practice papers with answers, written by Tutor Trust SG. The P5 Maths end-of-year paper follows the PSLE-style format now used by many schools: ${MF}. It covers the Primary 5 syllabus: whole numbers, fractions, decimals, percentage, ratio, rate, area of triangle, volume, angles and average. The P4 Maths paper has ${MF4}. The P4 and P5 Science papers have ${SF}. The P4 and P5 English papers have ${EF}. Each answer key shows every answer with working or the key ideas examiners look for. All questions are original.`,
+  answer: `Free primary school practice papers with answers, written by Tutor Trust SG. The P5 Maths end-of-year paper follows the PSLE-style format now used by many schools: ${MF}. It covers the Primary 5 syllabus: whole numbers, fractions, decimals, percentage, ratio, rate, area of triangle, volume, angles and average. The P3 Maths paper is ${MF3}. The P4 Maths paper has ${MF4}. The P4 and P5 Science papers have ${SF}. The P4 and P5 English papers have ${EF}. Each answer key shows every answer with working or the key ideas examiners look for. All questions are original.`,
   fmtLead: "Many schools now set Primary 5 end-of-year Maths papers in the same format as the 2026 PSLE, so P5 pupils get used to it a year early.",
   fmtCols: ["P5 Mathematics", "P5 Science", "P5 English"],
   fmtRows: [["Papers", "Paper 1 (no calculator, 1 h 10 min) + Paper 2 (calculator, 1 h 20 min)", "Booklets A and B (1 h 45 min)", "Paper 1 Writing (1 h 10 min) + Paper 2 (1 h 50 min)"], ["Marks", "50 + 50", "60 + 40", "50 + 90"], ["Questions", "P1: 18 MCQ + 12 short answer · P2: 5 short answer + 10 structured", "30 MCQ + 10 structured", "Writing tasks; 25 MCQ + cloze, editing, synthesis, comprehension"], ["Answer key", "Every answer, with working and method marks", "Answers, marking guide, model email"]],
-  hubBlurb: "P4 and P5 · English, Maths and Science end-of-year papers",
+  hubBlurb: "P3 to P5 · English, Maths and Science end-of-year papers",
   examShort: "End-of-year", formatOf: "the end-of-year papers", updated: "2026-12-23",
   step1: "Print at 100% on A4 and time the paper as in the exam (Maths: 1 h 10 min + 1 h 20 min; Science: 1 h 45 min; English: 1 h 10 min + 1 h 50 min).",
   step2: "Mark with the answer key, giving method marks for correct working. Redo every wrong question a week later without looking at the answer.",
   levels: [
+    { key: "p3-maths", pri: 3, g: "P3", short: "P3 Maths", crumb: "P3 Maths", subj: "Maths", slug: "p3-maths", syllabus: "Mathematics", about: "Mathematics",
+      name: "Primary 3 Mathematics", lvName: "Primary 3 Maths", was: "end-of-year format", color: "#1f3c88", tutorWord: "P3 Maths", who2: "P3",
+      eduLevel: "Primary 3", target: "MOE Primary Mathematics syllabus (Primary 3)", paperNoun: "Practice Paper",
+      notes: "p3-maths", notesName: "P3 Maths Notes",
+      title: "Free P3 Maths Exam Paper with Answers (End-of-Year, Booklets A & B)",
+      who: "For Primary 3 pupils preparing for end-of-year exams, and P4 pupils revising P3 topics.",
+      heroP: "A full Primary 3 Maths end-of-year paper: Booklet A MCQ and Booklet B short and long questions, 80 marks, no calculator. Print it, time it, then mark it with the answer key.",
+      answer: `The free P3 Maths exam paper by Tutor Trust SG is ${MF3}. It covers numbers to 10 000, addition and subtraction, multiplication and division, fractions, length, mass and volume, money, time, area and perimeter, angles and bar graphs. The answer key shows every answer with working and method marks.`,
+      topics: [N("p3-maths")("numbers-to-10000", "Numbers to 10 000"), N("p3-maths")("multiplication", "Multiplication"), N("p3-maths")("division", "Division"), N("p3-maths")("fractions", "Fractions"), N("p3-maths")("length-mass-volume", "Length, mass and volume"), N("p3-maths")("money", "Money"), N("p3-maths")("time", "Time"), N("p3-maths")("area-and-perimeter", "Area and perimeter"), N("p3-maths")("angles-lines-and-bar-graphs", "Angles and bar graphs")],
+      style: "20 MCQ, 10 short questions including a bar graph, then 8 longer word problems on money, time, fencing a garden and 3-times-as-many models." },
     { key: "p4-maths", pri: 4, g: "P4", short: "P4 Maths", crumb: "P4 Maths", subj: "Maths", slug: "p4-maths", syllabus: "Mathematics", about: "Mathematics",
       name: "Primary 4 Mathematics", lvName: "Primary 4 Maths", was: "end-of-year format", color: "#1f3c88", tutorWord: "P4 Maths", who2: "P4",
       eduLevel: "Primary 4", target: "MOE Primary Mathematics syllabus (Primary 4)", paperNoun: "Practice Paper",
@@ -92,6 +103,8 @@ module.exports = T => ({
                    ["What do P5 Science pupils lose marks on most often?", "Explaining condensation (say the water vapour loses heat to a cooler surface), mixing up pollination and fertilisation, and saying the variable changed in an experiment without naming exactly what was measured."]],
     "p5-english": [["How should my child use this P5 English paper?", "Do Paper 1 in 1 hour 10 minutes and Paper 2 in 1 hour 50 minutes. After marking, compare the situational writing with the model email and check that all five points were covered."],
                    ["Where do P5 pupils lose the most marks in English?", "Synthesis (one small error costs a mark), comprehension answers copied without changing the question words, and situational writing that misses one of the five points or uses the wrong tone."]],
+    "p3-maths": [["How should my child use this P3 Maths paper?", "Do it in 1 hour 30 minutes without a calculator. Mark it with the answer key, then redo every wrong question a week later."],
+                 ["Which P3 Maths topics trip pupils up most?", "Time (counting past the hour), converting kg and g or ℓ and ml, and adding fractions with different but related denominators such as thirds and ninths."]],
     "p4-maths": [["How should my child use this P4 Maths paper?", "Do Paper 1 in 1 hour and Paper 2 in 1 hour 15 minutes, without a calculator. Mark with the answer key, then redo every wrong question a week later."],
                  ["Which P4 Maths topics cause the most mistakes?", "Fractions of a set, finding missing sides before working out the perimeter of a figure, and division word problems where the remainder means one more bus or box is needed."]],
     "p4-science": [["How should my child use this P4 Science paper?", "Do it in 1 hour 45 minutes. When marking Booklet B, check each answer against the key ideas, then rewrite any answer that lost marks in a full sentence."],
