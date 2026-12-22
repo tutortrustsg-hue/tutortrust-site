@@ -387,6 +387,9 @@ const descOf = t => {
 const leadCTA = (d, title, text, waText, tag, mt = 40) => `<div class="callout" style="margin-top:${mt}px"><div><h3>${title}</h3><p>${text}</p></div>
         <div class="btn-row"><a class="btn btn-wa" href="${waLink(waText)}" target="_blank" rel="noopener" data-cta="${tag}">${WA_ICON}<span>WhatsApp us</span></a><a class="btn btn-outline" href="${up(d)}contact/" data-cta="${tag}-form">Request a Tutor</a></div></div>`;
 const waLink = text => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
+// "Stuck on a question?" box for notes and practice paper pages: opens WhatsApp with the page (and question) already filled in
+const STUCK_CSS = `<style>.stuck{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:#ecfdf3;border:1px solid #b7ebc9;border-radius:16px;padding:16px 18px;margin:22px 0}.stuck>div{flex:1 1 260px}.stuck h3{margin:0 0 4px;font-size:1.08rem}.stuck p{margin:0;font-size:.94rem;color:#36424f}.stuck .stuck-q{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.stuck select{padding:9px 10px;border:1px solid #b7ebc9;border-radius:10px;font:inherit;background:#fff}@media(max-width:640px){.stuck .btn,.stuck select{width:100%;justify-content:center}}</style>`;
+const stuckBox = (text, cta, picker = "") => `${STUCK_CSS}<div class="stuck"><div><h3>Stuck on a question?</h3><p>Send us a photo on WhatsApp and a tutor will explain it. Free for one question per student.</p></div><div class="stuck-q">${picker}<a class="btn btn-wa" href="${waLink(text)}" target="_blank" rel="noopener" data-cta="${cta}" data-stuck="${esc(text)}">${WA_ICON}<span>Ask a tutor</span></a></div></div>`;
 
 /* ------------------------------------------------------------------ 1. copy site, apply wording to hand-written pages */
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -1313,6 +1316,7 @@ for (const ns of NOTE_SETS) {
       ${topicPdfCard(ns, t, d)}
       ${pdfCard(ns, d)}
       ${papersCard(ns, d)}
+      ${stuckBox(`Hi Tutor Trust SG, I'm stuck on a question from your free notes: ${ns.short}, ${t.title}. I'll send a photo of the question and my working.`, "notes-stuck-wa")}
       <nav class="note-nav" aria-label="More ${esc(ns.short)} topics">
         ${prev ? `<a class="nn-prev" href="../${prev.slug}/"><small>← Previous topic</small><b>${esc(prev.title)}</b></a>` : "<span></span>"}
         ${next ? `<a class="nn-next" href="../${next.slug}/"><small>Next topic →</small><b>${esc(next.title)}</b></a>` : `<a class="nn-next" href="../"><small>All topics →</small><b>${esc(ns.title)}</b></a>`}
@@ -1901,7 +1905,7 @@ ${FAQS.map(([q, a]) => `        <details class="faq-d"><summary>${esc(q)}</summa
 }
 require("./tools/build-learn.js")({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG, GA4_TAG });
 const COP = require("./tools/build-cop.js")({ ROOT, BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG });
-const PAPERS = require("./tools/build-papers.js")({ ROOT, BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG });
+const PAPERS = require("./tools/build-papers.js")({ ROOT, BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG, stuckBox });
 
 /* ------------------------------------------------------------------ 6. sitemap, redirects */
 const seen = new Set();
