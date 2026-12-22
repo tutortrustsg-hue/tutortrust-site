@@ -269,5 +269,235 @@
     ]
    }
   ]
+ },
+ "gp": {
+  "papers": [
+   {
+    "name": "Paper 1",
+    "title": "Essay",
+    "dur": "1 hour 30 minutes",
+    "marks": 50,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 50,
+      "topic": "Essay: Young people today care more about how things look than about what they mean. Discuss.",
+      "slug": "general-paper:media-and-social-media"
+     },
+     {
+      "n": 2,
+      "marks": 50,
+      "topic": "Essay: How far should governments limit the use of private vehicles?",
+      "slug": "general-paper:singapore-society"
+     },
+     {
+      "n": 3,
+      "marks": 50,
+      "topic": "Essay: Is it ever right to break the law?",
+      "slug": "general-paper:crime-and-justice"
+     },
+     {
+      "n": 4,
+      "marks": 50,
+      "topic": "Essay: Science has made us more comfortable but not wiser. What is your view?",
+      "slug": "general-paper:science-and-technology"
+     },
+     {
+      "n": 5,
+      "marks": 50,
+      "topic": "Essay: To what extent is the arts a luxury in your society?",
+      "slug": "general-paper:arts-and-culture"
+     },
+     {
+      "n": 6,
+      "marks": 50,
+      "topic": "Essay: Should success in sport depend on technology?",
+      "slug": "general-paper:sports"
+     },
+     {
+      "n": 7,
+      "marks": 50,
+      "topic": "Essay: Online communities can never replace real ones. Discuss.",
+      "slug": "general-paper:media-and-social-media"
+     },
+     {
+      "n": 8,
+      "marks": 50,
+      "topic": "Essay: How important is it to preserve languages that are spoken by few people?",
+      "slug": "general-paper:globalisation"
+     }
+    ]
+   },
+   {
+    "name": "Paper 2",
+    "title": "Comprehension",
+    "dur": "1 hour 30 minutes",
+    "marks": 50,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 2,
+      "topic": "Passage 1: short answer",
+      "slug": "general-paper:paper-2-comprehension-skills"
+     },
+     {
+      "n": 2,
+      "marks": 2,
+      "topic": "Passage 1: short answer",
+      "slug": "general-paper:paper-2-comprehension-skills"
+     },
+     {
+      "n": 3,
+      "marks": 2,
+      "topic": "Passage 1: short answer",
+      "slug": "general-paper:paper-2-comprehension-skills"
+     },
+     {
+      "n": 4,
+      "marks": 2,
+      "topic": "Passage 1: short answer",
+      "slug": "general-paper:paper-2-comprehension-skills"
+     },
+     {
+      "n": 5,
+      "marks": 2,
+      "topic": "Passage 1: short answer",
+      "slug": "general-paper:paper-2-comprehension-skills"
+     },
+     {
+      "n": 6,
+      "marks": 8,
+      "topic": "Passage 2: summary (120 words)",
+      "slug": "general-paper:paper-2-comprehension-skills"
+     },
+     {
+      "n": 7,
+      "marks": 3,
+      "topic": "Passages 1 and 3: comparing passages",
+      "slug": "general-paper:paper-2-comprehension-skills"
+     },
+     {
+      "n": 8,
+      "marks": 2,
+      "topic": "Passages 2 and 3: comparing passages",
+      "slug": "general-paper:paper-2-comprehension-skills"
+     },
+     {
+      "n": 9,
+      "marks": 12,
+      "topic": "Application question: application to your society",
+      "slug": "general-paper:paper-2-comprehension-skills"
+     },
+     {
+      "n": "L",
+      "marks": 15,
+      "topic": "Language (summary and application question)",
+      "slug": "general-paper:paper-2-comprehension-skills"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Paper 1",
+    "n": "1–8",
+    "topic": "Essay questions",
+    "fig": "",
+    "block": true,
+    "text": "Choose one question and write an essay of 500 to 800 words.",
+    "parts": [
+     {
+      "label": "(1)",
+      "text": "“Young people today care more about how things look than about what they mean.” Discuss.",
+      "marks": 50,
+      "ans": "See the planning notes.",
+      "work": "Define “care about”; examples: social media aesthetics vs youth activism, volunteering, climate action; consider what drives appearance-focused behaviour (platform design, peer pressure); balanced conclusion on whether this is new or simply more visible."
+     },
+     {
+      "label": "(2)",
+      "text": "How far should governments limit the use of private vehicles?",
+      "marks": 50,
+      "ans": "See the planning notes.",
+      "work": "Arguments for limits: congestion, emissions, land use (e.g. Singapore’s COE and ERP). Against: personal freedom, needs of families, elderly and disabled, poor public transport elsewhere. Evaluate by context: dense cities vs rural areas."
+     },
+     {
+      "label": "(3)",
+      "text": "Is it ever right to break the law?",
+      "marks": 50,
+      "ans": "See the planning notes.",
+      "work": "Distinguish unjust laws (civil disobedience, historical examples) from self-interest. Consider consequences, rule of law, democratic alternatives. A strong answer sets criteria for when it may be justified."
+     },
+     {
+      "label": "(4)",
+      "text": "“Science has made us more comfortable but not wiser.” What is your view?",
+      "marks": 50,
+      "ans": "See the planning notes.",
+      "work": "Comfort: medicine, technology, convenience. Wisdom: ethical judgement, climate decisions, misinformation. Counter: science informs wiser decisions (public health, evidence-based policy)."
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": "1–5",
+    "topic": "Passage 1 questions",
+    "fig": "",
+    "block": true,
+    "text": "<b>Passage 1: The Quiet Revolution</b><br>Few revolutions arrive as quietly as this one. Over the past decade, the time it takes to get almost anything has shrunk from days to hours, and from hours to minutes. Groceries appear at the door before the kettle boils; a ride, a meal or a doctor’s consultation is a few taps away. We rarely stop to notice how strange this would have seemed to our grandparents, perhaps because convenience, once enjoyed, so quickly feels like a right.<br><br>The most obvious gift of convenience is time. A working parent who once spent Saturday morning queuing at three different shops can now spend it at the playground. Hours that used to disappear into errands are returned to the people who need them most: carers, shift workers and those juggling two jobs. To dismiss this as laziness is to forget how much of ordinary life was once spent simply waiting.<br><br>Convenience has also widened who gets to take part. An elderly man with weak knees can order his medicines without climbing three flights of stairs; a wheelchair user can book a taxi that will actually fit her chair. For them, an app is not a luxury but a ramp into the world. Critics who romanticise the effort of the past often had the strength, money and mobility to make that effort.<br><br>Small businesses have gained as well. A hawker whose stall once depended on the people who happened to walk past can now reach customers across the island, and a home baker can turn a weekend hobby into a living without paying shop rent. Convenience platforms, for all their faults, have lowered the cost of starting something new. Many of the shops that survived the long months of the pandemic did so because customers could still find them with a phone when they could not visit in person. It is easy to forget that for every customer who clicks, there is often a small business owner on the other side for whom that click is a lifeline.<br><br>None of this means that convenience is free. Someone still packs the box, rides the motorcycle in the rain and answers the complaint at midnight. But the right response to these costs is to share them more fairly, not to wish away the benefits. We do not abolish electricity because power stations pollute; we build cleaner ones.<br><br>The real danger is not convenience itself but complacency: the habit of assuming that whatever is easiest must also be best. A society that remembers to ask what its comforts cost, and who pays for them, can enjoy the quiet revolution with a clear conscience.",
+    "parts": [
+     {
+      "label": "(1)",
+      "text": "From paragraph 1, explain why the writer describes the change as a “quiet” revolution.",
+      "marks": 2,
+      "ans": "It happened gradually / without people noticing (1), because convenience quickly comes to feel normal or like a right, so we no longer see how unusual it is (1).",
+      "work": ""
+     },
+     {
+      "label": "(2)",
+      "text": "In paragraph 2, what does the writer suggest about people who call convenience “laziness”? Use your own words.",
+      "marks": 2,
+      "ans": "They do not appreciate / have forgotten (1) how much time daily tasks used to take, especially for busy groups such as carers and shift workers (1).",
+      "work": ""
+     },
+     {
+      "label": "(3)",
+      "text": "Explain the writer’s use of the image “a ramp into the world” in paragraph 3.",
+      "marks": 2,
+      "ans": "A ramp allows people with mobility difficulties to enter places (1); in the same way, apps allow the elderly or disabled to take part in everyday life that would otherwise be hard to reach (1).",
+      "work": ""
+     },
+     {
+      "label": "(4)",
+      "text": "Why does the writer mention electricity and power stations in paragraph 5?",
+      "marks": 2,
+      "ans": "As an analogy (1): we deal with the harmful side effects of a useful thing by improving it, not by giving it up, so we should fix the costs of convenience rather than reject it (1).",
+      "work": ""
+     },
+     {
+      "label": "(5)",
+      "text": "According to paragraph 6, what is “the real danger”? Use your own words as far as possible.",
+      "marks": 2,
+      "ans": "Becoming too comfortable / not questioning (1) and assuming that the easiest option is automatically the best one (1).",
+      "work": ""
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": "6",
+    "topic": "Summary",
+    "fig": "",
+    "block": true,
+    "text": "<b>Passage 2: The Hidden Bill</b><br>Every convenience comes with a bill, but it is rarely sent to the person who enjoys it. The first part is paid by the environment. A single takeaway lunch can arrive in four layers of plastic, each used for twenty minutes and kept for centuries. Next-day delivery means half-empty vans criss-crossing the city, and the “free” returns that make online shopping so easy send millions of parcels on a second, pointless journey.<br><br>The second part is paid by workers. The riders and drivers who make instant service possible are often classed as self-employed, which can leave them without sick leave, retirement savings or a guaranteed income. Their working day is shaped by an algorithm that rewards speed and punishes delay, so the pressure to be quick is passed, quite literally, onto the road.<br><br>A third, subtler cost falls on ourselves. When every want can be met at once, patience starts to feel like a burden rather than a skill. Children who never wait for anything may find it harder to persevere with a difficult book or a slow-growing friendship. And as more of life is handled by screens, the small encounters that once tied a neighbourhood together, the chat with the shopkeeper or the nod to the regular at the coffee shop, quietly disappear.<br><br>There is also a cost to our wallets that is easy to miss. When buying takes a single tap, we buy more, and more often. Delivery fees, service charges and small “priority” upgrades are each too minor to notice, yet together they add up to a sizeable sum by the end of the month. Saved card details and one-click checkouts remove the moment of hesitation that once made us ask whether we really needed something, and the shopping basket fills with things we would never have queued for.<br><br>Finally, convenience can make us dependent. Skills that every household once had, such as cooking a simple meal or mending a shirt, are fading because there is always someone else to do it. Few people notice what they have lost until the service is suddenly unavailable.",
+    "parts": [
+     {
+      "label": "",
+      "text": "Using material from Passage 2, summarise the costs of convenience described by the writer.<br><br>Write your summary in <b>no more than 120 words</b>, not counting the opening words below. Use your own words as far as possible.<br><i>The writer argues that the costs of convenience include …</i>",
+      "marks": 8,
+      "ans": "Up to 8 content points.",
+      "work": "<ol><li>environmental damage from excessive / single-use packaging (plastic)</li><li>pollution or waste from inefficient / frequent deliveries (half-empty vans)</li><li>wasted resources from free returns of online purchases</li><li>workers lack protection or benefits (no sick leave, savings, guaranteed income) because they are classed as self-employed</li><li>workers are pressured by algorithms to work fast, putting them at risk on the roads</li><li>people lose patience / ability to wait and persevere</li><li>loss of everyday social contact and neighbourhood ties</li><li>dependence on services / loss of basic household skills such as cooking and mending</li></ol><b>Model summary:</b> The writer argues that the costs of convenience include harm to the environment, since food and parcels come wrapped in throwaway plastic, deliveries are made in partly empty vehicles and free returns double the journeys. Workers also pay: classed as self-employed, delivery riders often lack sick leave, savings and a steady income, while algorithms push them to rush on dangerous roads. We ourselves grow impatient and less able to persist with slow, demanding tasks, and the casual neighbourhood contact that once bound communities fades. Finally, we become reliant on services as basic skills such as cooking and mending disappear. (98 words)"
+     }
+    ]
+   }
+  ]
  }
 }
