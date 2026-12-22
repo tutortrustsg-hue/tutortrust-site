@@ -285,7 +285,7 @@ function finish(html, depth, cmsEntry) {   // editor hooks + award badge in the 
   // Top strip on every page: the two pages parents and AI answers should find first
   html = html.replace('<div class="topbar">Pass with <span>flying colours</span></div>', `<div class="topbar"><a href="${up(depth)}get-a-tutor/" data-cta="topbar-get-a-tutor">Free tutor profiles in 24h · <span>$0 agency fee</span></a><a href="${up(depth)}tuition-rates/2027-report/" data-cta="topbar-report">New: <span>2027 tuition rates report</span></a><a class="tb-s1" href="${up(depth)}resources/preparing-for-secondary-1-after-posting-results/" data-cta="topbar-s1">S1 posting results out: <span>what to do next</span></a><a class="tb-papers" href="${up(depth)}resources/practice-papers/" data-cta="topbar-papers">📝 Free: <span>secondary exam papers + answers: Maths, English, Science, 华文</span></a></div>`);
   // Footer: Get a Tutor and the 2027 report beside the budget calculator
-  html = html.replace(/(<li><a href="([^"]*)tuition-budget-calculator\/">Budget Calculator<\/a><\/li>)/, `$1\n          <li><a href="$2tuition-rates/2027-report/">2027 Rates Report</a></li>\n          <li><a href="$2get-a-tutor/">Get a Tutor in 24h</a></li>\n          <li><a href="$2learn/">Free Learning Games</a></li>\n          <li><a href="$2resources/practice-papers/">Free Exam Papers</a></li>`);
+  html = html.replace(/(<li><a href="([^"]*)tuition-budget-calculator\/">Budget Calculator<\/a><\/li>)/, `$1\n          <li><a href="$2tuition-rates/2027-report/">2027 Rates Report</a></li>\n          <li><a href="$2get-a-tutor/">Get a Tutor in 24h</a></li>\n          <li><a href="$2learn/">Free Learning Games</a></li>\n          <li><a href="$2resources/practice-papers/">Free Exam Papers</a></li>\n          <li><a href="$2psle-score-calculator/">PSLE Score Calculator</a></li>\n          <li><a href="$2secondary-school-cut-off-points/">Sec School Cut-Off Points</a></li>`);
   return html.replace("</body>", `<script src="${up(depth)}assets/cms-edit.js" defer></script>\n</body>`);
 }
 
@@ -1900,6 +1900,7 @@ ${FAQS.map(([q, a]) => `        <details class="faq-d"><summary>${esc(q)}</summa
   }
 }
 require("./tools/build-learn.js")({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG, GA4_TAG });
+const COP = require("./tools/build-cop.js")({ ROOT, BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG });
 const PAPERS = require("./tools/build-papers.js")({ ROOT, BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG });
 
 /* ------------------------------------------------------------------ 6. sitemap, redirects */

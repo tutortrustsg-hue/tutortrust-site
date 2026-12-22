@@ -18,6 +18,8 @@ draft: false
 5. **Wait for the outcome.** Many schools only contact successful applicants, often after the end of December once vacancies are known.
 6. **Report to the posted school meanwhile.** Your child should attend the posted school from the first day of term until a transfer is approved.
 
+Before you appeal, check the school's latest cut-off point in our [table of all secondary school cut-off points](/secondary-school-cut-off-points/). Appeals are more likely to succeed where your child's PSLE Score is close to or better than the school's cut-off.
+
 ## Who decides, and what do schools look at?
 
 Most parents appeal directly to the school, and a smaller number write to MOE. Schools usually consider:

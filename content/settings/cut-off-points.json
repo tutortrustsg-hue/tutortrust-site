@@ -1,0 +1,3994 @@
+{
+"source": "MOE SchoolFinder, PSLE score range of 2026 (2026 S1 Posting), published 18 December 2026",
+"checked": "2026-12-23",
+"applies": "Secondary 1 in 2027",
+"schools": [
+{
+"name": "Admiralty Secondary School",
+"zone": "North",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+11,
+"",
+22,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+30,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Ahmad Ibrahim Secondary School",
+"zone": "North",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+12,
+"",
+17,
+""
+],
+"pg2": [
+21,
+"",
+24,
+""
+],
+"pg1": [
+25,
+"",
+28,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Anderson Secondary School",
+"zone": "North",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+7,
+"",
+10,
+""
+],
+"pg2": [
+21,
+"",
+23,
+""
+],
+"pg1": [
+25,
+"",
+27,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Ang Mo Kio Secondary School",
+"zone": "South",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+8,
+"",
+16,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+28,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Anglican High School",
+"zone": "East",
+"nature": "Co-ed",
+"sap": true,
+"ip": null,
+"pg3": [
+7,
+"D",
+11,
+"M"
+],
+"pg2": null,
+"pg1": null,
+"aff": null,
+"affIP": null
+},
+{
+"name": "Anglo-Chinese School (Barker Road)",
+"zone": "South",
+"nature": "Boys",
+"sap": false,
+"ip": null,
+"pg3": null,
+"pg2": [
+21,
+"",
+21,
+""
+],
+"pg1": [
+25,
+"",
+26,
+""
+],
+"aff": {
+"pg3": [
+12,
+"",
+21,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+27,
+""
+]
+},
+"affIP": null
+},
+{
+"name": "Anglo-Chinese School (Independent)",
+"zone": "South",
+"nature": "Boys",
+"sap": false,
+"ip": [
+4,
+"",
+6,
+""
+],
+"pg3": [
+6,
+"",
+7,
+""
+],
+"pg2": null,
+"pg1": null,
+"aff": {
+"pg3": [
+7,
+"",
+13,
+""
+],
+"pg2": null,
+"pg1": null
+},
+"affIP": null
+},
+{
+"name": "Assumption English School",
+"zone": "West",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+11,
+"",
+22,
+""
+],
+"pg2": [
+22,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+30,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Bartley Secondary School",
+"zone": "South",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+7,
+"",
+22,
+""
+],
+"pg2": [
+22,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+28,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Beatty Secondary School",
+"zone": "South",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+11,
+"",
+17,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+28,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Bedok Green Secondary School",
+"zone": "East",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+11,
+"",
+19,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+28,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Bedok South Secondary School",
+"zone": "East",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+12,
+"",
+17,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+28,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Bedok View Secondary School",
+"zone": "East",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+11,
+"",
+15,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+28,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Bendemeer Secondary School",
+"zone": "South",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+9,
+"",
+22,
+""
+],
+"pg2": [
+22,
+"",
+25,
+""
+],
+"pg1": [
+26,
+"",
+28,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Boon Lay Secondary School",
+"zone": "West",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+13,
+"",
+22,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+26,
+"",
+30,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Bowen Secondary School",
+"zone": "North",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+12,
+"",
+16,
+""
+],
+"pg2": [
+21,
+"",
+23,
+""
+],
+"pg1": [
+25,
+"",
+28,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Broadrick Secondary School",
+"zone": "East",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+12,
+"",
+22,
+""
+],
+"pg2": [
+22,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+29,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Bukit Batok Secondary School",
+"zone": "West",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+10,
+"",
+14,
+""
+],
+"pg2": [
+21,
+"",
+23,
+""
+],
+"pg1": [
+25,
+"",
+28,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Bukit Merah Secondary School",
+"zone": "South",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+8,
+"",
+22,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+26,
+"",
+30,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Bukit Panjang Govt. High School",
+"zone": "West",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+7,
+"",
+10,
+""
+],
+"pg2": [
+21,
+"",
+22,
+""
+],
+"pg1": [
+25,
+"",
+26,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Bukit View Secondary School",
+"zone": "West",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+14,
+"",
+19,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+30,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "CHIJ Katong Convent",
+"zone": "East",
+"nature": "Girls",
+"sap": false,
+"ip": null,
+"pg3": [
+10,
+"",
+13,
+""
+],
+"pg2": [
+21,
+"",
+24,
+""
+],
+"pg1": [
+25,
+"",
+30,
+""
+],
+"aff": {
+"pg3": [
+12,
+"",
+20,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+26,
+"",
+28,
+""
+]
+},
+"affIP": null
+},
+{
+"name": "CHIJ Secondary (Toa Payoh)",
+"zone": "South",
+"nature": "Girls",
+"sap": false,
+"ip": null,
+"pg3": [
+8,
+"",
+10,
+""
+],
+"pg2": [
+21,
+"",
+22,
+""
+],
+"pg1": [
+25,
+"",
+28,
+""
+],
+"aff": {
+"pg3": [
+8,
+"",
+20,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+26,
+"",
+27,
+""
+]
+},
+"affIP": null
+},
+{
+"name": "CHIJ St. Joseph's Convent",
+"zone": "North",
+"nature": "Girls",
+"sap": false,
+"ip": null,
+"pg3": [
+9,
+"",
+13,
+""
+],
+"pg2": [
+21,
+"",
+21,
+""
+],
+"pg1": [
+25,
+"",
+27,
+""
+],
+"aff": {
+"pg3": [
+12,
+"",
+20,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+28,
+""
+]
+},
+"affIP": null
+},
+{
+"name": "CHIJ St. Nicholas Girls' School",
+"zone": "North",
+"nature": "Girls",
+"sap": true,
+"ip": [
+4,
+"D",
+7,
+"D"
+],
+"pg3": [
+4,
+"D",
+8,
+"M"
+],
+"pg2": null,
+"pg1": null,
+"aff": {
+"pg3": [
+4,
+"D",
+14,
+""
+],
+"pg2": null,
+"pg1": null
+},
+"affIP": null
+},
+{
+"name": "CHIJ St. Theresa's Convent",
+"zone": "South",
+"nature": "Girls",
+"sap": false,
+"ip": null,
+"pg3": [
+8,
+"",
+14,
+""
+],
+"pg2": [
+22,
+"",
+24,
+""
+],
+"pg1": [
+25,
+"",
+30,
+""
+],
+"aff": {
+"pg3": [
+12,
+"",
+20,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+26,
+"",
+29,
+""
+]
+},
+"affIP": null
+},
+{
+"name": "Canberra Secondary School",
+"zone": "North",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+16,
+"",
+22,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+30,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Catholic High School",
+"zone": "North",
+"nature": "Boys",
+"sap": true,
+"ip": [
+4,
+"D",
+7,
+"M"
+],
+"pg3": [
+5,
+"D",
+8,
+"M"
+],
+"pg2": null,
+"pg1": null,
+"aff": {
+"pg3": [
+7,
+"M",
+12,
+""
+],
+"pg2": null,
+"pg1": null
+},
+"affIP": null
+},
+{
+"name": "Cedar Girls' Secondary School",
+"zone": "South",
+"nature": "Girls",
+"sap": false,
+"ip": [
+4,
+"",
+8,
+""
+],
+"pg3": [
+4,
+"",
+9,
+""
+],
+"pg2": null,
+"pg1": null,
+"aff": null,
+"affIP": null
+},
+{
+"name": "Changkat Changi Secondary School",
+"zone": "East",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+13,
+"",
+21,
+""
+],
+"pg2": [
+22,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+29,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Christ Church Secondary School",
+"zone": "North",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+12,
+"",
+16,
+""
+],
+"pg2": [
+21,
+"",
+23,
+""
+],
+"pg1": [
+25,
+"",
+28,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Chua Chu Kang Secondary School",
+"zone": "West",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+14,
+"",
+20,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+28,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Chung Cheng High School (Main)",
+"zone": "East",
+"nature": "Co-ed",
+"sap": true,
+"ip": null,
+"pg3": [
+5,
+"D",
+9,
+"M"
+],
+"pg2": null,
+"pg1": null,
+"aff": null,
+"affIP": null
+},
+{
+"name": "Chung Cheng High School (Yishun)",
+"zone": "North",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+7,
+"",
+11,
+""
+],
+"pg2": [
+21,
+"",
+22,
+""
+],
+"pg1": [
+25,
+"",
+27,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Clementi Town Secondary School",
+"zone": "West",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+8,
+"",
+12,
+""
+],
+"pg2": [
+21,
+"",
+23,
+""
+],
+"pg1": [
+25,
+"",
+28,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Commonwealth Secondary School",
+"zone": "West",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+8,
+"",
+12,
+""
+],
+"pg2": [
+21,
+"",
+23,
+""
+],
+"pg1": [
+25,
+"",
+27,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Compassvale Secondary School",
+"zone": "North",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+13,
+"",
+17,
+""
+],
+"pg2": [
+21,
+"",
+24,
+""
+],
+"pg1": [
+25,
+"",
+27,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Crescent Girls' School",
+"zone": "South",
+"nature": "Girls",
+"sap": false,
+"ip": null,
+"pg3": [
+7,
+"",
+11,
+""
+],
+"pg2": [
+21,
+"",
+23,
+""
+],
+"pg1": null,
+"aff": null,
+"affIP": null
+},
+{
+"name": "Damai Secondary School",
+"zone": "East",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+12,
+"",
+22,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+26,
+"",
+30,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Deyi Secondary School",
+"zone": "South",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+10,
+"",
+15,
+""
+],
+"pg2": [
+21,
+"",
+24,
+""
+],
+"pg1": [
+25,
+"",
+28,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Dunearn Secondary School",
+"zone": "West",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+7,
+"",
+22,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+26,
+"",
+29,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Dunman High School",
+"zone": null,
+"nature": "Co-ed",
+"sap": true,
+"ip": [
+4,
+"D",
+7,
+"M"
+],
+"pg3": null,
+"pg2": null,
+"pg1": null,
+"aff": null,
+"affIP": null
+},
+{
+"name": "Dunman Secondary School",
+"zone": "East",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+9,
+"",
+13,
+""
+],
+"pg2": [
+21,
+"",
+23,
+""
+],
+"pg1": [
+25,
+"",
+27,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "East Spring Secondary School",
+"zone": "East",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+13,
+"",
+22,
+""
+],
+"pg2": [
+22,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+28,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Edgefield Secondary School",
+"zone": "East",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+5,
+"",
+14,
+""
+],
+"pg2": [
+21,
+"",
+22,
+""
+],
+"pg1": [
+25,
+"",
+26,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Evergreen Secondary School",
+"zone": "North",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+6,
+"",
+15,
+""
+],
+"pg2": [
+21,
+"",
+23,
+""
+],
+"pg1": [
+25,
+"",
+27,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Fairfield Methodist School (Secondary)",
+"zone": "South",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+7,
+"",
+10,
+""
+],
+"pg2": [
+21,
+"",
+22,
+""
+],
+"pg1": [
+25,
+"",
+28,
+""
+],
+"aff": {
+"pg3": [
+7,
+"",
+20,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+26,
+"",
+28,
+""
+]
+},
+"affIP": null
+},
+{
+"name": "Fuhua Secondary School",
+"zone": "West",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+9,
+"",
+13,
+""
+],
+"pg2": [
+21,
+"",
+23,
+""
+],
+"pg1": [
+25,
+"",
+28,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Gan Eng Seng School",
+"zone": "South",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+10,
+"",
+15,
+""
+],
+"pg2": [
+21,
+"",
+24,
+""
+],
+"pg1": [
+25,
+"",
+28,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Geylang Methodist School (Secondary)",
+"zone": "East",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+10,
+"",
+13,
+""
+],
+"pg2": [
+21,
+"",
+23,
+""
+],
+"pg1": [
+25,
+"",
+27,
+""
+],
+"aff": {
+"pg3": [
+13,
+"",
+21,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+29,
+""
+]
+},
+"affIP": null
+},
+{
+"name": "Greendale Secondary School",
+"zone": "East",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+10,
+"",
+16,
+""
+],
+"pg2": [
+21,
+"",
+23,
+""
+],
+"pg1": [
+25,
+"",
+27,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Greenridge Secondary School",
+"zone": "West",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+7,
+"",
+22,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+26,
+"",
+29,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Guangyang Secondary School",
+"zone": "South",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+13,
+"",
+22,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+30,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Hai Sing Catholic School",
+"zone": "East",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+9,
+"",
+14,
+""
+],
+"pg2": [
+21,
+"",
+23,
+""
+],
+"pg1": [
+25,
+"",
+27,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Hillgrove Secondary School",
+"zone": "West",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+13,
+"",
+17,
+""
+],
+"pg2": [
+21,
+"",
+23,
+""
+],
+"pg1": [
+25,
+"",
+28,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Holy Innocents' High School",
+"zone": "South",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+11,
+"",
+14,
+""
+],
+"pg2": [
+21,
+"",
+24,
+""
+],
+"pg1": [
+25,
+"",
+28,
+""
+],
+"aff": {
+"pg3": [
+10,
+"",
+22,
+""
+],
+"pg2": [
+23,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+28,
+""
+]
+},
+"affIP": null
+},
+{
+"name": "Hougang Secondary School",
+"zone": "North",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+14,
+"",
+19,
+""
+],
+"pg2": [
+21,
+"",
+24,
+""
+],
+"pg1": [
+25,
+"",
+28,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Hua Yi Secondary School",
+"zone": "West",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+6,
+"",
+13,
+""
+],
+"pg2": [
+21,
+"",
+23,
+""
+],
+"pg1": [
+25,
+"",
+27,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Hwa Chong Institution",
+"zone": null,
+"nature": "Boys",
+"sap": true,
+"ip": [
+4,
+"D",
+6,
+"M"
+],
+"pg3": null,
+"pg2": null,
+"pg1": null,
+"aff": null,
+"affIP": null
+},
+{
+"name": "Junyuan Secondary School",
+"zone": "East",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+13,
+"",
+19,
+""
+],
+"pg2": [
+21,
+"",
+24,
+""
+],
+"pg1": [
+25,
+"",
+28,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Jurong Secondary School",
+"zone": "West",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+13,
+"",
+15,
+""
+],
+"pg2": [
+21,
+"",
+24,
+""
+],
+"pg1": [
+25,
+"",
+30,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Jurong West Secondary School",
+"zone": "West",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+12,
+"",
+16,
+""
+],
+"pg2": [
+21,
+"",
+24,
+""
+],
+"pg1": [
+25,
+"",
+28,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Jurongville Secondary School",
+"zone": "West",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+16,
+"",
+21,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+28,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Juying Secondary School",
+"zone": "West",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+10,
+"",
+22,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+30,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Kent Ridge Secondary School",
+"zone": "West",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+13,
+"",
+18,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+30,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Kranji Secondary School",
+"zone": "West",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+10,
+"",
+14,
+""
+],
+"pg2": [
+21,
+"",
+23,
+""
+],
+"pg1": [
+25,
+"",
+28,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Kuo Chuan Presbyterian Secondary School",
+"zone": "South",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+9,
+"",
+12,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+28,
+""
+],
+"aff": {
+"pg3": [
+9,
+"",
+20,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+26,
+"",
+28,
+""
+]
+},
+"affIP": null
+},
+{
+"name": "Loyang View Secondary School",
+"zone": "East",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+12,
+"",
+22,
+""
+],
+"pg2": [
+22,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+30,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Manjusri Secondary School",
+"zone": "East",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+13,
+"",
+20,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+30,
+""
+],
+"aff": {
+"pg3": [
+15,
+"",
+22,
+""
+],
+"pg2": [
+23,
+"",
+25,
+""
+],
+"pg1": [
+26,
+"",
+28,
+""
+]
+},
+"affIP": null
+},
+{
+"name": "Maris Stella High School",
+"zone": "North",
+"nature": "Boys",
+"sap": true,
+"ip": null,
+"pg3": [
+6,
+"",
+11,
+"P"
+],
+"pg2": null,
+"pg1": null,
+"aff": {
+"pg3": [
+8,
+"D",
+16,
+""
+],
+"pg2": null,
+"pg1": null
+},
+"affIP": null
+},
+{
+"name": "Marsiling Secondary School",
+"zone": "North",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+15,
+"",
+22,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+26,
+"",
+30,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Mayflower Secondary School",
+"zone": "South",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+12,
+"",
+17,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+30,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Meridian Secondary School",
+"zone": "East",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+12,
+"",
+22,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+26,
+"",
+28,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Methodist Girls' School (Secondary)",
+"zone": "West",
+"nature": "Girls",
+"sap": false,
+"ip": [
+4,
+"",
+6,
+""
+],
+"pg3": [
+6,
+"",
+8,
+""
+],
+"pg2": null,
+"pg1": null,
+"aff": {
+"pg3": [
+7,
+"",
+17,
+""
+],
+"pg2": null,
+"pg1": null
+},
+"affIP": null
+},
+{
+"name": "Montfort Secondary School",
+"zone": "North",
+"nature": "Boys",
+"sap": false,
+"ip": null,
+"pg3": [
+8,
+"",
+22,
+""
+],
+"pg2": [
+23,
+"",
+25,
+""
+],
+"pg1": [
+26,
+"",
+29,
+""
+],
+"aff": {
+"pg3": [
+18,
+"",
+22,
+""
+],
+"pg2": [
+23,
+"",
+25,
+""
+],
+"pg1": [
+26,
+"",
+29,
+""
+]
+},
+"affIP": null
+},
+{
+"name": "Nan Chiau High School",
+"zone": "North",
+"nature": "Co-ed",
+"sap": true,
+"ip": null,
+"pg3": [
+4,
+"D",
+10,
+""
+],
+"pg2": null,
+"pg1": null,
+"aff": null,
+"affIP": null
+},
+{
+"name": "Nan Hua High School",
+"zone": "West",
+"nature": "Co-ed",
+"sap": true,
+"ip": null,
+"pg3": [
+5,
+"M",
+9,
+""
+],
+"pg2": null,
+"pg1": null,
+"aff": null,
+"affIP": null
+},
+{
+"name": "Nanyang Girls' High School",
+"zone": null,
+"nature": "Girls",
+"sap": true,
+"ip": [
+4,
+"D",
+6,
+"M"
+],
+"pg3": null,
+"pg2": null,
+"pg1": null,
+"aff": null,
+"affIP": [
+null,
+"",
+8,
+"M"
+]
+},
+{
+"name": "National Junior College",
+"zone": null,
+"nature": "Co-ed",
+"sap": false,
+"ip": [
+4,
+"",
+7,
+""
+],
+"pg3": null,
+"pg2": null,
+"pg1": null,
+"aff": null,
+"affIP": null
+},
+{
+"name": "Naval Base Secondary School",
+"zone": "North",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+10,
+"",
+18,
+""
+],
+"pg2": [
+21,
+"",
+24,
+""
+],
+"pg1": [
+25,
+"",
+27,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "New Town Secondary School",
+"zone": "West",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+14,
+"",
+19,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+30,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Ngee Ann Secondary School",
+"zone": "East",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+6,
+"",
+11,
+""
+],
+"pg2": [
+21,
+"",
+22,
+""
+],
+"pg1": [
+25,
+"",
+26,
+""
+],
+"aff": {
+"pg3": [
+11,
+"",
+16,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+26,
+"",
+28,
+""
+]
+},
+"affIP": null
+},
+{
+"name": "North Vista Secondary School",
+"zone": "North",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+13,
+"",
+18,
+""
+],
+"pg2": [
+21,
+"",
+24,
+""
+],
+"pg1": [
+25,
+"",
+27,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Northbrooks Secondary School",
+"zone": "North",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+14,
+"",
+20,
+""
+],
+"pg2": [
+22,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+28,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Northland Secondary School",
+"zone": "North",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+12,
+"",
+22,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+26,
+"",
+28,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Orchid Park Secondary School",
+"zone": "North",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+11,
+"",
+19,
+""
+],
+"pg2": [
+21,
+"",
+24,
+""
+],
+"pg1": [
+25,
+"",
+28,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Outram Secondary School",
+"zone": "North",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+9,
+"",
+17,
+""
+],
+"pg2": [
+21,
+"",
+23,
+""
+],
+"pg1": [
+25,
+"",
+26,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Pasir Ris Crest Secondary School",
+"zone": "East",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+11,
+"",
+17,
+""
+],
+"pg2": [
+21,
+"",
+24,
+""
+],
+"pg1": [
+25,
+"",
+28,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Pasir Ris Secondary School",
+"zone": "East",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+12,
+"",
+16,
+""
+],
+"pg2": [
+21,
+"",
+23,
+""
+],
+"pg1": [
+25,
+"",
+27,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Paya Lebar Methodist Girls' School (Secondary)",
+"zone": "East",
+"nature": "Girls",
+"sap": false,
+"ip": null,
+"pg3": [
+8,
+"",
+10,
+""
+],
+"pg2": [
+21,
+"",
+23,
+""
+],
+"pg1": [
+25,
+"",
+29,
+""
+],
+"aff": {
+"pg3": [
+9,
+"",
+20,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+26,
+""
+]
+},
+"affIP": null
+},
+{
+"name": "Pei Hwa Secondary School",
+"zone": "North",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+5,
+"",
+14,
+""
+],
+"pg2": [
+21,
+"",
+22,
+""
+],
+"pg1": [
+25,
+"",
+26,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Peicai Secondary School",
+"zone": "South",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+12,
+"",
+20,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+29,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Peirce Secondary School",
+"zone": "South",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+14,
+"",
+19,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+26,
+"",
+30,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Presbyterian High School",
+"zone": "South",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+8,
+"",
+12,
+""
+],
+"pg2": [
+21,
+"",
+23,
+""
+],
+"pg1": [
+25,
+"",
+27,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Punggol Secondary School",
+"zone": "East",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+13,
+"",
+18,
+""
+],
+"pg2": [
+21,
+"",
+23,
+""
+],
+"pg1": [
+25,
+"",
+27,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Queenstown Secondary School",
+"zone": "South",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+16,
+"",
+21,
+""
+],
+"pg2": [
+22,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+29,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Queensway Secondary School",
+"zone": "South",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+10,
+"",
+16,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+28,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Raffles Girls' School",
+"zone": null,
+"nature": "Girls",
+"sap": false,
+"ip": [
+4,
+"",
+6,
+""
+],
+"pg3": null,
+"pg2": null,
+"pg1": null,
+"aff": null,
+"affIP": null
+},
+{
+"name": "Raffles Institution",
+"zone": null,
+"nature": "Boys",
+"sap": false,
+"ip": [
+4,
+"",
+5,
+""
+],
+"pg3": null,
+"pg2": null,
+"pg1": null,
+"aff": null,
+"affIP": null
+},
+{
+"name": "Regent Secondary School",
+"zone": "West",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+12,
+"",
+22,
+""
+],
+"pg2": [
+23,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+30,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "River Valley High School",
+"zone": null,
+"nature": "Co-ed",
+"sap": true,
+"ip": [
+4,
+"M",
+8,
+""
+],
+"pg3": null,
+"pg2": null,
+"pg1": null,
+"aff": null,
+"affIP": null
+},
+{
+"name": "Riverside Secondary School",
+"zone": "North",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+10,
+"",
+14,
+""
+],
+"pg2": [
+21,
+"",
+23,
+""
+],
+"pg1": [
+25,
+"",
+28,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Sembawang Secondary School",
+"zone": "North",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+5,
+"",
+22,
+""
+],
+"pg2": [
+22,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+30,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Seng Kang Secondary School",
+"zone": "North",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+15,
+"",
+19,
+""
+],
+"pg2": [
+21,
+"",
+24,
+""
+],
+"pg1": [
+25,
+"",
+27,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Serangoon Garden Secondary School",
+"zone": "South",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+7,
+"",
+22,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+26,
+"",
+29,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Serangoon Secondary School",
+"zone": "South",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+14,
+"",
+20,
+""
+],
+"pg2": [
+22,
+"",
+24,
+""
+],
+"pg1": [
+25,
+"",
+28,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Singapore Chinese Girls' School",
+"zone": "South",
+"nature": "Girls",
+"sap": false,
+"ip": [
+4,
+"",
+7,
+""
+],
+"pg3": [
+7,
+"",
+8,
+""
+],
+"pg2": null,
+"pg1": null,
+"aff": {
+"pg3": [
+7,
+"",
+17,
+""
+],
+"pg2": null,
+"pg1": null
+},
+"affIP": null
+},
+{
+"name": "Springfield Secondary School",
+"zone": "East",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+8,
+"",
+22,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+26,
+"",
+29,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "St. Andrew's School (Secondary)",
+"zone": "South",
+"nature": "Boys",
+"sap": false,
+"ip": null,
+"pg3": [
+8,
+"",
+9,
+""
+],
+"pg2": [
+21,
+"",
+21,
+""
+],
+"pg1": [
+25,
+"",
+26,
+""
+],
+"aff": {
+"pg3": [
+8,
+"",
+22,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+28,
+""
+]
+},
+"affIP": null
+},
+{
+"name": "St. Anthony's Canossian Secondary School",
+"zone": "East",
+"nature": "Girls",
+"sap": false,
+"ip": null,
+"pg3": [
+11,
+"",
+14,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+30,
+""
+],
+"aff": {
+"pg3": [
+12,
+"",
+22,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+26,
+"",
+29,
+""
+]
+},
+"affIP": null
+},
+{
+"name": "St. Gabriel's Secondary School",
+"zone": "South",
+"nature": "Boys",
+"sap": false,
+"ip": null,
+"pg3": [
+9,
+"",
+14,
+""
+],
+"pg2": [
+22,
+"",
+24,
+""
+],
+"pg1": [
+25,
+"",
+30,
+""
+],
+"aff": {
+"pg3": [
+12,
+"",
+22,
+""
+],
+"pg2": [
+23,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+27,
+""
+]
+},
+"affIP": null
+},
+{
+"name": "St. Hilda's Secondary School",
+"zone": "East",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+11,
+"",
+13,
+""
+],
+"pg2": [
+21,
+"",
+24,
+""
+],
+"pg1": [
+25,
+"",
+27,
+""
+],
+"aff": {
+"pg3": [
+12,
+"",
+22,
+""
+],
+"pg2": [
+22,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+29,
+""
+]
+},
+"affIP": null
+},
+{
+"name": "St. Joseph's Institution",
+"zone": "South",
+"nature": "Boys",
+"sap": false,
+"ip": [
+4,
+"",
+7,
+""
+],
+"pg3": [
+6,
+"",
+8,
+""
+],
+"pg2": null,
+"pg1": null,
+"aff": {
+"pg3": [
+7,
+"",
+12,
+""
+],
+"pg2": null,
+"pg1": null
+},
+"affIP": null
+},
+{
+"name": "St. Margaret's School (Secondary)",
+"zone": "South",
+"nature": "Girls",
+"sap": false,
+"ip": null,
+"pg3": [
+8,
+"",
+11,
+""
+],
+"pg2": [
+21,
+"",
+22,
+""
+],
+"pg1": [
+25,
+"",
+26,
+""
+],
+"aff": {
+"pg3": [
+7,
+"",
+20,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+27,
+""
+]
+},
+"affIP": null
+},
+{
+"name": "St. Patrick's School",
+"zone": "East",
+"nature": "Boys",
+"sap": false,
+"ip": null,
+"pg3": null,
+"pg2": [
+21,
+"",
+23,
+""
+],
+"pg1": [
+25,
+"",
+27,
+""
+],
+"aff": {
+"pg3": [
+13,
+"",
+18,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+29,
+""
+]
+},
+"affIP": null
+},
+{
+"name": "Swiss Cottage Secondary School",
+"zone": "West",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+5,
+"",
+10,
+""
+],
+"pg2": [
+21,
+"",
+22,
+""
+],
+"pg1": [
+25,
+"",
+26,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Tampines Secondary School",
+"zone": "East",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+12,
+"",
+18,
+""
+],
+"pg2": [
+21,
+"",
+24,
+""
+],
+"pg1": [
+25,
+"",
+27,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Tanjong Katong Girls' School",
+"zone": "East",
+"nature": "Girls",
+"sap": false,
+"ip": null,
+"pg3": [
+8,
+"",
+12,
+""
+],
+"pg2": [
+21,
+"",
+23,
+""
+],
+"pg1": null,
+"aff": null,
+"affIP": null
+},
+{
+"name": "Tanjong Katong Secondary School",
+"zone": "East",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+8,
+"",
+12,
+""
+],
+"pg2": [
+21,
+"",
+23,
+""
+],
+"pg1": null,
+"aff": null,
+"affIP": null
+},
+{
+"name": "Temasek Junior College",
+"zone": null,
+"nature": "Co-ed",
+"sap": false,
+"ip": [
+5,
+"",
+8,
+""
+],
+"pg3": null,
+"pg2": null,
+"pg1": null,
+"aff": null,
+"affIP": null
+},
+{
+"name": "Temasek Secondary School",
+"zone": "East",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+6,
+"",
+10,
+""
+],
+"pg2": [
+21,
+"",
+22,
+""
+],
+"pg1": [
+25,
+"",
+26,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Unity Secondary School",
+"zone": "West",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+12,
+"",
+18,
+""
+],
+"pg2": [
+21,
+"",
+24,
+""
+],
+"pg1": [
+25,
+"",
+27,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Victoria School",
+"zone": "East",
+"nature": "Boys",
+"sap": false,
+"ip": [
+4,
+"",
+7,
+""
+],
+"pg3": [
+5,
+"",
+8,
+""
+],
+"pg2": null,
+"pg1": null,
+"aff": null,
+"affIP": null
+},
+{
+"name": "West Spring Secondary School",
+"zone": "West",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+11,
+"",
+17,
+""
+],
+"pg2": [
+21,
+"",
+24,
+""
+],
+"pg1": [
+25,
+"",
+27,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Westwood Secondary School",
+"zone": "West",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+12,
+"",
+22,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+26,
+"",
+28,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Whitley Secondary School",
+"zone": "South",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+7,
+"",
+22,
+""
+],
+"pg2": [
+22,
+"",
+25,
+""
+],
+"pg1": [
+26,
+"",
+30,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Woodgrove Secondary School",
+"zone": "North",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+9,
+"",
+18,
+""
+],
+"pg2": [
+21,
+"",
+24,
+""
+],
+"pg1": [
+25,
+"",
+27,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Woodlands Ring Secondary School",
+"zone": "North",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+14,
+"",
+21,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+26,
+"",
+30,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Woodlands Secondary School",
+"zone": "North",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+14,
+"",
+22,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+28,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Xinmin Secondary School",
+"zone": "North",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+8,
+"",
+12,
+""
+],
+"pg2": [
+21,
+"",
+22,
+""
+],
+"pg1": [
+25,
+"",
+26,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Yio Chu Kang Secondary School",
+"zone": "South",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+8,
+"",
+22,
+""
+],
+"pg2": [
+23,
+"",
+25,
+""
+],
+"pg1": [
+26,
+"",
+30,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Yishun Secondary School",
+"zone": "North",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+12,
+"",
+19,
+""
+],
+"pg2": [
+21,
+"",
+24,
+""
+],
+"pg1": [
+25,
+"",
+27,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Yishun Town Secondary School",
+"zone": "North",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+7,
+"",
+12,
+""
+],
+"pg2": [
+21,
+"",
+22,
+""
+],
+"pg1": [
+25,
+"",
+27,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Yuan Ching Secondary School",
+"zone": "West",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+14,
+"",
+18,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+28,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Yuhua Secondary School",
+"zone": "West",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+14,
+"",
+19,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+28,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Yusof Ishak Secondary School",
+"zone": "East",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+6,
+"",
+15,
+""
+],
+"pg2": [
+21,
+"",
+22,
+""
+],
+"pg1": [
+25,
+"",
+26,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Yuying Secondary School",
+"zone": "South",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+13,
+"",
+22,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+29,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Zhenghua Secondary School",
+"zone": "West",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+13,
+"",
+20,
+""
+],
+"pg2": [
+21,
+"",
+25,
+""
+],
+"pg1": [
+25,
+"",
+27,
+""
+],
+"aff": null,
+"affIP": null
+},
+{
+"name": "Zhonghua Secondary School",
+"zone": "South",
+"nature": "Co-ed",
+"sap": false,
+"ip": null,
+"pg3": [
+6,
+"",
+12,
+""
+],
+"pg2": [
+21,
+"",
+22,
+""
+],
+"pg1": [
+25,
+"",
+27,
+""
+],
+"aff": null,
+"affIP": null
+}
+]
+}
