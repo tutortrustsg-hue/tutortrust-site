@@ -355,5 +355,352 @@
     ]
    }
   ]
+ },
+ "p5-science": {
+  "papers": [
+   {
+    "name": "Booklets A and B",
+    "title": "Multiple-choice and Structured Questions",
+    "dur": "1 hour 45 minutes",
+    "marks": 100,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 2,
+      "topic": "Cells",
+      "slug": "p5-science:cells"
+     },
+     {
+      "n": 2,
+      "marks": 2,
+      "topic": "Cells",
+      "slug": "p5-science:cells"
+     },
+     {
+      "n": 3,
+      "marks": 2,
+      "topic": "Cells",
+      "slug": "p5-science:cells"
+     },
+     {
+      "n": 4,
+      "marks": 2,
+      "topic": "Cells",
+      "slug": "p5-science:cells"
+     },
+     {
+      "n": 5,
+      "marks": 2,
+      "topic": "Plant reproduction",
+      "slug": "p5-science:plant-reproduction"
+     },
+     {
+      "n": 6,
+      "marks": 2,
+      "topic": "Plant reproduction",
+      "slug": "p5-science:plant-reproduction"
+     },
+     {
+      "n": 7,
+      "marks": 2,
+      "topic": "Plant reproduction",
+      "slug": "p5-science:plant-reproduction"
+     },
+     {
+      "n": 8,
+      "marks": 2,
+      "topic": "Seed dispersal",
+      "slug": "p5-science:plant-reproduction"
+     },
+     {
+      "n": 9,
+      "marks": 2,
+      "topic": "Spores",
+      "slug": "p5-science:plant-reproduction"
+     },
+     {
+      "n": 10,
+      "marks": 2,
+      "topic": "Human reproduction",
+      "slug": "p5-science:human-reproduction"
+     },
+     {
+      "n": 11,
+      "marks": 2,
+      "topic": "Human reproduction",
+      "slug": "p5-science:human-reproduction"
+     },
+     {
+      "n": 12,
+      "marks": 2,
+      "topic": "Human reproduction",
+      "slug": "p5-science:human-reproduction"
+     },
+     {
+      "n": 13,
+      "marks": 2,
+      "topic": "Water cycle",
+      "slug": "p5-science:water-cycle"
+     },
+     {
+      "n": 14,
+      "marks": 2,
+      "topic": "Water cycle",
+      "slug": "p5-science:water-cycle"
+     },
+     {
+      "n": 15,
+      "marks": 2,
+      "topic": "Water cycle",
+      "slug": "p5-science:water-cycle"
+     },
+     {
+      "n": 16,
+      "marks": 2,
+      "topic": "Evaporation",
+      "slug": "p5-science:water-cycle"
+     },
+     {
+      "n": 17,
+      "marks": 2,
+      "topic": "Water conservation",
+      "slug": "p5-science:water-cycle"
+     },
+     {
+      "n": 18,
+      "marks": 2,
+      "topic": "Plant transport",
+      "slug": "p5-science:plant-transport-respiration"
+     },
+     {
+      "n": 19,
+      "marks": 2,
+      "topic": "Plant transport",
+      "slug": "p5-science:plant-transport-respiration"
+     },
+     {
+      "n": 20,
+      "marks": 2,
+      "topic": "Plant transport",
+      "slug": "p5-science:plant-transport-respiration"
+     },
+     {
+      "n": 21,
+      "marks": 2,
+      "topic": "Respiration",
+      "slug": "p5-science:plant-transport-respiration"
+     },
+     {
+      "n": 22,
+      "marks": 2,
+      "topic": "Respiratory system",
+      "slug": "p5-science:human-respiratory-circulatory"
+     },
+     {
+      "n": 23,
+      "marks": 2,
+      "topic": "Respiratory system",
+      "slug": "p5-science:human-respiratory-circulatory"
+     },
+     {
+      "n": 24,
+      "marks": 2,
+      "topic": "Respiratory system",
+      "slug": "p5-science:human-respiratory-circulatory"
+     },
+     {
+      "n": 25,
+      "marks": 2,
+      "topic": "Circulatory system",
+      "slug": "p5-science:human-respiratory-circulatory"
+     },
+     {
+      "n": 26,
+      "marks": 2,
+      "topic": "Respiratory system",
+      "slug": "p5-science:human-respiratory-circulatory"
+     },
+     {
+      "n": 27,
+      "marks": 2,
+      "topic": "Electrical circuits",
+      "slug": "p5-science:electrical-systems"
+     },
+     {
+      "n": 28,
+      "marks": 2,
+      "topic": "Conductors",
+      "slug": "p5-science:electrical-systems"
+     },
+     {
+      "n": 29,
+      "marks": 2,
+      "topic": "Electrical circuits",
+      "slug": "p5-science:electrical-systems"
+     },
+     {
+      "n": 30,
+      "marks": 2,
+      "topic": "Experiment skills",
+      "slug": "p5-science:experiment-skills"
+     },
+     {
+      "n": 31,
+      "marks": 4,
+      "topic": "Cells",
+      "slug": "p5-science:cells"
+     },
+     {
+      "n": 32,
+      "marks": 4,
+      "topic": "Plant reproduction",
+      "slug": "p5-science:plant-reproduction"
+     },
+     {
+      "n": 33,
+      "marks": 4,
+      "topic": "Seed dispersal",
+      "slug": "p5-science:plant-reproduction"
+     },
+     {
+      "n": 34,
+      "marks": 4,
+      "topic": "Water cycle",
+      "slug": "p5-science:water-cycle"
+     },
+     {
+      "n": 35,
+      "marks": 4,
+      "topic": "Plant transport",
+      "slug": "p5-science:plant-transport-respiration"
+     },
+     {
+      "n": 36,
+      "marks": 4,
+      "topic": "Respiratory system",
+      "slug": "p5-science:human-respiratory-circulatory"
+     },
+     {
+      "n": 37,
+      "marks": 4,
+      "topic": "Circulatory system",
+      "slug": "p5-science:human-respiratory-circulatory"
+     },
+     {
+      "n": 38,
+      "marks": 5,
+      "topic": "Electrical circuits",
+      "slug": "p5-science:electrical-systems"
+     },
+     {
+      "n": 39,
+      "marks": 5,
+      "topic": "Experiment skills",
+      "slug": "p5-science:experiment-skills"
+     },
+     {
+      "n": 40,
+      "marks": 2,
+      "topic": "Human reproduction",
+      "slug": "p5-science:human-reproduction"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Booklets A and B",
+    "n": 27,
+    "topic": "Electrical circuits",
+    "fig": "<svg class=\"fig\" viewBox=\"0 0 370 220\" width=\"78mm\" height=\"46.4mm\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\" font-size=\"13\" stroke-linecap=\"round\"><polygon points=\"40.0,40.0 320.0,40.0 320.0,200.0 40.0,200.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"220.0\" y1=\"40.0\" x2=\"220.0\" y2=\"200.0\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"20\" y=\"109\" width=\"40\" height=\"22\" fill=\"#fff\"/><line x1=\"25.0\" y1=\"111.0\" x2=\"55.0\" y2=\"111.0\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"33.0\" y1=\"127.0\" x2=\"47.0\" y2=\"127.0\" stroke=\"#111\" stroke-width=\"4\"/><rect x=\"100\" y=\"37\" width=\"40\" height=\"6\" fill=\"#fff\"/><circle cx=\"100\" cy=\"40\" r=\"3\" fill=\"#111\"/><circle cx=\"140\" cy=\"40\" r=\"3\" fill=\"#111\"/><line x1=\"100.0\" y1=\"40.0\" x2=\"136.0\" y2=\"27.0\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"120.0\" y=\"22.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-weight=\"700\">S3</text><circle cx=\"220\" cy=\"95\" r=\"13\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"211.0\" y1=\"86.0\" x2=\"229.0\" y2=\"104.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"211.0\" y1=\"104.0\" x2=\"229.0\" y2=\"86.0\" stroke=\"#111\" stroke-width=\"1.3\"/><text x=\"242.0\" y=\"100.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-weight=\"700\">A</text><circle cx=\"320\" cy=\"95\" r=\"13\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"311.0\" y1=\"86.0\" x2=\"329.0\" y2=\"104.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"311.0\" y1=\"104.0\" x2=\"329.0\" y2=\"86.0\" stroke=\"#111\" stroke-width=\"1.3\"/><text x=\"342.0\" y=\"100.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-weight=\"700\">B</text><rect x=\"217\" y=\"135\" width=\"6\" height=\"30\" fill=\"#fff\"/><circle cx=\"220\" cy=\"135\" r=\"3\" fill=\"#111\"/><circle cx=\"220\" cy=\"165\" r=\"3\" fill=\"#111\"/><line x1=\"220.0\" y1=\"165.0\" x2=\"233.0\" y2=\"139.0\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"198.0\" y=\"155.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-weight=\"700\">S1</text><rect x=\"317\" y=\"135\" width=\"6\" height=\"30\" fill=\"#fff\"/><circle cx=\"320\" cy=\"135\" r=\"3\" fill=\"#111\"/><circle cx=\"320\" cy=\"165\" r=\"3\" fill=\"#111\"/><line x1=\"320.0\" y1=\"165.0\" x2=\"333.0\" y2=\"139.0\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"298.0\" y=\"155.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-weight=\"700\">S2</text></svg>",
+    "block": true,
+    "text": "<p>The diagram shows a circuit with two bulbs, A and B, and three switches. Which switches must be closed so that only bulb B lights up?</p><p><b>(1)</b>&nbsp; S1 only<br><b>(2)</b>&nbsp; S2 only<br><b>(3)</b>&nbsp; S2 and S3 only<br><b>(4)</b>&nbsp; S1, S2 and S3</p>",
+    "parts": [
+     {
+      "label": "",
+      "text": "Choose (1), (2), (3) or (4).",
+      "marks": 2,
+      "ans": "(3) S2 and S3 only",
+      "work": "S3 completes the main circuit and S2 completes the path through bulb B; S1 stays open so A stays off."
+     }
+    ]
+   },
+   {
+    "paper": "Booklets A and B",
+    "n": 38,
+    "topic": "Electrical circuits",
+    "fig": "<svg class=\"fig\" viewBox=\"0 0 450 215\" width=\"95mm\" height=\"45.4mm\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\" font-size=\"13\" stroke-linecap=\"round\"><line x1=\"20.0\" y1=\"40.0\" x2=\"20.0\" y2=\"170.0\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"0\" y=\"94\" width=\"40\" height=\"22\" fill=\"#fff\"/><line x1=\"5.0\" y1=\"96.0\" x2=\"35.0\" y2=\"96.0\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"13.0\" y1=\"112.0\" x2=\"27.0\" y2=\"112.0\" stroke=\"#111\" stroke-width=\"4\"/><line x1=\"20.0\" y1=\"170.0\" x2=\"200.0\" y2=\"170.0\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"20.0\" y1=\"40.0\" x2=\"200.0\" y2=\"40.0\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"200.0\" y1=\"40.0\" x2=\"200.0\" y2=\"170.0\" stroke=\"#111\" stroke-width=\"1.6\"/><circle cx=\"90\" cy=\"40\" r=\"13\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"81.0\" y1=\"31.0\" x2=\"99.0\" y2=\"49.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"81.0\" y1=\"49.0\" x2=\"99.0\" y2=\"31.0\" stroke=\"#111\" stroke-width=\"1.3\"/><text x=\"90.0\" y=\"20.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-weight=\"700\">P</text><circle cx=\"150\" cy=\"40\" r=\"13\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"141.0\" y1=\"31.0\" x2=\"159.0\" y2=\"49.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"141.0\" y1=\"49.0\" x2=\"159.0\" y2=\"31.0\" stroke=\"#111\" stroke-width=\"1.3\"/><text x=\"150.0\" y=\"20.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-weight=\"700\">Q</text><text x=\"110.0\" y=\"205.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-weight=\"700\">Set-up 1</text><line x1=\"250.0\" y1=\"40.0\" x2=\"250.0\" y2=\"170.0\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"230\" y=\"94\" width=\"40\" height=\"22\" fill=\"#fff\"/><line x1=\"235.0\" y1=\"96.0\" x2=\"265.0\" y2=\"96.0\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"243.0\" y1=\"112.0\" x2=\"257.0\" y2=\"112.0\" stroke=\"#111\" stroke-width=\"4\"/><line x1=\"250.0\" y1=\"170.0\" x2=\"430.0\" y2=\"170.0\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"250.0\" y1=\"40.0\" x2=\"430.0\" y2=\"40.0\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"350.0\" y1=\"40.0\" x2=\"350.0\" y2=\"170.0\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"430.0\" y1=\"40.0\" x2=\"430.0\" y2=\"170.0\" stroke=\"#111\" stroke-width=\"1.6\"/><circle cx=\"350\" cy=\"105\" r=\"13\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"341.0\" y1=\"96.0\" x2=\"359.0\" y2=\"114.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"341.0\" y1=\"114.0\" x2=\"359.0\" y2=\"96.0\" stroke=\"#111\" stroke-width=\"1.3\"/><text x=\"372.0\" y=\"110.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-weight=\"700\">P</text><circle cx=\"430\" cy=\"105\" r=\"13\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"421.0\" y1=\"96.0\" x2=\"439.0\" y2=\"114.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"421.0\" y1=\"114.0\" x2=\"439.0\" y2=\"96.0\" stroke=\"#111\" stroke-width=\"1.3\"/><text x=\"452.0\" y=\"110.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-weight=\"700\">Q</text><text x=\"340.0\" y=\"205.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-weight=\"700\">Set-up 2</text></svg>",
+    "block": true,
+    "text": "Lina connected two identical bulbs, P and Q, to identical batteries in two different ways.",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "In which set-up do the bulbs light up more brightly?",
+      "marks": 1,
+      "ans": "Set-up 2.",
+      "work": ""
+     },
+     {
+      "label": "(b)",
+      "text": "In Set-up 1, bulb P fused. What happened to bulb Q? Explain why.",
+      "marks": 2,
+      "ans": "Bulb Q went out; the circuit was broken (open), so no electric current could flow through it.",
+      "work": ""
+     },
+     {
+      "label": "(c)",
+      "text": "Explain why the lights in a house are connected like the bulbs in Set-up 2.",
+      "marks": 1,
+      "ans": "Each light can be switched on and off on its own / if one light fuses, the others still work.",
+      "work": ""
+     },
+     {
+      "label": "(d)",
+      "text": "Suggest one way to save electricity at home.",
+      "marks": 1,
+      "ans": "Switch off lights and fans when leaving the room / use energy-saving bulbs.",
+      "work": "Any sensible answer"
+     }
+    ]
+   },
+   {
+    "paper": "Booklets A and B",
+    "n": 39,
+    "topic": "Experiment skills",
+    "fig": "",
+    "block": true,
+    "text": "Amir poured 100 ml of water into each of three open containers of different widths. He left them side by side in the same place for 2 days, then measured the water left.<table class=\"dt\" style=\"border-collapse:collapse;margin:2mm 0;font-size:10pt\"><tr><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">container</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">width (cm)</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">water left after 2 days (ml)</th></tr><tr><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">A</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">10</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">80</td></tr><tr><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">B</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">20</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">60</td></tr><tr><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">C</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">30</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">40</td></tr></table>",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "What variable did Amir change?",
+      "marks": 1,
+      "ans": "The width of the container (exposed surface area of the water).",
+      "work": ""
+     },
+     {
+      "label": "(b)",
+      "text": "State one variable he kept the same.",
+      "marks": 1,
+      "ans": "The amount of water at the start / the place / the time left.",
+      "work": "Any one"
+     },
+     {
+      "label": "(c)",
+      "text": "What conclusion can he draw from his results?",
+      "marks": 2,
+      "ans": "The larger the exposed surface area of the water; the faster the water evaporates (the more water evaporates).",
+      "work": ""
+     },
+     {
+      "label": "(d)",
+      "text": "Predict the amount of water left after 2 days in a container 40 cm wide.",
+      "marks": 1,
+      "ans": "Less than 40 ml (accept about 20 ml).",
+      "work": ""
+     }
+    ]
+   }
+  ]
  }
 }
