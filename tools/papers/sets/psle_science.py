@@ -96,7 +96,7 @@ BB = [
    part('(b)', 'A wind-up toy car moves after its spring is wound up. Describe the energy conversion that takes place when the car moves.', 2, 18, None, 'Elastic potential energy in the wound-up spring is converted to kinetic energy; and some sound and heat energy.', '')])),
 ]
 SET = dict(slug='psle-science', stem='TTSG P6 PSLE Science', name='Standard Science', subj='Science', exam='PSLE Preliminary Practice', notes='p6-science', inside=2,
-  syl='Primary Science (2023)', fmt='Standard Science (0009, 2026)', tutor='Science', keynote='For Booklet B, award marks for each key idea in the answer. Accept answers with the same scientific meaning; examiners look for clear explanations, not just keywords.',
+  syl='Primary Science (2023)', fmt='PSLE Standard Science (0009, 2026)', tutor='Science', keynote='For Booklet B, award marks for each key idea in the answer. Accept answers with the same scientific meaning; examiners look for clear explanations, not just keywords.',
   papers=[dict(name='Booklets A and B', title='Multiple-choice and Structured Questions', dur='1 hour 45 minutes', calc=False, total=100, sections=[
             dict(head='BOOKLET A', note='Questions 1 to 30 carry 2 marks each.', cover='Booklet A: for each question, four options are given. Choose the correct answer and write its number (1, 2, 3 or 4) in the brackets.', qs=BA),
             dict(head='BOOKLET B', note='Questions 31 to 40 carry 2 to 5 marks each. Write your answers in the spaces provided.', cover='Booklet B: write your answers in the spaces provided.', newpage=True, qs=BB)])])

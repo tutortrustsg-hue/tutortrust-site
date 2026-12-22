@@ -44,15 +44,15 @@ def cover(S, pp):
             'The number of marks is shown in brackets [ ] at the end of each question.', f'The total number of marks for this paper is {total}.']
     return f'''<section class="cover">
 <div class="top">{R.LOGO_IMG('17mm')}<div class="tag">Free practice paper by Tutor Trust SG<br><b>tutortrust.sg</b> · WhatsApp +65 9388 8700</div></div>
-<h1>Primary 6 · {S['exam']}</h1>
+<h1>{S.get('lvl', 'Primary 6')} · {S['exam']}</h1>
 <h2>{S["name"]}</h2>
 <h3>{pp['name']} &nbsp;·&nbsp; {pp['title']}</h3>
 <div class="dur">{pp["dur"]} &nbsp;·&nbsp; {total} marks &nbsp;·&nbsp; Set A</div>
 <div class="idbox"><div>NAME</div><div>CLASS</div><div>DATE</div></div>
 <div class="instr"><b class="h">INSTRUCTIONS TO CANDIDATES</b><ul>{''.join(f'<li>{x}</li>' for x in ins)}</ul></div>
 <div class="bottom"><div class="marksbox">For marker’s use<div class="m">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/ {total}</div></div>
-<div class="promo">Written by <b>Tutor Trust SG</b> to follow the MOE {S['syl']} syllabus and the PSLE {S['fmt']} format. All questions are original. Answers are in the separate answer key.<br>
-<b>Need a PSLE {S['tutor']} tutor?</b> Free matching with vetted home and online tutors: <b>tutortrust.sg</b> · WhatsApp <b>+65 9388 8700</b></div></div>
+<div class="promo">Written by <b>Tutor Trust SG</b> to follow the MOE {S['syl']} syllabus and the {S['fmt']} format. All questions are original. Answers are in the separate answer key.<br>
+<b>Need a {S.get('tutorword', 'PSLE ' + S['tutor'])} tutor?</b> Free matching with vetted home and online tutors: <b>tutortrust.sg</b> · WhatsApp <b>+65 9388 8700</b></div></div>
 </section>'''
 
 def paper_html(S, pp):
@@ -65,7 +65,7 @@ def paper_html(S, pp):
     return h + R.END.replace('If you scored below 30 out of 50', 'If you scored below 60%').replace('NOTESLINK', S['notes'])
 
 def key_html(S):
-    out = f'''<div class="akcover">{R.LOGO_IMG('14mm')}<div style="text-align:right"><h1>Answer Key</h1><p>Primary 6 {S["name"]} · {" and ".join(p["name"] for p in S["papers"])} (Set A)</p></div></div>
+    out = f'''<div class="akcover">{R.LOGO_IMG('14mm')}<div style="text-align:right"><h1>Answer Key</h1><p>{S.get('lvl', 'Primary 6')} {S["name"]} · {" and ".join(p["name"] for p in S["papers"])} (Set A)</p></div></div>
 <div class="note">{S.get('keynote', 'Award method marks for correct working even if the final answer is wrong. Accept equivalent answers.')}</div>'''
     for k, pp in enumerate(S['papers']):
         out += f'<h2 style="{"break-before:page" if k else ""}">{pp["name"]}: {pp["title"]}</h2><table><tr><th>Qn</th><th>Answer</th><th>Working / marking notes</th><th>Marks</th></tr>'
@@ -81,7 +81,7 @@ def key_html(S):
                     if q.get('ansfig'): figs.append((n, q['ansfig']))
         out += f'<tr><td></td><td class="a">Total</td><td></td><td class="m"><b>{pmarks(pp)}</b></td></tr></table>'
         for m_, f in figs: out += f'<div class="fig"><div class="figcap">{pp["name"]}, Question {m_}: answer</div>{f}</div>'
-    out += f'<div class="endbox" style="margin-top:6mm"><b>Want a tutor to go through the mistakes?</b> Tutor Trust SG matches P6 students with vetted 1-to-1 PSLE {S["tutor"]} tutors at home or online. Matching is free for parents. <b>tutortrust.sg/contact</b> · WhatsApp <b>+65 9388 8700</b></div>'
+    out += f'<div class="endbox" style="margin-top:6mm"><b>Want a tutor to go through the mistakes?</b> Tutor Trust SG matches {S.get('who', 'P6')} students with vetted 1-to-1 {S.get('tutorword', 'PSLE ' + S['tutor'])} tutors at home or online. Matching is free for parents. <b>tutortrust.sg/contact</b> · WhatsApp <b>+65 9388 8700</b></div>'
     return out
 
 def page(body):
@@ -93,14 +93,14 @@ def main(mod):
         assert pmarks(pp) == pp['total'], (pp['name'], pmarks(pp))
     with sync_playwright() as pw:
         br = pw.chromium.launch(); pg = br.new_page()
-        for kind, body, label in (('Practice Paper', ''.join(('<div class="newpaper"></div>' if k else '') + paper_html(S, pp) for k, pp in enumerate(S['papers'])), f'Primary 6 {S["name"]} · Practice Paper Set A'),
-                                  ('Answer Key', key_html(S), f'Primary 6 {S["name"]} · Answer Key')):
+        for kind, body, label in (('Practice Paper', ''.join(('<div class="newpaper"></div>' if k else '') + paper_html(S, pp) for k, pp in enumerate(S['papers'])), f'{S.get("lvl", "Primary 6")} {S["name"]} · Practice Paper Set A'),
+                                  ('Answer Key', key_html(S), f'{S.get("lvl", "Primary 6")} {S["name"]} · Answer Key')):
             pg.set_content(page(body), wait_until='load')
             path = f'{R.OUT}/{S["stem"]} {kind}.pdf'
             pg.pdf(path=path, format='A4', print_background=True, display_header_footer=True, header_template=R.header(label), footer_template=R.footer(),
                    margin=dict(top='21mm', bottom='17mm', left='17mm', right='15mm'))
             w = PdfWriter(clone_from=path)
-            w.add_metadata({'/Title': f'Primary 6 {S["name"]} {kind} (Set A) - Tutor Trust SG', '/Author': 'Tutor Trust SG (tutortrust.sg)', '/Subject': f'PSLE {S["subj"]} practice', '/Creator': 'Tutor Trust SG'})
+            w.add_metadata({'/Title': f'{S.get("lvl", "Primary 6")} {S["name"]} {kind} (Set A) - Tutor Trust SG', '/Author': 'Tutor Trust SG (tutortrust.sg)', '/Subject': f'PSLE {S["subj"]} practice', '/Creator': 'Tutor Trust SG'})
             w.write(path); print(path, len(PdfReader(path).pages), 'pages', [pmarks(p) for p in S['papers']])
         br.close()
 

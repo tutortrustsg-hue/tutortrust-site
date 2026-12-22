@@ -1,0 +1,359 @@
+{
+ "p5-maths": {
+  "papers": [
+   {
+    "name": "Paper 1",
+    "title": "Booklets A and B",
+    "dur": "1 hour 10 minutes",
+    "marks": 50,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 1,
+      "topic": "Whole numbers: place value",
+      "slug": "p5-maths:whole-numbers-order-of-operations"
+     },
+     {
+      "n": 2,
+      "marks": 1,
+      "topic": "Whole numbers: rounding",
+      "slug": "p5-maths:whole-numbers-order-of-operations"
+     },
+     {
+      "n": 3,
+      "marks": 1,
+      "topic": "Order of operations",
+      "slug": "p5-maths:whole-numbers-order-of-operations"
+     },
+     {
+      "n": 4,
+      "marks": 1,
+      "topic": "Fractions",
+      "slug": "p5-maths:fractions-multiply-divide"
+     },
+     {
+      "n": 5,
+      "marks": 1,
+      "topic": "Fractions and decimals",
+      "slug": "p5-maths:decimals"
+     },
+     {
+      "n": 6,
+      "marks": 1,
+      "topic": "Decimals",
+      "slug": "p5-maths:decimals"
+     },
+     {
+      "n": 7,
+      "marks": 1,
+      "topic": "Measurement",
+      "slug": "p5-maths:decimals"
+     },
+     {
+      "n": 8,
+      "marks": 1,
+      "topic": "Percentage",
+      "slug": "p5-maths:percentage"
+     },
+     {
+      "n": 9,
+      "marks": 1,
+      "topic": "Ratio",
+      "slug": "p5-maths:ratio"
+     },
+     {
+      "n": 10,
+      "marks": 1,
+      "topic": "Angles in a triangle",
+      "slug": "p5-maths:angles-triangles-quadrilaterals"
+     },
+     {
+      "n": 11,
+      "marks": 2,
+      "topic": "Average",
+      "slug": "p5-maths:average"
+     },
+     {
+      "n": 12,
+      "marks": 2,
+      "topic": "Area of triangle",
+      "slug": "p5-maths:area-of-triangle"
+     },
+     {
+      "n": 13,
+      "marks": 2,
+      "topic": "Volume of cuboid",
+      "slug": "p5-maths:volume-cube-cuboid"
+     },
+     {
+      "n": 14,
+      "marks": 2,
+      "topic": "Rate",
+      "slug": "p5-maths:rate"
+     },
+     {
+      "n": 15,
+      "marks": 2,
+      "topic": "Percentage: discount",
+      "slug": "p5-maths:percentage"
+     },
+     {
+      "n": 16,
+      "marks": 2,
+      "topic": "Fractions",
+      "slug": "p5-maths:fractions-multiply-divide"
+     },
+     {
+      "n": 17,
+      "marks": 2,
+      "topic": "Angles in quadrilaterals",
+      "slug": "p5-maths:angles-triangles-quadrilaterals"
+     },
+     {
+      "n": 18,
+      "marks": 2,
+      "topic": "Whole numbers: word problem",
+      "slug": "p5-maths:whole-numbers-order-of-operations"
+     },
+     {
+      "n": 19,
+      "marks": 2,
+      "topic": "Fractions",
+      "slug": "p5-maths:fractions-multiply-divide"
+     },
+     {
+      "n": 20,
+      "marks": 2,
+      "topic": "Fractions and decimals",
+      "slug": "p5-maths:decimals"
+     },
+     {
+      "n": 21,
+      "marks": 2,
+      "topic": "Decimals",
+      "slug": "p5-maths:decimals"
+     },
+     {
+      "n": 22,
+      "marks": 2,
+      "topic": "Fractions",
+      "slug": "p5-maths:fractions-multiply-divide"
+     },
+     {
+      "n": 23,
+      "marks": 2,
+      "topic": "Order of operations",
+      "slug": "p5-maths:whole-numbers-order-of-operations"
+     },
+     {
+      "n": 24,
+      "marks": 2,
+      "topic": "Measurement",
+      "slug": "p5-maths:decimals"
+     },
+     {
+      "n": 25,
+      "marks": 2,
+      "topic": "Ratio",
+      "slug": "p5-maths:ratio"
+     },
+     {
+      "n": 26,
+      "marks": 2,
+      "topic": "Percentage",
+      "slug": "p5-maths:percentage"
+     },
+     {
+      "n": 27,
+      "marks": 2,
+      "topic": "Area of triangle",
+      "slug": "p5-maths:area-of-triangle"
+     },
+     {
+      "n": 28,
+      "marks": 2,
+      "topic": "Volume of cube",
+      "slug": "p5-maths:volume-cube-cuboid"
+     },
+     {
+      "n": 29,
+      "marks": 2,
+      "topic": "Average",
+      "slug": "p5-maths:average"
+     },
+     {
+      "n": 30,
+      "marks": 2,
+      "topic": "Rate",
+      "slug": "p5-maths:rate"
+     }
+    ]
+   },
+   {
+    "name": "Paper 2",
+    "title": "Short-answer and Structured Questions",
+    "dur": "1 hour 20 minutes",
+    "marks": 50,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 2,
+      "topic": "Decimals: money",
+      "slug": "p5-maths:decimals"
+     },
+     {
+      "n": 2,
+      "marks": 2,
+      "topic": "Fractions",
+      "slug": "p5-maths:fractions-multiply-divide"
+     },
+     {
+      "n": 3,
+      "marks": 2,
+      "topic": "Whole numbers: models",
+      "slug": "p5-maths:whole-numbers-order-of-operations"
+     },
+     {
+      "n": 4,
+      "marks": 2,
+      "topic": "Percentage: GST",
+      "slug": "p5-maths:percentage"
+     },
+     {
+      "n": 5,
+      "marks": 2,
+      "topic": "Area of rectangle",
+      "slug": "p5-maths:area-of-triangle"
+     },
+     {
+      "n": 6,
+      "marks": 3,
+      "topic": "Fractions: remainder",
+      "slug": "p5-maths:fractions-multiply-divide"
+     },
+     {
+      "n": 7,
+      "marks": 3,
+      "topic": "Rate",
+      "slug": "p5-maths:rate"
+     },
+     {
+      "n": 8,
+      "marks": 3,
+      "topic": "Volume",
+      "slug": "p5-maths:volume-cube-cuboid"
+     },
+     {
+      "n": 9,
+      "marks": 4,
+      "topic": "Percentage",
+      "slug": "p5-maths:percentage"
+     },
+     {
+      "n": 10,
+      "marks": 4,
+      "topic": "Angles in a trapezium",
+      "slug": "p5-maths:angles-triangles-quadrilaterals"
+     },
+     {
+      "n": 11,
+      "marks": 4,
+      "topic": "Ratio: before and after",
+      "slug": "p5-maths:ratio"
+     },
+     {
+      "n": 12,
+      "marks": 4,
+      "topic": "Average",
+      "slug": "p5-maths:average"
+     },
+     {
+      "n": 13,
+      "marks": 5,
+      "topic": "Area of triangle",
+      "slug": "p5-maths:area-of-triangle"
+     },
+     {
+      "n": 14,
+      "marks": 5,
+      "topic": "Fractions: word problem",
+      "slug": "p5-maths:fractions-multiply-divide"
+     },
+     {
+      "n": 15,
+      "marks": 5,
+      "topic": "Rate and percentage",
+      "slug": "p5-maths:rate"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Paper 1",
+    "n": 16,
+    "topic": "Fractions",
+    "fig": "",
+    "block": true,
+    "text": "<p>What is <span class=\"fr\"><span>2</span><span>3</span></span> of <span class=\"fr\"><span>3</span><span>4</span></span> of 48?</p><p><b>(1)</b>&nbsp; 12<br><b>(2)</b>&nbsp; 24<br><b>(3)</b>&nbsp; 32<br><b>(4)</b>&nbsp; 36</p>",
+    "parts": [
+     {
+      "label": "",
+      "text": "Choose (1), (2), (3) or (4).",
+      "marks": 2,
+      "ans": "(2) 24",
+      "work": "<span class=\"fr\"><span>3</span><span>4</span></span> of 48 = 36; <span class=\"fr\"><span>2</span><span>3</span></span> of 36 = 24"
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": 13,
+    "topic": "Area of triangle",
+    "fig": "<svg class=\"fig\" viewBox=\"0 0 420 260\" width=\"85mm\" height=\"52.6mm\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\" font-size=\"13\" stroke-linecap=\"round\"><polygon points=\"40,30 360,130 240,230\" fill=\"#c7d7f5\" stroke=\"#111\" stroke-width=\"1.6\"/><polygon points=\"40.0,30.0 360.0,30.0 360.0,230.0 40.0,230.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><text x=\"26.0\" y=\"26.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-weight=\"700\">A</text><text x=\"368.0\" y=\"26.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-weight=\"700\">B</text><text x=\"368.0\" y=\"244.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-weight=\"700\">C</text><text x=\"26.0\" y=\"244.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-weight=\"700\">D</text><text x=\"370.0\" y=\"135.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-weight=\"700\">E</text><text x=\"240.0\" y=\"250.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-weight=\"700\">F</text><text x=\"200.0\" y=\"18.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\">16 cm</text><text x=\"395.0\" y=\"135.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\">10 cm</text><text x=\"300.0\" y=\"250.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\">6 cm</text></svg>",
+    "block": true,
+    "text": "<i>ABCD</i> is a rectangle. <i>E</i> is the midpoint of <i>BC</i>, and <i>F</i> is a point on <i>CD</i> such that <i>CF</i> = 6 cm. (The figure is not drawn to scale.)",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Find the area of triangle <i>ABE</i>.",
+      "marks": 1,
+      "ans": "40 cm²",
+      "work": "½ × 16 × 5"
+     },
+     {
+      "label": "(b)",
+      "text": "Find the area of the shaded triangle <i>AEF</i>.",
+      "marks": 4,
+      "ans": "55 cm²",
+      "work": "Rectangle 160 cm² [M1]; triangle ECF = ½ × 5 × 6 = 15 cm² [M1]; triangle ADF = ½ × 10 × 10 = 50 cm² [M1]; 160 − 40 − 15 − 50 [M1]"
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": 14,
+    "topic": "Fractions: word problem",
+    "fig": "",
+    "block": true,
+    "text": "A baker made some cupcakes. <span class=\"fr\"><span>3</span><span>5</span></span> of them were chocolate and the rest were vanilla. She sold <span class=\"fr\"><span>2</span><span>3</span></span> of the chocolate cupcakes and <span class=\"fr\"><span>1</span><span>4</span></span> of the vanilla cupcakes. She had 140 cupcakes left.",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "What fraction of all the cupcakes was left?",
+      "marks": 2,
+      "ans": "<span class=\"fr\"><span>1</span><span>2</span></span>",
+      "work": "Chocolate left <span class=\"fr\"><span>1</span><span>5</span></span>, vanilla left <span class=\"fr\"><span>3</span><span>10</span></span> [M1]"
+     },
+     {
+      "label": "(b)",
+      "text": "How many cupcakes did she make?",
+      "marks": 3,
+      "ans": "280",
+      "work": "<span class=\"fr\"><span>1</span><span>2</span></span> of the total = 140 [M1][M1]"
+     }
+    ]
+   }
+  ]
+ }
+}

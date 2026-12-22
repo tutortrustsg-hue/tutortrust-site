@@ -5,7 +5,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 from render_psle import qm, pmarks
 S = importlib.import_module(sys.argv[1]).SET; spec = sys.argv[2]
-cid = 'psle'; slug = S['slug']
+cid = sys.argv[3] if len(sys.argv) > 3 else 'psle'; slug = S['slug']
 dl = os.path.join(ROOT, 'downloads', f'{cid}-practice-papers'); im = os.path.join(ROOT, 'images', 'papers'); os.makedirs(dl, exist_ok=True)
 datafile = os.path.join(ROOT, 'content', 'papers', cid + '.json')
 out = json.load(open(datafile)) if os.path.exists(datafile) else {}

@@ -108,7 +108,7 @@ P2L = [
    part('(b)', 'Bala then gave away ' + fr(1, 4) + ' of his stickers. How many stickers did Bala have left?', 2, 28, B, '72', 'Bala had 72 + 24 = 96 [M1]; ' + fr(3, 4) + ' × 96 = 72')])),
 ]
 SET = dict(slug='psle-maths', stem='TTSG P6 PSLE Maths', name='Standard Mathematics', subj='Maths', exam='PSLE Preliminary Practice', notes='p6-maths',
-  syl='Primary Mathematics', fmt='Standard Mathematics (0008, 2026)', tutor='Maths', keynote='For short-answer questions in Paper 2 and all structured questions, award method marks [M1] for correct working even if the final answer is wrong. Paper 1 Booklet B 2-mark questions: 1 mark may be given for correct working.',
+  syl='Primary Mathematics', fmt='PSLE Standard Mathematics (0008, 2026)', tutor='Maths', keynote='For short-answer questions in Paper 2 and all structured questions, award method marks [M1] for correct working even if the final answer is wrong. Paper 1 Booklet B 2-mark questions: 1 mark may be given for correct working.',
   papers=[dict(name='Paper 1', title='Booklets A and B', dur='1 hour 10 minutes', calc=False, total=50, sections=[
             dict(head='BOOKLET A', note='Questions 1 to 10 carry 1 mark each. Questions 11 to 18 carry 2 marks each.', cover='Booklet A: for each question, four options are given. Choose the correct answer and write its number (1, 2, 3 or 4) in the brackets.', qs=BA1 + BA2),
             dict(head='BOOKLET B', note='Questions 19 to 30 carry 2 marks each. Show your working clearly.', cover='Booklet B: write your answers in the spaces provided. Show your working clearly.', newpage=True, qs=BB)]),
