@@ -4,17 +4,18 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, 'sets')]
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 S = importlib.import_module(sys.argv[1]).SET; slug = S['slug']; P = S['slug'].split('-')[0]
-N6 = 'p6-english:'
-datafile = os.path.join(ROOT, 'content', 'papers', 'psle.json'); out = json.load(open(datafile))
-p1 = [{'n': 'SW', 'marks': 14, 'topic': 'Situational writing: email to a cousin about a Swap & Share Day (one point needs your own idea)', 'slug': N6 + 'situational-writing-psle'},
-      {'n': 'CW', 'marks': 36, 'topic': 'Continuous writing: “a difficult choice”, with three pictures (at least 150 words)', 'slug': N6 + 'continuous-writing-psle'}]
+N6 = S.get('nslug', 'p6-english:'); CID = sys.argv[2] if len(sys.argv) > 2 else 'psle'
+datafile = os.path.join(ROOT, 'content', 'papers', CID + '.json'); out = json.load(open(datafile))
+SL = S.get('slugs', {})
+p1 = [{'n': 'SW', 'marks': 14, 'topic': S.get('sw_topic', 'Situational writing: email to a cousin about a Swap & Share Day (one point needs your own idea)'), 'slug': SL.get('sw', N6 + 'situational-writing-psle')},
+      {'n': 'CW', 'marks': 36, 'topic': S.get('cw_topic', 'Continuous writing: “a difficult choice”, with three pictures (at least 150 words)'), 'slug': SL.get('cw', N6 + 'continuous-writing-psle')}]
 p2 = []; n = 0
 for q in S['grammar'] + S['vocab'] + S['vcloze'] + S['vt']:
     n += 1; p2.append({'n': n, 'marks': 1, 'topic': q['topic'], 'slug': q['slug']})
-for i in range(26, 36): p2.append({'n': i, 'marks': 1, 'topic': 'Grammar cloze (word box)', 'slug': N6 + 'editing-cloze-psle'})
-for i, (w, c, kind) in enumerate(S['ed_ans'], 36): p2.append({'n': i, 'marks': 1, 'topic': f'Editing: {kind}', 'slug': N6 + 'editing-cloze-psle'})
+for i in range(26, 36): p2.append({'n': i, 'marks': 1, 'topic': 'Grammar cloze (word box)', 'slug': SL.get('ed', N6 + 'editing-cloze-psle')})
+for i, (w, c, kind) in enumerate(S['ed_ans'], 36): p2.append({'n': i, 'marks': 1, 'topic': f'Editing: {kind}', 'slug': SL.get('ed', N6 + 'editing-cloze-psle')})
 for i in range(46, 61): p2.append({'n': i, 'marks': 1, 'topic': 'Comprehension cloze', 'slug': 'p5-english:cloze-passages'})
-for i in range(61, 66): p2.append({'n': i, 'marks': 2, 'topic': 'Synthesis and transformation', 'slug': N6 + 'synthesis-advanced'})
+for i in range(61, 66): p2.append({'n': i, 'marks': 2, 'topic': 'Synthesis and transformation', 'slug': SL.get('syn', N6 + 'synthesis-advanced')})
 for i, q in enumerate(S['oe'], 66): p2.append({'n': i, 'marks': q['m'], 'topic': q['topic'], 'slug': q['slug']})
 assert sum(q['marks'] for q in p2) == 90, sum(q['marks'] for q in p2)
 syn = S['syn']
@@ -27,7 +28,7 @@ samples = [
   'parts': [{'label': '', 'text': 'Write the email.', 'marks': 14, 'ans': 'See the marking guide and model answer.', 'work': S['sw']['guide'] + '<br><br><b>Model answer:</b><br>' + S['sw']['model'].replace('<p>', '').replace('</p>', '<br><br>')}]}]
 out[slug] = {'papers': [{'name': 'Paper 1', 'title': 'Writing', 'dur': '1 hour 10 minutes', 'marks': 50, 'qs': p1},
                         {'name': 'Paper 2', 'title': 'Language Use and Comprehension', 'dur': '1 hour 50 minutes', 'marks': 90, 'qs': p2}], 'samples': samples}
-dl = os.path.join(ROOT, 'downloads', 'psle-practice-papers'); im = os.path.join(ROOT, 'images', 'papers')
+dl = os.path.join(ROOT, 'downloads', CID + '-practice-papers'); os.makedirs(dl, exist_ok=True); im = os.path.join(ROOT, 'images', 'papers')
 src = os.path.join(HERE, 'out', S['stem'])
 for kind, suf in (('Practice Paper', 'practice-paper'), ('Answer Key', 'answer-key')):
     shutil.copy(f'{src} {kind}.pdf', os.path.join(dl, f'{slug}-{suf}.pdf'))

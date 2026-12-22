@@ -1,20 +1,21 @@
 /* Primary (P3 to P5) end-of-year practice papers, added level by level. PSLE (P6) papers are in psle.js. */
 const N = set => (slug, label) => `<a href="../${set}/${slug}/">${label}</a>`;
 const SF = "Booklet A (30 multiple-choice questions, 2 marks each) and Booklet B (10 structured questions worth 2 to 5 marks), 100 marks in 1 hour 45 minutes";
+const EF = "Paper 1 Writing (1 hour 10 minutes, 50 marks: situational writing 14 marks and continuous writing 36 marks) and Paper 2 Language Use and Comprehension (1 hour 50 minutes, 90 marks: 25 multiple-choice questions, grammar cloze, editing, comprehension cloze, synthesis and comprehension open-ended)";
 const MF = "Paper 1 (no calculator, 1 hour 10 minutes, 50 marks: Booklet A with 10 one-mark and 8 two-mark multiple-choice questions, and Booklet B with 12 two-mark short-answer questions) and Paper 2 (calculator allowed, 1 hour 20 minutes, 50 marks: 5 two-mark short-answer questions and 10 structured questions worth 3 to 5 marks)";
 module.exports = T => ({
   id: "primary", label: "Primary", subject: "Primary", about: "Primary education", notes: "", notesName: "Free Primary Notes",
-  title: "Free Primary School Exam Papers with Answers (P5 Maths & Science) | Tutor Trust SG",
-  desc: "Free primary school practice papers with answer keys: P5 Maths and Science end-of-year papers in the PSLE-style format, with more levels and subjects being added. Printable PDFs.",
+  title: "Free Primary School Exam Papers with Answers (P5 English, Maths & Science) | Tutor Trust SG",
+  desc: "Free primary school practice papers with answer keys: P5 English, Maths and Science end-of-year papers in the PSLE-style format, with more levels and subjects being added. Printable PDFs.",
   h1: "Free Primary School Practice Papers with Answers",
   heroP: "Original end-of-year style papers for Primary 3 to 5, written to the MOE syllabus, with full answer keys. Free, no sign-up.",
-  answer: `Free primary school practice papers with answers, written by Tutor Trust SG. The P5 Maths end-of-year paper follows the PSLE-style format now used by many schools: ${MF}. It covers the Primary 5 syllabus: whole numbers, fractions, decimals, percentage, ratio, rate, area of triangle, volume, angles and average. The P5 Science paper has ${SF}. Each answer key shows every answer with working or the key ideas examiners look for. All questions are original.`,
+  answer: `Free primary school practice papers with answers, written by Tutor Trust SG. The P5 Maths end-of-year paper follows the PSLE-style format now used by many schools: ${MF}. It covers the Primary 5 syllabus: whole numbers, fractions, decimals, percentage, ratio, rate, area of triangle, volume, angles and average. The P5 Science paper has ${SF}. The P5 English paper has ${EF}. Each answer key shows every answer with working or the key ideas examiners look for. All questions are original.`,
   fmtLead: "Many schools now set Primary 5 end-of-year Maths papers in the same format as the 2026 PSLE, so P5 pupils get used to it a year early.",
-  fmtCols: ["P5 Mathematics", "P5 Science"],
-  fmtRows: [["Papers", "Paper 1 (no calculator, 1 h 10 min) + Paper 2 (calculator, 1 h 20 min)", "Booklets A and B (1 h 45 min)"], ["Marks", "50 + 50", "60 + 40"], ["Questions", "P1: 18 MCQ + 12 short answer · P2: 5 short answer + 10 structured", "30 MCQ + 10 structured"], ["Answer key", "Every answer, with working and method marks", "Key ideas for each mark"]],
-  hubBlurb: "P5 · Maths and Science end-of-year (PSLE-style format)",
+  fmtCols: ["P5 Mathematics", "P5 Science", "P5 English"],
+  fmtRows: [["Papers", "Paper 1 (no calculator, 1 h 10 min) + Paper 2 (calculator, 1 h 20 min)", "Booklets A and B (1 h 45 min)", "Paper 1 Writing (1 h 10 min) + Paper 2 (1 h 50 min)"], ["Marks", "50 + 50", "60 + 40", "50 + 90"], ["Questions", "P1: 18 MCQ + 12 short answer · P2: 5 short answer + 10 structured", "30 MCQ + 10 structured", "Writing tasks; 25 MCQ + cloze, editing, synthesis, comprehension"], ["Answer key", "Every answer, with working and method marks", "Answers, marking guide, model email"]],
+  hubBlurb: "P5 · English, Maths and Science end-of-year (PSLE-style format)",
   examShort: "End-of-year", formatOf: "the end-of-year papers", updated: "2026-12-23",
-  step1: "Print at 100% on A4 and time the paper as in the exam (Maths: 1 h 10 min + 1 h 20 min; Science: 1 h 45 min).",
+  step1: "Print at 100% on A4 and time the paper as in the exam (Maths: 1 h 10 min + 1 h 20 min; Science: 1 h 45 min; English: 1 h 10 min + 1 h 50 min).",
   step2: "Mark with the answer key, giving method marks for correct working. Redo every wrong question a week later without looking at the answer.",
   levels: [
     { key: "p5-maths", pri: 5, g: "P5", short: "P5 Maths", crumb: "P5 Maths", subj: "Maths", slug: "p5-maths", syllabus: "Mathematics", about: "Mathematics",
@@ -37,6 +38,16 @@ module.exports = T => ({
       answer: `The free P5 Science exam paper by Tutor Trust SG follows the PSLE-style format: ${SF}. It covers cells, reproduction in plants and humans, the water cycle, plant transport and respiration, the human respiratory and circulatory systems, electrical circuits, and experiment skills (variables and conclusions). The answer key gives the key ideas examiners look for in each Booklet B answer.`,
       topics: [N("p5-science")("cells", "Cells"), N("p5-science")("plant-reproduction", "Plant reproduction"), N("p5-science")("human-reproduction", "Human reproduction"), N("p5-science")("water-cycle", "Water cycle"), N("p5-science")("plant-transport-respiration", "Plant transport"), N("p5-science")("human-respiratory-circulatory", "Respiratory and circulatory systems"), N("p5-science")("electrical-systems", "Electrical systems"), N("p5-science")("experiment-skills", "Experiment skills")],
       style: "30 MCQ, then 10 structured questions: a seed dispersal fan experiment, condensation on a cold plate, breathed-in vs breathed-out air, series vs parallel circuits and a fair-test evaporation experiment." },
+    { key: "p5-english", pri: 5, g: "P5", short: "P5 English", crumb: "P5 English", subj: "English", slug: "p5-english", syllabus: "English Language", about: "English Language",
+      name: "Primary 5 English Language", lvName: "Primary 5 English", was: "end-of-year format", color: "#7c3aed", tutorWord: "P5 English", who2: "P5",
+      eduLevel: "Primary 5", target: "MOE English Language Syllabus 2020 (Primary 5)", paperNoun: "Practice Paper",
+      notes: "p5-english", notesName: "P5 English Notes",
+      title: "Free P5 English Exam Paper with Answers (End-of-Year, Paper 1 & 2)",
+      who: "For Primary 5 pupils preparing for end-of-year exams, and P6 pupils who want extra practice before the PSLE.",
+      heroP: "A full Primary 5 English end-of-year paper in the PSLE-style format: Paper 1 Writing and Paper 2 Language Use and Comprehension, with a marking guide and model email.",
+      answer: `The free P5 English exam paper by Tutor Trust SG follows the PSLE-style format used by many schools: ${EF}. The answer key gives every answer, a marking guide for both writing tasks and a model situational writing email. Oral and listening are not included.`,
+      topics: [N("p5-english")("grammar-tricky-rules", "Grammar"), N("p5-english")("synthesis-transformation", "Synthesis"), N("p5-english")("cloze-passages", "Cloze"), N("p5-english")("comprehension-inference", "Comprehension"), N("p5-english")("composition-show-dont-tell", "Composition"), N("p5-english")("situational-writing", "Situational writing")],
+      style: "An email to a form teacher about a Recycling Challenge, a composition on “a kind act”, a kayak event visual text, and a story about running grandma’s kuih stall for comprehension." },
   ],
   faqs: [
     ["Are these real school exam papers?", "No. Every question was written by Tutor Trust SG to follow the MOE syllabus and the format many schools use, without copying any school paper."],
@@ -48,6 +59,8 @@ module.exports = T => ({
   levelFaq: {
     "p5-science": [["How should my child use this P5 Science paper?", "Do it in 1 hour 45 minutes without help. When marking Booklet B, compare each answer with the key ideas in the answer key, not just the keywords, and rewrite any answer that lost marks."],
                    ["What do P5 Science pupils lose marks on most often?", "Explaining condensation (say the water vapour loses heat to a cooler surface), mixing up pollination and fertilisation, and saying the variable changed in an experiment without naming exactly what was measured."]],
+    "p5-english": [["How should my child use this P5 English paper?", "Do Paper 1 in 1 hour 10 minutes and Paper 2 in 1 hour 50 minutes. After marking, compare the situational writing with the model email and check that all five points were covered."],
+                   ["Where do P5 pupils lose the most marks in English?", "Synthesis (one small error costs a mark), comprehension answers copied without changing the question words, and situational writing that misses one of the five points or uses the wrong tone."]],
     "p5-maths": [["How should my child use this P5 Maths paper?", "Do Paper 1 in 1 hour 10 minutes without a calculator, then Paper 2 in 1 hour 20 minutes with a calculator. Mark it with the answer key, then redo every wrong question a week later."],
                  ["Which P5 Maths topics are the hardest?", "Fractions of a remainder, before-and-after ratio, rate questions with two machines or taps, and area of shaded triangles inside rectangles. Drawing a model or labelling the figure first helps."]],
   },
