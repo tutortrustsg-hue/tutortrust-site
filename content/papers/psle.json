@@ -695,5 +695,596 @@
     ]
    }
   ]
+ },
+ "psle-english": {
+  "papers": [
+   {
+    "name": "Paper 1",
+    "title": "Writing",
+    "dur": "1 hour 10 minutes",
+    "marks": 50,
+    "qs": [
+     {
+      "n": "SW",
+      "marks": 14,
+      "topic": "Situational writing: email to a cousin about a Swap & Share Day (one point needs your own idea)",
+      "slug": "p6-english:situational-writing-psle"
+     },
+     {
+      "n": "CW",
+      "marks": 36,
+      "topic": "Continuous writing: “a difficult choice”, with three pictures (at least 150 words)",
+      "slug": "p6-english:continuous-writing-psle"
+     }
+    ]
+   },
+   {
+    "name": "Paper 2",
+    "title": "Language Use and Comprehension",
+    "dur": "1 hour 50 minutes",
+    "marks": 90,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 1,
+      "topic": "Grammar: subject–verb agreement",
+      "slug": "p5-english:grammar-tricky-rules"
+     },
+     {
+      "n": 2,
+      "marks": 1,
+      "topic": "Grammar: question tags",
+      "slug": "p5-english:grammar-tricky-rules"
+     },
+     {
+      "n": 3,
+      "marks": 1,
+      "topic": "Grammar: past perfect tense",
+      "slug": "p5-english:grammar-tricky-rules"
+     },
+     {
+      "n": 4,
+      "marks": 1,
+      "topic": "Grammar: relative pronouns",
+      "slug": "p5-english:grammar-tricky-rules"
+     },
+     {
+      "n": 5,
+      "marks": 1,
+      "topic": "Grammar: conditionals",
+      "slug": "p5-english:grammar-tricky-rules"
+     },
+     {
+      "n": 6,
+      "marks": 1,
+      "topic": "Grammar: quantifiers",
+      "slug": "p5-english:grammar-tricky-rules"
+     },
+     {
+      "n": 7,
+      "marks": 1,
+      "topic": "Grammar: subject–verb agreement",
+      "slug": "p5-english:grammar-tricky-rules"
+     },
+     {
+      "n": 8,
+      "marks": 1,
+      "topic": "Grammar: prepositions",
+      "slug": "p5-english:grammar-tricky-rules"
+     },
+     {
+      "n": 9,
+      "marks": 1,
+      "topic": "Grammar: connectors",
+      "slug": "p5-english:grammar-tricky-rules"
+     },
+     {
+      "n": 10,
+      "marks": 1,
+      "topic": "Grammar: subject–verb agreement",
+      "slug": "p5-english:grammar-tricky-rules"
+     },
+     {
+      "n": 11,
+      "marks": 1,
+      "topic": "Vocabulary",
+      "slug": "p5-english:comprehension-inference"
+     },
+     {
+      "n": 12,
+      "marks": 1,
+      "topic": "Vocabulary",
+      "slug": "p5-english:comprehension-inference"
+     },
+     {
+      "n": 13,
+      "marks": 1,
+      "topic": "Vocabulary",
+      "slug": "p5-english:comprehension-inference"
+     },
+     {
+      "n": 14,
+      "marks": 1,
+      "topic": "Vocabulary",
+      "slug": "p5-english:comprehension-inference"
+     },
+     {
+      "n": 15,
+      "marks": 1,
+      "topic": "Vocabulary",
+      "slug": "p5-english:comprehension-inference"
+     },
+     {
+      "n": 16,
+      "marks": 1,
+      "topic": "Vocabulary cloze",
+      "slug": "p5-english:cloze-passages"
+     },
+     {
+      "n": 17,
+      "marks": 1,
+      "topic": "Vocabulary cloze",
+      "slug": "p5-english:cloze-passages"
+     },
+     {
+      "n": 18,
+      "marks": 1,
+      "topic": "Vocabulary cloze",
+      "slug": "p5-english:cloze-passages"
+     },
+     {
+      "n": 19,
+      "marks": 1,
+      "topic": "Vocabulary cloze",
+      "slug": "p5-english:cloze-passages"
+     },
+     {
+      "n": 20,
+      "marks": 1,
+      "topic": "Vocabulary cloze",
+      "slug": "p5-english:cloze-passages"
+     },
+     {
+      "n": 21,
+      "marks": 1,
+      "topic": "Visual text: purpose",
+      "slug": "p6-english:psle-english-paper-strategy"
+     },
+     {
+      "n": 22,
+      "marks": 1,
+      "topic": "Visual text: using both texts",
+      "slug": "p6-english:psle-english-paper-strategy"
+     },
+     {
+      "n": 23,
+      "marks": 1,
+      "topic": "Visual text: using both texts",
+      "slug": "p6-english:psle-english-paper-strategy"
+     },
+     {
+      "n": 24,
+      "marks": 1,
+      "topic": "Visual text: using both texts",
+      "slug": "p6-english:psle-english-paper-strategy"
+     },
+     {
+      "n": 25,
+      "marks": 1,
+      "topic": "Visual text: using both texts",
+      "slug": "p6-english:psle-english-paper-strategy"
+     },
+     {
+      "n": 26,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p6-english:editing-cloze-psle"
+     },
+     {
+      "n": 27,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p6-english:editing-cloze-psle"
+     },
+     {
+      "n": 28,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p6-english:editing-cloze-psle"
+     },
+     {
+      "n": 29,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p6-english:editing-cloze-psle"
+     },
+     {
+      "n": 30,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p6-english:editing-cloze-psle"
+     },
+     {
+      "n": 31,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p6-english:editing-cloze-psle"
+     },
+     {
+      "n": 32,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p6-english:editing-cloze-psle"
+     },
+     {
+      "n": 33,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p6-english:editing-cloze-psle"
+     },
+     {
+      "n": 34,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p6-english:editing-cloze-psle"
+     },
+     {
+      "n": 35,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p6-english:editing-cloze-psle"
+     },
+     {
+      "n": 36,
+      "marks": 1,
+      "topic": "Editing: spelling",
+      "slug": "p6-english:editing-cloze-psle"
+     },
+     {
+      "n": 37,
+      "marks": 1,
+      "topic": "Editing: grammar",
+      "slug": "p6-english:editing-cloze-psle"
+     },
+     {
+      "n": 38,
+      "marks": 1,
+      "topic": "Editing: spelling",
+      "slug": "p6-english:editing-cloze-psle"
+     },
+     {
+      "n": 39,
+      "marks": 1,
+      "topic": "Editing: grammar",
+      "slug": "p6-english:editing-cloze-psle"
+     },
+     {
+      "n": 40,
+      "marks": 1,
+      "topic": "Editing: spelling",
+      "slug": "p6-english:editing-cloze-psle"
+     },
+     {
+      "n": 41,
+      "marks": 1,
+      "topic": "Editing: grammar",
+      "slug": "p6-english:editing-cloze-psle"
+     },
+     {
+      "n": 42,
+      "marks": 1,
+      "topic": "Editing: grammar",
+      "slug": "p6-english:editing-cloze-psle"
+     },
+     {
+      "n": 43,
+      "marks": 1,
+      "topic": "Editing: spelling",
+      "slug": "p6-english:editing-cloze-psle"
+     },
+     {
+      "n": 44,
+      "marks": 1,
+      "topic": "Editing: grammar",
+      "slug": "p6-english:editing-cloze-psle"
+     },
+     {
+      "n": 45,
+      "marks": 1,
+      "topic": "Editing: spelling",
+      "slug": "p6-english:editing-cloze-psle"
+     },
+     {
+      "n": 46,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p5-english:cloze-passages"
+     },
+     {
+      "n": 47,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p5-english:cloze-passages"
+     },
+     {
+      "n": 48,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p5-english:cloze-passages"
+     },
+     {
+      "n": 49,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p5-english:cloze-passages"
+     },
+     {
+      "n": 50,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p5-english:cloze-passages"
+     },
+     {
+      "n": 51,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p5-english:cloze-passages"
+     },
+     {
+      "n": 52,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p5-english:cloze-passages"
+     },
+     {
+      "n": 53,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p5-english:cloze-passages"
+     },
+     {
+      "n": 54,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p5-english:cloze-passages"
+     },
+     {
+      "n": 55,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p5-english:cloze-passages"
+     },
+     {
+      "n": 56,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p5-english:cloze-passages"
+     },
+     {
+      "n": 57,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p5-english:cloze-passages"
+     },
+     {
+      "n": 58,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p5-english:cloze-passages"
+     },
+     {
+      "n": 59,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p5-english:cloze-passages"
+     },
+     {
+      "n": 60,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p5-english:cloze-passages"
+     },
+     {
+      "n": 61,
+      "marks": 2,
+      "topic": "Synthesis and transformation",
+      "slug": "p6-english:synthesis-advanced"
+     },
+     {
+      "n": 62,
+      "marks": 2,
+      "topic": "Synthesis and transformation",
+      "slug": "p6-english:synthesis-advanced"
+     },
+     {
+      "n": 63,
+      "marks": 2,
+      "topic": "Synthesis and transformation",
+      "slug": "p6-english:synthesis-advanced"
+     },
+     {
+      "n": 64,
+      "marks": 2,
+      "topic": "Synthesis and transformation",
+      "slug": "p6-english:synthesis-advanced"
+     },
+     {
+      "n": 65,
+      "marks": 2,
+      "topic": "Synthesis and transformation",
+      "slug": "p6-english:synthesis-advanced"
+     },
+     {
+      "n": 66,
+      "marks": 2,
+      "topic": "Comprehension: literal",
+      "slug": "p6-english:comprehension-oe-mastery"
+     },
+     {
+      "n": 67,
+      "marks": 2,
+      "topic": "Comprehension: inference",
+      "slug": "p5-english:comprehension-inference"
+     },
+     {
+      "n": 68,
+      "marks": 2,
+      "topic": "Comprehension: inference",
+      "slug": "p5-english:comprehension-inference"
+     },
+     {
+      "n": 69,
+      "marks": 1,
+      "topic": "Comprehension: vocabulary in context",
+      "slug": "p6-english:comprehension-oe-mastery"
+     },
+     {
+      "n": 70,
+      "marks": 2,
+      "topic": "Comprehension: inference",
+      "slug": "p5-english:comprehension-inference"
+     },
+     {
+      "n": 71,
+      "marks": 2,
+      "topic": "Comprehension: figurative language",
+      "slug": "p6-english:comprehension-oe-mastery"
+     },
+     {
+      "n": 72,
+      "marks": 1,
+      "topic": "Comprehension: literal",
+      "slug": "p6-english:comprehension-oe-mastery"
+     },
+     {
+      "n": 73,
+      "marks": 3,
+      "topic": "Comprehension: feelings and evidence",
+      "slug": "p6-english:comprehension-oe-mastery"
+     },
+     {
+      "n": 74,
+      "marks": 2,
+      "topic": "Comprehension: true or false with reasons",
+      "slug": "p6-english:comprehension-oe-mastery"
+     },
+     {
+      "n": 75,
+      "marks": 3,
+      "topic": "Comprehension: inference and theme",
+      "slug": "p6-english:comprehension-oe-mastery"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Paper 2",
+    "n": "21–25",
+    "topic": "Visual text comprehension (two texts)",
+    "block": true,
+    "fig": "<svg class=\"fig\" viewBox=\"0 0 640 470\" width=\"150mm\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><rect x=\"2\" y=\"2\" width=\"636\" height=\"466\" rx=\"14\" fill=\"#eef4ff\" stroke=\"#111\" stroke-width=\"2\"/><text x=\"320\" y=\"46\" text-anchor=\"middle\" font-size=\"30\" fill=\"#1f3c88\" font-weight=\"800\" >LITTLE EXPLORERS SCIENCE WEEK</text><text x=\"320\" y=\"74\" text-anchor=\"middle\" font-size=\"16.5\" fill=\"#111\" font-weight=\"700\" >Bayside Science Centre · 2 to 6 June · 10 am to 5 pm daily</text><rect x=\"30\" y=\"92\" width=\"580\" height=\"250\" rx=\"10\" fill=\"#fff\" stroke=\"#1f3c88\" stroke-width=\"1.5\"/><text x=\"50\" y=\"120\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"800\" >Activity</text><text x=\"250\" y=\"120\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"800\" >Ages</text><text x=\"340\" y=\"120\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"800\" >Time</text><text x=\"500\" y=\"120\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"800\" >Price</text><line x1=\"40\" y1=\"130\" x2=\"600\" y2=\"130\" stroke=\"#1f3c88\"/><text x=\"50\" y=\"160\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >🧪 Slime Lab (45 min)</text><text x=\"250\" y=\"160\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >7 to 12</text><text x=\"340\" y=\"160\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >11 am or 3 pm</text><text x=\"500\" y=\"160\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >$8</text><text x=\"50\" y=\"200\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >🚀 Rocket Launch Show</text><text x=\"250\" y=\"200\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >All</text><text x=\"340\" y=\"200\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >2 pm, Outdoor Plaza</text><text x=\"500\" y=\"200\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"700\" >FREE</text><text x=\"50\" y=\"240\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >🦕 Dino Dig</text><text x=\"250\" y=\"240\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >5 to 9</text><text x=\"340\" y=\"240\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >10 am to 1 pm</text><text x=\"500\" y=\"240\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >$5</text><text x=\"50\" y=\"280\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >✨ Star Dome Show</text><text x=\"250\" y=\"280\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >6 and up</text><text x=\"340\" y=\"280\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >4 pm</text><text x=\"500\" y=\"280\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >$6</text><text x=\"320\" y=\"324\" text-anchor=\"middle\" font-size=\"16\" fill=\"#b45309\" font-weight=\"800\" >Members get 20% off all paid activities!</text><text x=\"320\" y=\"374\" text-anchor=\"middle\" font-size=\"14.5\" fill=\"#111\" font-weight=\"400\" >Book online at baysidesci.example. Walk-ins only if places are left.</text><text x=\"320\" y=\"402\" text-anchor=\"middle\" font-size=\"14.5\" fill=\"#111\" font-weight=\"700\" >Wet weather: the Rocket Launch Show moves indoors to Hall B.</text><text x=\"320\" y=\"440\" text-anchor=\"middle\" font-size=\"17\" fill=\"#1f3c88\" font-weight=\"700\" font-style=\"italic\">Spark a lifelong love of science these school holidays!</text></svg>",
+    "text": "Study Text 1 (the poster) and Text 2 (the email), then answer the questions.<div class=\"stim\" style=\"font-size:10.4pt\"><h4>Text 2</h4>\n<p style=\"margin:0 0 2mm\"><b>From:</b> Priya &nbsp;&nbsp;<b>To:</b> Jun Hao &nbsp;&nbsp;<b>Subject:</b> Science Week!</p>\n<p style=\"margin:0 0 2mm\">Hi Jun Hao,</p>\n<p style=\"margin:0 0 2mm\">Guess what? My mum has agreed to take us to Science Week on 4 June! She is a member of the Science Centre, so we get a discount. My brother Arun, who is six, is coming too. He is crazy about dinosaurs, so he will go straight to the activity that I am too old for.</p>\n<p style=\"margin:0 0 2mm\">I really want to do Slime Lab, but I have swimming lessons every morning that week, so I can only go after lunch. The weather forecast says there will be thunderstorms all afternoon on 4 June, which is a pity because I wanted to watch the rockets outdoors.</p>\n<p style=\"margin:0\">Let me know if you can come, and I will ask my mum to book for you too!<br>Priya (11 years old, in case you forgot 😄)</p></div>",
+    "parts": [
+     {
+      "label": "(21)",
+      "text": "What is the main purpose of Text 1?<br>(1) to report on an event that has ended &nbsp; (2) to persuade families to visit Science Week &nbsp; (3) to explain how rockets are launched &nbsp; (4) to give instructions for making slime",
+      "marks": 1,
+      "ans": "(2) to persuade families to visit Science Week",
+      "work": "It gives the dates, prices and a call to “spark a lifelong love of science”: it is persuading families to come."
+     },
+     {
+      "label": "(22)",
+      "text": "Which activity will Arun most likely go to?<br>(1) Slime Lab &nbsp; (2) Rocket Launch Show &nbsp; (3) Dino Dig &nbsp; (4) Star Dome Show",
+      "marks": 1,
+      "ans": "(3) Dino Dig",
+      "work": "Text 2: Arun loves dinosaurs and will go to the activity Priya is too old for. Text 1: Dino Dig is for ages 5 to 9, and Priya is 11."
+     },
+     {
+      "label": "(23)",
+      "text": "Which Slime Lab session can Priya attend?<br>(1) the 11 am session &nbsp; (2) any morning session &nbsp; (3) neither session &nbsp; (4) the 3 pm session",
+      "marks": 1,
+      "ans": "(4) the 3 pm session",
+      "work": "She has swimming every morning and can only go after lunch, so the 3 pm session."
+     },
+     {
+      "label": "(24)",
+      "text": "How much will Priya’s mother pay for Priya’s Slime Lab place?<br>(1) $6.40 &nbsp; (2) $8.00 &nbsp; (3) $1.60 &nbsp; (4) $6.00",
+      "marks": 1,
+      "ans": "(1) $6.40",
+      "work": "She is a member: 20% off $8 is $8 − $1.60 = $6.40."
+     },
+     {
+      "label": "(25)",
+      "text": "If the forecast in Text 2 is correct, where will the children watch the Rocket Launch Show on 4 June?<br>(1) the Outdoor Plaza &nbsp; (2) the Star Dome &nbsp; (3) Hall B &nbsp; (4) it will be cancelled",
+      "marks": 1,
+      "ans": "(3) Hall B",
+      "work": "Thunderstorms are forecast, and Text 1 says the show moves indoors to Hall B in wet weather."
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": "61–65",
+    "topic": "Synthesis and transformation",
+    "block": true,
+    "fig": "",
+    "text": "Rewrite the given sentence(s) using the word(s) provided. Your answer must be one sentence and the meaning must stay the same.",
+    "parts": [
+     {
+      "label": "(61)",
+      "text": "The rain was very heavy. The match was not cancelled.<br><i>Despite … </i>",
+      "marks": 2,
+      "ans": "Despite the heavy rain, the match was not cancelled. <i>(Accept: Despite the rain being very heavy, …)</i>",
+      "work": ""
+     },
+     {
+      "label": "(62)",
+      "text": "“Did you finish your homework?” Mother asked Ken.<br><i>Mother asked Ken … </i>",
+      "marks": 2,
+      "ans": "Mother asked Ken if / whether he had finished his homework.",
+      "work": ""
+     },
+     {
+      "label": "(63)",
+      "text": "Sally swims better than all the other girls in her team.<br><i>Sally is the … </i>",
+      "marks": 2,
+      "ans": "Sally is the best swimmer in her team.",
+      "work": ""
+     },
+     {
+      "label": "(64)",
+      "text": "The police caught the thief. The thief had stolen the old lady’s handbag.<br><i>The thief who … was caught by the police.</i>",
+      "marks": 2,
+      "ans": "The thief who had stolen the old lady’s handbag was caught by the police.",
+      "work": ""
+     },
+     {
+      "label": "(65)",
+      "text": "You must wear a helmet when you cycle on the park connector.<br><i>You are not allowed … unless you wear a helmet.</i>",
+      "marks": 2,
+      "ans": "You are not allowed to cycle on the park connector unless you wear a helmet.",
+      "work": ""
+     }
+    ]
+   },
+   {
+    "paper": "Paper 1",
+    "n": "SW",
+    "topic": "Situational writing",
+    "block": true,
+    "fig": "<svg class=\"fig\" viewBox=\"0 0 620 330\" width=\"150mm\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><rect x=\"2\" y=\"2\" width=\"616\" height=\"326\" rx=\"14\" fill=\"#eefaf1\" stroke=\"#111\" stroke-width=\"2\"/><text x=\"310\" y=\"50\" text-anchor=\"middle\" font-size=\"34\" fill=\"#15803d\" font-weight=\"800\" >SWAP &amp; SHARE DAY</text><text x=\"310\" y=\"80\" text-anchor=\"middle\" font-size=\"18\" fill=\"#111\" font-weight=\"600\" font-style=\"italic\">Give your pre-loved things a second home!</text><text x=\"310\" y=\"116\" text-anchor=\"middle\" font-size=\"18\" fill=\"#111\" font-weight=\"700\" >Friday, 7 March · 2 pm to 4 pm · School Hall</text><rect x=\"60\" y=\"136\" width=\"500\" height=\"120\" rx=\"10\" fill=\"#fff\" stroke=\"#15803d\" stroke-width=\"1.5\"/><text x=\"80\" y=\"164\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >1.  Bring up to 3 clean, pre-loved items (books, toys, stationery).</text><text x=\"80\" y=\"192\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >2.  Get 1 token for each item at the Token Counter.</text><text x=\"80\" y=\"220\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >3.  Use your tokens to pick items from the swap tables.</text><text x=\"80\" y=\"246\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >4.  Items not swapped will be donated to Sunrise Children’s Home.</text><text x=\"310\" y=\"290\" text-anchor=\"middle\" font-size=\"13.5\" fill=\"#333\" font-weight=\"400\" >Organised by the Student Council · Questions? Look for Ms Chua (Room 3-12)</text></svg>",
+    "text": "<p>Your school held its first Swap &amp; Share Day. You were one of the Student Council members who organised it. Your cousin, Daniel, studies in another primary school. He wants to organise a similar event in his school and has asked you how yours went.</p>\n<p>Write an email to Daniel. Use the poster and your notes above. In your email, you should:</p>\n<ul><li>tell him when and where the event was held,</li>\n<li>explain how pupils got items at the event,</li>\n<li>describe one problem you faced and how you solved it,</li>\n<li>tell him what happened to the items that were not swapped, and</li>\n<li><b>suggest one way he could make his event even better</b> (this is your own idea and is not in the poster or notes).</li></ul>\n<p>You are to write in complete sentences. Your answer will be marked for task fulfilment, and for language and organisation.</p>",
+    "parts": [
+     {
+      "label": "",
+      "text": "Write the email.",
+      "marks": 14,
+      "ans": "See the marking guide and model answer.",
+      "work": "<b>Task fulfilment:</b> all five points covered: (1) Friday 7 March, 2–4 pm, school hall; (2) bring up to 3 items → 1 token per item at the Token Counter → use tokens at the swap tables; (3) problem: long queue at the Token Counter; solution: second counter and two P5 helpers; (4) unswapped items donated to Sunrise Children’s Home; (5) a sensible <b>own</b> suggestion (e.g. collect items and give tokens beforehand, sort items by type, put up price-free “1 token” labels, publicise earlier). Purpose (answer Daniel’s question and help him), audience (a cousin: friendly but clear) and context (email format: subject, greeting, closing) must be suitable.<br><b>Language and organisation:</b> one main idea per paragraph, linking words, accurate grammar, spelling and punctuation, varied sentences.<br><br><b>Model answer:</b><br><b>Subject:</b> How our Swap &amp; Share Day went<br><br>Dear Daniel,<br><br>\nI am glad you want to hold a Swap &amp; Share Day in your school! Ours was held on Friday, 7 March, from 2 pm to 4 pm in our school hall.<br><br>\nPupils could bring up to three clean, pre-loved items such as books, toys and stationery. For each item, they got one token at the Token Counter. They then used their tokens to choose items from the swap tables.<br><br>\nAbout 180 pupils came and they brought 520 items. However, in the first half hour, the queue at the Token Counter was very long. We solved this by opening a second counter and asking two Primary 5 helpers to hand out tokens. After that, the queue moved much faster.<br><br>\nAbout 150 items were not swapped, so we donated them to Sunrise Children’s Home.<br><br>\nFor your event, I suggest that you collect the items a few days earlier and give out the tokens then. This way, there will be no queue on the day itself and pupils can start swapping right away.<br><br>\nAll the best with your event!<br><br>Your cousin,<br>Mei<br><br>"
+     }
+    ]
+   }
+  ]
  }
 }

@@ -227,7 +227,7 @@ table.vt,table.plans{border-collapse:collapse;margin:8px 0}table.vt td,table.pla
   </div></section>
   <section class="section"><div class="wrap">
     ${finder}
-    <div class="answer-box" style="margin-top:26px"><h2>Free PSLE and secondary practice papers</h2><p>Tutor Trust SG writes free exam practice papers for Singapore students: PSLE Maths and Science, and Sec 1 to 4 Maths (G1, G2, G3 and A-Maths), English, Chinese and Science (Physics, Chemistry, Biology and Combined Science). Each paper follows the MOE syllabus and the current exam format, and comes with a separate answer key showing working and the mark scheme. All questions are original.</p></div>
+    <div class="answer-box" style="margin-top:26px"><h2>Free PSLE and secondary practice papers</h2><p>Tutor Trust SG writes free exam practice papers for Singapore students: PSLE English, Maths and Science, and Sec 1 to 4 Maths (G1, G2, G3 and A-Maths), English, Chinese and Science (Physics, Chemistry, Biology and Combined Science). Each paper follows the MOE syllabus and the current exam format, and comes with a separate answer key showing working and the mark scheme. All questions are original.</p></div>
     <h2 style="margin:34px 0 0">All paper sets</h2>
     <div class="ph-grid">${built.map(b => `<div class="ph-card"><img src="../../${b.L[0].cover}" width="420" height="594" loading="lazy" alt="Cover of the ${esc(bl(b))} practice paper"><div><h2><a href="../${b.id}-practice-papers/" style="color:inherit;text-decoration:none">${esc(bl(b))} papers</a></h2><p>${esc(b.M.hubBlurb || `${b.L.length} levels · with answer keys`)}</p><div class="ph-lv">${b.L.map(p => `<a href="../${b.id}-practice-papers/${p.l}/">${esc(p.subj === "A-Maths" ? "A-Maths" : (p.short || p.g))}</a>`).join("")}</div></div></div>`).join("")}</div>
   </div></section>
@@ -238,7 +238,7 @@ table.vt,table.plans{border-collapse:collapse;margin:8px 0}table.vt td,table.pla
   ${callout("Want a tutor to go through the mistakes?", "We match students with vetted tutors at home or online, usually within 24 hours. Free for parents, with $0 agency fees.", "Hi Tutor Trust SG, I used your free practice papers. I'd like a tutor for my child.\nLevel and subject: ", "papers-hub", "../../")}`;
   writeOut("resources/practice-papers/index.html", page({ depth: 2, nav: "resources", url: hubUrl, cms: "collections/pages/entries/page-resources",
     title: "Free PSLE & Secondary Exam Practice Papers with Answers | Tutor Trust SG",
-    desc: "Free Singapore secondary exam practice papers with answer keys: Sec 1 to 4 Maths (G1, G2, G3), A-Maths, English, Chinese and Science (including Physics, Chemistry and Biology), plus PSLE Maths and Science, in the exam format. Printable PDFs.",
+    desc: "Free Singapore secondary exam practice papers with answer keys: Sec 1 to 4 Maths (G1, G2, G3), A-Maths, English, Chinese and Science (including Physics, Chemistry and Biology), plus PSLE English, Maths and Science, in the exam format. Printable PDFs.",
     ogImage: BASE + "/" + built[built.length - 1].L[0].cover,
     lds: [crumbLD([["Resources", "/resources/"], ["Practice Papers", hubUrl]]),
       { "@context": "https://schema.org", "@type": "CollectionPage", name: "Free PSLE and Secondary Exam Practice Papers", url: BASE + hubUrl, dateModified: "2026-12-22", inLanguage: "en-SG", publisher: ORG,

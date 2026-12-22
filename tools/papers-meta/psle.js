@@ -1,19 +1,20 @@
-/* PSLE (Primary 6) practice papers: Standard Maths (2026 format), with Science and English added as they are written. */
+/* PSLE (Primary 6) practice papers: Standard Maths and Science (2026 formats) and Standard English (format from 2025). */
 const N = set => (slug, label) => `<a href="../${set}/${slug}/">${label}</a>`;
+const EF = "Paper 1 Writing (1 hour 10 minutes, 50 marks: Situational Writing 14 marks and Continuous Writing 36 marks) and Paper 2 Language Use and Comprehension (1 hour 50 minutes, 90 marks: Booklet A with 25 multiple-choice questions on grammar, vocabulary, vocabulary cloze and two-text visual text comprehension, and Booklet B with grammar cloze, editing for spelling and grammar, comprehension cloze, synthesis and transformation, and comprehension open-ended questions)";
 const MF = "Paper 1 (no calculator, 1 hour 10 minutes, 50 marks: Booklet A with 10 one-mark and 8 two-mark multiple-choice questions, and Booklet B with 12 two-mark short-answer questions) and Paper 2 (calculator allowed, 1 hour 20 minutes, 50 marks: 5 two-mark short-answer questions and 10 structured questions worth 3 to 5 marks)";
 module.exports = T => ({
   id: "psle", label: "PSLE", subject: "PSLE", about: "Primary education", notes: "", notesName: "Free Primary Notes",
-  title: "Free PSLE Practice Papers with Answers: Maths and Science (2026 Format) | Tutor Trust SG",
-  desc: "Free PSLE-style practice papers with answer keys for Primary 6: Standard Maths and Standard Science in the new 2026 formats. Printable PDFs.",
+  title: "Free PSLE Practice Papers with Answers: English, Maths, Science | Tutor Trust SG",
+  desc: "Free PSLE-style practice papers with answer keys for Primary 6: Standard English, Maths and Science in the latest SEAB formats. Printable PDFs, no sign-up.",
   h1: "Free PSLE Practice Papers with Answers",
   heroP: "Original PSLE-style papers for Primary 6, written to the latest SEAB formats, with full answer keys and marking notes. Free, no sign-up.",
-  answer: `Free PSLE practice papers with answers for Primary 6, written by Tutor Trust SG. The PSLE Standard Maths paper follows the 2026 PSLE format: ${MF}. The PSLE Standard Science paper follows the 2026 format: 30 multiple-choice questions (60 marks) and 10 structured questions (40 marks) in 1 hour 45 minutes. Each answer key gives every answer with working or marking points. All questions are original.`,
-  fmtLead: "Both PSLE Maths and PSLE Science changed format in 2026. Maths now gives equal weight to Paper 1 and Paper 2 (50 marks each). Science now has 30 multiple-choice questions (60 marks) and 10 to 11 structured questions (40 marks).",
-  fmtCols: ["PSLE Standard Maths", "PSLE Standard Science"],
-  fmtRows: [["Papers", "Paper 1 (no calculator, 1 h 10 min) + Paper 2 (calculator, 1 h 20 min)", "One paper, 1 h 45 min"], ["Marks", "50 + 50", "Booklet A 60 + Booklet B 40"], ["Questions", "P1: 18 MCQ + 12 short answer · P2: 5 short answer + 10 structured", "30 MCQ (2 marks each) · 10 structured (2 to 5 marks)"], ["Answer key", "Every answer, with working and method marks", "MCQ reasons and Booklet B marking points"]],
-  hubBlurb: "P6 · PSLE Standard Maths and Science (2026 formats)",
-  examShort: "PSLE", formatOf: "the PSLE papers", updated: "2026-12-21",
-  step1: "Print at 100% on A4 and time each paper exactly: Maths Paper 1 (1 h 10 min, no calculator) and Paper 2 (1 h 20 min), or the Science paper (1 h 45 min).",
+  answer: `Free PSLE practice papers with answers for Primary 6, written by Tutor Trust SG. The PSLE Standard Maths paper follows the 2026 PSLE format: ${MF}. The PSLE Standard Science paper follows the 2026 format: 30 multiple-choice questions (60 marks) and 10 structured questions (40 marks) in 1 hour 45 minutes. The PSLE Standard English paper follows the format examined from 2025: ${EF}. Each answer key gives every answer with working or marking points. All questions are original.`,
+  fmtLead: "PSLE English changed format in 2025, and PSLE Maths and Science changed format in 2026. Maths now gives equal weight to Paper 1 and Paper 2 (50 marks each). Science now has 30 multiple-choice questions (60 marks) and 10 to 11 structured questions (40 marks).",
+  fmtCols: ["PSLE Standard Maths", "PSLE Standard Science", "PSLE Standard English"],
+  fmtRows: [["Papers", "Paper 1 (no calculator, 1 h 10 min) + Paper 2 (calculator, 1 h 20 min)", "One paper, 1 h 45 min", "Paper 1 Writing (1 h 10 min) + Paper 2 (1 h 50 min)"], ["Marks", "50 + 50", "Booklet A 60 + Booklet B 40", "50 + 90 (Listening and Oral not included)"], ["Questions", "P1: 18 MCQ + 12 short answer · P2: 5 short answer + 10 structured", "30 MCQ (2 marks each) · 10 structured (2 to 5 marks)", "P1: situational + continuous writing · P2: 25 MCQ + 50 open-ended"], ["Answer key", "Every answer, with working and method marks", "MCQ reasons and Booklet B marking points", "Every answer, a model email and a writing marking guide"]],
+  hubBlurb: "P6 · PSLE Standard English, Maths and Science (latest formats)",
+  examShort: "PSLE", formatOf: "the PSLE papers", updated: "2026-12-23",
+  step1: "Print at 100% on A4 and time each paper exactly: Maths Paper 1 (1 h 10 min, no calculator) and Paper 2 (1 h 20 min), the Science paper (1 h 45 min), or English Paper 1 (1 h 10 min) and Paper 2 (1 h 50 min).",
   step2: "Mark with the answer key. In Maths, give method marks for correct working; in Science, give marks for each key idea in an explanation, not just keywords.",
   levels: [
     { key: "maths", g: "P6", short: "Maths", crumb: "Maths", subj: "Maths", slug: "psle-maths", syllabus: "Mathematics", about: "Mathematics",
@@ -36,11 +37,22 @@ module.exports = T => ({
       answer: `The free PSLE Standard Science practice paper by Tutor Trust SG follows the 2026 PSLE format: one paper of 1 hour 45 minutes and 100 marks, with Booklet A (30 multiple-choice questions, 2 marks each, 60 marks) and Booklet B (10 structured questions worth 2 to 5 marks, 40 marks). It covers diversity, cycles, systems, interactions and energy, including experiments on photosynthesis, evaporation, germination, friction and heat. The answer key explains every MCQ answer and gives the marking points for Booklet B.`,
       topics: [N("p6-science")("photosynthesis", "Photosynthesis"), N("p6-science")("energy-forms-conversion", "Energy forms and conversion"), N("p6-science")("forces", "Forces"), N("p6-science")("food-chains-webs", "Food chains and webs"), N("p6-science")("adaptations", "Adaptations"), N("p6-science")("environment-mans-impact", "Man's impact on the environment"), N("p6-science")("psle-science-answering", "Answering open-ended questions"), "Life cycles and reproduction", "Body systems", "Electrical systems and magnets", "Light and heat"],
       style: "30 MCQ, then 10 structured questions on experiments, body systems, circuits, a food web and adaptations." },
+    { key: "english", g: "P6", short: "English", crumb: "English", subj: "English", slug: "psle-english", syllabus: "English Language", about: "English language",
+      name: "PSLE Standard English", lvName: "PSLE Standard English", was: "format from 2025", color: "#b45309", tutorWord: "PSLE English", who2: "P6",
+      eduLevel: "Primary 6 (PSLE)", target: "MOE English Language Syllabus 2020 (PSLE Standard English Language 0001)", paperNoun: "Practice Paper",
+      notes: "p6-english", notesName: "P6 English Notes",
+      title: "Free PSLE English Practice Paper with Answers (Paper 1 & 2, Latest Format)",
+      who: "For Primary 6 pupils taking PSLE Standard English. Written to the format examined from 2025, including the new two-text visual text comprehension.",
+      heroP: "A full PSLE-style English Paper 1 (Writing) and Paper 2 (Language Use and Comprehension) in the latest format. Print it, time it, then mark it with the answer key and model answers.",
+      answer: `The free PSLE Standard English practice paper by Tutor Trust SG follows the format examined from 2025: ${EF}. The situational writing task has one point that pupils must answer with their own idea, and the visual text comprehension uses a poster and an email together. The answer key gives every answer, a model situational writing email and a continuous writing marking guide.`,
+      topics: [N("p6-english")("situational-writing-psle", "Situational writing"), N("p6-english")("continuous-writing-psle", "Continuous writing"), N("p6-english")("synthesis-advanced", "Synthesis and transformation"), N("p6-english")("editing-cloze-psle", "Editing and grammar cloze"), N("p6-english")("comprehension-oe-mastery", "Comprehension open-ended"), N("p5-english")("grammar-tricky-rules", "Grammar rules"), N("p5-english")("cloze-passages", "Comprehension cloze"), N("p6-english")("psle-english-paper-strategy", "Paper strategy")],
+      style: "Situational writing with a poster and notes, continuous writing with three pictures, 25 MCQ, then grammar cloze, editing, comprehension cloze, synthesis and a story comprehension." },
   ],
   faqs: [
     ["Are these real PSLE papers?", "No. Every question was written by Tutor Trust SG to follow the MOE Primary Mathematics syllabus and the PSLE format, without copying any school or SEAB paper."],
     ["What changed in the 2026 PSLE Maths format?", "From 2026, Paper 1 and Paper 2 are each worth 50 marks. Paper 1 is 10 minutes longer (1 hour 10 minutes) and Booklet B has 12 two-mark questions; Paper 2 is 10 minutes shorter (1 hour 20 minutes) with 5 short-answer and 10 structured questions."],
-    ["Are these for Standard or Foundation?", "Standard Mathematics and Standard Science. The Foundation papers have different formats and easier questions."],
+    ["What changed in the PSLE English format from 2025?", "Situational Writing is now 14 marks and Continuous Writing 36 marks, and one situational writing point needs the pupil's own idea. In Paper 2 (now 90 marks), visual text comprehension uses two texts with 5 questions, and editing has 10 marks instead of 12. Oral Communication is now 40 marks."],
+    ["Are these for Standard or Foundation?", "Standard English, Standard Mathematics and Standard Science. The Foundation papers have different formats and easier questions."],
     ["Are the answers included?", "Yes. The answer key has every answer, the working, and where method marks are given in structured questions."],
     ["What changed in the 2026 PSLE Science format?", "From 2026, Booklet A has 30 multiple-choice questions (60 marks) instead of 28, and Booklet B has 10 to 11 structured questions (40 marks) instead of 12 to 13 open-ended questions. The paper is still 1 hour 45 minutes."],
     ["Are the papers free?", "Yes. The PDFs are free to download and print for personal practice, with no sign-up. Please don't resell them or share them as your own."],
@@ -48,6 +60,8 @@ module.exports = T => ({
   levelFaq: {
     science: [["How should my child use this PSLE Science paper?", "Sit it in one go in 1 hour 45 minutes. For each MCQ mistake, read the reason in the answer key; for Booklet B, compare the answer point by point with the marking points and rewrite it."],
               ["How do I score in PSLE Science structured questions?", "Answer exactly what is asked, link the cause to the effect (for example, more heat absorbed, so faster evaporation), and use data from the table or graph when the question gives one."]],
+    english: [["How should my child use this PSLE English paper?", "Do Paper 1 in 1 hour 10 minutes and Paper 2 in 1 hour 50 minutes. Mark Paper 2 with the answer key, then compare the situational writing with the model email point by point. Ask a teacher or tutor to mark the composition."],
+              ["Where do pupils lose marks in PSLE English?", "In synthesis (small grammar slips cost a mark), comprehension open-ended answers that copy the passage without answering the question, and situational writing that misses a required point or the own-idea point."]],
     maths: [["How should my child use this PSLE Maths paper?", "Do it under exam conditions: Paper 1 without a calculator in 1 hour 10 minutes, then Paper 2 with a calculator in 1 hour 20 minutes. Mark it, then redo every wrong question without looking at the answer."],
             ["Where do pupils usually lose marks in PSLE Maths?", "In Paper 2 structured questions: missing working, wrong units, and before-and-after or fraction-of-remainder questions. Always show working, as method marks are given even when the final answer is wrong."]],
   },
