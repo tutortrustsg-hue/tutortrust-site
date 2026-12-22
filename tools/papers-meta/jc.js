@@ -1,18 +1,19 @@
 /* JC (A-Level) practice papers: H2 subjects, added one by one. */
 const N = set => (slug, label) => `<a href="../${set}/${slug}/">${label}</a>`;
+const EF = "Paper 1 Case Studies (2 hours 30 minutes, 60 marks: two compulsory case studies of 30 marks each) and Paper 2 Essays (2 hours 30 minutes, 75 marks: answer three of six questions, at least one micro and one macro, each with a 10-mark part (a) and a 15-mark part (b))";
 const GF = "Paper 1 Essay (1 hour 30 minutes, 50 marks: one essay from 8 questions) and Paper 2 Comprehension (1 hour 30 minutes, 50 marks: three passages with Passage 1 questions, a summary of Passage 2, cross-passage questions and a 12-mark application question; 35 content marks and 15 language marks)";
 const MF = "Paper 1 (3 hours, 100 marks: 12 Pure Mathematics questions including a real-world application question) and Paper 2 (3 hours, 100 marks: Section A Pure Mathematics with 4 questions for 40 marks, and Section B Probability and Statistics with 7 questions for 60 marks, including a real-world application question)";
 module.exports = T => ({
   id: "jc", label: "JC (A-Level)", subject: "JC", about: "Pre-university education", notes: "", notesName: "Free JC Notes",
-  title: "Free A-Level Practice Papers with Answers: H2 Maths and GP (JC Prelim Style) | Tutor Trust SG",
-  desc: "Free A-Level practice papers with answer keys for JC students: H2 Mathematics (9758) and General Paper (8881), Paper 1 and 2 in the SEAB format. Printable PDFs.",
+  title: "Free A-Level Practice Papers with Answers: H2 Maths, Economics, GP | Tutor Trust SG",
+  desc: "Free A-Level practice papers with answer keys for JC students: H2 Mathematics (9758), H2 Economics (9570) and General Paper (8881) in the SEAB formats. Printable PDFs.",
   h1: "Free A-Level (JC) Practice Papers with Answers",
   heroP: "Original JC prelim-style papers written to the SEAB A-Level syllabuses, with full answer keys and marking notes. Free, no sign-up.",
-  answer: `Free A-Level practice papers with answers for JC students, written by Tutor Trust SG. The H2 Mathematics (9758) paper follows the SEAB format: ${MF}. The answer key gives every answer with working and method marks. The General Paper (8881) follows the SEAB format: ${GF}. All questions are original. More H2 subjects are being added.`,
+  answer: `Free A-Level practice papers with answers for JC students, written by Tutor Trust SG. The H2 Mathematics (9758) paper follows the SEAB format: ${MF}. The answer key gives every answer with working and method marks. The General Paper (8881) follows the SEAB format: ${GF}. The H2 Economics (9570) paper follows: ${EF}. All questions are original. More H2 subjects are being added.`,
   fmtLead: "H2 Mathematics (9758) has two 3-hour papers, each worth 100 marks and 50% of the grade. Each paper includes at least one real-world application question worth 12 or more marks.",
-  fmtCols: ["H2 Mathematics (9758)", "General Paper (8881)"],
-  fmtRows: [["Papers", "Paper 1 (3 h) + Paper 2 (3 h)", "Paper 1 Essay (1 h 30 min) + Paper 2 Comprehension (1 h 30 min)"], ["Marks", "100 + 100", "50 + 50"], ["Questions", "P1: 12 Pure Maths · P2: Section A 4 Pure, Section B 7 Statistics", "P1: 1 essay from 8 · P2: 9 questions on 3 passages"], ["Answer key", "Every answer, with working and method marks", "Suggested answers, summary points and essay planning notes"]],
-  hubBlurb: "JC · H2 Mathematics (9758) and General Paper (8881)",
+  fmtCols: ["H2 Mathematics (9758)", "General Paper (8881)", "H2 Economics (9570)"],
+  fmtRows: [["Papers", "Paper 1 (3 h) + Paper 2 (3 h)", "Paper 1 Essay (1 h 30 min) + Paper 2 Comprehension (1 h 30 min)", "Paper 1 Case Studies (2 h 30 min) + Paper 2 Essays (2 h 30 min)"], ["Marks", "100 + 100", "50 + 50", "60 + 75"], ["Questions", "P1: 12 Pure Maths · P2: Section A 4 Pure, Section B 7 Statistics", "P1: 1 essay from 8 · P2: 9 questions on 3 passages", "P1: 2 case studies · P2: 3 essays from 6"], ["Answer key", "Every answer, with working and method marks", "Suggested answers, summary points and essay planning notes", "Case-study marking points and essay outlines"]],
+  hubBlurb: "JC · H2 Maths, H2 Economics and General Paper",
   examShort: "A-Level", formatOf: "the A-Level papers", updated: "2026-12-23",
   step1: "Print at 100% on A4 and time each paper: 3 hours for Paper 1 and 3 hours for Paper 2, with a graphing calculator and the MF27 formula list.",
   step2: "Mark with the answer key. Give method marks for correct working, and redo every question you lost marks on a week later.",
@@ -37,6 +38,16 @@ module.exports = T => ({
       answer: `The free General Paper (8881) practice paper by Tutor Trust SG follows the SEAB format: ${GF}. The comprehension passages are about the costs and benefits of a culture of convenience. The answer key gives suggested answers, the summary content points with a model summary, a marking guide for the application question, and planning notes for every essay question.`,
       topics: [N("general-paper")("paper-1-essay-skills", "Essay skills"), N("general-paper")("paper-2-comprehension-skills", "Comprehension skills"), N("general-paper")("science-and-technology", "Science and technology"), N("general-paper")("media-and-social-media", "Media"), N("general-paper")("singapore-society", "Singapore society"), N("general-paper")("arts-and-culture", "Arts and culture"), N("general-paper")("globalisation", "Globalisation"), N("general-paper")("crime-and-justice", "Crime and justice")],
       style: "8 essay questions, then three passages (about 1,100 words) with Passage 1 questions, a summary, two cross-passage questions and a 12-mark application question." },
+    { key: "h2-economics", g: "JC", short: "H2 Economics", crumb: "H2 Economics", subj: "H2 Economics", slug: "h2-economics", syllabus: "H2 Economics", about: "Economics",
+      name: "H2 Economics (9570)", lvName: "H2 Economics (9570)", was: "SEAB 9570 format", color: "#b45309", tutorWord: "H2 Economics", who2: "JC",
+      eduLevel: "Junior College (A-Level)", target: "SEAB GCE A-Level H2 Economics (9570)", paperNoun: "Practice Paper",
+      notes: "jc2-economics", notesName: "JC2 Economics Notes",
+      title: "Free H2 Economics Practice Paper with Answers (A-Level 9570, Case Studies & Essays)",
+      who: "For JC1 and JC2 students taking A-Level H2 Economics (9570). Prelim and A-Level revision.",
+      heroP: "A full A-Level H2 Economics paper in the 9570 format: Paper 1 with two case studies (micro and macro) and Paper 2 with six essay questions. Print it, time it, then mark it with the guide.",
+      answer: `The free H2 Economics (9570) practice paper by Tutor Trust SG follows the SEAB format: ${EF}. Case Study 1 is about rising coffee prices (demand and supply, elasticities, market structure and price ceilings); Case Study 2 is about a small open economy facing imported inflation and trade tensions (exchange-rate policy, AD/AS and trade). The case-study data is illustrative. The answer key gives marking points for every case-study question and outlines for all six essays.`,
+      topics: [N("jc1-economics")("demand-supply", "Demand and supply"), N("jc1-economics")("elasticities", "Elasticities"), N("jc1-economics")("market-failure", "Market failure"), N("jc1-economics")("firms-market-structures", "Market structures"), N("jc2-economics")("national-income-ad-as", "AD/AS"), N("jc2-economics")("macroeconomic-goals", "Macroeconomic goals"), N("jc2-economics")("fiscal-monetary-exchange-rate", "Fiscal, monetary and exchange-rate policy"), N("jc2-economics")("international-trade", "International trade"), N("jc2-economics")("case-study-technique", "Case study technique"), N("jc1-economics")("essay-technique", "Essay technique")],
+      style: "Two 30-mark case studies with tables and extracts, then six 25-mark essays (three micro, three macro) with parts (a) and (b)." },
   ],
   faqs: [
     ["Are these real A-Level papers?", "No. Every question was written by Tutor Trust SG to follow the SEAB A-Level syllabus and format, without copying any school prelim or SEAB paper."],
@@ -47,6 +58,8 @@ module.exports = T => ({
     ["Are the papers free?", "Yes. The PDFs are free to download and print for personal practice, with no sign-up. Please don't resell them or share them as your own."],
   ],
   levelFaq: {
+    "h2-economics": [["How should I use this H2 Economics paper?", "Do Paper 1 in 2 hours 30 minutes, then pick three essays for Paper 2 in another 2 hours 30 minutes. Check the case-study answers against the marking points and compare each essay with the outline, especially the evaluation."],
+                     ["How do I score higher in H2 Economics case studies?", "Use the data in your answers, draw and explain correctly labelled diagrams, and in the 10-mark questions weigh both sides before reaching a clear, reasoned judgement."]],
     gp: [["How should I use this GP paper?", "Write one essay in 1 hour 30 minutes, then do Paper 2 in 1 hour 30 minutes. Mark the comprehension with the answer key, compare your summary with the content points, and ask a teacher or tutor to mark the essay and application answer."],
          ["How do I score well in GP Paper 2?", "Answer exactly what each question asks in your own words, keep the summary within the word limit with as many distinct points as possible, and in the application question evaluate the writers' arguments with specific examples from your own society."]],
     "h2-maths": [["How should I use this H2 Maths paper?", "Sit each paper in 3 hours with your graphing calculator and MF27. Mark it with the answer key, note which topics lost marks, and redo those questions after reviewing the notes."],

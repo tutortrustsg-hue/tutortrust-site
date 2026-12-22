@@ -499,5 +499,210 @@
     ]
    }
   ]
+ },
+ "h2-economics": {
+  "papers": [
+   {
+    "name": "Paper 1",
+    "title": "Case Studies",
+    "dur": "2 hours 30 minutes",
+    "marks": 60,
+    "qs": [
+     {
+      "n": "CS1 (a)(i)",
+      "marks": 2,
+      "topic": "Data response: comparing price data",
+      "slug": "jc1-economics:demand-supply"
+     },
+     {
+      "n": "CS1 (a)(ii)",
+      "marks": 1,
+      "topic": "Data response: cost structure",
+      "slug": "jc1-economics:demand-supply"
+     },
+     {
+      "n": "CS1 (b)",
+      "marks": 3,
+      "topic": "Demand and supply diagram",
+      "slug": "jc1-economics:demand-supply"
+     },
+     {
+      "n": "CS1 (c)",
+      "marks": 4,
+      "topic": "Price elasticity of demand",
+      "slug": "jc1-economics:elasticities"
+     },
+     {
+      "n": "CS1 (d)",
+      "marks": 4,
+      "topic": "Monopolistic competition",
+      "slug": "jc1-economics:firms-market-structures"
+     },
+     {
+      "n": "CS1 (e)",
+      "marks": 6,
+      "topic": "Cross elasticity: substitutes and complements",
+      "slug": "jc1-economics:elasticities"
+     },
+     {
+      "n": "CS1 (f)",
+      "marks": 10,
+      "topic": "Discuss: price ceilings vs targeted help",
+      "slug": "jc1-economics:market-failure"
+     },
+     {
+      "n": "CS2 (a)",
+      "marks": 2,
+      "topic": "Data response: inflation trend",
+      "slug": "jc2-economics:macroeconomic-goals"
+     },
+     {
+      "n": "CS2 (b)",
+      "marks": 3,
+      "topic": "Cost-push inflation",
+      "slug": "jc2-economics:macroeconomic-goals"
+     },
+     {
+      "n": "CS2 (c)",
+      "marks": 4,
+      "topic": "Exchange-rate-centred monetary policy",
+      "slug": "jc2-economics:fiscal-monetary-exchange-rate"
+     },
+     {
+      "n": "CS2 (d)",
+      "marks": 5,
+      "topic": "AD/AS: fall in external demand",
+      "slug": "jc2-economics:national-income-ad-as"
+     },
+     {
+      "n": "CS2 (e)",
+      "marks": 6,
+      "topic": "Trade tensions and the balance of trade",
+      "slug": "jc2-economics:international-trade"
+     },
+     {
+      "n": "CS2 (f)",
+      "marks": 10,
+      "topic": "Discuss: should the currency weaken?",
+      "slug": "jc2-economics:fiscal-monetary-exchange-rate"
+     }
+    ]
+   },
+   {
+    "name": "Paper 2",
+    "title": "Essays (answer 3 of 6)",
+    "dur": "2 hours 30 minutes",
+    "marks": 75,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 25,
+      "topic": "Micro: Explain how the price elasticities of demand and supply affect the incidence of an indirect tax.",
+      "slug": "jc1-economics:elasticities"
+     },
+     {
+      "n": 2,
+      "marks": 25,
+      "topic": "Micro: Explain why firms in an oligopoly may use non-price competition rather than price competition.",
+      "slug": "jc1-economics:firms-market-structures"
+     },
+     {
+      "n": 3,
+      "marks": 25,
+      "topic": "Micro: Explain, using examples, why the free market fails to provide public goods.",
+      "slug": "jc1-economics:market-failure"
+     },
+     {
+      "n": 4,
+      "marks": 25,
+      "topic": "Macro: Explain the causes of demand-deficient and structural unemployment.",
+      "slug": "jc2-economics:supply-side-policies"
+     },
+     {
+      "n": 5,
+      "marks": 25,
+      "topic": "Macro: Explain how countries can gain from specialisation and trade.",
+      "slug": "jc2-economics:international-trade"
+     },
+     {
+      "n": 6,
+      "marks": 25,
+      "topic": "Macro: Explain the limitations of using real GDP per capita to compare standards of living between countries.",
+      "slug": "jc2-economics:macroeconomic-goals"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Paper 1",
+    "n": "CS1",
+    "topic": "Case study: the rising cost of coffee",
+    "fig": "",
+    "block": true,
+    "text": "<p style=\"font-size:8.6pt;color:#555;margin:1mm 0 2mm\"><i>All data and extracts in this case study are illustrative and were written for this practice paper.</i></p><div style=\"overflow-x:auto\"><table class=\"dt\" style=\"border-collapse:collapse;margin:2mm 0;font-size:9.8pt\"><caption style=\"text-align:left;font-weight:700;padding-bottom:1mm\">Table 1: World arabica coffee bean price index (2022 = 100)</caption><tr><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">Year</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">2022</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">2023</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">2024</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">2025</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">2026</th></tr><tr><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">Index</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">100</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">104</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">138</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">171</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">158</td></tr></table></div><div style=\"overflow-x:auto\"><table class=\"dt\" style=\"border-collapse:collapse;margin:2mm 0;font-size:9.8pt\"><caption style=\"text-align:left;font-weight:700;padding-bottom:1mm\">Table 2: Average price of a cup of kopi at hawker centres in Country S ($)</caption><tr><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">Year</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">2022</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">2023</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">2024</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">2025</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">2026</th></tr><tr><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">Price</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">1.30</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">1.40</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">1.50</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">1.70</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">1.80</td></tr></table></div><p><b>Extract 1: A coffee crunch</b><br>Severe droughts in major growing regions cut arabica harvests in 2024 and 2025, and a fungal disease damaged plantations in several countries. At the same time, demand kept growing as more middle-class households in Asia took up coffee drinking. Global stocks fell to their lowest level in years, and bean prices at their peak were more than 70% above their 2022 level. Prices eased in 2026 as better weather improved the new harvest, but traders expect them to stay high for some time, because new coffee trees take three to four years to produce beans.</p>",
+    "parts": [
+     {
+      "label": "(a)(i)",
+      "text": "Compare the change in the coffee bean price index with the change in the price of kopi between 2022 and 2026.",
+      "marks": 2,
+      "ans": "Both rose overall (1). The bean index rose by 58% while kopi rose by about 38%, a smaller percentage; and the bean index fell in 2026 while kopi kept rising (1 for any valid comparison with data).",
+      "work": ""
+     },
+     {
+      "label": "(a)(ii)",
+      "text": "Suggest one reason why the price of kopi rose by a smaller percentage than the price of coffee beans.",
+      "marks": 1,
+      "ans": "Beans are only one part of the cost of a cup of kopi (rent, labour, milk and sugar make up the rest), so a large rise in bean prices causes a smaller rise in total cost.",
+      "work": ""
+     },
+     {
+      "label": "(b)",
+      "text": "Using a demand and supply diagram, explain how the events in Extract 1 affected the world market for coffee beans.",
+      "marks": 3,
+      "ans": "Droughts and disease reduce supply: S shifts left (1). Rising Asian demand shifts D right (1). Both raise the equilibrium price; diagram correctly labelled with higher P (1). (Effect on quantity indeterminate.)",
+      "work": ""
+     },
+     {
+      "label": "(c)",
+      "text": "Extract 2 suggests that hawkers raised kopi prices without losing many customers. Using the concept of price elasticity of demand, explain why.",
+      "marks": 4,
+      "ans": "Demand for kopi is price-inelastic (PED &lt; 1) (1) because it is habitual / a daily routine (1) and takes a very small proportion of income (1); so a rise in price causes a less than proportionate fall in quantity demanded and total revenue rises (1).",
+      "work": ""
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": "1–6",
+    "topic": "Essay questions",
+    "fig": "",
+    "block": true,
+    "text": "Answer three questions, at least one from each section. Each carries 25 marks.",
+    "parts": [
+     {
+      "label": "(1)",
+      "text": "(a) Explain how the price elasticities of demand and supply affect the incidence of an indirect tax. [10]<br>(b) Discuss whether a tax on sugary drinks is the best policy to reduce their consumption. [15]",
+      "marks": 25,
+      "ans": "See the outline.",
+      "work": "(a) Tax shifts supply up by the tax; when demand is more inelastic than supply, consumers bear more of the tax, and vice versa; diagrams for both cases. (b) Tax raises price; effect depends on PED (habitual drinks may be inelastic); revenue can fund health campaigns; alternatives: labelling (e.g. nutrition grades), advertising bans, education, reformulation rules; evaluate effectiveness, equity (regressive) and information failure; judgement."
+     },
+     {
+      "label": "(2)",
+      "text": "(a) Explain why firms in an oligopoly may use non-price competition rather than price competition. [10]<br>(b) Discuss whether large firms are always more efficient than small firms. [15]",
+      "marks": 25,
+      "ans": "See the outline.",
+      "work": "(a) Interdependence; kinked demand curve and fear of price wars; price rigidity; non-price competition through branding, loyalty programmes, product features builds market share without retaliation. (b) Economies of scale, R&amp;D, dynamic efficiency vs diseconomies of scale, X-inefficiency, allocative inefficiency from market power; small firms can be flexible, niche, closer to customers; judgement depends on industry, contestability and regulation."
+     },
+     {
+      "label": "(3)",
+      "text": "(a) Explain, using examples, why the free market fails to provide public goods. [10]<br>(b) Discuss whether government provision is the best way to correct market failure in healthcare. [15]",
+      "marks": 25,
+      "ans": "See the outline.",
+      "work": "(a) Non-rivalry and non-excludability, free-rider problem, no effective demand signalled, e.g. street lighting, national defence. (b) Healthcare: positive externalities, information failure, merit good; government provision ensures access but may cause overconsumption, long waits, high fiscal cost; alternatives: subsidies, compulsory savings and insurance, regulation; mixed systems; judgement on efficiency and equity."
+     }
+    ]
+   }
+  ]
  }
 }
