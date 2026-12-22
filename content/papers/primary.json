@@ -1657,5 +1657,338 @@
     ]
    }
   ]
+ },
+ "p4-science": {
+  "papers": [
+   {
+    "name": "Booklets A and B",
+    "title": "Multiple-choice and Structured Questions",
+    "dur": "1 hour 45 minutes",
+    "marks": 100,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 2,
+      "topic": "Matter",
+      "slug": "p4-science:matter"
+     },
+     {
+      "n": 2,
+      "marks": 2,
+      "topic": "States of matter",
+      "slug": "p4-science:matter"
+     },
+     {
+      "n": 3,
+      "marks": 2,
+      "topic": "Matter",
+      "slug": "p4-science:matter"
+     },
+     {
+      "n": 4,
+      "marks": 2,
+      "topic": "States of matter",
+      "slug": "p4-science:matter"
+     },
+     {
+      "n": 5,
+      "marks": 2,
+      "topic": "Matter",
+      "slug": "p4-science:matter"
+     },
+     {
+      "n": 6,
+      "marks": 2,
+      "topic": "Heat and temperature",
+      "slug": "p4-science:heat-temperature"
+     },
+     {
+      "n": 7,
+      "marks": 2,
+      "topic": "Heat flow",
+      "slug": "p4-science:heat-temperature"
+     },
+     {
+      "n": 8,
+      "marks": 2,
+      "topic": "Conductors of heat",
+      "slug": "p4-science:heat-temperature"
+     },
+     {
+      "n": 9,
+      "marks": 2,
+      "topic": "Conductors of heat",
+      "slug": "p4-science:heat-temperature"
+     },
+     {
+      "n": 10,
+      "marks": 2,
+      "topic": "Expansion",
+      "slug": "p4-science:heat-temperature"
+     },
+     {
+      "n": 11,
+      "marks": 2,
+      "topic": "Expansion",
+      "slug": "p4-science:heat-temperature"
+     },
+     {
+      "n": 12,
+      "marks": 2,
+      "topic": "Light",
+      "slug": "p4-science:light-shadows"
+     },
+     {
+      "n": 13,
+      "marks": 2,
+      "topic": "Shadows",
+      "slug": "p4-science:light-shadows"
+     },
+     {
+      "n": 14,
+      "marks": 2,
+      "topic": "Light",
+      "slug": "p4-science:light-shadows"
+     },
+     {
+      "n": 15,
+      "marks": 2,
+      "topic": "Shadows",
+      "slug": "p4-science:light-shadows"
+     },
+     {
+      "n": 16,
+      "marks": 2,
+      "topic": "Plant parts",
+      "slug": "p4-science:plant-parts-functions"
+     },
+     {
+      "n": 17,
+      "marks": 2,
+      "topic": "Plant parts",
+      "slug": "p4-science:plant-parts-functions"
+     },
+     {
+      "n": 18,
+      "marks": 2,
+      "topic": "Plant parts",
+      "slug": "p4-science:plant-parts-functions"
+     },
+     {
+      "n": 19,
+      "marks": 2,
+      "topic": "Plant parts",
+      "slug": "p4-science:plant-parts-functions"
+     },
+     {
+      "n": 20,
+      "marks": 2,
+      "topic": "Digestive system",
+      "slug": "p4-science:digestive-system"
+     },
+     {
+      "n": 21,
+      "marks": 2,
+      "topic": "Digestive system",
+      "slug": "p4-science:digestive-system"
+     },
+     {
+      "n": 22,
+      "marks": 2,
+      "topic": "Digestive system",
+      "slug": "p4-science:digestive-system"
+     },
+     {
+      "n": 23,
+      "marks": 2,
+      "topic": "Digestive system",
+      "slug": "p4-science:digestive-system"
+     },
+     {
+      "n": 24,
+      "marks": 2,
+      "topic": "Digestive system",
+      "slug": "p4-science:digestive-system"
+     },
+     {
+      "n": 25,
+      "marks": 2,
+      "topic": "Life cycles",
+      "slug": "p4-science:life-cycles"
+     },
+     {
+      "n": 26,
+      "marks": 2,
+      "topic": "Life cycles",
+      "slug": "p4-science:life-cycles"
+     },
+     {
+      "n": 27,
+      "marks": 2,
+      "topic": "Life cycles",
+      "slug": "p4-science:life-cycles"
+     },
+     {
+      "n": 28,
+      "marks": 2,
+      "topic": "Germination",
+      "slug": "p4-science:life-cycles"
+     },
+     {
+      "n": 29,
+      "marks": 2,
+      "topic": "Fair tests",
+      "slug": "p4-science:experiments-answering"
+     },
+     {
+      "n": 30,
+      "marks": 2,
+      "topic": "Shadows: data",
+      "slug": "p4-science:experiments-answering"
+     },
+     {
+      "n": 31,
+      "marks": 4,
+      "topic": "States of matter",
+      "slug": "p4-science:matter"
+     },
+     {
+      "n": 32,
+      "marks": 4,
+      "topic": "Heat: conductors",
+      "slug": "p4-science:heat-temperature"
+     },
+     {
+      "n": 33,
+      "marks": 4,
+      "topic": "Heat: expansion",
+      "slug": "p4-science:heat-temperature"
+     },
+     {
+      "n": 34,
+      "marks": 4,
+      "topic": "Light and shadows",
+      "slug": "p4-science:light-shadows"
+     },
+     {
+      "n": 35,
+      "marks": 4,
+      "topic": "Plant parts",
+      "slug": "p4-science:plant-parts-functions"
+     },
+     {
+      "n": 36,
+      "marks": 4,
+      "topic": "Digestive system",
+      "slug": "p4-science:digestive-system"
+     },
+     {
+      "n": 37,
+      "marks": 4,
+      "topic": "Life cycles",
+      "slug": "p4-science:life-cycles"
+     },
+     {
+      "n": 38,
+      "marks": 4,
+      "topic": "Germination",
+      "slug": "p4-science:life-cycles"
+     },
+     {
+      "n": 39,
+      "marks": 4,
+      "topic": "Heat: conductors",
+      "slug": "p4-science:heat-temperature"
+     },
+     {
+      "n": 40,
+      "marks": 4,
+      "topic": "Shadows and the sun",
+      "slug": "p4-science:light-shadows"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Booklets A and B",
+    "n": 30,
+    "topic": "Shadows: data",
+    "fig": "",
+    "block": true,
+    "text": "<p>Jia Hui changed the distance between a torch and a toy and measured the height of the shadow.<table class=\"dt\" style=\"border-collapse:collapse;margin:2mm 0;font-size:10pt\"><tr><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">distance of torch from toy (cm)</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">10</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">20</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">30</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">40</th></tr><tr><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">height of shadow (cm)</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">24</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">16</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">12</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">10</td></tr></table>What do the results show?</p><p><b>(1)</b>&nbsp; The shadow gets taller as the torch moves away.<br><b>(2)</b>&nbsp; The distance does not affect the shadow.<br><b>(3)</b>&nbsp; The shadow gets shorter as the torch moves away.<br><b>(4)</b>&nbsp; The shadow is always 10 cm tall.</p>",
+    "parts": [
+     {
+      "label": "",
+      "text": "Choose (1), (2), (3) or (4).",
+      "marks": 2,
+      "ans": "(3) The shadow gets shorter as the torch moves away.",
+      "work": "As the distance increases from 10 cm to 40 cm, the shadow decreases from 24 cm to 10 cm."
+     }
+    ]
+   },
+   {
+    "paper": "Booklets A and B",
+    "n": 33,
+    "topic": "Heat: expansion",
+    "fig": "",
+    "block": true,
+    "text": "A balloon was stretched over the mouth of an empty glass bottle. The bottle was placed in a basin of hot water and the balloon became bigger.",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Explain why the balloon became bigger.",
+      "marks": 2,
+      "ans": "The air in the bottle gained heat from the hot water; it expanded and moved into the balloon.",
+      "work": ""
+     },
+     {
+      "label": "(b)",
+      "text": "The bottle was then moved into a basin of ice water. What would happen to the balloon? Explain why.",
+      "marks": 2,
+      "ans": "The balloon would become smaller; the air lost heat and contracted.",
+      "work": ""
+     }
+    ]
+   },
+   {
+    "paper": "Booklets A and B",
+    "n": 39,
+    "topic": "Heat: conductors",
+    "fig": "",
+    "block": true,
+    "text": "Rods of copper, steel and glass of the same length and thickness were placed in hot water. A pin was stuck to the top of each rod with wax. The time taken for each pin to drop was recorded.<table class=\"dt\" style=\"border-collapse:collapse;margin:2mm 0;font-size:10pt\"><tr><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">rod</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">time for pin to drop (min)</th></tr><tr><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">copper</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">2</td></tr><tr><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">steel</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">5</td></tr><tr><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">glass</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">did not drop after 15 min</td></tr></table>",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Which material is the best conductor of heat?",
+      "marks": 1,
+      "ans": "Copper.",
+      "work": ""
+     },
+     {
+      "label": "(b)",
+      "text": "Explain how the results show this.",
+      "marks": 1,
+      "ans": "The pin on the copper rod dropped first, because the wax melted fastest.",
+      "work": ""
+     },
+     {
+      "label": "(c)",
+      "text": "Which material would be best for the base of a cooking pot? Give a reason.",
+      "marks": 1,
+      "ans": "Copper; it conducts heat quickly to the food.",
+      "work": "Both needed"
+     },
+     {
+      "label": "(d)",
+      "text": "Why did the pin on the glass rod not drop?",
+      "marks": 1,
+      "ans": "Glass is a poor conductor of heat, so not enough heat reached the wax to melt it.",
+      "work": ""
+     }
+    ]
+   }
+  ]
  }
 }
