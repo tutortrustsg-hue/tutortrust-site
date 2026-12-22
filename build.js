@@ -252,9 +252,10 @@ const GA4 = (() => { try { const id = String(readJSON("content/settings/analytic
 const GA4_TAG = GA4 ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${GA4}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","${GA4}");</script>\n` : "";
 // OpenAI (ChatGPT ads) measurement pixel. lead_created is fired from assets/track.js on form success and WhatsApp / phone / email taps.
+// The SDK file loads after the page has loaded (calls queue in oaiq.q until then), so it never competes with the main image.
 // debug stays off. country SG is sent with every init so Event Quality has a country even before a form is filled in.
 const OAI_PIXEL = (() => { try { const id = String(readJSON("content/settings/analytics.json").openai_pixel_id || "").trim(); return /^[A-Za-z0-9_-]{8,64}$/.test(id) ? id : ""; } catch (e) { return ""; } })();
-const OAI_TAG = OAI_PIXEL ? `<script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var j=d.createElement(s);j.async=1;j.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(j,f);}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");window.ttOaiPixel="${OAI_PIXEL}";oaiq("init",{pixelId:"${OAI_PIXEL}",user:{country:"SG"}});</script>\n` : "";
+const OAI_TAG = OAI_PIXEL ? `<script>!function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var g=function(){var j=d.createElement(s);j.async=1;j.src=u;d.head.appendChild(j)};if(d.readyState==="complete")setTimeout(g,1);else w.addEventListener("load",function(){setTimeout(g,1)});}(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");window.ttOaiPixel="${OAI_PIXEL}";oaiq("init",{pixelId:"${OAI_PIXEL}",user:{country:"SG"}});</script>\n` : "";
 function injectTracking(html, depth) {
   const block = `${OAI_TAG}<script src="${up(depth)}assets/oai-match.js" defer></script>\n<script src="${up(depth)}assets/track.js" defer></script>\n`;
   if (/<meta name="viewport"[^>]*>/.test(html)) return html.replace(/<meta name="viewport"[^>]*>/, m => m + "\n" + block);
