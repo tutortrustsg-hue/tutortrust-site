@@ -1293,5 +1293,369 @@
     ]
    }
   ]
+ },
+ "p4-maths": {
+  "papers": [
+   {
+    "name": "Paper 1",
+    "title": "Booklets A and B",
+    "dur": "1 hour",
+    "marks": 50,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 1,
+      "topic": "Whole numbers: place value",
+      "slug": "p4-maths:whole-numbers"
+     },
+     {
+      "n": 2,
+      "marks": 1,
+      "topic": "Whole numbers: rounding",
+      "slug": "p4-maths:whole-numbers"
+     },
+     {
+      "n": 3,
+      "marks": 1,
+      "topic": "Factors",
+      "slug": "p4-maths:factors-multiples"
+     },
+     {
+      "n": 4,
+      "marks": 1,
+      "topic": "Multiples",
+      "slug": "p4-maths:factors-multiples"
+     },
+     {
+      "n": 5,
+      "marks": 1,
+      "topic": "Fractions",
+      "slug": "p4-maths:fractions"
+     },
+     {
+      "n": 6,
+      "marks": 1,
+      "topic": "Decimals",
+      "slug": "p4-maths:decimals"
+     },
+     {
+      "n": 7,
+      "marks": 1,
+      "topic": "Decimals: place value",
+      "slug": "p4-maths:decimals"
+     },
+     {
+      "n": 8,
+      "marks": 1,
+      "topic": "Angles",
+      "slug": "p4-maths:angles"
+     },
+     {
+      "n": 9,
+      "marks": 1,
+      "topic": "Symmetry",
+      "slug": "p4-maths:symmetry"
+     },
+     {
+      "n": 10,
+      "marks": 1,
+      "topic": "Whole numbers",
+      "slug": "p4-maths:whole-numbers"
+     },
+     {
+      "n": 11,
+      "marks": 2,
+      "topic": "Fractions",
+      "slug": "p4-maths:fractions"
+     },
+     {
+      "n": 12,
+      "marks": 2,
+      "topic": "Fraction of a set",
+      "slug": "p4-maths:fractions"
+     },
+     {
+      "n": 13,
+      "marks": 2,
+      "topic": "Area and perimeter",
+      "slug": "p4-maths:area-perimeter"
+     },
+     {
+      "n": 14,
+      "marks": 2,
+      "topic": "Decimals",
+      "slug": "p4-maths:decimals"
+     },
+     {
+      "n": 15,
+      "marks": 2,
+      "topic": "Decimals",
+      "slug": "p4-maths:decimals"
+     },
+     {
+      "n": 16,
+      "marks": 2,
+      "topic": "Angles: turns",
+      "slug": "p4-maths:angles"
+     },
+     {
+      "n": 17,
+      "marks": 2,
+      "topic": "Multiplication",
+      "slug": "p4-maths:whole-numbers"
+     },
+     {
+      "n": 18,
+      "marks": 2,
+      "topic": "Division",
+      "slug": "p4-maths:whole-numbers"
+     },
+     {
+      "n": 19,
+      "marks": 2,
+      "topic": "Multiplication",
+      "slug": "p4-maths:whole-numbers"
+     },
+     {
+      "n": 20,
+      "marks": 2,
+      "topic": "Subtraction",
+      "slug": "p4-maths:whole-numbers"
+     },
+     {
+      "n": 21,
+      "marks": 2,
+      "topic": "Factors",
+      "slug": "p4-maths:factors-multiples"
+     },
+     {
+      "n": 22,
+      "marks": 2,
+      "topic": "Fractions",
+      "slug": "p4-maths:fractions"
+     },
+     {
+      "n": 23,
+      "marks": 2,
+      "topic": "Fractions",
+      "slug": "p4-maths:fractions"
+     },
+     {
+      "n": 24,
+      "marks": 2,
+      "topic": "Decimals and fractions",
+      "slug": "p4-maths:decimals"
+     },
+     {
+      "n": 25,
+      "marks": 2,
+      "topic": "Decimals: rounding",
+      "slug": "p4-maths:decimals"
+     },
+     {
+      "n": 26,
+      "marks": 2,
+      "topic": "Fraction of a set",
+      "slug": "p4-maths:fractions"
+     },
+     {
+      "n": 27,
+      "marks": 2,
+      "topic": "Squares",
+      "slug": "p4-maths:rectangles-squares"
+     },
+     {
+      "n": 28,
+      "marks": 2,
+      "topic": "Decimals: measurement",
+      "slug": "p4-maths:decimals"
+     },
+     {
+      "n": 29,
+      "marks": 2,
+      "topic": "Multiples",
+      "slug": "p4-maths:factors-multiples"
+     },
+     {
+      "n": 30,
+      "marks": 2,
+      "topic": "Angles: 8-point compass",
+      "slug": "p4-maths:angles"
+     }
+    ]
+   },
+   {
+    "name": "Paper 2",
+    "title": "Short-answer and Structured Questions",
+    "dur": "1 hour 15 minutes",
+    "marks": 50,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 2,
+      "topic": "Whole numbers",
+      "slug": "p4-maths:whole-numbers"
+     },
+     {
+      "n": 2,
+      "marks": 2,
+      "topic": "Decimals",
+      "slug": "p4-maths:decimals"
+     },
+     {
+      "n": 3,
+      "marks": 2,
+      "topic": "Fraction of a set",
+      "slug": "p4-maths:fractions"
+     },
+     {
+      "n": 4,
+      "marks": 2,
+      "topic": "Money",
+      "slug": "p4-maths:decimals"
+     },
+     {
+      "n": 5,
+      "marks": 2,
+      "topic": "Area",
+      "slug": "p4-maths:area-perimeter"
+     },
+     {
+      "n": 6,
+      "marks": 4,
+      "topic": "Word problems: models",
+      "slug": "p4-maths:word-problems-models"
+     },
+     {
+      "n": 7,
+      "marks": 3,
+      "topic": "Fractions: word problem",
+      "slug": "p4-maths:fractions"
+     },
+     {
+      "n": 8,
+      "marks": 4,
+      "topic": "Tables",
+      "slug": "p4-maths:tables-line-graphs"
+     },
+     {
+      "n": 9,
+      "marks": 4,
+      "topic": "Decimals",
+      "slug": "p4-maths:decimals"
+     },
+     {
+      "n": 10,
+      "marks": 4,
+      "topic": "Area and perimeter",
+      "slug": "p4-maths:area-perimeter"
+     },
+     {
+      "n": 11,
+      "marks": 4,
+      "topic": "Multiples",
+      "slug": "p4-maths:factors-multiples"
+     },
+     {
+      "n": 12,
+      "marks": 4,
+      "topic": "Word problems: models",
+      "slug": "p4-maths:word-problems-models"
+     },
+     {
+      "n": 13,
+      "marks": 4,
+      "topic": "Angles: 8-point compass",
+      "slug": "p4-maths:angles"
+     },
+     {
+      "n": 14,
+      "marks": 5,
+      "topic": "Fractions: word problem",
+      "slug": "p4-maths:fractions"
+     },
+     {
+      "n": 15,
+      "marks": 4,
+      "topic": "Division with remainder",
+      "slug": "p4-maths:whole-numbers"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Paper 1",
+    "n": 13,
+    "topic": "Area and perimeter",
+    "fig": "",
+    "block": true,
+    "text": "<p>A rectangle has a perimeter of 30 cm. Its length is 9 cm. What is its area?</p><p><b>(1)</b>&nbsp; 54 cm²<br><b>(2)</b>&nbsp; 81 cm²<br><b>(3)</b>&nbsp; 270 cm²<br><b>(4)</b>&nbsp; 21 cm²</p>",
+    "parts": [
+     {
+      "label": "",
+      "text": "Choose (1), (2), (3) or (4).",
+      "marks": 2,
+      "ans": "(1) 54 cm²",
+      "work": "Length + breadth = 15 cm, so breadth = 6 cm; 9 × 6 = 54 cm²"
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": 10,
+    "topic": "Area and perimeter",
+    "fig": "<svg class=\"fig\" viewBox=\"0 0 380 260\" width=\"72mm\" height=\"49.3mm\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\" font-size=\"13\" stroke-linecap=\"round\"><polygon points=\"40.0,30.0 200.0,30.0 200.0,110.0 320.0,110.0 320.0,230.0 40.0,230.0\" fill=\"#e8effc\" stroke=\"#111\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><text x=\"120.0\" y=\"22.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\">8 cm</text><text x=\"180.0\" y=\"250.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\">14 cm</text><text x=\"14.0\" y=\"135.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\">10 cm</text><text x=\"346.0\" y=\"175.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\">6 cm</text></svg>",
+    "block": true,
+    "text": "The figure is made up of two rectangles. All the corners are right angles. (The figure is not drawn to scale.)",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Find the perimeter of the figure.",
+      "marks": 2,
+      "ans": "48 cm",
+      "work": "Missing sides: 14 − 8 = 6 cm and 10 − 6 = 4 cm [M1]; 8 + 4 + 6 + 6 + 14 + 10"
+     },
+     {
+      "label": "(b)",
+      "text": "Find the area of the figure.",
+      "marks": 2,
+      "ans": "116 cm²",
+      "work": "14 × 10 = 140 [M1]; 140 − 6 × 4"
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": 14,
+    "topic": "Fractions: word problem",
+    "fig": "",
+    "block": true,
+    "text": "A tank was <span class=\"fr\"><span>3</span><span>4</span></span> full of water. After 18 ℓ of water was used, the tank was <span class=\"fr\"><span>1</span><span>2</span></span> full.",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "What fraction of the tank was used?",
+      "marks": 1,
+      "ans": "<span class=\"fr\"><span>1</span><span>4</span></span>",
+      "work": "<span class=\"fr\"><span>3</span><span>4</span></span> − <span class=\"fr\"><span>1</span><span>2</span></span>"
+     },
+     {
+      "label": "(b)",
+      "text": "How much water can the tank hold when it is full?",
+      "marks": 2,
+      "ans": "72 ℓ",
+      "work": "<span class=\"fr\"><span>1</span><span>4</span></span> of the tank = 18 ℓ [M1]; 18 × 4"
+     },
+     {
+      "label": "(c)",
+      "text": "How much more water is needed to fill the tank now?",
+      "marks": 2,
+      "ans": "36 ℓ",
+      "work": "<span class=\"fr\"><span>1</span><span>2</span></span> of 72 ℓ [M1]"
+     }
+    ]
+   }
+  ]
  }
 }
