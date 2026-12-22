@@ -2981,5 +2981,308 @@
     ]
    }
   ]
+ },
+ "p3-science": {
+  "papers": [
+   {
+    "name": "Booklets A and B",
+    "title": "Multiple-choice and Structured Questions",
+    "dur": "1 hour 30 minutes",
+    "marks": 80,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 2,
+      "topic": "Living things",
+      "slug": "p3-science:living-and-non-living-things"
+     },
+     {
+      "n": 2,
+      "marks": 2,
+      "topic": "Living and non-living things",
+      "slug": "p3-science:living-and-non-living-things"
+     },
+     {
+      "n": 3,
+      "marks": 2,
+      "topic": "Living things",
+      "slug": "p3-science:living-and-non-living-things"
+     },
+     {
+      "n": 4,
+      "marks": 2,
+      "topic": "Living things",
+      "slug": "p3-science:living-and-non-living-things"
+     },
+     {
+      "n": 5,
+      "marks": 2,
+      "topic": "Classifying animals",
+      "slug": "p3-science:classifying-animals"
+     },
+     {
+      "n": 6,
+      "marks": 2,
+      "topic": "Classifying animals",
+      "slug": "p3-science:classifying-animals"
+     },
+     {
+      "n": 7,
+      "marks": 2,
+      "topic": "Classifying animals",
+      "slug": "p3-science:classifying-animals"
+     },
+     {
+      "n": 8,
+      "marks": 2,
+      "topic": "Classifying animals",
+      "slug": "p3-science:classifying-animals"
+     },
+     {
+      "n": 9,
+      "marks": 2,
+      "topic": "Classifying animals",
+      "slug": "p3-science:classifying-animals"
+     },
+     {
+      "n": 10,
+      "marks": 2,
+      "topic": "Classifying animals",
+      "slug": "p3-science:classifying-animals"
+     },
+     {
+      "n": 11,
+      "marks": 2,
+      "topic": "Classifying animals",
+      "slug": "p3-science:classifying-animals"
+     },
+     {
+      "n": 12,
+      "marks": 2,
+      "topic": "Classifying plants",
+      "slug": "p3-science:classifying-plants"
+     },
+     {
+      "n": 13,
+      "marks": 2,
+      "topic": "Plants",
+      "slug": "p3-science:classifying-plants"
+     },
+     {
+      "n": 14,
+      "marks": 2,
+      "topic": "Fungi",
+      "slug": "p3-science:fungi-and-bacteria"
+     },
+     {
+      "n": 15,
+      "marks": 2,
+      "topic": "Fungi",
+      "slug": "p3-science:fungi-and-bacteria"
+     },
+     {
+      "n": 16,
+      "marks": 2,
+      "topic": "Bacteria",
+      "slug": "p3-science:fungi-and-bacteria"
+     },
+     {
+      "n": 17,
+      "marks": 2,
+      "topic": "Fungi and bacteria",
+      "slug": "p3-science:fungi-and-bacteria"
+     },
+     {
+      "n": 18,
+      "marks": 2,
+      "topic": "Materials",
+      "slug": "p3-science:materials"
+     },
+     {
+      "n": 19,
+      "marks": 2,
+      "topic": "Materials",
+      "slug": "p3-science:materials"
+     },
+     {
+      "n": 20,
+      "marks": 2,
+      "topic": "Materials",
+      "slug": "p3-science:materials"
+     },
+     {
+      "n": 21,
+      "marks": 2,
+      "topic": "Materials",
+      "slug": "p3-science:materials"
+     },
+     {
+      "n": 22,
+      "marks": 2,
+      "topic": "Magnets",
+      "slug": "p3-science:magnets"
+     },
+     {
+      "n": 23,
+      "marks": 2,
+      "topic": "Magnets",
+      "slug": "p3-science:magnets"
+     },
+     {
+      "n": 24,
+      "marks": 2,
+      "topic": "Magnets",
+      "slug": "p3-science:magnets"
+     },
+     {
+      "n": 25,
+      "marks": 2,
+      "topic": "Fair tests",
+      "slug": "p3-science:fair-tests-and-answering"
+     },
+     {
+      "n": 26,
+      "marks": 3,
+      "topic": "Living and non-living things",
+      "slug": "p3-science:living-and-non-living-things"
+     },
+     {
+      "n": 27,
+      "marks": 3,
+      "topic": "Classifying animals",
+      "slug": "p3-science:classifying-animals"
+     },
+     {
+      "n": 28,
+      "marks": 3,
+      "topic": "Classifying plants",
+      "slug": "p3-science:classifying-plants"
+     },
+     {
+      "n": 29,
+      "marks": 3,
+      "topic": "Fungi",
+      "slug": "p3-science:fungi-and-bacteria"
+     },
+     {
+      "n": 30,
+      "marks": 3,
+      "topic": "Bacteria",
+      "slug": "p3-science:fungi-and-bacteria"
+     },
+     {
+      "n": 31,
+      "marks": 3,
+      "topic": "Materials",
+      "slug": "p3-science:materials"
+     },
+     {
+      "n": 32,
+      "marks": 3,
+      "topic": "Materials: absorbency",
+      "slug": "p3-science:materials"
+     },
+     {
+      "n": 33,
+      "marks": 3,
+      "topic": "Magnets",
+      "slug": "p3-science:magnets"
+     },
+     {
+      "n": 34,
+      "marks": 3,
+      "topic": "Magnets: strength",
+      "slug": "p3-science:magnets"
+     },
+     {
+      "n": 35,
+      "marks": 3,
+      "topic": "Living things: growth",
+      "slug": "p3-science:living-and-non-living-things"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Booklets A and B",
+    "n": 10,
+    "topic": "Classifying animals",
+    "fig": "",
+    "block": true,
+    "text": "<p>A lizard has dry, scaly skin and lays eggs with shells on land. Which group does it belong to?</p><p><b>(1)</b>&nbsp; amphibians<br><b>(2)</b>&nbsp; reptiles<br><b>(3)</b>&nbsp; mammals<br><b>(4)</b>&nbsp; fish</p>",
+    "parts": [
+     {
+      "label": "",
+      "text": "Choose (1), (2), (3) or (4).",
+      "marks": 2,
+      "ans": "(2) reptiles",
+      "work": "Dry scaly skin and shelled eggs on land: reptiles."
+     }
+    ]
+   },
+   {
+    "paper": "Booklets A and B",
+    "n": 29,
+    "topic": "Fungi",
+    "fig": "",
+    "block": true,
+    "text": "Two similar slices of bread were left for 4 days. Slice A was kept in a warm, damp place. Slice B was kept in a warm, dry place. Black fuzzy patches grew only on slice A.",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "What are the black fuzzy patches?",
+      "marks": 1,
+      "ans": "Mould (a fungus).",
+      "work": ""
+     },
+     {
+      "label": "(b)",
+      "text": "What does the experiment show?",
+      "marks": 1,
+      "ans": "Mould (fungi) needs water / moisture to grow.",
+      "work": ""
+     },
+     {
+      "label": "(c)",
+      "text": "Suggest one way to stop bread from turning mouldy quickly.",
+      "marks": 1,
+      "ans": "Keep it in a refrigerator / in a dry, airtight container.",
+      "work": ""
+     }
+    ]
+   },
+   {
+    "paper": "Booklets A and B",
+    "n": 32,
+    "topic": "Materials: absorbency",
+    "fig": "",
+    "block": true,
+    "text": "Ravi dipped three pieces of cloth, A, B and C, into water for 1 minute. He then squeezed each one and measured the water that came out.<table class=\"dt\" style=\"border-collapse:collapse;margin:2mm 0;font-size:10pt\"><tr><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">cloth</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">A</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">B</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">C</th></tr><tr><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">water squeezed out (ml)</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">15</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">40</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">25</td></tr></table>",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Which cloth absorbed the most water?",
+      "marks": 1,
+      "ans": "B.",
+      "work": ""
+     },
+     {
+      "label": "(b)",
+      "text": "Which cloth would make the best towel? Give a reason.",
+      "marks": 1,
+      "ans": "B; it absorbs the most water.",
+      "work": "Both needed"
+     },
+     {
+      "label": "(c)",
+      "text": "State one thing he should keep the same to make it a fair test.",
+      "marks": 1,
+      "ans": "The size of each cloth / the time each cloth was dipped / the amount of water.",
+      "work": "Any one"
+     }
+    ]
+   }
+  ]
  }
 }
