@@ -1,0 +1,307 @@
+{
+"source": "MOE, 2027 JAE course list: net L1R5 range for previous (2026) JAE",
+"checked": "2026-12-23",
+"jae": "2026",
+"appliesTo": "2027 JAE",
+"colleges": [
+{
+"name": "Anderson Serangoon Junior College",
+"arts": {
+"code": "39A",
+"lo": 7,
+"hi": 10,
+"vacant": false
+},
+"science": {
+"code": "39S",
+"lo": 3,
+"hi": 9,
+"vacant": false
+},
+"ib": null
+},
+{
+"name": "Anglo-Chinese Junior College",
+"arts": {
+"code": "22A",
+"lo": 4,
+"hi": 9,
+"vacant": false
+},
+"science": {
+"code": "22S",
+"lo": 2,
+"hi": 7,
+"vacant": false
+},
+"ib": null
+},
+{
+"name": "Anglo-Chinese School (Independent)",
+"arts": null,
+"science": null,
+"ib": {
+"code": "51I",
+"lo": 2,
+"hi": 5,
+"vacant": false
+}
+},
+{
+"name": "Catholic Junior College",
+"arts": {
+"code": "23A",
+"lo": 5,
+"hi": 12,
+"vacant": false
+},
+"science": {
+"code": "23S",
+"lo": 6,
+"hi": 11,
+"vacant": false
+},
+"ib": null
+},
+{
+"name": "Dunman High School",
+"arts": {
+"code": "44A",
+"lo": 6,
+"hi": 8,
+"vacant": false
+},
+"science": {
+"code": "44S",
+"lo": 4,
+"hi": 6,
+"vacant": false
+},
+"ib": null
+},
+{
+"name": "Eunoia Junior College",
+"arts": {
+"code": "38A",
+"lo": 2,
+"hi": 6,
+"vacant": false
+},
+"science": {
+"code": "38S",
+"lo": 2,
+"hi": 5,
+"vacant": false
+},
+"ib": null
+},
+{
+"name": "Hwa Chong Institution",
+"arts": {
+"code": "24A",
+"lo": 2,
+"hi": 5,
+"vacant": false
+},
+"science": {
+"code": "24S",
+"lo": 2,
+"hi": 3,
+"vacant": false
+},
+"ib": null
+},
+{
+"name": "Jurong Pioneer Junior College",
+"arts": {
+"code": "40A",
+"lo": 9,
+"hi": 14,
+"vacant": false
+},
+"science": {
+"code": "40S",
+"lo": 4,
+"hi": 14,
+"vacant": false
+},
+"ib": null
+},
+{
+"name": "Nanyang Junior College",
+"arts": {
+"code": "26A",
+"lo": 2,
+"hi": 7,
+"vacant": false
+},
+"science": {
+"code": "26S",
+"lo": 2,
+"hi": 5,
+"vacant": false
+},
+"ib": null
+},
+{
+"name": "National Junior College",
+"arts": {
+"code": "27A",
+"lo": 4,
+"hi": 8,
+"vacant": false
+},
+"science": {
+"code": "27S",
+"lo": 2,
+"hi": 6,
+"vacant": false
+},
+"ib": null
+},
+{
+"name": "Raffles Institution",
+"arts": {
+"code": "28A",
+"lo": 2,
+"hi": 5,
+"vacant": false
+},
+"science": {
+"code": "28S",
+"lo": 2,
+"hi": 3,
+"vacant": false
+},
+"ib": null
+},
+{
+"name": "River Valley High School",
+"arts": {
+"code": "45A",
+"lo": 7,
+"hi": 9,
+"vacant": false
+},
+"science": {
+"code": "45S",
+"lo": 2,
+"hi": 8,
+"vacant": false
+},
+"ib": null
+},
+{
+"name": "St. Andrew's Junior College",
+"arts": {
+"code": "30A",
+"lo": 5,
+"hi": 10,
+"vacant": false
+},
+"science": {
+"code": "30S",
+"lo": 3,
+"hi": 8,
+"vacant": false
+},
+"ib": null
+},
+{
+"name": "St. Joseph's Institution",
+"arts": null,
+"science": null,
+"ib": {
+"code": "52I",
+"lo": 2,
+"hi": 6,
+"vacant": false
+}
+},
+{
+"name": "Tampines Meridian Junior College",
+"arts": {
+"code": "41A",
+"lo": 7,
+"hi": 12,
+"vacant": false
+},
+"science": {
+"code": "41S",
+"lo": 7,
+"hi": 12,
+"vacant": false
+},
+"ib": null
+},
+{
+"name": "Temasek Junior College",
+"arts": {
+"code": "32A",
+"lo": 6,
+"hi": 7,
+"vacant": false
+},
+"science": {
+"code": "32S",
+"lo": 2,
+"hi": 7,
+"vacant": false
+},
+"ib": null
+},
+{
+"name": "Victoria Junior College",
+"arts": {
+"code": "33A",
+"lo": 4,
+"hi": 8,
+"vacant": false
+},
+"science": {
+"code": "33S",
+"lo": 2,
+"hi": 6,
+"vacant": false
+},
+"ib": null
+},
+{
+"name": "Yishun Innova Junior College",
+"arts": {
+"code": "42A",
+"lo": 5,
+"hi": 20,
+"vacant": true
+},
+"science": {
+"code": "42S",
+"lo": 9,
+"hi": 18,
+"vacant": false
+},
+"ib": null
+}
+],
+"mi": {
+"name": "Millennia Institute",
+"arts": {
+"code": "43A",
+"lo": 10,
+"hi": 20,
+"vacant": false
+},
+"commerce": {
+"code": "43C",
+"lo": 10,
+"hi": 20,
+"vacant": true
+},
+"science": {
+"code": "43S",
+"lo": 9,
+"hi": 20,
+"vacant": true
+}
+}
+}

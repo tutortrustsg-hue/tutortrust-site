@@ -276,16 +276,23 @@ function finish(html, depth, cmsEntry) {   // editor hooks + award badge in the 
   html = html.replace(`<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;800&family=Noto+Sans+Tamil:wght@400;600;700;800&display=swap" media="print" onload="this.media='all'">`,
     `<script>(function(){var d=0;function L(){if(d)return;d=1;var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;800&family=Noto+Sans+Tamil:wght@400;600;700;800&display=swap";document.head.appendChild(l)}try{if(/zh|ta/.test(localStorage.getItem("tt-lang")||""))L()}catch(e){}document.addEventListener("change",function(e){if(e.target&&e.target.id==="langSel"&&/zh|ta/.test(e.target.value))L()})})();</script>`);
   // Free exam papers: a bright nav item in place of the Feedback anchor (Feedback stays on the homepage and in the footer)
-  html = html.replace(/<li><a href="([^"]*)#feedback" data-nav="feedback"[^>]*>Feedback<\/a><\/li>/, `<li><a href="$1resources/practice-papers/" data-nav="papers" class="nav-papers" data-cta="nav-papers">📝 <span class="np-x">Exam </span>Papers</a></li>`);
+  html = html.replace(/<li><a href="([^"]*)#feedback" data-nav="feedback"[^>]*>Feedback<\/a><\/li>/, `<li><a href="$1resources/practice-papers/" data-nav="papers" class="nav-papers" data-cta="nav-papers">📝 <span class="np-x">Exam </span>Papers</a></li>\n      <li><a href="$1free-tools/" data-nav="tools" class="nav-papers" data-cta="nav-tools">🧮 <span class="np-x">Free </span>Tools</a></li>`);
   // Learn with Tutu: a bright nav item next to Free Notes on every page
   html = html.replace(/(<li><a href="([^"]*)resources\/" data-nav="resources"[^>]*>Free Notes<\/a><\/li>)/, `$1\n          <li><a href="$2learn/" data-nav="learn" class="nav-games" data-cta="nav-learn">🐥 Kids Games</a></li>`);
   if (!html.includes(".nav-games{")) html = html.replace("</head>", `<style>.nav-games{background:#ffd23f!important;color:#1d2b53!important;border-radius:99px;padding:6px 12px!important;font-weight:700}.nav-papers{background:#e8eefc!important;color:#1f3c88!important;border-radius:99px;padding:6px 12px!important;font-weight:700}@media(max-width:1180px){.nav-papers .np-x{display:none}}.pp-banner{flex-wrap:wrap}@media(max-width:640px){.pp-banner>span:last-child{width:100%;text-align:center}}.topbar a.tb-papers{font-weight:700}.topbar a.tb-papers span{color:#ffd23f}.topbar a.tb-games span{color:#ffd23f}.topbar a.tb-s1{font-weight:700}.topbar a.tb-s1 span{color:#ffd23f}@media(max-width:640px){.topbar a[data-cta="topbar-report"],.topbar a.tb-games{display:none}}</style>\n</head>`);
   // Speed: below-the-fold logos load lazily
   html = html.replace(/<img (src="[^"]*images\/schools\/[^"]+")(?![^>]*loading=)/g, '<img loading="lazy" $1');
   // Top strip on every page: the two pages parents and AI answers should find first
-  html = html.replace('<div class="topbar">Pass with <span>flying colours</span></div>', `<div class="topbar"><a href="${up(depth)}get-a-tutor/" data-cta="topbar-get-a-tutor">Free tutor profiles in 24h · <span>$0 agency fee</span></a><a href="${up(depth)}tuition-rates/2027-report/" data-cta="topbar-report">New: <span>2027 tuition rates report</span></a><a class="tb-s1" href="${up(depth)}resources/preparing-for-secondary-1-after-posting-results/" data-cta="topbar-s1">S1 posting results out: <span>what to do next</span></a><a class="tb-papers" href="${up(depth)}resources/practice-papers/" data-cta="topbar-papers">📝 Free: <span>secondary exam papers + answers: Maths, English, Science, 华文</span></a></div>`);
+  html = html.replace('<div class="topbar">Pass with <span>flying colours</span></div>', `<div class="topbar"><a href="${up(depth)}get-a-tutor/" data-cta="topbar-get-a-tutor">Free tutor profiles in 24h · <span>$0 agency fee</span></a><a href="${up(depth)}tuition-rates/2027-report/" data-cta="topbar-report">New: <span>2027 tuition rates report</span></a><a class="tb-tools" href="${up(depth)}psle-score-calculator/" data-cta="topbar-tools">🧮 Free: <span>PSLE score calculator + school cut-offs</span></a><a class="tb-s1" href="${up(depth)}resources/preparing-for-secondary-1-after-posting-results/" data-cta="topbar-s1">S1 posting results out: <span>what to do next</span></a><a class="tb-papers" href="${up(depth)}resources/practice-papers/" data-cta="topbar-papers">📝 Free: <span>secondary exam papers + answers: Maths, English, Science, 华文</span></a></div>`);
   // Footer: Get a Tutor and the 2027 report beside the budget calculator
   html = html.replace(/(<li><a href="([^"]*)tuition-budget-calculator\/">Budget Calculator<\/a><\/li>)/, `$1\n          <li><a href="$2tuition-rates/2027-report/">2027 Rates Report</a></li>\n          <li><a href="$2get-a-tutor/">Get a Tutor in 24h</a></li>\n          <li><a href="$2learn/">Free Learning Games</a></li>\n          <li><a href="$2resources/practice-papers/">Free Exam Papers</a></li>\n          <li><a href="$2psle-score-calculator/">PSLE Score Calculator</a></li>\n          <li><a href="$2secondary-school-cut-off-points/">Sec School Cut-Off Points</a></li>`);
+  if (!html.includes("/*mob*/")) html = html.replace("</head>", `<style>/*mob*/input[type=checkbox],input[type=radio]{width:auto;padding:0;display:inline-block;vertical-align:middle;flex:none}body{overflow-x:clip}.topbar a[data-cta="topbar-report"]{display:none}
+@media(max-width:640px){.topbar{flex-wrap:nowrap;padding:6px 10px}.topbar>a{display:none!important}.topbar>a.tb-tools{display:block!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.page-hero{padding:28px 0 26px}.page-hero.slim{padding:24px 0 22px}.page-hero h1{font-size:1.68rem;line-height:1.18;margin:.3em 0 .35em}.page-hero .eyebrow{font-size:.72rem}.page-hero .hero-ico{width:44px;height:44px;border-radius:13px;margin-bottom:8px}
+.page-hero p{font-size:.98rem;line-height:1.55}.page-hero p:not(.article-meta):not(.crumbs){display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}.page-hero p.open{display:block;-webkit-line-clamp:unset}
+.hero .hero-grid{padding:26px 0 34px;gap:22px}.hero-img{order:0!important;aspect-ratio:16/9!important;border-radius:18px!important;box-shadow:0 14px 30px rgba(0,0,0,.25)!important}.hero h1{font-size:2rem;line-height:1.12}.hero p.sub{font-size:1.04rem}.hero .tag{margin:8px 0 16px}
+.section{padding-top:44px;padding-bottom:44px}.section-head h2,h2{font-size:clamp(1.35rem,5.4vw,1.75rem)}.btn-row .btn{flex:1 1 auto;justify-content:center}}</style>\n</head>`);
+  if (!html.includes("pHeroTap")) html = html.replace("</body>", `<script id="pHeroTap">document.addEventListener("click",function(e){var p=e.target.closest&&e.target.closest(".page-hero p");if(p&&!e.target.closest("a"))p.classList.toggle("open")})</script>\n</body>`);
   return html.replace("</body>", `<script src="${up(depth)}assets/cms-edit.js" defer></script>\n</body>`);
 }
 
@@ -629,10 +636,12 @@ function homeAnswers(h) {
 }
 const LOC = require("./tools/build-locations.js")({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG, ld });
 const locTeaser = LOC.teaser;
+const TOOLS = require("./tools/build-tools.js")({ BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG });
 const INTENT = require("./tools/build-intent-pages.js")({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG, ld, strip, RATE_ROWS, areas: LOC.areas });
 for (const r of handPages) {
   const depth = r.split("/").length - 1;
   let h = applyWording(fs.readFileSync(path.join(OUT, r), "utf8"), r);
+  if (r === "index.html") h = h.replace("<!--SCHOOL_LOGOS-->", `<div class="section" style="padding:22px 0 8px"><div class="wrap"><p style="margin:0 0 8px;font-weight:800;color:var(--ink)">Free tools for parents</p>${TOOLS.strip(0)}</div></div>\n  <!--SCHOOL_LOGOS-->`);
   if (r === "index.html") h = homeAnswers(homeData(h)).replace("<!--TESTIMONIALS-->", testiCards() + `\n      <p class="t-all"><a class="side-more" href="reviews/">All parent reviews on one page →</a></p>`);
   h = subjectFAQ(r, h);
   h = INTENT.inject(r, h, depth);
@@ -1236,7 +1245,7 @@ writeOut("resources/index.html", page({ depth: 1, nav: "resources", url: "/resou
   desc: "Free topical notes with PDF downloads for Primary, Secondary and JC students in Singapore: Maths, English, Science, GP and more, written by Tutor Trust SG tutors.",
   lds: [crumbLD([["Free Notes", "/resources/"]]), { "@context": "https://schema.org", "@type": "CollectionPage", url: BASE + "/resources/", name: "Free Study Notes", publisher: ORG,
     mainEntity: { "@type": "ItemList", itemListElement: NOTE_SETS.map((ns, i) => ({ "@type": "ListItem", position: i + 1, name: ns.title, url: `${BASE}/resources/${ns.id}/` })) } }],
-  main: tpl("resources").replace("{{NOTES}}", notes).replace("{{NOTES_LIST}}", notesList).replace("{{TOPICAL}}", NOTE_SETS.length ? `<div class="section white" id="topical-notes">
+  main: tpl("resources").replace("{{NOTES}}", notes).replace("{{NOTES_LIST}}", notesList).replace("{{TOPICAL}}", NOTE_SETS.length ? `<div class="section" style="padding:22px 0 6px"><div class="wrap">${TOOLS.strip(1)}</div></div><div class="section white" id="topical-notes">
     <div class="wrap">
       <div class="section-head"><span class="eyebrow">Topical notes · free PDFs</span><h2>Notes by level and subject</h2>
         <p class="lead">Pick your level and subject. Every topic has key ideas, worked examples and practice questions, with a free PDF to download.</p></div>
@@ -1904,6 +1913,7 @@ ${FAQS.map(([q, a]) => `        <details class="faq-d"><summary>${esc(q)}</summa
   }
 }
 require("./tools/build-learn.js")({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG, GA4_TAG });
+require("./tools/build-jae.js")({ ROOT, BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG });
 const COP = require("./tools/build-cop.js")({ ROOT, BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG });
 const PAPERS = require("./tools/build-papers.js")({ ROOT, BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG, stuckBox });
 

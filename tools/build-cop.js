@@ -27,7 +27,7 @@ module.exports = ({ ROOT, BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA
 .alc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:26px;align-items:start}
 .alc-form{background:var(--blue-deep);color:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow-lg);position:sticky;top:90px}
 .alc-form h2{color:#fff;font-size:1.3rem;margin:4px 0 14px}.alc-form label{display:block;font-weight:700;font-size:.92rem;margin:0 0 4px}
-.alc-subj{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;margin-bottom:10px}
+.alc-subj{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;margin-bottom:10px}
 .alc-subj select{padding:9px 10px;border-radius:10px;border:0;font:inherit;font-weight:700;min-width:92px}
 .alc-subj .fnd{font-size:.8rem;font-weight:600;display:flex;gap:4px;align-items:center;white-space:nowrap;color:#dbe4fa}
 .alc-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}.alc-row select{width:100%;padding:9px 10px;border-radius:10px;border:0;font:inherit}
@@ -50,7 +50,7 @@ module.exports = ({ ROOT, BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA
 .cop-src{font-size:.88rem;color:var(--muted);margin-top:10px}
 .al-t{border-collapse:collapse;background:#fff;width:100%;max-width:640px}.al-t td,.al-t th{border:1px solid var(--line);padding:8px 12px;text-align:center}.al-t th{background:var(--blue-soft)}
 @media(max-width:900px){.alc{grid-template-columns:1fr}.alc-form{position:static}.cop-bands{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:640px){.alc-subj{grid-template-columns:1fr auto}.alc-subj .fnd{grid-column:1/-1}.alc-l li{flex-direction:column;gap:2px}.cop-t{font-size:.85rem}.cop-t th,.cop-t td{padding:7px 6px}.alc-filt>*{flex:1 1 45%}}
+@media(max-width:640px){.alc-subj select{min-width:78px}.alc-l li{flex-direction:column;gap:2px}.cop-t{font-size:.85rem}.cop-t th,.cop-t td{padding:7px 6px}.alc-filt>*{flex:1 1 45%}}
 </style>`;
 
   const AL = [["1", "90 and above"], ["2", "85 to 89"], ["3", "80 to 84"], ["4", "75 to 79"], ["5", "65 to 74"], ["6", "45 to 64"], ["7", "20 to 44"], ["8", "Below 20"]];
