@@ -480,14 +480,16 @@
   var SPK = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   /* ---------- voices: a real Mandarin voice for Chinese (never Cantonese), a British/Singapore voice for English ---------- */
   var VO = { zh: null, en: null };
+  /* Novelty and robotic voices (Apple Eloquence and effects voices) mispronounce Mandarin badly, so they are never picked if anything better exists */
+  var NOVEL = /^(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|junior|ralph|kathy|fred)\b/i;
   function pickVoices() { var s = window.speechSynthesis; if (!s) return; var vs = s.getVoices() || []; if (!vs.length) return;
     var nl = function (v) { return String(v.lang || "").toLowerCase().replace(/_/g, "-"); };
     var zh = vs.filter(function (v) { var l = nl(v); return /^(zh|cmn)/.test(l) && !/hk|yue|mo\b/.test(l) && !/cantonese|粤|粵|廣東|广东|sin-ji|sinji|hiugaai|hiumaan|wanlung/i.test(v.name); });
     var zs = function (v) { var l = nl(v), n = v.name, x = 0; if (/cn|hans|sg|cmn/.test(l)) x += 20; if (/tw|hant/.test(l)) x += 6;
-      if (/xiaoxiao|xiaoyi|yunxi|yunjian|tingting|ting-ting|lili|li-mu|yu-shu|lanlan|普通话|google/i.test(n)) x += 8; if (/natural|premium|enhanced|neural|online/i.test(n)) x += 6; if (/huihui|kangkang|yaoyao/i.test(n)) x += 2; return x; };
+      if (/tingting|ting-ting|xiaoxiao|xiaoyi|普通话/i.test(n)) x += 10; if (/yunxi|yunjian|yu-shu|li-mu|lili|lanlan|google/i.test(n)) x += 8; if (/natural|premium|enhanced|neural|online/i.test(n)) x += 6; if (/huihui|kangkang|yaoyao/i.test(n)) x += 2; if (NOVEL.test(n)) x -= 40; return x; };
     VO.zh = zh.sort(function (a, b) { return zs(b) - zs(a); })[0] || null;
     var en = vs.filter(function (v) { return /^en/.test(nl(v)); });
-    var es = function (v) { var l = nl(v), n = v.name, x = 0; if (/en-gb|en-sg/.test(l)) x += 10; if (/en-au|en-ie|en-nz/.test(l)) x += 6; if (/en-us/.test(l)) x += 3; if (/natural|premium|enhanced|neural|online|google/i.test(n)) x += 5; return x; };
+    var es = function (v) { var l = nl(v), n = v.name, x = 0; if (/en-gb|en-sg/.test(l)) x += 10; if (/en-au|en-ie|en-nz/.test(l)) x += 6; if (/en-us/.test(l)) x += 3; if (/natural|premium|enhanced|neural|online|google/i.test(n)) x += 5; if (/^daniel\b/i.test(n)) x += 2; if (/^(daniel|serena|kate|martha|arthur|libby|sonia|ryan)\b/i.test(n)) x += 4; if (NOVEL.test(n)) x -= 40; return x; };
     VO.en = en.sort(function (a, b) { return es(b) - es(a); })[0] || null; }
   try { pickVoices(); if (window.speechSynthesis) window.speechSynthesis.addEventListener("voiceschanged", pickVoices); } catch (e) {}
   var HAN = /[\u3400-\u9fff\uf900-\ufaff]/;
