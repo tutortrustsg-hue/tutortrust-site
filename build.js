@@ -261,6 +261,7 @@ function injectTracking(html, depth) {
   if (/<meta name="viewport"[^>]*>/.test(html)) return html.replace(/<meta name="viewport"[^>]*>/, m => m + "\n" + block);
   return html.replace("<head>", "<head>\n" + block);
 }
+const EMOJI_RE = /(?:[\u{1F000}-\u{1FAFF}\u{2300}-\u{23FF}\u{2600}-\u{2604}\u{2607}-\u{260F}\u{2611}\u{2613}-\u{26FF}\u{2700}-\u{2712}\u{2719}-\u{27BF}\u{2B50}\u{2B55}](?:\u{FE0F}|\u{200D}|[\u{1F3FB}-\u{1F3FF}]|[\u{1F000}-\u{1FAFF}\u{2600}-\u{26FF}])*)(?:\u{FE0F})? ?/gu;
 function finish(html, depth, cmsEntry) {   // editor hooks + award badge in the footer of every page
   // Logo: reserve its box before it loads (no layout shift)
   html = html.replace(/(<img src="[^"]*blue-minimalist-building-logo[^"]*" alt="Tutor Trust SG logo")>/g, '$1 width="146" height="70">')
@@ -284,12 +285,39 @@ function finish(html, depth, cmsEntry) {   // editor hooks + award badge in the 
   { const cu = (html.match(/<link rel="canonical" href="https:\/\/tutortrust\.sg(\/[^"]*)"/) || [])[1] || "";
     const sec = /^\/learn\//.test(cu) ? "learn" : /practice-papers\//.test(cu) ? "papers" : /^\/(free-tools|psle-score-calculator|secondary-school-cut-off-points|l1r5-calculator|jc-cut-off-points|school-calendar-2027|free-revision-planner)\//.test(cu) ? "tools" : "";
     if (sec) { html = html.replace(' aria-current="page" class="active"', ""); html = html.replace(`data-nav="${sec}" data-cta`, `data-nav="${sec}" aria-current="page" class="active" data-cta`); } }
-  // Header order: services, then the free resources together, then info pages
+  // Header: two dropdowns (Find a Tutor, Free Resources) plus Tuition Rates, Parent Feedback, FAQ and Contact. Every link and URL is unchanged.
   html = html.replace(/(<ul class="nav-links" id="navLinks">)([\s\S]*?)(\s*<\/ul>)/, (m, a, body, z) => {
-    const ORDER = ["subjects", "rates", "tutors", "locations", "resources", "papers", "tools", "learn", "blog", "faq", "contact"];
-    const items = body.match(/<li>[\s\S]*?<\/li>/g) || [];
-    const key = li => { const k = ORDER.indexOf((li.match(/data-nav="([^"]+)"/) || [])[1]); return k < 0 ? 99 : k; };
-    return a + "\n      " + items.sort((x, y) => key(x) - key(y)).join("\n      ") + z; });
+    const items = {}; (body.match(/<li>[\s\S]*?<\/li>/g) || []).forEach(li => { const k = (li.match(/data-nav="([^"]+)"/) || [])[1]; if (k) items[k] = li; });
+    const pre = ((body.match(/href="([^"#]*)subjects\/"/) || [])[1]) || "";
+    const T = (en, zh, ms, ta) => `data-zh="${zh}" data-ms="${ms}" data-ta="${ta}">${en}`;
+    if (items.learn) items.learn = items.learn.replace(/ title="[^"]*">Online Practice</, ` ${T("Online Practice (P3 to P6)", "在线练习（小三至小六）", "Latihan Dalam Talian (P3 hingga P6)", "இணையப் பயிற்சி (P3–P6)")}<`);
+    if (items.papers) items.papers = items.papers.replace(/>Exam Papers</, ` ${T("Exam Papers", "考试试卷", "Kertas Peperiksaan", "தேர்வுத் தாள்கள்")}<`);
+    if (items.tools) items.tools = items.tools.replace(/>Free Tools</, ` ${T("Free Tools", "免费工具", "Alat Percuma", "இலவசக் கருவிகள்")}<`);
+    const extra = (href, key, en, zh, ms, ta) => `<li><a href="${pre}${href}" data-nav="${key}" ${T(en, zh, ms, ta)}</a></li>`;
+    const vids = extra("learn/practice/#videos", "videos", "Video Lessons", "视频课程", "Video Pelajaran", "வீடியோ பாடங்கள்");
+    const games = extra("learn/", "games", "P1 Learning Games", "小一学习游戏", "Permainan Pembelajaran P1", "P1 கற்றல் விளையாட்டுகள்");
+    let fb = extra("reviews/", "feedback", "Parent Feedback", "家长反馈", "Maklum Balas Ibu Bapa", "பெற்றோர் கருத்துகள்");
+    let games2 = games; const cu2 = (html.match(/<link rel="canonical" href="https:\/\/tutortrust\.sg(\/[^"]*)"/) || [])[1] || "";
+    if (items.feedback && /class="active"/.test(items.feedback) || cu2 === "/reviews/") fb = fb.replace('data-nav="feedback"', 'data-nav="feedback" aria-current="page" class="active"');
+    if (/^\/learn\/($|p[12]-)/.test(cu2)) { games2 = games.replace('data-nav="games"', 'data-nav="games" aria-current="page" class="active"'); if (items.learn) items.learn = items.learn.replace(' aria-current="page" class="active"', ""); }
+    const caret = `<svg class="dd-c" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
+    const dd = (id, label, list) => { const inner = list.filter(Boolean).join("\n          "); const act = /class="active"/.test(inner);
+      return `<li class="dd${act ? " dd-on" : ""}"><button type="button" class="dd-t" aria-expanded="false" aria-controls="dd-${id}"><span ${label}</span>${caret}</button><ul class="dd-m" id="dd-${id}">\n          ${inner}\n        </ul></li>`; };
+    const out = [
+      dd("tutor", T("Find a Tutor", "寻找老师", "Cari Tutor", "ஆசிரியரைத் தேடுங்கள்"), [items.subjects, items.tutors, items.locations]),
+      items.rates,
+      dd("res", T("Free Resources", "免费资源", "Sumber Percuma", "இலவச வளங்கள்"), [items.resources, items.papers, items.learn, vids, games2, items.tools, items.blog]),
+      fb, items.faq, items.contact].filter(Boolean);
+    return a + "\n      " + out.join("\n      ") + z; });
+  if (!html.includes("/*dd*/")) html = html.replace("</head>", `<style>/*dd*/.nav-links .dd{position:relative}.dd-t{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:4px;padding:8px 10px;border-radius:10px;font-weight:600;font-size:.92rem;color:#2c3550;cursor:pointer;white-space:nowrap}.dd-t:hover,.dd.open>.dd-t,.dd:focus-within>.dd-t{background:var(--blue-soft,#eaf0fb);color:var(--blue,#1f3c88)}.dd-on>.dd-t{color:var(--blue,#1f3c88);background:var(--blue-soft,#eaf0fb)}.dd-t:focus-visible{outline:3px solid #f2b705;outline-offset:2px}.dd-c{transition:transform .15s}.dd.open .dd-c{transform:rotate(180deg)}
+.dd-m{position:absolute;top:calc(100% + 6px);left:0;min-width:250px;list-style:none;margin:0;padding:8px;background:#fff;border:1px solid var(--line,#e3e8f2);border-radius:14px;box-shadow:0 18px 40px rgba(18,26,51,.14);display:none;z-index:60}.dd-m::before{content:"";position:absolute;left:0;right:0;top:-8px;height:8px}
+.dd-m a{display:block;padding:10px 12px!important;border-radius:9px;font-size:.93rem!important;white-space:nowrap}
+@media(min-width:760px){.dd:hover>.dd-m,.dd.open>.dd-m{display:block}header.site:not(.compact) .dd:focus-within>.dd-m{display:block}}
+header.site.compact .dd-t{width:100%;padding:12px 14px 4px;font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:#7a8399;cursor:default;background:none!important}header.site.compact .dd-c{display:none}header.site.compact .dd-m{position:static;display:block;box-shadow:none;border:0;padding:0 0 6px 8px;min-width:0}header.site.compact .dd-m a{white-space:normal}
+@media(max-width:759px){.dd-t{width:100%;padding:12px 14px 4px;font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:#7a8399;cursor:default;background:none!important}.dd-c{display:none}.dd-m{position:static;display:block;box-shadow:none;border:0;padding:0 0 6px 8px;min-width:0}}</style>\n</head>`);
+  if (!html.includes('id="ddJs"')) html = html.replace("</body>", `<script id="ddJs">(function(){var L=document.querySelectorAll(".nav-links .dd");function shut(x){L.forEach(function(d){if(d!==x){d.classList.remove("open");d.firstElementChild.setAttribute("aria-expanded","false")}})}
+L.forEach(function(d){var b=d.firstElementChild;b.addEventListener("click",function(e){if(document.querySelector("header.site.compact"))return;var o=!d.classList.contains("open");shut();d.classList.toggle("open",o);b.setAttribute("aria-expanded",o)})});
+document.addEventListener("click",function(e){if(!e.target.closest||!e.target.closest(".nav-links .dd"))shut()});document.addEventListener("keydown",function(e){if(e.key==="Escape")shut()})})();</script>\n</body>`);
   // Header: the logo already links home, so the Home item is dropped to keep the laptop header on one row
   html = html.replace(/\s*<li><a href="[^"]*" data-nav="home"[^>]*>Home<\/a><\/li>/, "");
   if (!html.includes("/*hdr*/")) html = html.replace("</head>", `<style>/*hdr*/@media(min-width:641px){.topbar{flex-wrap:nowrap;overflow:hidden}.topbar>a.tb-papers{display:none!important}.topbar>a{white-space:nowrap}}@media(min-width:641px) and (max-width:1499px){.topbar>a.tb-tools{display:none!important}}header.site .nav-tools .btn{white-space:nowrap}@media(min-width:1081px){header.site .wrap.nav{max-width:1380px}header.site .nav{gap:14px}header.site .nav-links a{padding:8px 8px}}@media(min-width:1081px) and (max-width:1420px){header.site .nav-links a{padding:8px 4px;font-size:.88rem}header.site .nav-tools .btn{padding:10px 14px;font-size:.88rem}header.site .lang{padding:7px 8px}header.site .nav{gap:10px}}</style>\n</head>`);
@@ -302,6 +330,25 @@ function finish(html, depth, cmsEntry) {   // editor hooks + award badge in the 
   html = html.replace('<div class="topbar">Pass with <span>flying colours</span></div>', `<div class="topbar"><a href="${up(depth)}get-a-tutor/" data-cta="topbar-get-a-tutor">Free tutor profiles in 24h · <span>$0 agency fee</span></a><a href="${up(depth)}tuition-rates/2027-report/" data-cta="topbar-report">New: <span>2027 tuition rates report</span></a><a class="tb-tools" href="${up(depth)}psle-score-calculator/" data-cta="topbar-tools">Free: <span>PSLE score calculator + school cut-offs</span></a><a class="tb-s1" href="${up(depth)}resources/preparing-for-secondary-1-after-posting-results/" data-cta="topbar-s1">S1 posting results out: <span>what to do next</span></a><a class="tb-papers" href="${up(depth)}resources/practice-papers/" data-cta="topbar-papers">Free: <span>secondary exam papers + answers: Maths, English, Science, 华文</span></a></div>`);
   // Footer: Get a Tutor and the 2027 report beside the budget calculator
   html = html.replace(/(<li><a href="([^"]*)tuition-budget-calculator\/">Budget Calculator<\/a><\/li>)/, `$1\n          <li><a href="$2tuition-rates/2027-report/">2027 Rates Report</a></li>\n          <li><a href="$2get-a-tutor/">Get a Tutor in 24h</a></li>\n          <li><a href="$2learn/practice/">Online Practice (P3 to P6)</a></li>\n          <li><a href="$2learn/">P1 Learning Games</a></li>\n          <li><a href="$2resources/practice-papers/">Free Exam Papers</a></li>\n          <li><a href="$2psle-score-calculator/">PSLE Score Calculator</a></li>\n          <li><a href="$2secondary-school-cut-off-points/">Sec School Cut-Off Points</a></li>`);
+  // Footer: links grouped into Find a tutor / Free resources / Company (same URLs)
+  let FOOT_CO = "";
+  html = html.replace(/<div>\s*<h2 class="fh"[^>]*>Services<\/h2>\s*<ul>([\s\S]*?)<\/ul>\s*<\/div>/, (m, ul) => {
+    const lis = ul.match(/<li>[\s\S]*?<\/li>/g) || []; const pre = ((ul.match(/href="([^"#]*)subjects\/"/) || [])[1]) || "";
+    const grp = { t: [], r: [], c: [] };
+    lis.forEach(li => { const h = (li.match(/href="([^"]*)"/) || [])[1] || "";
+      if (/#feedback/.test(h)) return;
+      if (/reviews\/|faq\/|become-a-tutor\/|about\//.test(h)) grp.c.push(li.replace(/>Parent reviews</, ">Parent Feedback<"));
+      else if (/learn\/|resources\/|practice-papers|psle-score|cut-off|guides\/|blog\//.test(h)) grp.r.push(li);
+      else grp.t.push(li); });
+    const RO = ["resources/\"", "practice-papers/", "learn/practice/", "learn/\"", "psle-score", "cut-off", "guides/", "blog/"];
+    const rk = li => { const k = RO.findIndex(x => li.includes(x)); return k < 0 ? 99 : k; }; grp.r.sort((x, y) => rk(x) - rk(y));
+    const ri = k => grp.r.findIndex(li => li.includes(`${pre}${k}"`));
+    const at = ri("learn/practice/"); if (at >= 0) grp.r.splice(at + 1, 0, `<li><a href="${pre}learn/practice/#videos">Video Lessons</a></li>`);
+    const col = (h, zh, ms, ta, l) => `<div>\n        <h2 class="fh" data-zh="${zh}" data-ms="${ms}" data-ta="${ta}">${h}</h2>\n        <ul>\n          ${l.join("\n          ")}\n        </ul>\n      </div>`;
+    FOOT_CO = `<h2 class="fh" style="margin-top:26px" data-zh="公司" data-ms="Syarikat" data-ta="நிறுவனம்">Company</h2>\n        <ul>\n          ${grp.c.join("\n          ")}\n        </ul>`;
+    return col("Find a Tutor", "寻找老师", "Cari Tutor", "ஆசிரியரைத் தேடுங்கள்", grp.t) + "\n      " + col("Free Resources", "免费资源", "Sumber Percuma", "இலவச வளங்கள்", grp.r); });
+  if (FOOT_CO) html = html.replace(/(<h2 class="fh"[^>]*>Contact<\/h2>\s*<ul>[\s\S]*?<\/ul>)/, `$1\n        ${FOOT_CO}`);
+  if (!html.includes("/*ft*/")) html = html.replace("</head>", `<style>/*ft*/.foot-grid{grid-template-columns:1.1fr .95fr .95fr .95fr 1.2fr!important;gap:32px!important}@media(max-width:1180px){.foot-grid{grid-template-columns:repeat(3,1fr)!important}}@media(max-width:640px){.foot-grid{grid-template-columns:1fr 1fr!important}.foot-grid>div:first-child,.foot-grid>div:last-child{grid-column:1/-1}}</style>\n</head>`);
   if (!html.includes("/*mob*/")) html = html.replace("</head>", `<style>/*mob*/input[type=checkbox],input[type=radio]{width:auto;padding:0;display:inline-block;vertical-align:middle;flex:none}body{overflow-x:clip}.topbar a[data-cta="topbar-report"]{display:none}
 @media(max-width:640px){.topbar{flex-wrap:nowrap;padding:6px 10px}.topbar>a{display:none!important}.topbar>a.tb-tools{display:block!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .page-hero{padding:28px 0 26px}.page-hero.slim{padding:24px 0 22px}.page-hero h1{font-size:1.68rem;line-height:1.18;margin:.3em 0 .35em}.page-hero .eyebrow{font-size:.72rem}.page-hero .hero-ico{width:44px;height:44px;border-radius:13px;margin-bottom:8px}
@@ -309,6 +356,9 @@ function finish(html, depth, cmsEntry) {   // editor hooks + award badge in the 
 .hero .hero-grid{padding:26px 0 34px;gap:22px}.hero-img{order:0!important;aspect-ratio:16/9!important;border-radius:18px!important;box-shadow:0 14px 30px rgba(0,0,0,.25)!important}.hero h1{font-size:2rem;line-height:1.12}.hero p.sub{font-size:1.04rem}.hero .tag{margin:8px 0 16px}
 .section{padding-top:44px;padding-bottom:44px}.section-head h2,h2{font-size:clamp(1.35rem,5.4vw,1.75rem)}.btn-row .btn{flex:1 1 auto;justify-content:center}}</style>\n</head>`);
   if (!html.includes("pHeroTap")) html = html.replace("</body>", `<script id="pHeroTap">document.addEventListener("click",function(e){var p=e.target.closest&&e.target.closest(".page-hero p");if(p&&!e.target.closest("a"))p.classList.toggle("open")})</script>\n</body>`);
+  // No emojis anywhere on the site
+  { const cu = (html.match(/<link rel="canonical" href="https:\/\/tutortrust\.sg(\/[^"]*)"/) || [])[1] || "";
+    html = html.replace(EMOJI_RE, ""); }
   return html.replace("</body>", `<script src="${up(depth)}assets/cms-edit.js" defer></script>\n</body>`);
 }
 
@@ -643,8 +693,8 @@ function homeAnswers(h) {
     <div class="ha-promo">
       <a href="get-a-tutor/" data-cta="home-promo-get-a-tutor"><span class="eyebrow">Get a tutor</span><b>Free tutor profiles in 24 hours</b><span>$0 agency fee, no deposit. Tell us the level, subject and area, and we send a shortlist of vetted tutors.</span><em>Get tutor profiles →</em></a>
       <a href="tuition-rates/2027-report/" data-cta="home-promo-report"><span class="eyebrow">New data</span><b>Singapore Home Tuition Rates Report 2027</b><span>Hourly, monthly and yearly costs by level and tutor type, with a free CSV download.</span><em>Read the 2027 report →</em></a>
-      <a href="learn/p1-english/" data-cta="home-promo-learn" style="background:#fff6d6"><span class="eyebrow">New · free for kids</span><b>P1 English phonics game</b><span>A tap-along phonics lesson and 4 mini games on the short a sound. Free, no sign-up, works on phones.</span><em>Play now →</em></a>
-      <a href="resources/practice-papers/" data-cta="home-promo-papers" style="background:#e8eefc"><span class="eyebrow">New · free PDFs</span><b>📝 Free exam practice papers</b><span>Sec 1 to 4 Maths, English, Science and Chinese 华文, with answer keys.</span><em>Download free →</em></a>
+      <a href="learn/practice/" data-cta="home-promo-learn" style="background:#fff6d6"><span class="eyebrow">Free online practice</span><b>P3 to P6 practice with video lessons</b><span>Maths, Science, English and Chinese with instant marking, timed tests and a parent report. No sign-up.</span><em>Start practising →</em></a>
+      <a href="resources/practice-papers/" data-cta="home-promo-papers" style="background:#e8eefc"><span class="eyebrow">Free PDFs</span><b>Free exam practice papers</b><span>P3 to Sec 4 Maths, English, Science and Chinese 华文, with answer keys.</span><em>Download free →</em></a>
     </div></div></section>
   `;
   const ldf = ld({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: strip(a) } })) });
@@ -657,7 +707,7 @@ const INTENT = require("./tools/build-intent-pages.js")({ ROOT, OUT, BASE, esc, 
 for (const r of handPages) {
   const depth = r.split("/").length - 1;
   let h = applyWording(fs.readFileSync(path.join(OUT, r), "utf8"), r);
-  if (r === "index.html") h = h.replace("<!--SCHOOL_LOGOS-->", `<div class="section" style="padding:22px 0 8px"><div class="wrap"><p style="margin:0 0 8px;font-weight:800;color:var(--ink)">Free tools for parents</p>${TOOLS.strip(0)}</div></div>\n  <!--SCHOOL_LOGOS-->`);
+  if (r === "index.html") h = h.replace("</head>", `<style>.post-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.post-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}.post-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}.post-card img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--blue-soft)}.post-card .pc-body{padding:18px 20px 22px}.post-card .pc-cat{font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}.post-card h3{margin:8px 0 8px;font-size:1.12rem;line-height:1.35}.post-card p{margin:0;color:var(--muted);font-size:.95rem}.post-card time{display:block;margin-top:12px;font-size:.85rem;color:var(--muted);font-weight:600}@media (max-width:900px){.post-grid{grid-template-columns:1fr 1fr}}@media (max-width:600px){.post-grid{grid-template-columns:1fr}}</style>\n</head>`);
   if (r === "index.html") h = homeAnswers(homeData(h)).replace("<!--TESTIMONIALS-->", testiCards() + `\n      <p class="t-all"><a class="side-more" href="reviews/">All parent reviews on one page →</a></p>`);
   h = subjectFAQ(r, h);
   h = INTENT.inject(r, h, depth);
@@ -778,6 +828,7 @@ const faqGroups = FAQ.map((g, i) => `<div class="faq-group" id="faq-${i}"><h2 cl
     const note = it.note && it.note.en ? `<p class="note"${tattr(it.note)}>${val(it.note.en)}</p>` : "";
     return `<details class="faq-d" id="${id}"><summary><span${tattr(it.q)}>${val(it.q.en)}</span><a class="faq-link" href="#${id}" aria-label="Link to this question">#</a></summary><div class="faq-a"><p${tattr(it.a)}>${val(it.a.en)}</p>${note}</div></details>`;
   }).join("") + `</div></div>`).join("");
+const FB_SHOTS = (() => { const m = read("index.html").match(/const FEEDBACK = (\[[^\]]*\])/); try { return m ? JSON.parse(m[1]).map(p => `https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,fit=crop/mxBrowOye3c8Qw2V/${p}`) : []; } catch (e) { return []; } })();
 { // Parent reviews page: the Feedback testimonials at their own address, so search engines and AI assistants can cite them
   const items = TESTI.items || [];
   const lvl = x => /^P\d|Primary/i.test(x) ? "Primary" : /^Sec|Secondary|O-Level/i.test(x) ? "Secondary" : /^JC|A-Level/i.test(x) ? "JC" : "Other";
@@ -785,21 +836,18 @@ const faqGroups = FAQ.map((g, i) => `<div class="faq-group" id="faq-${i}"><h2 cl
   const lvlTxt = ["Primary", "Secondary", "JC"].filter(k => byLvl[k]).map(k => `${byLvl[k]} ${k === "JC" ? "JC" : k.toLowerCase()}`).join(", ");
   const main = `<section><div class="page-hero"><div class="wrap">
     ${crumbs(1, [["Parent reviews", null]])}
-    <span class="eyebrow">Parent reviews</span>
+    <span class="eyebrow">Parent feedback</span>
     <h1>Tutor Trust SG Reviews: What Parents Say About Our Home Tutors</h1>
     <p>Feedback from Singapore parents who found a home tutor through Tutor Trust SG, from Primary and PSLE to O-Levels and A-Levels.</p>
   </div></div>
   <div class="section"><div class="wrap">
-    <div class="card card-pad" style="margin:0 0 30px;max-width:880px">
-      <h2 style="font-size:1.25rem;margin:0 0 10px">Reviews at a glance</h2>
-      <ul style="margin:0;padding-left:20px;line-height:1.7">
-        <li><b>${items.length} parent testimonials</b> on this page (${lvlTxt} families), every one rated 5 out of 5.</li>
-        <li>What parents mention most: <b>how quickly a tutor was found</b>, <b>tutors who know the latest MOE syllabus</b>, and <b>clear grade improvements</b> (for example AL5 to AL2 in PSLE Science and C6 to A2 in O-Level E-Maths).</li>
-        <li>More independent reviews are on <a href="https://share.google/VXIH0IJYfTiaG0pti" target="_blank" rel="noopener">Tutor Trust SG's Google Business Profile</a>.</li>
-        <li>Tutor Trust SG is a registered Singapore business (UEN 53472477M). Parents pay $0 agency fee and nothing until after the 2nd lesson.</li>
-      </ul>
-    </div>
     ${testiCards()}
+    <p style="margin:6px 0 34px"><a class="side-more" href="https://share.google/VXIH0IJYfTiaG0pti" target="_blank" rel="noopener">More reviews on Google →</a></p>
+    ${FB_SHOTS.length ? `<h2 style="font-size:1.35rem;margin:0 0 6px">Messages from parents</h2><p style="margin:0 0 20px;color:var(--muted)">Screenshots of messages parents sent us. Tap any one to see it larger.</p>
+    <div class="fb-shots">${FB_SHOTS.map((u, i) => `<a href="${u.replace("w=768", "w=1400")}" target="_blank" rel="noopener" data-i="${i}"><img src="${u}" alt="Message from a parent about their Tutor Trust SG tutor (${i + 1})" loading="lazy" width="768" height="1024"></a>`).join("")}</div>
+    <style>.fb-shots{columns:3 260px;column-gap:16px;margin-bottom:30px}.fb-shots a{display:block;margin:0 0 16px;break-inside:avoid;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow)}.fb-shots img{display:block;width:100%;height:auto}.fb-lb{position:fixed;inset:0;background:rgba(10,16,35,.88);display:none;align-items:center;justify-content:center;z-index:200;padding:20px}.fb-lb.on{display:flex}.fb-lb img{max-width:min(92vw,720px);max-height:88vh;border-radius:12px}.fb-lb button{position:absolute;top:14px;right:16px;background:#fff;border:0;border-radius:50%;width:40px;height:40px;font-size:22px;cursor:pointer}</style>
+    <div class="fb-lb" id="fbLb" role="dialog" aria-label="Parent message"><button type="button" aria-label="Close">×</button><img alt=""></div>
+    <script>(function(){var lb=document.getElementById("fbLb"),im=lb.querySelector("img");document.querySelector(".fb-shots").addEventListener("click",function(e){var a=e.target.closest("a");if(!a)return;e.preventDefault();im.src=a.href;lb.classList.add("on")});lb.addEventListener("click",function(e){if(e.target!==im)lb.classList.remove("on")});document.addEventListener("keydown",function(e){if(e.key==="Escape")lb.classList.remove("on")})})();</script>` : ""}
     <div class="card card-pad" style="margin-top:10px;max-width:880px">
       <h2 style="font-size:1.2rem;margin:0 0 8px">Looking for a tutor like these families?</h2>
       <p style="margin:0 0 14px">Tell us your child's level, subject and location. We usually send a shortlist of vetted tutors within 24 hours. See our <a href="../tuition-rates/">2026/2027 tuition rates</a> and <a href="../resources/how-to-choose-a-legitimate-tuition-agency-singapore/">how to check a tuition agency</a>.</p>
@@ -1153,9 +1201,9 @@ const NOTE_SETS = (exists("content/notes") ? fs.readdirSync(path.join(ROOT, "con
   .map(s => ({ ...s, hasPdf: !!s.pdf && s.fullPdf && exists(s.pdf),
     topics: s.topics.map(t => { const pdf = `downloads/${s.id}/${t.slug}.pdf`; return { ...t, pdf: exists(pdf) ? pdf : "" }; }) }));
 const fileSize = f => { try { const b = fs.statSync(path.join(ROOT, f)).size; return b > 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.round(b / 1024) + " KB"; } catch (e) { return ""; } };
-const tile = (icon, color, cls = "nt-ico") => `<span class="${cls}${String(icon || "").length > 3 && !String(icon).startsWith("svg:") ? " ico-sm" : ""}" style="--c:${color}">${String(icon || "").startsWith("svg:") ? nsvg(icon.slice(4), 22) : esc(icon || "•")}</span>`;
+const tile = (icon, color, cls = "nt-ico", fb = "svg:book") => { if (/\p{Extended_Pictographic}/u.test(String(icon || ""))) icon = fb; return `<span class="${cls}${String(icon || "").length > 3 && !String(icon).startsWith("svg:") ? " ico-sm" : ""}" style="--c:${color}">${String(icon || "").startsWith("svg:") ? nsvg(icon.slice(4), 22) : esc(icon || "•")}</span>`; };
 const topicGrid = (ns, d, base) => {
-  const li = (t, i) => `<li style="--c:${t.color}"><a href="${base}${t.slug}/">${tile(t.icon || String(i + 1), t.color)}<span><small class="tg-n">${esc(ns.item_label || "Topic")} ${i + 1}</small><b>${esc(t.title)}</b>${t.short ? `<small>${esc(t.short)}</small>` : ""}</span></a></li>`;
+  const li = (t, i) => `<li style="--c:${t.color}"><a href="${base}${t.slug}/">${tile(t.icon || String(i + 1), t.color, "nt-ico", String(i + 1))}<span><small class="tg-n">${esc(ns.item_label || "Topic")} ${i + 1}</small><b>${esc(t.title)}</b>${t.short ? `<small>${esc(t.short)}</small>` : ""}</span></a></li>`;
   if (!ns.topics.some(t => t.theme)) return `<ol class="topic-grid">${ns.topics.map(li).join("")}</ol>`;
   const themes = [...new Set(ns.topics.map(t => t.theme || "Other"))];
   return themes.map(th => `<h3 class="tg-theme" id="${slugify(th)}">${esc(th)}</h3><ol class="topic-grid">${ns.topics.map((t, i) => [t, i]).filter(([t]) => (t.theme || "Other") === th).map(([t, i]) => li(t, i)).join("")}</ol>`).join("\n");
@@ -1328,7 +1376,7 @@ for (const ns of NOTE_SETS) {
         datePublished: isoSG(t.date), dateModified: isoSG(t.updated || t.date), author: ORG, publisher: ORG }],
       main: `<section class="page-hero notes-hero" style="--c:${t.color}"><div class="wrap">
     ${crumbs(d, [["Free Notes", "resources/"], [ns.short, `resources/${ns.id}/`], [t.title]])}
-    <div class="nh-row">${tile(t.icon || String(i + 1), t.color, "nh-ico")}<div>
+    <div class="nh-row">${tile(t.icon || String(i + 1), t.color, "nh-ico", String(i + 1))}<div>
     <span class="eyebrow">${esc(ns.short)} · ${esc(ns.item_label || "Topic")} ${i + 1} of ${n}</span>
     <h1>${esc(t.title)}</h1></div></div>
     ${t.short ? `<p>${esc(t.short)}</p>` : ""}
@@ -1403,7 +1451,7 @@ function notesFinder(depth, groups) {
     return `<div class="nf-panel" id="nfp-${k}" data-nf-panel="${k}"${gs.length > 1 ? ` role="tabpanel" aria-labelledby="nft-${k}"` : ""}${gi ? " data-nf-off" : ""}>
         <h3 class="nf-gh">${esc(g)}</h3>
         <div class="nf-step"><span class="nf-n">${n0 + 1}</span>Choose a subject</div>
-        <div class="nf-subjects">${subj.map(({ r, id, rs }) => `<button type="button" data-nf-subj="${id}" aria-controls="${id}" aria-expanded="false" style="--c:${rs[0].color}"><span class="nf-ico">${esc(rs[0].icon || "📘")}</span><b>${esc(r)}</b><small>${rs.length} ${rs.length > 1 ? "levels" : "level"}</small></button>`).join("")}</div>
+        <div class="nf-subjects">${subj.map(({ r, id, rs }) => `<button type="button" data-nf-subj="${id}" aria-controls="${id}" aria-expanded="false" style="--c:${rs[0].color}"><span class="nf-ico">${/\p{Extended_Pictographic}/u.test(rs[0].icon || "") || !rs[0].icon ? nsvg("book", 18) : esc(rs[0].icon)}</span><b>${esc(r)}</b><small>${rs.length} ${rs.length > 1 ? "levels" : "level"}</small></button>`).join("")}</div>
         <div class="nf-step nf-step3"><span class="nf-n">${n0 + 2}</span>Choose the level</div>
         <p class="nf-hint">Tap a subject above to see its notes.</p>
         ${subj.map(({ r, id, rs }) => `<div class="nf-levels" id="${id}" data-nf-levels>

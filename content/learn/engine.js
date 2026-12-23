@@ -75,10 +75,10 @@ function phon(o){const V=o.vowel;
    {t:'family',v:'family',rows:o.family},
    {t:'recap',v:'recap',text:`Super! You know the short <b>${V}</b> sound!`,items:o.recap}],
   levels:[
-   {id:'balloon',type:'balloon',name:'Balloon Pop',icon:o.key,title:'🎈 Balloon Pop',hint:'Pop the word for this picture!',rounds:()=>shuffle(o.balloon).map(([a,...d])=>({show:P[a],ans:a,opts:[a,...d]}))},
-   {id:'train',type:'train',name:'Word Train',icon:o.train[0][0],title:'🚂 Word Train',hint:'Which letter fixes the train?',rounds:()=>shuffle(o.train).map(([w,x,y])=>({pic:P[w],cars:[w[0],null,w[2]],ans:V,opts:[V,x,y]}))},
-   {id:'cat',type:'feed',name:'Feed the Cat',icon:'cat',title:'😺 Feed the Cat',hint:`This cat only eats <b style="color:#ff6b5b">${V}</b> words! Tap them.`,good:o.good,bad:o.bad,render:w=>P[w]+`<span>${hlv(w)}</span>`},
-   {id:'bridge',type:'bridge',name:'Bridge Builder',icon:o.bridge[1],title:'🌉 Bridge Builder',hint:'Spell the picture to build the bridge!',say:ch=>'s_'+ch,rounds:()=>shuffle(o.bridge).slice(0,4).map(w=>({sign:P[w],seq:[...w]}))}]};
+   {id:'balloon',type:'balloon',name:'Balloon Pop',icon:o.key,title:'Balloon Pop',hint:'Pop the word for this picture!',rounds:()=>shuffle(o.balloon).map(([a,...d])=>({show:P[a],ans:a,opts:[a,...d]}))},
+   {id:'train',type:'train',name:'Word Train',icon:o.train[0][0],title:'Word Train',hint:'Which letter fixes the train?',rounds:()=>shuffle(o.train).map(([w,x,y])=>({pic:P[w],cars:[w[0],null,w[2]],ans:V,opts:[V,x,y]}))},
+   {id:'cat',type:'feed',name:'Feed the Cat',icon:'cat',title:'Feed the Cat',hint:`This cat only eats <b style="color:#ff6b5b">${V}</b> words! Tap them.`,good:o.good,bad:o.bad,render:w=>P[w]+`<span>${hlv(w)}</span>`},
+   {id:'bridge',type:'bridge',name:'Bridge Builder',icon:o.bridge[1],title:'Bridge Builder',hint:'Spell the picture to build the bridge!',say:ch=>'s_'+ch,rounds:()=>shuffle(o.bridge).slice(0,4).map(w=>({sign:P[w],seq:[...w]}))}]};
 }
 const C=(()=>{/*CONFIG*/})();
 const hlv=w=>[...String(w)].map(ch=>ch===C.vowel?`<b>${ch}</b>`:ch).join('');
@@ -121,7 +121,7 @@ const prog=(n,of)=>{const p=$('#prog');if(p)p.textContent=`${n} / ${of}`};
 function gameMap(){run++;drawTotal();
   const open=i=>i===0||best[LEVELS[i-1].id]>0;
   const nextI=LEVELS.findIndex((l,i)=>open(i)&&!best[l.id]);
-  stage.innerHTML=`<div class="center"><p class="big">🎮 Game Island</p>
+  stage.innerHTML=`<div class="center"><p class="big">Game Island</p>
    <div class="levels">${LEVELS.map((l,i)=>`<button class="lv ${open(i)?'':'locked'} ${i===nextI?'next':''}" data-i="${i}" style="animation-delay:${i*.08}s" ${open(i)?'':'aria-disabled="true"'}>${P[l.icon]||numCard(l.icon)}${l.name}<span class="st">${'★'.repeat(best[l.id]||0)}${'☆'.repeat(3-(best[l.id]||0))}</span></button>`).join('')}</div></div>`;
   stage.querySelectorAll('.lv').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;if(!open(i)){sfx.boing();shake(b);return}sfx.click();startAudio();play(i)}));
 }
@@ -212,8 +212,8 @@ let lessonDone=false;try{lessonDone=localStorage.getItem(C.id+'-lesson')==='1'}c
 function home(){run++;drawTotal();
   const gDone=LEVELS.every(l=>best[l.id]);
   stage.innerHTML=`<div class="center"><div style="display:flex;align-items:center;gap:12px">${PIP}<p class="big">${C.title}</p></div>
-   <div class="segs"><button class="seg ${lessonDone?'done':'go'}" id="segL"><span class="ico">📖</span>1. Lesson<small>${lessonDone?'Done! ✔':'Start here'}</small></button>
-   <button class="seg ${lessonDone?(gDone?'done':'go'):'locked'}" id="segG" style="animation-delay:.1s"><span class="ico">${lessonDone?'🎮':'🔒'}</span>2. Game<small>${lessonDone?total()+' / 12 stars':'Finish the lesson first'}</small></button></div></div>`;
+   <div class="segs"><button class="seg ${lessonDone?'done':'go'}" id="segL"><span class="ico"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>1. Lesson<small>${lessonDone?'Done! ✔':'Start here'}</small></button>
+   <button class="seg ${lessonDone?(gDone?'done':'go'):'locked'}" id="segG" style="animation-delay:.1s"><span class="ico">${lessonDone?'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>':'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'}</span>2. Game<small>${lessonDone?total()+' / 12 stars':'Finish the lesson first'}</small></button></div></div>`;
   $('#segL').addEventListener('click',()=>{sfx.click();startAudio();track('tutu_lesson_start');lesson(0)});
   $('#segG').addEventListener('click',e=>{if(!lessonDone){sfx.boing();shake(e.currentTarget);return}sfx.click();startAudio();gameMap()});
 }
@@ -222,7 +222,7 @@ function home(){run++;drawTotal();
 const SL=C.slides;
 function lesson(i){const r=++run;const sl=SL[i];
   const nav=`<button class="btn nextbtn" id="nxt" hidden>${i===SL.length-1?'Play the game ▶':'Next ▶'}</button>${i?'<button class="backbtn" id="bk" aria-label="Back">◀</button>':''}`;
-  const top=`<div class="hud"><span>📖 Lesson</span><span class="dots">${SL.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</span></div>`;
+  const top=`<div class="hud"><span>Lesson</span><span class="dots">${SL.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</span></div>`;
   const ready=()=>{const n=$('#nxt');if(n&&n.hidden){n.hidden=false;sfx.yay()}};
   let html='',wire=()=>{};
   const t=sl.t;

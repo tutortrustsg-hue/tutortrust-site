@@ -38,6 +38,9 @@ self.addEventListener("fetch", e => {
   const ENT = ["Past tense verbs", "Plurals", "Comparing words", "Subject–verb agreement", "Spelling", "Words with similar meanings", "Joining words"];
   const ZHT = { p3: ["汉语拼音 Hanyu Pinyin", "词语意思 Word meanings", "量词 Measure words", "反义词 Opposite words", "选词填空 Fill in the blank", "阅读理解 Reading"] };
   ["p4", "p5", "p6"].forEach(l => { ZHT[l] = ["汉语拼音 Hanyu Pinyin", "词语意思 Word meanings", "量词 Measure words", "近义词 Similar words", "反义词 Opposite words", "选词填空 Fill in the blank", "阅读理解 Reading"].concat(l !== "p4" ? ["成语 Idioms", "高级华文词语 Higher Chinese words"] : [], l === "p6" ? ["语文应用 Exam-style questions"] : []); });
+  const MID = { p3: ["p3-add", "p3-mul", "p3-div", "p3-frac", "p3-money", "p3-time", "p3-meas", "p3-area"], p4: ["p4-fm", "p4-mul", "p4-fset", "p4-mixed", "p4-dec", "p4-round", "p4-ap", "p4-ang"], p5: ["p5-ops", "p5-frac", "p5-dec", "p5-pct", "p5-ratio", "p5-rate", "p5-tri", "p5-vol", "p5-avg"], p6: ["p6-alg", "p6-pct", "p6-circ", "p6-speed", "p6-frac", "p5-ratio", "p5-pct", "p5-vol"] };
+  const SID = { p3: ["sci-animals", "sci-materials", "sci-magnets"], p4: ["sci-matter", "sci-heat", "sci-light", "sci-digest", "sci-cycles"], p5: ["sci-cells", "sci-systems", "sci-elec", "sci-water"], p6: ["sci-energy", "sci-forces", "sci-food", "sci-adapt", "sci-cells", "sci-elec", "sci-water"] };
+  const EID = ["en-past", "en-plural", "en-compare", "en-sva", "en-spell", "en-syn", "en-conj"];
   const topicsOf = (lv, sub) => sub === "chinese" ? ZHT[lv] : sub === "maths" ? MTOP[lv].concat(["Exam-style MCQ"]) : [...new Set((sub === "science" ? SCIT[lv] : []).concat(BANK[lv][sub].map(q => q.topic.split(":")[0].trim()), sub === "english" ? ENT : []))];
   const PAPERS = { p3: "resources/primary-practice-papers/p3-", p4: "resources/primary-practice-papers/p4-", p5: "resources/primary-practice-papers/p5-", p6: "resources/psle-practice-papers/" };
   const paperUrl = (lv, sub) => lv === "p6" ? `resources/psle-practice-papers/${sub}/` : sub === "chinese" ? `resources/${lv}-chinese/` : `${PAPERS[lv]}${sub}/`;
@@ -131,6 +134,35 @@ self.addEventListener("fetch", e => {
 .vz{width:100%;max-width:520px;display:block;margin:4px auto 0}.vz-cell{fill:rgba(255,255,255,.08);stroke:#c9d6f2;stroke-width:1.5;transition:fill .5s}.vz-cell.vz-on.in{fill:#f2b705}.vz-cell.vz-on2.in{fill:#6ea8fe}.vz-cell.vz-on3.in{fill:rgba(255,255,255,.12)}
 .vz-dot{fill:#c9d6f2;transition:fill .5s}.vz-dot.vz-on.in{fill:#f2b705}.vz-box{fill:none;stroke:#f2b705;stroke-width:2;stroke-dasharray:4 4;opacity:0;transition:opacity .5s}.vz-box.in{opacity:1}
 .vz-tri{fill:#f2b705;opacity:0;transition:opacity .8s}.vz-tri.in{opacity:.9}.vz-t{fill:#fff;font-weight:700;font-size:15px}.vz-late{opacity:0;transition:opacity .6s}.vz-late.in{opacity:1}
+.ttp-start{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:14px;margin:0 0 30px}
+.ttp-hero{background:linear-gradient(150deg,#1f3c88,#142a66);color:#fff;border-radius:16px;padding:24px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;position:relative;overflow:hidden;min-height:200px}
+.ttp-hero::after{content:"";position:absolute;right:-50px;bottom:-60px;width:190px;height:190px;border-radius:50%;background:rgba(242,183,5,.15)}
+.ttp-kick{font-size:.74rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#f2b705}
+.ttp-hero h2{margin:0;font-size:1.45rem;line-height:1.25;color:#fff}.ttp-hero p{margin:0 0 10px;color:#c9d6f2;font-size:.95rem;max-width:36ch}
+.ttp-hero button{margin-top:auto;background:#f2b705;color:#121a33;border:0;border-radius:10px;padding:12px 20px;font-weight:800;font-size:1rem;cursor:pointer;position:relative;z-index:1}
+.ttp-hero.done{background:#eaf0fb}.ttp-hero.done h2{color:#121a33}.ttp-hero.done p{color:#5a6479}.ttp-hero.done .ttp-kick{color:#15803d}
+.ttp-rows{display:flex;flex-direction:column;border:1px solid #e3e8f2;border-radius:16px;background:#fff;overflow:hidden}
+.ttp-row{display:flex;align-items:center;gap:14px;padding:14px 16px;border-top:1px solid #eef1f7}.ttp-row:first-child{border-top:0}
+.ttp-ri{flex:none;width:40px;height:40px;border-radius:10px;background:#eaf0fb;color:#1f3c88;display:grid;place-items:center}.ttp-ri svg{width:22px;height:22px}
+.ttp-row.hot .ttp-ri{background:#fde8e8;color:#b91c1c}.ttp-row.hot .ttp-rb button{background:#b91c1c}
+.ttp-rt{flex:1;min-width:0}.ttp-rt b{display:block;color:#121a33;font-size:.98rem}.ttp-rt span{display:block;color:#5a6479;font-size:.86rem;line-height:1.4}
+.ttp-rb{display:flex;gap:6px;flex:none}.ttp-rb button{background:#1f3c88;color:#fff;border:0;border-radius:9px;padding:9px 14px;font-weight:700;font-size:.88rem;cursor:pointer;white-space:nowrap}.ttp-rb button.alt{background:#eaf0fb;color:#1f3c88}.ttp-rb .ttp-off{background:#f3f5f9!important;color:#8a93a6;cursor:default}
+.ttp-hs{margin:-4px 0 12px;color:#5a6479;font-size:.92rem}
+.ttp-vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-bottom:30px}
+.ttp-vid{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:4px;border-radius:12px}
+.ttp-vth{position:relative;display:block;border-radius:10px;overflow:hidden;transition:transform .15s,box-shadow .15s}.ttp-vth svg{display:block;width:100%;height:auto}
+.ttp-vth i{position:absolute;left:12px;top:10px;right:12px;color:#fff;font-style:normal;font-weight:800;font-size:.95rem;line-height:1.25;text-align:left;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.ttp-vth em{left:8px;right:auto!important;position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.55);color:#fff;font-style:normal;font-size:.72rem;font-weight:700;padding:2px 7px;border-radius:6px}
+.ttp-vid:hover .ttp-vth{transform:translateY(-2px);box-shadow:0 8px 18px rgba(20,42,102,.18)}.ttp-vid:focus-visible{outline:3px solid #f2b705;outline-offset:3px}
+.ttp-vid b{color:#121a33;font-size:.92rem;line-height:1.3;margin-top:4px}.ttp-vid small{color:#5a6479;font-size:.8rem}
+.ttp-topics .ttp-topic{flex-direction:row;padding:0;gap:0;overflow:hidden;cursor:default}
+.ttp-tmain{all:unset;box-sizing:border-box;cursor:pointer;flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;padding:13px 15px}.ttp-tmain:focus-visible,.ttp-tw:focus-visible{outline:3px solid #f2b705;outline-offset:-3px}
+.ttp-tw{all:unset;box-sizing:border-box;cursor:pointer;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:62px;border-left:1px solid #eef1f7;color:#1f3c88;font-size:.72rem;font-weight:700}.ttp-tw svg{width:22px;height:22px}.ttp-tw:hover{background:#eaf0fb}
+.pl-opts{margin:10px 0 0;padding-left:22px;line-height:1.7}.ttp-player .pl-opts{font-size:1.08rem}.pl-opts li.ok{color:#f2b705;font-weight:800}
+.ttp-tip{margin-top:12px;padding:12px 14px;border-radius:10px;background:#fff6d6;color:#4a3a00;font-size:.9rem;line-height:1.5}
+.tps{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px}.tps>div{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.tps small{color:#c9d5f5;font-weight:700;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;margin-right:2px}
+.tps a{color:#fff;text-decoration:none;font-weight:700;font-size:.86rem;padding:6px 12px;border-radius:99px;border:1px solid rgba(255,255,255,.28)}.tps a:hover{background:rgba(255,255,255,.12)}.tps a.on{background:#f2b705;border-color:#f2b705;color:#121a33}
+@media(max-width:760px){.ttp-start{grid-template-columns:1fr}.ttp-hero{min-height:0}}
+@media(max-width:520px){.ttp-row{flex-wrap:wrap}.ttp-rb{width:100%;padding-left:54px}.ttp-rb button{flex:1}.ttp-vids{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.ttp-card{padding:18px 16px}.ttp-who{width:100%}.ttp-daily{flex-wrap:wrap}}
 @media print{header.site,.topbar,footer,.page-hero,.ttp-note,.wa-float,.ttp-dash{display:none!important}}
 </style>`;
@@ -152,6 +184,7 @@ self.addEventListener("fetch", e => {
   ${crumbs(3, [["Learn", "learn/"], ["Online Practice", "learn/practice/"], [name, ""]])}
   <h1>Free ${esc(name)} Practice Online${sub === "chinese" ? " (华文)" : ""}</h1>
   <p>${esc(lead)} No sign-up.</p>
+  <nav class="tps" aria-label="Choose a level and subject"><div><small>Level</small>${Object.keys(LV).map(l => `<a href="../${l}-${sub}/"${l === lv ? ' class="on" aria-current="page"' : ""}>${l.toUpperCase()}</a>`).join("")}</div><div><small>Subject</small>${Object.keys(SUB).map(x => `<a href="../${lv}-${x}/"${x === sub ? ' class="on" aria-current="page"' : ""}>${SUB[x]}</a>`).join("")}</div></nav>
 </div></section>
 <div class="section white"><div class="wrap">
   <div class="ttp-install" id="ttpInstall" hidden><img src="/images/app/icon-192.png" alt="" width="40" height="40"><span><b>Get the app</b> <span id="ttpInsTxt">Add Online Practice to your home screen.</span></span><button id="ttpInsGo" hidden>Install</button><button id="ttpInsX" aria-label="Close">×</button></div>
@@ -164,7 +197,7 @@ document.getElementById("ttpInsX").onclick=function(){b.hidden=true;try{localSto
 </div></div>
 <div class="section"><div class="wrap" style="max-width:860px">
   <h2>About this ${esc(name)} practice</h2>
-  <p>This online practice is free from Tutor Trust SG. ${sub === "maths" ? "Every Maths topic has an animated, narrated lesson and a step-by-step lesson with worked examples. Questions are generated fresh, so your child never runs out of practice, and each topic has three levels: three right answers in a row moves up a level, and two wrong answers moves down. Try the 60-second Speed Round too." : "Every question comes with the answer and an explanation, and a read-aloud button."}</p>
+  <p>This online practice is free from Tutor Trust SG. ${sub === "chinese" ? "Every question comes with the answer and an explanation, and a read-aloud button in Mandarin." : `Every ${SUB[sub]} topic has a short animated video lesson with a narrator, and a step-by-step lesson with worked examples. ` + (sub === "maths" ? "Questions are generated fresh, so your child never runs out of practice, and each topic has three levels: three right answers in a row moves up a level, and two wrong answers moves down. Try the 60-second Speed Round too." : "Every question comes with the answer and an explanation, and a read-aloud button.")}</p>
   <p><b>Topics:</b> ${tops.map(esc).join(", ")}.</p>
   <h2 style="margin-top:28px">Questions parents ask</h2>
   <div class="faq-list">${faq.map(([q, a]) => `<details class="faq-d"><summary>${esc(q)}</summary><div class="faq-a"><p>${esc(a)}</p></div></details>`).join("")}</div>
@@ -184,7 +217,7 @@ document.getElementById("ttpInsX").onclick=function(){b.hidden=true;try{localSto
     ["How is it different from an assessment book?", "Every answer is marked straight away with a worked solution, Maths questions never run out, and the difficulty adjusts to your child. Coins, badges and a daily challenge keep children coming back, and a parent report shows strong and weak topics."],
     ["Can I track more than one child?", "Yes. Add each child by first name or nickname, and each gets their own coins, badges, avatar and progress report."],
     ["Can we use it on more than one device?", "Yes. Tap Sync devices to get an 8-character code, then enter it on your other phone, tablet or computer. No email or sign-up is needed."],
-    ["Are there lessons, or only questions?", "Every Maths topic has an animated, narrated lesson that plays like a short video, plus a step-by-step lesson with worked examples. Every question also has a read-aloud button."],
+    ["Are there video lessons?", "Yes. Every Maths, Science and English topic has a short animated lesson that plays like a video, about a minute long, with a narrator. Find them under Video lessons on this page or on any subject page. Every question also has a read-aloud button."],
     ["What happens to wrong answers?", "They go into Review my mistakes and come back after 1, 3 and 7 days, until your child gets them right three times. This spaced review is how children remember for the exam."],
     ["Can my child do a timed test?", "Yes. Every subject has a 30-minute mock test, and most have Booklet A online: the exam-style multiple-choice questions from our practice papers, timed and marked when your child submits."],
     ["Does it follow the MOE syllabus?", "Yes. Topics follow the MOE primary syllabus for each level, and every question is written or checked by Tutor Trust SG."],
@@ -228,6 +261,9 @@ document.getElementById("ttpInsX").onclick=function(){b.hidden=true;try{localSto
 .bdg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.bdg button{font:inherit;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;border:1px solid #e3e8f2;border-radius:10px;background:#fff;cursor:pointer;color:#121a33;transition:transform .2s}.bdg button:hover{transform:translateY(-2px)}
 .bdg svg{width:34px;height:34px}.bdg button.lock{filter:grayscale(1);opacity:.45}.bdg small{font-size:.74rem;color:#5a6479}.bdg b{font-size:.85rem}
 .stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.stat3 div{background:#f6f8fc;border-radius:10px;padding:10px;text-align:center}.stat3 b{display:block;font-size:1.3rem;color:#1f3c88}.stat3 small{color:#5a6479;font-size:.78rem}
+.lp-vl{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}.lp-vc{background:#fff;border:1px solid #e3e8f2;border-radius:14px;padding:16px 16px 10px}.lp-vc h3{margin:0 0 6px;color:#121a33}.lp-vc h4{margin:12px 0 4px;font-size:.76rem;letter-spacing:.07em;text-transform:uppercase;color:#5a6479}
+.lp-vc ul{list-style:none;margin:0;padding:0}.lp-vc li a{display:flex;align-items:center;gap:8px;padding:5px 0;color:#1f3c88;font-weight:600;font-size:.9rem;text-decoration:none}.lp-vc li a::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;background:#f2b705 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M7 5l6 4-6 4z' fill='%23121a33'/%3E%3C/svg%3E") center/18px no-repeat}.lp-vc li a:hover{text-decoration:underline}
+@media(max-width:900px){.lp-vl{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.lp-vl{grid-template-columns:1fr}}
 .lp-levels{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}.lp-lv{border:1px solid #e3e8f2;border-radius:14px;padding:18px;background:#fff}.lp-lv h3{margin:0 0 4px}.lp-lv p{margin:0 0 12px;font-size:.88rem;min-height:2.8em}
 .lp-lv a{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:8px;background:#f6f8fc;color:#121a33;font-weight:700;text-decoration:none;margin-top:6px}.lp-lv a:hover{background:#1f3c88;color:#fff}.lp-lv a small{font-weight:600;color:inherit;opacity:.7}
 .lp-p1{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:18px;padding:16px 18px;border-radius:12px;background:#fff6d6}
@@ -258,6 +294,16 @@ document.getElementById("ttpInsX").onclick=function(){b.hidden=true;try{localSto
   <div class="lp-levels">${Object.keys(LV).map(lv => `<div class="lp-lv"><h3>${LV[lv]}</h3><p>${LVTOP[lv]} and more</p>${Object.keys(SUB).map(sub => `<a href="${lv}-${sub}/">${SUB[sub]}<small>Unlimited</small></a>`).join("")}</div>`).join("")}</div>
   <div class="lp-p1"><span><b>Younger child?</b> Our P1 learning games teach phonics, counting and early science with short lessons and mini games.</span><a href="../" style="font-weight:700;white-space:nowrap">P1 learning games →</a></div>
 </div></section>
+
+<section class="lp-sec alt" id="videos"><div class="wrap">
+  <span class="lp-eyebrow">Watch and learn</span><h2>Video lessons for every topic</h2>
+  <p style="max-width:68ch">Short animated lessons that play like a video, about a minute each, with a narrator. Each one explains the key idea, works through an example step by step, and points out a common mistake. Tap a topic to start watching.</p>
+  <div class="lp-vl">${Object.keys(LV).map(lv => `<div class="lp-vc"><h3>${LV[lv]}</h3>
+    <h4>Maths</h4><ul>${MTOP[lv].map((n, i) => `<li><a href="${lv}-maths/#lesson-${MID[lv][i]}">${esc(n)}</a></li>`).join("")}</ul>
+    <h4>Science</h4><ul>${SCIT[lv].map((n, i) => `<li><a href="${lv}-science/#lesson-${SID[lv][i]}">${esc(n)}</a></li>`).join("")}</ul>
+    <h4>English</h4><ul>${ENT.map((n, i) => `<li><a href="${lv}-english/#lesson-${EID[i]}">${esc(n)}</a></li>`).join("")}</ul></div>`).join("")}</div>
+</div></section>
+
 
 <section class="lp-sec alt"><div class="wrap lp-split">
   <div>

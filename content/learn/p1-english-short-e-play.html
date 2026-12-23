@@ -175,8 +175,8 @@ html,body{height:100%;margin:0;background:#4cc3ff}
     </svg>
     <div class="stage" id="stage"></div>
     <div class="bar">
-      <button id="home" aria-label="Home">🏠 Home</button>
-      <button id="music" aria-label="Music on or off">🎵</button>
+      <button id="home" aria-label="Home">Home</button>
+      <button id="music" aria-label="Music on or off">Music</button>
       <span class="sp"></span>
       <span class="total" id="total">★ 0</span>
     </div>
@@ -262,7 +262,7 @@ function drawTotal(){$('#total').textContent='★ '+total()+' / 12'}
 function gameMap(){run++;drawTotal();
   const open=i=>i===0||best[LEVELS[i-1].id]>0;
   const nextI=LEVELS.findIndex((l,i)=>open(i)&&!best[l.id]);
-  stage.innerHTML=`<div class="center"><p class="big">🎮 Game Island</p>
+  stage.innerHTML=`<div class="center"><p class="big">Game Island</p>
    <div class="levels">${LEVELS.map((l,i)=>`<button class="lv ${open(i)?'':'locked'} ${i===nextI?'next':''}" data-i="${i}" style="animation-delay:${i*.08}s" ${open(i)?'':'aria-disabled="true"'}>${P[l.icon]}${l.name}<span class="st">${'★'.repeat(best[l.id]||0)}${'☆'.repeat(3-(best[l.id]||0))}</span></button>`).join('')}</div></div>`;
   stage.querySelectorAll('.lv').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;if(!open(i)){sfx.boing();shake(b);return}sfx.click();ctx();if(musicOn&&!mTimer)music();play(i)}));
 }
@@ -282,7 +282,7 @@ function balloon(r){
   const colors=['#ff6b5b','#4c8dff','#3ccf6e','#b06bff','#ff9f2e'];
   function round(){if(r!==run)return;if(k===rounds.length)return done(r);
     const [ans,...rest]=rounds[k];
-    stage.innerHTML=hud('🎈 Balloon Pop',`${k} / 5`)+`<div class="center" style="justify-content:flex-start;padding-top:52px;pointer-events:none"><div class="card">${P[ans]}</div><p class="hint">Pop the word for this picture!</p></div>`;
+    stage.innerHTML=hud('Balloon Pop',`${k} / 5`)+`<div class="center" style="justify-content:flex-start;padding-top:52px;pointer-events:none"><div class="card">${P[ans]}</div><p class="hint">Pop the word for this picture!</p></div>`;
     let solved=false;const words=shuffle([ans,...rest]);
     function launch(w,i){if(solved||r!==run)return;const b=document.createElement('button');b.className='balloon';b.setAttribute('aria-label',w);
       b.style.left=(8+i*30+Math.random()*6)+'%';b.style.setProperty('--t',(7+Math.random()*2.5)+'s');
@@ -300,7 +300,7 @@ function train(r){
   const rounds=shuffle([['pen','a','i'],['bed','a','u'],['hen','a','u'],['net','o','u'],['jet','o','a']]);let k=0;
   function round(){if(r!==run)return;if(k===rounds.length)return done(r);
     const [w,x,y]=rounds[k];
-    stage.innerHTML=hud('🚂 Word Train',`${k} / 5`)+`<div class="card" style="position:absolute;right:4%;top:52px;width:clamp(80px,13vw,120px)">${P[w]}</div>
+    stage.innerHTML=hud('Word Train',`${k} / 5`)+`<div class="card" style="position:absolute;right:4%;top:52px;width:clamp(80px,13vw,120px)">${P[w]}</div>
      <div class="track"></div><div class="train" id="tr">${ENGINE}<div class="car">${w[0]}</div><div class="car gap" id="gap">?</div><div class="car">${w[2]}</div></div>
      <p class="hint" style="position:absolute;left:50%;transform:translateX(-50%);top:calc(46% + 26px);white-space:nowrap">Which letter fixes the train?</p>
      <div class="yard">${shuffle(['e',x,y]).map(l=>`<button class="car" data-l="${l}">${l}</button>`).join('')}</div>`;
@@ -317,7 +317,7 @@ function train(r){
 function feed(r){
   const good=['pen','bed','hen','net','jet','ten'],bad=['dog','sun','pig','cat','hat','van'];
   let eaten=0;const need=5;
-  stage.innerHTML=hud('😺 Feed the Cat',`0 / ${need}`)+`<div class="center" style="justify-content:flex-start;padding-top:52px;pointer-events:none"><p class="hint">This cat only eats <b style="color:#ff6b5b">e</b> words! Tap them.</p></div>
+  stage.innerHTML=hud('Feed the Cat',`0 / ${need}`)+`<div class="center" style="justify-content:flex-start;padding-top:52px;pointer-events:none"><p class="hint">This cat only eats <b style="color:#ff6b5b">e</b> words! Tap them.</p></div>
     <div class="belt"></div><div class="bigcat" id="cat">${BIGCAT}</div>`;
   const catEl=$('#cat');let q=[];
   function nextItem(){if(!q.length)q=shuffle([...good,...good.slice(0,3),...bad,...bad]);return q.pop()}
@@ -339,7 +339,7 @@ function bridge(r){
   const words=shuffle(['pen','bed','hen','net','jet']).slice(0,4);let k=0;
   function round(){if(r!==run)return;if(k===words.length)return done(r);
     const w=words[k];let got=0;
-    stage.innerHTML=hud('🌉 Bridge Builder',`${k} / 4`)+`<div class="bank l"></div><div class="river"></div><div class="bank r"></div>
+    stage.innerHTML=hud('Bridge Builder',`${k} / 4`)+`<div class="bank l"></div><div class="river"></div><div class="bank r"></div>
       <div class="walker" id="pip">${PIP}</div><div class="sign card" style="animation:none">${P[w]}</div>
       <div class="slots">${[0,1,2].map(()=>'<span></span>').join('')}</div>
       <p class="hint" style="position:absolute;left:50%;transform:translateX(-50%);top:52px;white-space:nowrap">Spell the picture to build the bridge!</p>
@@ -357,8 +357,8 @@ let lessonDone=false;try{lessonDone=localStorage.getItem('tutu-e-lesson')==='1'}
 function home(){run++;drawTotal();
   const gDone=LEVELS.every(l=>best[l.id]);
   stage.innerHTML=`<div class="center"><div style="display:flex;align-items:center;gap:12px">${PIP}<p class="big">Short-e Island</p></div>
-   <div class="segs"><button class="seg ${lessonDone?'done':'go'}" id="segL"><span class="ico">📖</span>1. Lesson<small>${lessonDone?'Done! ✔':'Start here'}</small></button>
-   <button class="seg ${lessonDone?(gDone?'done':'go'):'locked'}" id="segG" style="animation-delay:.1s"><span class="ico">${lessonDone?'🎮':'🔒'}</span>2. Game<small>${lessonDone?total()+' / 12 stars':'Finish the lesson first'}</small></button></div></div>`;
+   <div class="segs"><button class="seg ${lessonDone?'done':'go'}" id="segL"><span class="ico"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>1. Lesson<small>${lessonDone?'Done! ✔':'Start here'}</small></button>
+   <button class="seg ${lessonDone?(gDone?'done':'go'):'locked'}" id="segG" style="animation-delay:.1s"><span class="ico">${lessonDone?'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>':'<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'}</span>2. Game<small>${lessonDone?total()+' / 12 stars':'Finish the lesson first'}</small></button></div></div>`;
   $('#segL').addEventListener('click',()=>{sfx.click();ctx();if(musicOn&&!mTimer)music();lesson(0)});
   $('#segG').addEventListener('click',e=>{if(!lessonDone){sfx.boing();shake(e.currentTarget);return}sfx.click();ctx();if(musicOn&&!mTimer)music();gameMap()});
 }
@@ -366,7 +366,7 @@ function home(){run++;drawTotal();
 const SLIDES=['hello','meet','pen','bed','hen','family','recap'];
 function lesson(i){const r=++run;const id=SLIDES[i];
   const nav=(ready)=>`<button class="btn nextbtn" id="nxt" ${ready?'':'hidden'}>${i===SLIDES.length-1?'Play the game ▶':'Next ▶'}</button>${i?'<button class="backbtn" id="bk" aria-label="Back">◀</button>':''}`;
-  const top=`<div class="hud"><span>📖 Lesson</span><span class="dots">${SLIDES.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</span></div>`;
+  const top=`<div class="hud"><span>Lesson</span><span class="dots">${SLIDES.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</span></div>`;
   const ready=()=>{const n=$('#nxt');if(n&&n.hidden){n.hidden=false;sfx.yay()}};
   let html='',wire=()=>{};
   if(id==='hello'){html=`<div class="center">${PIP}<div class="bubble">Hi there! Today we learn the short <b>e</b> sound, like in <b>egg</b>.</div></div>`;wire=()=>setTimeout(ready,600)}

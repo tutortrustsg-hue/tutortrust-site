@@ -448,13 +448,65 @@
   function syncNow(cb) { var c = syncCode(); if (!c) return cb && cb(); api({ action: "get", code: c }).then(function (r) { if (r && r.data) mergeDB(r.data); return api({ action: "put", code: c, data: DB }); }).then(function () { cb && cb(true); }).catch(function () { cb && cb(false); }); }
 
   /* ---------------- UI ---------------- */
+  Object.assign(LEARN, {
+    "sci-animals": ["Scientists group animals by features they share: body covering, how they reproduce and how they breathe. Mammals have fur or hair and most give birth to young. Birds have feathers and lay eggs. Fish have scales and breathe with gills.", "Group by features you can observe, not by where an animal lives. A whale lives in water, but it is a mammal: it breathes with lungs and gives birth to its young."],
+    "sci-materials": ["Every material has properties, such as strength, flexibility, hardness, whether it floats, absorbs water or lets light through. We choose a material because its properties suit the job: a raincoat must be waterproof, a window must be transparent.", "In your answer, name the property, not just the material. Write “it is waterproof”, not only “it is plastic”."],
+    "sci-magnets": ["Magnets attract objects made of iron, steel, nickel and cobalt. Like poles repel and unlike poles attract. The magnetic force is strongest at the two poles.", "Not every metal is magnetic: aluminium, copper and brass are not attracted. Only repulsion proves that an object is a magnet."],
+    "sci-matter": ["Matter is anything that has mass and takes up space. A solid has a definite shape and volume. A liquid has a definite volume but takes the shape of its container. A gas has no definite shape or volume and can be compressed.", "Air is matter too: it has mass and takes up space. Gases can be compressed, but solids and liquids cannot be compressed easily."],
+    "sci-heat": ["Heat flows from a hotter object or place to a colder one, until both are at the same temperature. Good conductors of heat, such as metals, let heat flow through quickly. Poor conductors, such as plastic, wood and air, slow it down.", "Heat and temperature are different. A thermometer measures temperature. And an object gains or loses heat: it never gains “coldness”."],
+    "sci-light": ["We see an object when light from it enters our eyes. Light travels in straight lines. An opaque object blocks light and forms a shadow. A transparent object lets most light pass through.", "The shadow forms on the side away from the light. Moving the light closer to the object makes the shadow bigger."],
+    "sci-digest": ["Digestion breaks food down into simpler substances that the body can absorb. It starts in the mouth, continues in the stomach and is completed in the small intestine, where digested food is absorbed into the blood. The large intestine absorbs water.", "The gullet does not digest food: it only moves food to the stomach. Digested food is absorbed in the small intestine, not in the stomach."],
+    "sci-cycles": ["Every living thing has a life cycle: it is born or hatches, grows, reproduces and dies. A butterfly has four stages: egg, larva, pupa and adult. A cockroach has three: egg, nymph and adult.", "A nymph looks like a small adult, but a larva does not. The pupa does not feed."],
+    "sci-cells": ["The cell is the basic unit of life. Plant and animal cells both have a cell membrane, cytoplasm and a nucleus, which controls the cell's activities. Plant cells also have a cell wall, and the cells in green parts have chloroplasts.", "Not every plant cell has chloroplasts. Root cells have none, because they get no light."],
+    "sci-systems": ["The body's systems work together. The respiratory system takes in oxygen and removes carbon dioxide. The circulatory system, the heart and blood vessels, carries oxygen and digested food to every part of the body.", "The heart pumps blood, it does not make oxygen. Blood picks up oxygen in the lungs and carries it to the cells."],
+    "sci-elec": ["Electricity flows only in a closed circuit: a complete path from the battery, through the wires and components, and back. A switch opens or closes the circuit. Conductors such as metals let electricity flow. Insulators such as plastic and rubber do not.", "In a series circuit, if one bulb fuses, all the bulbs go out. Adding more batteries in series makes the bulbs brighter."],
+    "sci-water": ["In the water cycle, heat from the Sun makes water evaporate into water vapour. The vapour rises, cools and condenses into tiny droplets that form clouds, and the water falls back as rain. Evaporation needs heat. Condensation happens when warm water vapour touches a cooler surface.", "Water vapour is invisible. The mist above hot water is made of tiny water droplets formed by condensation."],
+    "sci-energy": ["Energy cannot be created or destroyed. It can only change from one form to another. Plants change light energy from the Sun into chemical potential energy in food. A moving object has kinetic energy, and a raised object has gravitational potential energy.", "Name every change in order, for example chemical potential energy to kinetic energy, then heat and sound. The Sun is the main source of energy on Earth."],
+    "sci-forces": ["A force is a push or a pull. A force can move an object, stop it, change its speed or direction, or change its shape. Friction acts between two surfaces that touch and works against motion. Gravity pulls objects towards the Earth.", "Friction always acts in the direction opposite to the motion. Weight is the pull of gravity, measured in newtons, not in kilograms."],
+    "sci-food": ["A food chain shows what eats what. The arrows show the direction in which energy flows, from the food to the eater. Every food chain starts with a plant, the producer, which makes its own food using light energy.", "Read the arrow as “is eaten by”. If one population in a food web falls, follow every arrow to see what happens to the others."],
+    "sci-adapt": ["An adaptation is a feature or behaviour that helps a living thing survive in its environment: to find food, escape from predators, or cope with heat or cold. A polar bear has thick fur and a layer of fat to keep warm.", "Always link the feature to survival. Write “thick fur traps heat, so the bear keeps warm”, not only “it has thick fur”."],
+    "en-past": ["Most verbs add -ed for the past tense: walk becomes walked. Irregular verbs change their form: go becomes went, bring becomes brought, send becomes sent. Words like yesterday, last week and ago tell you to use the past tense.", "Never add -ed to an irregular verb. “Brang” and “sended” are wrong. Learn the common irregular verbs by heart."],
+    "en-plural": ["Most nouns add -s to make a plural. Nouns ending in s, x, ch or sh add -es, like boxes and churches. A consonant followed by y changes to -ies, like babies. Some plurals are irregular: child becomes children, tooth becomes teeth, mouse becomes mice.", "A vowel followed by y just adds -s: boys, keys. Some nouns stay the same: sheep, fish and deer."],
+    "en-compare": ["Use -er or more to compare two things, and -est or most to compare three or more. Short words add -er and -est: tall, taller, tallest. Longer words use more and most: more beautiful, most beautiful.", "Never use both together: “more taller” is wrong. Remember the irregular ones: good, better, best, and bad, worse, worst."],
+    "en-sva": ["The verb must agree with its subject. A singular subject takes a singular verb: the boy is, she runs. A plural subject takes a plural verb: the boys are, they run.", "Find the real subject. In “The box of pencils is on the desk”, the subject is box, so use is. Each and everyone are singular."],
+    "en-spell": ["Break a long word into parts and say each one: en, vi, ron, ment. Learn the common patterns, such as doubling the last letter before -ing in short words: run, running.", "Watch out for silent letters, as in knife and Wednesday, and letters that are easy to swap, like ie and ei."],
+    "en-syn": ["Words with similar meanings are called synonyms, like brave and courageous. Read the whole sentence and choose the word that matches its meaning.", "Try the word in the sentence before you choose. Two words can be similar but still not fit the same sentence."],
+    "en-conj": ["Joining words link two ideas. And adds an idea. But and although show a contrast. Because and so show a cause and its effect. Unless means if not.", "Never use although and but in the same sentence. Read both parts first, then decide how the two ideas are linked."]
+  });
   window.TTP_TEST = { G: G, MATHS: MATHS, SCI: SCI, ZH: ZH, setZ: function (l) { ZLV = l; }, LEARN: LEARN, check: check, showAns: showAns, avatar: avatar };
   var root = document.getElementById("ttp"); if (!root) return;
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function shuffle(a) { return shuffleA(a); }
   var SPK = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-  function speak(el) { try { var s = window.speechSynthesis; if (!s) return; s.cancel(); var c = el.cloneNode(true); [].forEach.call(c.querySelectorAll(".fr"), function (f) { f.textContent = " " + f.children[0].textContent + " over " + f.children[1].textContent + " "; }); [].forEach.call(c.querySelectorAll("svg,table"), function (x) { x.remove(); });
-    var u = new SpeechSynthesisUtterance(c.textContent.replace(/_{3,}/g, " blank ").replace(/\s+/g, " ").trim()); var zh = /chinese/.test(root.dataset.subject || ""); u.lang = zh ? "zh-CN" : "en-GB"; u.rate = zh ? .8 : .92; var v = s.getVoices().filter(function (x) { return zh ? /zh/.test(x.lang) : /en-(GB|SG|AU)/.test(x.lang); })[0]; if (v) u.voice = v; s.speak(u); } catch (e) {} }
+  /* ---------- voices: a real Mandarin voice for Chinese (never Cantonese), a British/Singapore voice for English ---------- */
+  var VO = { zh: null, en: null };
+  function pickVoices() { var s = window.speechSynthesis; if (!s) return; var vs = s.getVoices() || []; if (!vs.length) return;
+    var nl = function (v) { return String(v.lang || "").toLowerCase().replace(/_/g, "-"); };
+    var zh = vs.filter(function (v) { var l = nl(v); return /^(zh|cmn)/.test(l) && !/hk|yue|mo\b/.test(l) && !/cantonese|粤|粵|廣東|广东|sin-ji|sinji|hiugaai|hiumaan|wanlung/i.test(v.name); });
+    var zs = function (v) { var l = nl(v), n = v.name, x = 0; if (/cn|hans|sg|cmn/.test(l)) x += 20; if (/tw|hant/.test(l)) x += 6;
+      if (/xiaoxiao|xiaoyi|yunxi|yunjian|tingting|ting-ting|lili|li-mu|yu-shu|lanlan|普通话|google/i.test(n)) x += 8; if (/natural|premium|enhanced|neural|online/i.test(n)) x += 6; if (/huihui|kangkang|yaoyao/i.test(n)) x += 2; return x; };
+    VO.zh = zh.sort(function (a, b) { return zs(b) - zs(a); })[0] || null;
+    var en = vs.filter(function (v) { return /^en/.test(nl(v)); });
+    var es = function (v) { var l = nl(v), n = v.name, x = 0; if (/en-gb|en-sg/.test(l)) x += 10; if (/en-au|en-ie|en-nz/.test(l)) x += 6; if (/en-us/.test(l)) x += 3; if (/natural|premium|enhanced|neural|online|google/i.test(n)) x += 5; return x; };
+    VO.en = en.sort(function (a, b) { return es(b) - es(a); })[0] || null; }
+  try { pickVoices(); if (window.speechSynthesis) window.speechSynthesis.addEventListener("voiceschanged", pickVoices); } catch (e) {}
+  var HAN = /[\u3400-\u9fff\uf900-\ufaff]/;
+  /* Split text into Chinese and English parts so each is read by the right voice; pinyin is skipped (a voice cannot read tone marks well). */
+  function chunks(t) { t = t.replace(/[（(][ \t\u00a0\u3000_]*[）)]/g, "，").replace(/_{2,}/g, "，").replace(/[ \t\u00a0]+/g, " ").replace(/\s*\n\s*/g, "\n").trim();
+    var out = [], re = /([\u3400-\u9fff\uf900-\ufaff][\u3400-\u9fff\uf900-\ufaff\u3000-\u303f\uff00-\uffef“”‘’·\s\d]*)/g, last = 0, m;
+    var push = function (txt, lang) { txt = txt.trim(); if (!txt) return; if (lang === "en") { txt = txt.replace(/\s+/g, " ").replace(/\S*[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]\S*/gi, "").replace(/[“”"()（）]/g, " ").replace(/\s+/g, " ").trim(); if (!/[a-z0-9]/i.test(txt)) return; }
+      if (lang === "zh") txt.split(/(?<=[。！？])|\n/).forEach(function (x) { if (x.trim()) out.push([x.trim(), "zh"]); }); else out.push([txt, lang]); };
+    while ((m = re.exec(t))) { push(t.slice(last, m.index), "en"); push(m[1], "zh"); last = re.lastIndex; } push(t.slice(last), "en"); return out; }
+  function sayParts(parts, opts) { var s = window.speechSynthesis; if (!s) return false; opts = opts || {}; s.cancel(); pickVoices(); var n = 0;
+    parts.forEach(function (p, i) { var zh = p[1] === "zh"; if (zh && !VO.zh) return; var u = new SpeechSynthesisUtterance(p[0]); u.lang = zh ? (VO.zh ? VO.zh.lang : "zh-CN") : (VO.en ? VO.en.lang : "en-GB"); var v = zh ? VO.zh : VO.en; if (v) u.voice = v; u.rate = zh ? .88 : (opts.rate || .93); u.pitch = 1;
+      if (i === parts.length - 1 && opts.onend) u.onend = opts.onend; s.speak(u); n++; }); return n > 0; }
+  function speakTip(btn) { var m = document.createElement("div"); m.className = "ttp-tip"; m.innerHTML = "<b>No Mandarin voice on this device.</b> To hear Chinese read aloud, add one: on iPad or iPhone, go to <b>Settings › Accessibility › Spoken Content › Voices › Chinese</b> and download a Mandarin (China mainland) voice. On Windows, add the Chinese (Simplified) language pack. Then reload this page.";
+    var old = root.querySelector(".ttp-tip"); if (old) old.remove(); (btn && btn.closest(".ttp-card") || root).appendChild(m); }
+  function speak(el, btn) { try { var s = window.speechSynthesis; if (!s) return; var c = el.cloneNode(true); [].forEach.call(c.querySelectorAll(".fr"), function (f) { f.textContent = " " + f.children[0].textContent + " over " + f.children[1].textContent + " "; }); [].forEach.call(c.querySelectorAll("svg,table,.ttp-py"), function (x) { x.remove(); });
+    [].forEach.call(c.querySelectorAll("h1,h2,h3,h4,h5,p,li,div,br"), function (x) { x.appendChild(document.createTextNode("\n")); });
+    var txt = c.textContent.replace(/_{3,}/g, " blank "), zh = HAN.test(txt);
+    if (zh) { pickVoices(); if (!VO.zh) { s.cancel(); return speakTip(btn); } return sayParts(chunks(txt)); }
+    sayParts([[txt.replace(/\s+/g, " ").trim(), "en"]]); } catch (e) {} }
   function profileBar(onChange) {
     var k = kid(), streakLive = k.last && dayDiff(k.last, today()) <= 1 ? k.streak : 0;
     var opts = Object.keys(DB.kids).map(function (id) { return '<option value="' + id + '"' + (id === DB.cur ? " selected" : "") + ">" + esc(DB.kids[id].name) + "</option>"; }).join("") + '<option value="__add">+ Add a child</option><option value="__ren">Rename this child</option>';
@@ -583,56 +635,78 @@
     var L = LEARN[t.id], ex = G[t.id].g(1), steps = String(ex.w).split(/;\s*/), sc = [];
     sc.push({ h: '<p class="pl-big">' + L[0] + "</p>", s: L[0], title: t.name });
     if (VIZOF[t.id]) { var v = VIZ[VIZOF[t.id]](); sc.push({ h: v.html, s: v.say, title: "See it" }); }
-    sc.push({ h: '<p class="pl-q">' + ex.t + "</p>", s: "Let's try one. " + sayText(ex.t), title: "Worked example" });
-    steps.forEach(function (st, i) { sc.push({ h: '<p class="pl-q">' + ex.t + '</p><ol class="pl-steps">' + steps.slice(0, i + 1).map(function (x, j) { return "<li" + (j === i ? ' class="new"' : "") + ">" + x + "</li>"; }).join("") + "</ol>", s: (i ? "Next, " : "First, ") + sayText(st), title: "Step " + (i + 1) }); });
-    sc.push({ h: '<p class="pl-q">' + ex.t + '</p><p class="pl-ans">Answer: ' + showAns(ex.a) + "</p>", s: "So the answer is " + sayText(showAns(ex.a)) + ".", title: "Answer" });
+    var mc = ex.k === "mcq", qh = '<div class="pl-q">' + exQ(ex) + "</div>";
+    sc.push({ h: qh, s: "Let's try one. " + sayText(ex.t) + (mc ? " Is it: " + ex.o.map(sayText).join("; or ") + "?" : ""), title: "Worked example" });
+    steps.forEach(function (st, i) { sc.push({ h: (mc ? "" : '<p class="pl-q">' + ex.t + "</p>") + '<ol class="pl-steps">' + steps.slice(0, i + 1).map(function (x, j) { return "<li" + (j === i ? ' class="new"' : "") + ">" + x + "</li>"; }).join("") + "</ol>", s: (i ? "Next, " : "First, ") + sayText(st), title: "Step " + (i + 1) }); });
+    sc.push({ h: (mc ? '<div class="pl-q">' + exQ(ex, true) + "</div>" : '<p class="pl-q">' + ex.t + "</p>") + '<p class="pl-ans">Answer: ' + exA(ex) + "</p>", s: "So the answer is " + sayText(exA(ex)).replace(/[.。!?]+$/, "") + ".", title: "Answer" });
     sc.push({ h: '<p class="pl-big">' + L[1] + "</p>", s: "Watch out! " + L[1], title: "Watch out" });
     var i = 0, playing = true, muted = false, tmo = null, syn = window.speechSynthesis;
-    root.innerHTML = '<div class="ttp-card ttp-player"><div class="ttp-top"><span>' + esc(t.name) + ' · animated lesson</span><span class="pl-count"></span></div><div class="pl-stage"><div class="pl-title"></div><div class="pl-body"></div><div class="pl-cap"></div></div><div class="pl-bar"><i></i></div><div class="ttp-act"><button class="ttp-go pl-pp">Pause</button> <button class="ttp-skip pl-prev">Back</button> <button class="ttp-skip pl-next">Skip</button> <button class="ttp-skip pl-mute">Sound off</button> <button class="ttp-skip pl-done">Start practising</button></div></div>';
+    root.innerHTML = '<div class="ttp-card ttp-player"><div class="ttp-top"><span>' + esc(t.name) + ' · animated lesson</span><span class="pl-count"></span></div><div class="pl-stage"><div class="pl-title"></div><div class="pl-body"></div><div class="pl-cap"></div></div><div class="pl-bar"><i></i></div><div class="ttp-act"><button class="ttp-go pl-pp">Pause</button> <button class="ttp-skip pl-prev">Back</button> <button class="ttp-skip pl-next">Skip</button> <button class="ttp-skip pl-mute">Sound off</button> <button class="ttp-skip pl-done">Start practising</button> <button class="ttp-skip pl-close">All lessons</button></div></div>';
     var stage = root.querySelector(".pl-body"), cap = root.querySelector(".pl-cap"), ttl = root.querySelector(".pl-title"), bar = root.querySelector(".pl-bar i"), cnt = root.querySelector(".pl-count"), pp = root.querySelector(".pl-pp");
     function stop() { clearTimeout(tmo); try { syn && syn.cancel(); } catch (e) {} }
     function show() { stop(); var s = sc[i]; ttl.textContent = s.title; stage.innerHTML = s.h; cap.textContent = sayText(s.s); cnt.textContent = (i + 1) + " / " + sc.length; bar.style.width = (100 * (i + 1) / sc.length) + "%";
       requestAnimationFrame(function () { requestAnimationFrame(function () { stage.classList.add("go"); [].forEach.call(stage.querySelectorAll(".vz-cell,.vz-dot,.vz-box,.vz-tri,.vz-late"), function (e) { e.classList.add("in"); }); }); }); stage.classList.remove("go");
       if (!playing) return; var next = function () { tmo = setTimeout(function () { if (i < sc.length - 1) { i++; show(); } else { playing = false; pp.textContent = "Replay"; } }, 900); };
-      if (!muted && syn) { try { var u = new SpeechSynthesisUtterance(sayText(s.s)); u.lang = "en-GB"; u.rate = .95; var vv = syn.getVoices().filter(function (x) { return /en-(GB|SG|AU)/.test(x.lang); })[0]; if (vv) u.voice = vv; var done1 = false; u.onend = function () { if (!done1) { done1 = true; next(); } }; syn.speak(u); tmo = setTimeout(function () { if (!done1) { done1 = true; next(); } }, 4000 + sayText(s.s).split(" ").length * 450); return; } catch (e) {} }
+      if (!muted && syn) { try { pickVoices(); var u = new SpeechSynthesisUtterance(sayText(s.s)); u.lang = VO.en ? VO.en.lang : "en-GB"; u.rate = .95; if (VO.en) u.voice = VO.en; var done1 = false; u.onend = function () { if (!done1) { done1 = true; next(); } }; syn.cancel(); syn.speak(u); tmo = setTimeout(function () { if (!done1) { done1 = true; next(); } }, 4000 + sayText(s.s).split(" ").length * 450); return; } catch (e) {} }
       tmo = setTimeout(function () { next(); }, 1500 + sayText(s.s).split(" ").length * 330); }
     pp.onclick = function () { if (pp.textContent === "Replay") { i = 0; playing = true; pp.textContent = "Pause"; return show(); } playing = !playing; pp.textContent = playing ? "Pause" : "Play"; if (playing) show(); else stop(); };
     root.querySelector(".pl-prev").onclick = function () { if (i) { i--; show(); } };
     root.querySelector(".pl-next").onclick = function () { if (i < sc.length - 1) { i++; show(); } };
     root.querySelector(".pl-mute").onclick = function (e) { muted = !muted; e.target.textContent = muted ? "Sound on" : "Sound off"; if (muted) try { syn.cancel(); } catch (x) {} show(); };
+    root.querySelector(".pl-close").onclick = function () { stop(); try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} home("videos"); };
     root.querySelector(".pl-done").onclick = function () { stop(); track("ttp_video_done", { topic: t.id, scene: i }); start(t); };
     track("ttp_video_start", { topic: t.id }); show(); toTop();
   }
 
-  function home() {
+  function home(jump) {
     clearInterval(TIMER); E = null; try { window.speechSynthesis && window.speechSynthesis.cancel(); } catch (e) {} var k = kid(), d = today(), doneToday = k.daily[KEYSUB] === d, best = (k.speed || {})[KEYSUB] || 0;
     var scored = topics.map(function (t) { return { t: t, m: mastery(t.id, statsOf(t.id)) }; });
     var rec2 = scored.filter(function (x) { return x.m != null && x.m < 70; }).sort(function (a, b) { return a.m - b.m; }).slice(0, 3);
+    var vids = topics.filter(function (t) { return LEARN[t.id] && G[t.id]; }), due = dueMistakes().length, saved = mlist().length, pi = paperItems().length;
+    var row = function (cls, ico, title, sub, btns) { return '<div class="ttp-row' + (cls ? " " + cls : "") + '"><span class="ttp-ri">' + ico + '</span><div class="ttp-rt"><b>' + title + "</b><span>" + sub + '</span></div><div class="ttp-rb">' + btns + "</div></div>"; };
     root.innerHTML = profileBar(home) +
-      '<div class="ttp-modes"><div class="ttp-daily' + (doneToday ? " done" : "") + '"><div><b>' + (doneToday ? "Today’s challenge: done ✓" : "Today’s challenge") + "</b><span>" + (doneToday ? "Come back tomorrow to keep your streak going." : "5 mixed questions · double coins · keeps your streak going") + "</span></div>" + (doneToday ? "" : '<button class="ttp-dgo">Start</button>') + "</div>" +
-      (SUB === "maths" ? '<div class="ttp-daily ttp-speed"><div><b>Speed round</b><span>How many can you get right in 60 seconds?' + (best ? " Your best: " + best : "") + '</span></div><button class="ttp-sgo">Go</button></div>' : "") +
-      (mlist().length ? '<div class="ttp-daily ttp-rev"><div><b>Review my mistakes</b><span>' + (dueMistakes().length ? dueMistakes().length + " due today · " : "None due today · ") + mlist().length + ' saved. Each one comes back after 1, 3 and 7 days.</span></div><button class="ttp-rgo">' + (dueMistakes().length ? "Review" : "Review now") + "</button></div>" : "") +
-      '<div class="ttp-daily ttp-test"><div><b>Timed test</b><span>Mock test: 20 mixed questions in 30 minutes' + (paperItems().length >= 10 ? ", or Booklet A online: " + paperItems().length + " exam questions in " + Math.ceil(paperItems().length * 1.5) + " minutes" : "") + '. Marked when you submit.</span></div><span class="ttp-tb"><button class="ttp-tgo" data-k="mock">Mock test</button>' + (paperItems().length >= 10 ? '<button class="ttp-tgo" data-k="paper">Booklet A</button>' : "") + "</span></div>" + "</div>" +
-      (rec2.length ? '<h2 class="ttp-h">Recommended for you</h2><div class="ttp-topics">' + rec2.map(function (x) { return card(x.t, x.m, true); }).join("") + "</div>" : "") +
-      '<h2 class="ttp-h">All topics</h2><div class="ttp-topics">' + scored.map(function (x) { return card(x.t, x.m); }).join("") + "</div>" +
+      '<div class="ttp-start"><div class="ttp-hero' + (doneToday ? " done" : "") + '"><span class="ttp-kick">' + (doneToday ? "Today’s challenge · done" : "Today’s challenge") + "</span><h2>" + (doneToday ? "Well done! See you tomorrow." : "5 mixed questions, double coins") + "</h2><p>" + (doneToday ? "Your streak is safe. Pick any topic below to keep practising." : "A quick mix from every topic. Do it each day to build your streak.") + "</p>" + (doneToday ? "" : '<button class="ttp-dgo">Start today’s challenge</button>') + "</div>" +
+      '<div class="ttp-rows">' +
+      (vids.length ? row("", IC.play, "Video lessons", vids.length + " short animated lessons with sound", '<button class="ttp-vgo">Watch</button>') : "") +
+      row("", IC.clock, "Timed test", "Mock test: 20 questions in 30 min" + (pi >= 10 ? " · Booklet A: " + pi + " exam questions in " + Math.ceil(pi * 1.5) + " min" : ""), '<button class="ttp-tgo" data-k="mock">Mock test</button>' + (pi >= 10 ? '<button class="ttp-tgo alt" data-k="paper">Booklet A</button>' : "")) +
+      row(due ? "hot" : "", IC.redo, "Review my mistakes", saved ? (due ? due + " due today · " : "None due today · ") + saved + " saved" : "Wrong answers are saved here, so you can try them again later", saved ? '<button class="ttp-rgo">Review</button>' : '<button class="ttp-off" disabled>None yet</button>') +
+      (SUB === "maths" ? row("", IC.bolt, "Speed round", "How many can you get right in 60 seconds?" + (best ? " Best: " + best : ""), '<button class="ttp-sgo">Go</button>') : "") +
+      "</div></div>" +
+      (rec2.length ? '<h2 class="ttp-h">Recommended for you</h2><p class="ttp-hs">Your weakest topics right now. A few more rounds will lift them.</p><div class="ttp-topics">' + rec2.map(function (x) { return card(x.t, x.m, true); }).join("") + "</div>" : "") +
+      (vids.length ? '<h2 class="ttp-h" id="ttpVideos">Video lessons</h2><p class="ttp-hs">About a minute each: the key idea, a worked example step by step, and a common mistake to avoid.</p><div class="ttp-vids">' + vids.map(vcard).join("") + "</div>" : "") +
+      '<h2 class="ttp-h">All topics</h2><p class="ttp-hs">Tap a topic to practise 10 questions with instant marking.' + (vids.length ? " Tap Lesson to watch first." : "") + '</p><div class="ttp-topics">' + scored.map(function (x) { return card(x.t, x.m); }).join("") + "</div>" +
       '<p class="ttp-note">' + (syncCode() ? "Progress is synced with your other devices. " : "Progress is saved on this device. ") + '<a href="' + root.dataset.report + '">Parent progress report →</a></p>';
-    root.querySelectorAll(".ttp-topic").forEach(function (b) { b.onclick = function () { var t = topics.filter(function (x) { return x.id === b.dataset.id; })[0], s = statsOf(t.id); if (LEARN[t.id] && (!s || s.n < 5)) lesson(t); else start(t); }; });
+    var byId = function (id) { return topics.filter(function (x) { return x.id === id; })[0]; };
+    [].forEach.call(root.querySelectorAll(".ttp-tmain"), function (b) { b.onclick = function () { var t = byId(b.dataset.id), s = statsOf(t.id); if (LEARN[t.id] && G[t.id] && (!s || s.n < 5)) lesson(t); else start(t); }; });
+    [].forEach.call(root.querySelectorAll("[data-v]"), function (b) { b.onclick = function () { var t = byId(b.dataset.v); try { history.replaceState(null, "", "#lesson-" + t.id); } catch (e) {} player(t); }; });
+    var vg = root.querySelector(".ttp-vgo"); if (vg) vg.onclick = function () { var v = document.getElementById("ttpVideos"); if (v) v.scrollIntoView({ behavior: "smooth", block: "start" }); };
     var dg = root.querySelector(".ttp-dgo"); if (dg) dg.onclick = function () { start({ id: "daily", name: "Today’s challenge", mixed: true, daily: true }); };
     var sg = root.querySelector(".ttp-sgo"); if (sg) sg.onclick = speed;
-    var rg = root.querySelector(".ttp-rgo"); if (rg) rg.onclick = function () { reviewStart(!dueMistakes().length); };
+    var rg = root.querySelector(".ttp-rgo"); if (rg) rg.onclick = function () { reviewStart(!due); };
     [].forEach.call(root.querySelectorAll(".ttp-tgo"), function (b) { b.onclick = function () { examStart(b.dataset.k); }; });
+    if (jump === "videos") setTimeout(function () { var v = document.getElementById("ttpVideos"); if (v) v.scrollIntoView({ block: "start" }); }, 60);
   }
+
+  var IC = { play: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8.5l5.5 3.5-5.5 3.5z" fill="currentColor"/></svg>',
+    clock: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>',
+    redo: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>',
+    bolt: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>' };
   function card(t, m, rec) {
-    var s = statsOf(t.id), sub = m == null ? (s && s.n ? s.n + " done · keep going" : t.gen ? "Unlimited questions" : t.items.length + " questions") : m + "% mastery" + (t.gen && !t.eng ? " · level " + (s.lvl || 1) : "");
-    var col = m == null ? "#cfdaf3" : m >= 80 ? "#16a34a" : m >= 60 ? "#f2b705" : "#dc2626";
-    return '<button class="ttp-topic' + (rec ? " rec" : "") + '" data-id="' + esc(t.id) + '"><b>' + esc(t.name) + "</b><small>" + sub + (LEARN[t.id] ? " · lesson" : "") + '</small><span class="ttp-m"><i style="width:' + (m || 0) + "%;background:" + col + '"></i></span></button>';
+    var s = statsOf(t.id), sub = m == null ? (s && s.n ? s.n + " done" : t.gen ? "Unlimited questions" : t.items.length + " questions") : m + "% mastery" + (t.gen && !t.eng ? " · level " + (s.lvl || 1) : "");
+    var col = m == null ? "#cfdaf3" : m >= 80 ? "#16a34a" : m >= 60 ? "#f2b705" : "#dc2626", v = LEARN[t.id] && G[t.id];
+    return '<div class="ttp-topic' + (rec ? " rec" : "") + '"><button class="ttp-tmain" data-id="' + esc(t.id) + '"><b>' + esc(t.name) + "</b><small>" + sub + '</small><span class="ttp-m"><i style="width:' + (m || 0) + "%;background:" + col + '"></i></span></button>' +
+      (v ? '<button class="ttp-tw" data-v="' + esc(t.id) + '" aria-label="Watch the ' + esc(t.name) + ' video lesson">' + IC.play + "<span>Lesson</span></button>" : "") + "</div>";
   }
+  function vcard(t) { return '<button class="ttp-vid" data-v="' + esc(t.id) + '"><span class="ttp-vth"><svg viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" rx="10" fill="#1f3c88"/><path d="M0 70 Q40 52 80 64 T160 56 V90 H0z" fill="#142a66"/><circle cx="132" cy="64" r="14" fill="#f2b705"/><path d="M127.5 57 138.5 64 127.5 71z" fill="#121a33"/></svg><i>' + esc(t.name) + '</i><em>1 min</em></span><b>' + esc(t.name) + "</b><small>Animated lesson with sound</small></button>"; }
+
+  function exQ(e, mark) { return e.k === "mcq" ? e.t + '<ol class="pl-opts">' + e.o.map(function (o, i) { return "<li" + (mark && i === e.a ? ' class="ok"' : "") + ">" + o + "</li>"; }).join("") + "</ol>" : e.t; }
+  function exA(e) { return e.k === "mcq" ? e.o[e.a] : showAns(e.a); }
   function lesson(t) {
     var L = LEARN[t.id], ex = [G[t.id].g(1), G[t.id].g(2)];
     root.innerHTML = '<div class="ttp-card ttp-lesson"><div class="ttp-top"><span>' + esc(t.name) + '</span><span>Lesson</span></div><div class="ttp-bar"><i style="width:0"></i></div>' +
       '<div class="ttp-watch"><button class="ttp-wgo"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#f2b705"/><path d="M10 8l6 4-6 4z" fill="#121a33"/></svg>Watch the animated lesson</button><span>About 1 minute, with sound</span></div>' +
       '<div class="ttp-step on"><span class="ttp-sn1">1</span><div><b>The key idea</b><p>' + L[0] + "</p></div></div>" +
-      ex.map(function (e, i) { return '<div class="ttp-step"><span class="ttp-sn1">' + (i + 2) + '</span><div><b>Worked example ' + (i + 1) + '</b><p class="ttp-exq">' + e.t + '</p><div class="ttp-exs" hidden><p><b>Answer: ' + showAns(e.a) + "</b></p><p>" + String(e.w).split(/;\s*/).map(function (x, j) { return "<span>Step " + (j + 1) + ": " + x + "</span>"; }).join("<br>") + '</p></div><button class="ttp-reveal">Show the working</button></div></div>'; }).join("") +
+      ex.map(function (e, i) { return '<div class="ttp-step"><span class="ttp-sn1">' + (i + 2) + '</span><div><b>Worked example ' + (i + 1) + '</b><div class="ttp-exq">' + exQ(e) + '</div><div class="ttp-exs" hidden><p><b>Answer: ' + exA(e) + "</b></p><p>" + String(e.w).split(/;\s*/).map(function (x, j) { return "<span>Step " + (j + 1) + ": " + x + "</span>"; }).join("<br>") + '</p></div><button class="ttp-reveal">Show the working</button></div></div>'; }).join("") +
       '<div class="ttp-step"><span class="ttp-sn1">4</span><div><b>Watch out</b><p>' + L[1] + '</p></div></div><div class="ttp-act"><button class="ttp-go">Start practising</button> <button class="ttp-skip">Back to topics</button></div></div>';
     [].forEach.call(root.querySelectorAll(".ttp-reveal"), function (b) { b.onclick = function () { b.previousElementSibling.hidden = false; b.remove(); }; });
     var steps = root.querySelectorAll(".ttp-step"), n = 0, bar = root.querySelector(".ttp-bar i"); (function next() { if (n >= steps.length) return; steps[n].classList.add("on"); bar.style.width = (100 * (n + 1) / steps.length) + "%"; n++; setTimeout(next, 450); })();
@@ -678,7 +752,7 @@
       (hint ? '<button class="ttp-hbtn">Show a hint</button><div class="ttp-htxt" hidden>Hint: ' + hint + "</div>" : "") + '<div class="ttp-fb" hidden></div><div class="ttp-act"><button class="ttp-go">' + (q.item && q.item.k === "syn" ? "Show model answer" : "Check") + '</button> <button class="ttp-skip">' + (S.speed ? "Stop" : "Back to topics") + "</button>" + (LEARN[tp.id] && !S.speed && !S.t.mixed ? ' <button class="ttp-les">Lesson</button>' : "") + "</div></div>";
     var go = root.querySelector(".ttp-go"), inp = root.querySelector(".ttp-in"), hb = root.querySelector(".ttp-hbtn"), ls = root.querySelector(".ttp-les");
     root.querySelector(".ttp-skip").onclick = function () { clearInterval(TIMER); home(); };
-    root.querySelector(".ttp-say").onclick = function () { speak(root.querySelector(".ttp-q")); };
+    root.querySelector(".ttp-say").onclick = function (e) { speak(root.querySelector(".ttp-q"), e.currentTarget); };
     if (ls) ls.onclick = function () { lesson(tp); };
     if (hb) hb.onclick = function () { root.querySelector(".ttp-htxt").hidden = false; hb.remove(); q.hinted = true; };
     if (q.item && q.item.k === "mcq") root.querySelectorAll(".ttp-opt").forEach(function (b) { b.onclick = function () { root.querySelectorAll(".ttp-opt").forEach(function (x) { x.classList.remove("sel"); }); b.classList.add("sel"); q.pick = +b.dataset.k; if (S.speed) go.click(); }; });
@@ -719,7 +793,8 @@
     var ag = root.querySelector(".ttp-again"); if (ag) ag.onclick = function () { start(S.t); }; root.querySelector(".ttp-back").onclick = home; root.querySelector(".ttp-shopb").onclick = function () { shop(home); };
   }
   syncNow(function (ok) { if (ok && !S) home(); });
-  home();
+  (function () { var h = (location.hash || "").slice(1), m = h.match(/^lesson-(.+)$/), t = m && topics.filter(function (x) { return x.id === m[1]; })[0];
+    if (t && LEARN[t.id] && G[t.id]) { home(); player(t); } else home(h === "videos" ? "videos" : null); })();
 
   function report(el) {
     var draw = function () {
