@@ -49,6 +49,7 @@ module.exports = ({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, w
 .tl-course.live{box-shadow:0 0 0 1px #cfdaf3;border-top:4px solid #f2b705}.tl-course.live:hover{box-shadow:0 0 0 1px #1f3c88,0 6px 18px rgba(20,42,102,.08)}
 .tl-course.soon{opacity:.75}
 .tl-hero p a{color:#f2b705}
+.tl-hero .crumbs-light,.tl-hero .crumbs-light span{color:#c9d5f5}.tl-hero .crumbs-light a{color:#fff}
 </style>`;
   const notify = (what, tag) => `<a class="btn btn-wa" href="${waLink(`Hi Tutor Trust SG, please tell me when ${what} is ready.\nMy child's level: `)}" target="_blank" rel="noopener" data-cta="${tag}">${WA_ICON}<span>Get notified on WhatsApp</span></a>`;
 
