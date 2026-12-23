@@ -264,7 +264,7 @@ ${o.faq ? `<div class="section white"><div class="wrap">
 <div class="tl-hero"><div class="wrap">
   ${crumbs(1, [["Learn", ""]])}
   <h1>Free Learning Games for Kids: Learn with Tutu</h1>
-  <p class="lead">Free online lessons and games for Singapore Primary 1 kids in English, Maths, Science and Chinese. No sign-up, no subscription, works on iPad and phones.</p>
+  <p class="lead">Free online lessons and games for Singapore primary kids: P1 games in English, Maths, Science and Chinese, plus adaptive P3 to P6 practice. No sign-up, no subscription, works on iPad and phones.</p>
 </div></div>
 <div class="section white"><div class="wrap">
   <p style="max-width:780px;margin:0 0 22px"><b>Learn with Tutu</b> is a free online learning platform by Tutor Trust SG for Singapore primary school children. Each chapter is a short tap-along lesson with Tutu the chick, followed by four mini games, and follows the MOE Primary 1 syllabus.</p>
@@ -272,6 +272,12 @@ ${o.faq ? `<div class="section white"><div class="wrap">
     ? `<a class="tl-course live" href="${href}"><span class="tl-pill tl-free">Play now</span><b>${esc(n)}</b><small>${esc(s)}</small></a>`
     : `<div class="tl-course soon"><span class="tl-pill tl-soon">Coming soon</span><b>${esc(n)}</b><small>${esc(s)}</small></div>`).join("")}</div>
   <p style="margin-top:20px">${notify("new Tutu lessons", "learn-hub-notify")}</p>
+  <div style="margin-top:26px;padding:20px 22px;border-radius:18px;background:#1f3c88;color:#fff;max-width:860px">
+    <b style="font-size:1.2rem">New: free P3 to P6 practice</b>
+    <p style="margin:6px 0 12px;color:#dbe5f7">Adaptive Maths, Science and English practice with instant marking, worked solutions and a parent progress report.</p>
+    ${["p3", "p4", "p5", "p6"].map(l => `<a href="practice/${l}-maths/" style="display:inline-block;margin:4px 6px 4px 0;padding:8px 14px;border-radius:999px;background:#f2b705;color:#1d2b53;font-weight:700;text-decoration:none">${l.toUpperCase()} Maths</a>`).join("")}
+    <a href="practice/" style="display:inline-block;margin:4px 0;padding:8px 14px;border-radius:999px;background:#fff;color:#1f3c88;font-weight:700;text-decoration:none">All levels and subjects →</a>
+  </div>
 </div></div>
 <div class="section"><div class="wrap">
   <h2>How Learn with Tutu works</h2>
