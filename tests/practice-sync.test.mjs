@@ -1,0 +1,18 @@
+import assert from "node:assert/strict";
+import { handleSync, newCode } from "../netlify/lib/practice-sync.mjs";
+const mem = new Map(), store = { get: async k => mem.get(k) ?? null, set: async (k, v) => { mem.set(k, v); } };
+const call = async body => { const r = await handleSync(new Request("https://x/api/practice-sync", { method: "POST", body: JSON.stringify(body) }), store); return { status: r.status, body: await r.json() }; };
+const data = { v: 2, cur: "k1", kids: { k1: { name: "Mei", coins: 10, tot: { r: 1, n: 2 }, stats: {}, badges: {} } } };
+assert.match(newCode(), /^[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/);
+let r = await call({ action: "create", data }); assert.equal(r.status, 200); const code = r.body.code; assert.match(code, /^[A-Z2-9]{4}-[A-Z2-9]{4}$/);
+r = await call({ action: "get", code }); assert.equal(r.body.data.kids.k1.name, "Mei");
+r = await call({ action: "put", code, data: { ...data, kids: { k1: { ...data.kids.k1, coins: 50 } } } }); assert.equal(r.body.ok, true);
+r = await call({ action: "get", code }); assert.equal(r.body.data.kids.k1.coins, 50);
+r = await call({ action: "get", code: "ZZZZ-ZZZZ" }); assert.equal(r.status, 404);
+r = await call({ action: "put", code: "ZZZZ-ZZZZ", data }); assert.equal(r.status, 404);
+r = await call({ action: "get", code: "bad" }); assert.equal(r.status, 400);
+r = await call({ action: "create", data: { v: 1 } }); assert.equal(r.status, 400);
+r = await call({ action: "create", data: { v: 2, kids: { k1: { name: "x".repeat(40) } } } }); assert.equal(r.status, 400);
+const big = await handleSync(new Request("https://x", { method: "POST", body: "x".repeat(300000) }), store); assert.equal(big.status, 413);
+const get = await handleSync(new Request("https://x", { method: "GET" }), store); assert.equal(get.status, 405);
+console.log("✓ practice sync: create, get, put, not found, validation, size limit");

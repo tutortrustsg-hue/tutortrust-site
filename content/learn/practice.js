@@ -202,11 +202,126 @@
   };
   Object.keys(EG).forEach(function (k) { G[k] = EG[k]; });
 
+
+  /* ---------------- Science question sets (generated from fact tables; MOE primary syllabus) ---------------- */
+  var MC = function (t, right, wrong, w) { wrong = wrong.filter(function (x, i) { return x !== right && wrong.indexOf(x) === i; }); var o = shuffleA([right].concat(shuffleA(wrong).slice(0, 3))); return { k: "mcq", t: t, o: o, a: o.indexOf(right), w: w }; };
+  function shuffleA(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  var others = function (tbl, key) { var r = []; Object.keys(tbl).forEach(function (k) { if (k !== key) r = r.concat(tbl[k]); }); return r; };
+  var ANI = { mammal: ["whale", "dolphin", "bat", "cat", "cow", "kangaroo", "monkey", "rabbit", "tiger", "elephant"], bird: ["penguin", "ostrich", "eagle", "owl", "sparrow", "duck", "chicken"], fish: ["shark", "goldfish", "guppy", "salmon", "seahorse", "tuna"], reptile: ["crocodile", "lizard", "snake", "turtle", "tortoise", "gecko"], amphibian: ["frog", "toad", "salamander"], insect: ["ant", "butterfly", "beetle", "grasshopper", "bee", "housefly", "cockroach", "mosquito"] };
+  var ANIF = { mammal: "have hair or fur and feed their young with milk", bird: "have feathers and a beak, and lay eggs with hard shells", fish: "live in water, breathe through gills and have fins", reptile: "have dry, scaly skin and lay eggs with leathery shells on land", amphibian: "have moist skin and live both on land and in water", insect: "have three body parts and six legs" };
+  var PL = { mammal: "mammals", bird: "birds", fish: "fish", reptile: "reptiles", amphibian: "amphibians", insect: "insects" };
+  var MAT = { "is transparent (lets most light through)": [["clear glass", "clear plastic"], ["wood", "cardboard", "metal", "brick", "cloth"]], "is waterproof": [["plastic", "rubber"], ["paper", "cotton cloth", "cardboard", "wool"]], "is flexible": [["rubber", "cloth"], ["glass", "brick", "stone", "ceramic"]], "conducts electricity": [["copper", "steel", "aluminium"], ["plastic", "rubber", "glass", "wood"]], "is attracted to a magnet": [["iron", "steel"], ["aluminium", "copper", "plastic", "wood", "glass"]], "is a good conductor of heat": [["copper", "steel", "aluminium"], ["plastic", "wood", "cloth", "styrofoam"]] };
+  var MAGY = ["an iron nail", "a steel paper clip", "a steel pin", "an iron key"], MAGN = ["an aluminium can", "a copper wire", "a plastic ruler", "a wooden pencil", "a glass marble", "a rubber band", "a paper cup"];
+  var STATES = { solid: ["ice", "wood", "a stone", "sugar", "a coin"], liquid: ["water", "milk", "cooking oil", "orange juice", "vinegar"], gas: ["steam", "air", "oxygen", "carbon dioxide", "water vapour"] };
+  var LIGHT = { transparent: ["clear glass", "clear plastic", "clean water"], translucent: ["tracing paper", "frosted glass", "wax paper"], opaque: ["wood", "cardboard", "metal", "a brick", "a book"] };
+  var DIG = [["mouth", "Digestion begins here. Teeth break food into smaller pieces and saliva starts digesting it."], ["gullet", "It carries food from the mouth to the stomach. No digestion takes place here."], ["stomach", "Food is mixed with digestive juices and partly digested."], ["small intestine", "Digestion is completed and digested food is absorbed into the blood."], ["large intestine", "Water is absorbed from the undigested food."]];
+  var DIGQ = { mouth: "Where does digestion begin?", gullet: "Which part carries food to the stomach without digesting it?", stomach: "Which organ mixes food with digestive juices and partly digests it?", "small intestine": "In which organ is digested food absorbed into the blood?", "large intestine": "Which organ absorbs water from undigested food?" };
+  var LC3 = ["cockroach", "grasshopper", "chicken"], LC4 = ["butterfly", "mosquito", "beetle", "housefly"];
+  var CELL = [["nucleus", "It controls all the activities of the cell."], ["cell membrane", "It controls the movement of substances into and out of the cell."], ["cell wall", "It gives a plant cell a regular shape and support."], ["chloroplast", "It contains chlorophyll, which traps light to make food."], ["cytoplasm", "It is where most of the cell's activities take place."]];
+  var SYS = [["the heart", "pumps blood around the body"], ["the air sacs in the lungs", "is where oxygen enters the blood and carbon dioxide leaves it"], ["the windpipe", "carries air to and from the lungs"], ["the blood", "carries oxygen and digested food to all parts of the body"], ["the water-carrying tubes", "carries water and mineral salts from the roots to the leaves"], ["the food-carrying tubes", "carries food made in the leaves to other parts of the plant"]];
+  var COND = ["copper", "iron", "aluminium", "steel", "pencil lead (graphite)"], INS = ["plastic", "rubber", "wood", "glass", "cloth"];
+  var WATER = [["Water droplets form on the outside of a glass of iced water.", "condensation", "Water vapour in the air loses heat to the cold glass and condenses."], ["Wet clothes dry in the sun.", "evaporation", "The water gains heat and evaporates into water vapour."], ["Ice cubes turn into water on a table.", "melting", "The ice gains heat from the surroundings and melts."], ["Water in the freezer turns into ice.", "freezing", "The water loses heat and freezes."], ["A puddle disappears after the rain.", "evaporation", "The water evaporates into the air."], ["The bathroom mirror becomes misty after a hot shower.", "condensation", "Warm water vapour loses heat to the cooler mirror and condenses."], ["Chocolate turns soft and runny in your hand.", "melting", "The chocolate gains heat from your hand and melts."], ["Water in a kettle bubbles rapidly at 100 °C.", "boiling", "Water boils at 100 °C."]];
+  var ENER = [["a solar panel", "light energy into electrical energy"], ["an electric fan", "electrical energy into kinetic energy"], ["an electric kettle", "electrical energy into heat energy"], ["a wind turbine", "kinetic energy into electrical energy"], ["a stretched rubber band when released", "elastic potential energy into kinetic energy"], ["a ball falling from a height", "gravitational potential energy into kinetic energy"], ["a green plant making food", "light energy into chemical potential energy"], ["a speaker", "electrical energy into sound energy"]];
+  var FORCE = [["makes an apple fall to the ground", "gravitational force"], ["slows down a ball rolling on grass", "frictional force"], ["makes a stretched spring go back to its shape", "elastic spring force"], ["pulls a paper clip towards a magnet", "magnetic force"], ["helps the brakes stop a bicycle", "frictional force"], ["keeps our feet on the ground", "gravitational force"]];
+  var CHAINS = [["grass", "grasshopper", "frog", "snake"], ["rice plant", "rat", "snake", "eagle"], ["algae", "small fish", "big fish", "heron"], ["leaves", "caterpillar", "bird", "cat"], ["water plants", "tadpole", "fish", "kingfisher"]];
+  var ADAPT = [["A duck has webbed feet.", "swim well in water"], ["A camel stores fat in its hump.", "survive when food is scarce in the desert"], ["A polar bear has thick fur and a layer of fat.", "keep warm in the cold"], ["A cactus has spines instead of broad leaves.", "reduce water loss"], ["A stick insect looks like a twig.", "hide from its predators"], ["An owl has large eyes.", "see well at night"], ["A water lily has large, flat leaves.", "float on water and get sunlight"], ["A fish has gills.", "take in oxygen dissolved in water"]];
+  var SG = {
+    "sci-animals": { name: "Classifying animals", mcq: true, g: function () { var keys = Object.keys(ANI), k = P(keys);
+      if (Math.random() < .5) return MC("Which of these is " + (k === "insect" || k === "amphibian" ? "an " : "a ") + k + "?", P(ANI[k]), others(ANI, k), PL[k].replace(/^./, function (c) { return c.toUpperCase(); }) + " " + ANIF[k] + ".");
+      return MC("Which group of animals " + ANIF[k] + "?", PL[k], keys.filter(function (x) { return x !== k; }).map(function (x) { return PL[x]; }), PL[k].replace(/^./, function (c) { return c.toUpperCase(); }) + " " + ANIF[k] + "."); } },
+    "sci-materials": { name: "Materials and their properties", mcq: true, g: function () { var k = P(Object.keys(MAT)), m = MAT[k], c = P(m[0]); return MC("Which material " + k + "?", c, m[1], c.replace(/^./, function (z) { return z.toUpperCase(); }) + " " + k.replace(/ \(.*\)/, "") + ". The other materials do not have this property."); } },
+    "sci-magnets": { name: "Magnets", mcq: true, g: function () { var r = Math.random();
+      if (r < .5) return MC("Which object will be attracted to a magnet?", P(MAGY), MAGN, "Magnets attract objects made of iron, steel, nickel or cobalt.");
+      if (r < .75) return MC("The north pole of one magnet is brought near the south pole of another magnet. What happens?", "They attract each other.", ["They repel each other.", "Nothing happens.", "Both magnets lose their magnetism."], "Unlike poles attract; like poles repel.");
+      return MC("Two magnets are placed with their north poles facing each other. What happens?", "They repel each other.", ["They attract each other.", "Nothing happens.", "They stick together and stay still."], "Like poles repel."); } },
+    "sci-matter": { name: "States of matter", mcq: true, g: function () { var r = Math.random(), k = P(["solid", "liquid", "gas"]);
+      if (r < .5) return MC("Which of these is a " + k + " at room temperature?", P(STATES[k]), others(STATES, k), k === "gas" ? "A gas has no definite shape or volume." : k === "liquid" ? "A liquid has a definite volume but takes the shape of its container." : "A solid has a definite shape and volume.");
+      var Q = { solid: "Which state of matter has a definite shape and a definite volume?", liquid: "Which state of matter has a definite volume but no definite shape?", gas: "Which state of matter can be compressed and has no definite volume?" };
+      return MC(Q[k], k, ["solid", "liquid", "gas"].filter(function (x) { return x !== k; }).concat(["none of them"]), "Solid: definite shape and volume. Liquid: definite volume only. Gas: neither, and it can be compressed."); } },
+    "sci-heat": { name: "Heat and temperature", mcq: true, g: function () { var r = Math.random();
+      if (r < .35) return MC("Which material is the best conductor of heat?", P(["copper", "aluminium", "steel"]), ["plastic", "wood", "cloth", "styrofoam"], "Metals are good conductors of heat.");
+      if (r < .6) { var x = P([["A cup of hot tea is left on a table.", "The tea loses heat to the surroundings."], ["A cold can of drink is left in a warm room.", "The can gains heat from the surroundings."], ["A metal spoon is placed in hot soup.", "The spoon gains heat from the soup."]]); return MC(x[0] + " Which statement is correct?", x[1], ["Cold flows from the drink to the room.", "No heat is gained or lost.", "Heat flows from a colder object to a hotter one."], "Heat flows from a hotter place to a colder place."); }
+      if (r < .8) return MC("Why are the handles of cooking pots often made of plastic or wood?", "They are poor conductors of heat.", ["They are good conductors of heat.", "They are shiny.", "They are magnetic."], "Poor conductors of heat stop the handle from becoming too hot to hold.");
+      return MC("What happens to a metal rod when it gains heat?", "It expands.", ["It contracts.", "It loses mass.", "It becomes a liquid at once."], "Most materials expand when they gain heat and contract when they lose heat."); } },
+    "sci-light": { name: "Light and shadows", mcq: true, g: function () { var r = Math.random(), k = P(Object.keys(LIGHT));
+      if (r < .55) return MC("Which of these is " + k + "?", P(LIGHT[k]), others(LIGHT, k), "Transparent: lets most light through. Translucent: lets some light through. Opaque: lets no light through.");
+      if (r < .8) return MC("How is a shadow formed?", "An opaque object blocks light.", ["Light passes through a transparent object.", "An object gives out its own light.", "Light is reflected by a mirror."], "A shadow forms where light is blocked.");
+      return MC("A torch is moved closer to a toy in front of a screen. What happens to the toy's shadow?", "It becomes bigger.", ["It becomes smaller.", "It disappears.", "It stays the same size."], "The closer the light source, the more light the object blocks."); } },
+    "sci-digest": { name: "Digestive system", mcq: true, g: function () { var d = P(DIG); return MC(DIGQ[d[0]], d[0], DIG.map(function (x) { return x[0]; }).filter(function (x) { return x !== d[0]; }), d[1]); } },
+    "sci-cycles": { name: "Life cycles", mcq: true, g: function () { var r = Math.random();
+      if (r < .5) return MC("Which animal has a three-stage life cycle?", P(LC3), LC4, "Three stages: egg, young (nymph or chick), adult. Four stages: egg, larva, pupa, adult.");
+      if (r < .8) return MC("Which animal has a pupa stage in its life cycle?", P(LC4), LC3.concat(["frog"]), "Animals with four stages (egg, larva, pupa, adult) have a pupa stage.");
+      return MC("In which stage of its life cycle does a mosquito live in water and feed?", "larva", ["egg", "pupa", "adult"], "The larva lives in water and feeds; the pupa does not feed."); } },
+    "sci-cells": { name: "Cells", mcq: true, g: function () { if (Math.random() < .25) return MC("Which part is found in a leaf cell but not in a human cheek cell?", P(["cell wall", "chloroplast"]), ["nucleus", "cell membrane", "cytoplasm"], "Plant cells have a cell wall, and cells in green parts have chloroplasts. Animal cells have neither.");
+      var c = P(CELL); return MC("Which part of a cell has this function? " + c[1], c[0], CELL.map(function (x) { return x[0]; }).filter(function (x) { return x !== c[0]; }), c[1]); } },
+    "sci-systems": { name: "Body and plant systems", mcq: true, g: function () { var s = P(SYS); return MC("Which part does this job: it " + s[1] + "?", s[0], SYS.map(function (x) { return x[0]; }).filter(function (x) { return x !== s[0]; }), "This is the job of " + s[0] + "."); } },
+    "sci-elec": { name: "Electricity", mcq: true, g: function () { var r = Math.random();
+      if (r < .4) return MC("Which of these is an electrical conductor?", P(COND), INS, "Metals and graphite conduct electricity.");
+      if (r < .6) return MC("Which of these is an electrical insulator?", P(INS), COND, "Plastic, rubber, wood, glass and cloth do not conduct electricity.");
+      if (r < .8) return MC("Two bulbs are connected in series. One bulb fuses. What happens to the other bulb?", "It goes out.", ["It becomes brighter.", "It stays lit.", "It flickers but stays lit."], "In a series circuit there is only one path, so the circuit is broken.");
+      return MC("Two bulbs are connected in parallel. One bulb fuses. What happens to the other bulb?", "It stays lit.", ["It goes out.", "It becomes dimmer and goes out.", "It explodes."], "In a parallel circuit, the other bulb still has its own closed path."); } },
+    "sci-water": { name: "Water cycle and changes of state", mcq: true, g: function () { var w = P(WATER); return MC(w[0] + " Which process is this?", w[1], ["evaporation", "condensation", "melting", "freezing", "boiling"].filter(function (x) { return x !== w[1]; }), w[2]); } },
+    "sci-energy": { name: "Energy conversion", mcq: true, g: function () { var e = P(ENER); return MC("What is the main energy conversion in " + e[0] + "?", e[1], ENER.map(function (x) { return x[1]; }).filter(function (x) { return x !== e[1]; }), "In " + e[0] + ", " + e[1].replace(" into ", " is converted into ") + "."); } },
+    "sci-forces": { name: "Forces", mcq: true, g: function () { var f = P(FORCE); return MC("Which force " + f[0] + "?", f[1], ["gravitational force", "frictional force", "elastic spring force", "magnetic force"].filter(function (x) { return x !== f[1]; }), "The " + f[1] + " " + f[0] + "."); } },
+    "sci-food": { name: "Food chains", mcq: true, g: function () { var c = P(CHAINS), s = c.join(" → "), r = Math.random(), i = R(1, 2);
+      if (r < .3) return MC("In this food chain: " + s + ", which organism is the producer?", c[0], c.slice(1), "The producer is the plant (or algae). It makes its own food.");
+      if (r < .65) { var oth = P(CHAINS.filter(function (x) { return x !== c; })); return MC("In this food chain: " + s + ", which organism is the prey of the " + c[i + 1] + "?", c[i], c.filter(function (_, k) { return k !== i && k !== i + 1; }).concat([oth[2], oth[3]]).filter(function (x) { return c.indexOf(x) !== i; }), "The arrow points from the prey to the animal that eats it."); }
+      var pl = function (w) { return /fish$/.test(w) ? w : w + "s"; };
+      return MC("In this food chain: " + s + ", what would most likely happen to the number of " + pl(c[1]) + " at first if all the " + pl(c[2]) + " died out?", "It would increase.", ["It would decrease.", "It would stay the same.", "They would all die out."], "With fewer predators, more of the " + pl(c[1]) + " survive."); } },
+    "sci-adapt": { name: "Adaptations", mcq: true, g: function () { var a = P(ADAPT); return MC(a[0] + " This helps it to ______.", a[1], ADAPT.map(function (x) { return x[1]; }).filter(function (x) { return x !== a[1]; }), a[0] + " This helps it to " + a[1] + "."); } },
+  };
+  Object.keys(SG).forEach(function (k) { G[k] = SG[k]; });
+  var SCI = { p3: ["sci-animals", "sci-materials", "sci-magnets"], p4: ["sci-matter", "sci-heat", "sci-light", "sci-digest", "sci-cycles"], p5: ["sci-cells", "sci-systems", "sci-elec", "sci-water"], p6: ["sci-energy", "sci-forces", "sci-food", "sci-adapt", "sci-cells", "sci-elec", "sci-water"] };
+
+  /* ---------------- more English drills ---------------- */
+  var SPELL = [["necessary", "neccessary", "necesary"], ["separate", "seperate", "seprate"], ["beautiful", "beutiful", "beatiful"], ["because", "becuase", "becaus"], ["friend", "freind", "frend"], ["believe", "beleive", "belive"], ["receive", "recieve", "receeve"], ["environment", "enviroment", "envirnment"], ["Wednesday", "Wensday", "Wednsday"], ["February", "Febuary", "Febrary"], ["definitely", "definately", "definitly"], ["tomorrow", "tommorow", "tomorow"], ["library", "libary", "librery"], ["surprise", "suprise", "surprize"], ["address", "adress", "addres"], ["different", "diffrent", "diferent"], ["government", "goverment", "govermant"], ["embarrass", "embarass", "embarras"], ["restaurant", "restaraunt", "resturant"], ["exercise", "excercise", "exersise"], ["interesting", "intresting", "interisting"], ["knowledge", "knowlege", "knoledge"], ["neighbour", "nieghbour", "neighbor"], ["favourite", "favourate", "favorite"], ["immediately", "immediatly", "imediately"], ["probably", "probly", "probabaly"]];
+  var SYN = [["big", "large"], ["happy", "glad"], ["angry", "furious"], ["small", "tiny"], ["quick", "fast"], ["brave", "courageous"], ["tired", "exhausted"], ["begin", "start"], ["finish", "end"], ["shout", "yell"], ["gift", "present"], ["rich", "wealthy"], ["difficult", "hard"], ["close", "shut"], ["scared", "afraid"], ["clever", "smart"], ["quiet", "silent"], ["kind", "caring"], ["sad", "unhappy"], ["rush", "hurry"]];
+  var CONJ = [["Siti was tired, ______ she went to bed early.", "so", ["because", "although", "unless"]], ["Ali stayed at home ______ he was sick.", "because", ["so", "unless", "although"]], ["______ it was raining, the match continued.", "Although", ["Because", "Unless", "So"]], ["I wanted to buy the book, ______ I did not have enough money.", "but", ["so", "because", "unless"]], ["You will miss the bus ______ you hurry.", "unless", ["because", "so", "although"]], ["Wait here ______ I come back.", "until", ["because", "so", "unless"]], ["Ken ran fast ______ he could catch the bus.", "so that", ["although", "unless", "until"]], ["He was hungry, ______ he ate two sandwiches.", "so", ["but", "unless", "although"]], ["______ she studied hard, she did not do well.", "Although", ["Because", "So", "Unless"]], ["Mother scolded Tom ______ he broke the vase.", "because", ["so", "although", "unless"]], ["Bring an umbrella ______ it rains.", "in case", ["although", "so", "until"]], ["We cannot go out ______ we finish our homework.", "until", ["because", "although", "so"]]];
+  var EG2 = {
+    "en-spell": { name: "Spelling", mcq: true, g: function () { var s = P(SPELL); var sw = s[0].length > 4 ? s[0].slice(0, 2) + s[0][3] + s[0][2] + s[0].slice(4) : s[0] + "e"; return MC("Which word is spelt correctly?", s[0], [s[1], s[2], sw === s[0] ? s[0] + "e" : sw], "The correct spelling is “" + s[0] + "”."); } },
+    "en-syn": { name: "Words with similar meanings", mcq: true, g: function () { var s = P(SYN); return MC("Which word means almost the same as “" + s[0] + "”?", s[1], SYN.filter(function (x) { return x !== s; }).map(function (x) { return x[1]; }), "“" + s[0] + "” and “" + s[1] + "” have similar meanings."); } },
+    "en-conj": { name: "Joining words", mcq: true, g: function () { var c = P(CONJ); return MC(c[0], c[1], c[2], "“" + c[1] + "” is the joining word that makes sense here."); } },
+  };
+  Object.keys(EG2).forEach(function (k) { G[k] = EG2[k]; EG[k] = EG2[k]; });
+
+  /* ---------------- "Learn it first" lessons for every Maths topic: key idea + tip; worked examples come from the generator ---------------- */
+  var LEARN = {
+    "p3-add": ["Line up the digits by place value: ones under ones, tens under tens. Add or subtract from the ones place, regrouping when you need to.", "In word problems, look for clue words: “altogether” means add, “how many more” or “left” means subtract."],
+    "p3-mul": ["Multiplication is repeated addition: 4 × 7 means 4 groups of 7. For bigger numbers, multiply the ones, then the tens, then the hundreds, and add any carried numbers.", "Know your 6, 7, 8 and 9 times tables by heart. They come up in every topic."],
+    "p3-div": ["Division shares a number into equal groups. Use the times tables backwards: 56 ÷ 8 = 7 because 8 × 7 = 56. What cannot be shared equally is the remainder.", "The remainder must always be smaller than the number you divide by."],
+    "p3-frac": ["Equivalent fractions have the same value: multiply or divide the numerator and denominator by the same number. To add fractions, make the denominators the same, then add the numerators.", "Always give your answer in its simplest form."],
+    "p3-money": ["Line up the decimal points when you add or subtract money. Change = amount paid − cost.", "$4.05 means 4 dollars and 5 cents. Do not write $4.5 for 4 dollars 5 cents."],
+    "p3-time": ["1 hour = 60 minutes. To find how long something lasts, count on to the next hour, then count the rest.", "Do not subtract times like ordinary numbers: 10.10 − 9.20 is not 90 minutes."],
+    "p3-meas": ["1 m = 100 cm, 1 km = 1000 m, 1 kg = 1000 g, 1 ℓ = 1000 ml. Change everything to the smaller unit before you add or subtract.", "Check which unit the question asks for in the answer."],
+    "p3-area": ["Perimeter is the distance around a shape: add all the sides. Area is the space inside a rectangle: length × breadth, in square units like cm².", "Perimeter uses cm; area uses cm²."],
+    "p4-fm": ["A factor divides a number exactly. A multiple is the number times 1, 2, 3 and so on. The smallest common multiple is the first number in both times tables.", "1 and the number itself are always factors."],
+    "p4-mul": ["Multiply by a 2-digit number in two steps: multiply by the ones, then by the tens (add a 0), then add the two answers. For division, divide from the biggest place value first.", "Estimate first so you can tell if your answer is sensible."],
+    "p4-fset": ["To find a fraction of a number, divide by the denominator, then multiply by the numerator. 3/4 of 20: 20 ÷ 4 = 5, 5 × 3 = 15.", "If the question asks for “the rest”, subtract from the total at the end."],
+    "p4-mixed": ["A mixed number has a whole number and a fraction. To change an improper fraction to a mixed number, divide: the quotient is the whole number and the remainder is the new numerator.", "To go back: whole × denominator + numerator."],
+    "p4-dec": ["Line up the decimal points to add or subtract. To multiply, ignore the point, multiply, then put the point back with the same number of decimal places.", "0.7 + 0.45 = 1.15, not 0.52. Write 0.7 as 0.70 first."],
+    "p4-round": ["Look at the digit to the right of the place you are rounding to. If it is 5 or more, round up; if it is 4 or less, round down.", "After rounding to the nearest 100, the tens and ones digits become 0."],
+    "p4-ap": ["Area of a square = side × side. For an L-shape, find the big rectangle’s area and subtract the missing part, or split it into two rectangles.", "Find any missing side lengths before you start."],
+    "p4-ang": ["A complete turn is 360°, a half turn is 180° and a quarter turn is 90°. Angles on a straight line add up to 180°.", "A right angle is exactly 90°."],
+    "p5-ops": ["Work in this order: brackets first, then × and ÷ from left to right, then + and − from left to right.", "48 − 12 ÷ 4 is 45, not 9."],
+    "p5-frac": ["To multiply fractions, multiply the numerators and multiply the denominators. To divide a fraction by a whole number, multiply the denominator by that number.", "Simplify before or after multiplying, and always give the simplest form."],
+    "p5-dec": ["× 10, × 100 and × 1000 move the decimal point 1, 2 or 3 places to the right. ÷ moves it to the left.", "Count the zeros: 1000 has three zeros, so move three places."],
+    "p5-pct": ["Percent means “out of 100”. 15% of 80 = 15/100 × 80 = 12. Discount: subtract it from the price. GST: add 9% (multiply by 1.09).", "Read carefully: is the question asking for the discount or the sale price?"],
+    "p5-ratio": ["A ratio compares quantities. Simplify by dividing both numbers by the same factor. To share, find the value of 1 unit, then multiply.", "The order matters: boys : girls is not the same as girls : boys."],
+    "p5-rate": ["A rate tells you how much for 1 unit, like pages per minute. Find the amount for 1 minute first, then multiply.", "Check the units: per minute and per hour are different."],
+    "p5-tri": ["Area of a triangle = ½ × base × height. The height must be at right angles to the base.", "To find the height: area × 2 ÷ base."],
+    "p5-vol": ["Volume of a cuboid = length × breadth × height. A cube has all edges equal, so volume = edge × edge × edge.", "1000 cm³ = 1 ℓ."],
+    "p5-avg": ["Average = total ÷ number of items. If you know the average, the total = average × number of items.", "To find a missing number, find the total first, then subtract the numbers you know."],
+    "p6-alg": ["A letter stands for an unknown number. To find the value, replace the letter with the number. Collect like terms: 3y + 2y = 5y.", "3y means 3 × y. When y = 4, 3y = 12, not 34."],
+    "p6-pct": ["Percentage change = change ÷ original × 100%. To work backwards from a discount, find what 1% is worth, then 100%.", "Always divide by the original amount, not the new one."],
+    "p6-circ": ["Circumference = 2 × π × radius (or π × diameter). Area = π × radius × radius. Take π as 3.14 unless the question says otherwise.", "The diameter is twice the radius. Check which one you are given."],
+    "p6-speed": ["Distance = speed × time. Speed = distance ÷ time. Time = distance ÷ speed.", "Change minutes to hours (divide by 60) when the speed is in km/h."],
+    "p6-frac": ["For “fraction of the remainder”, find what is left after each step, as a fraction of the whole. Then use the known amount to find the total.", "Draw a model and label each part as you go."],
+  };
   /* ---------------- store: child profiles, coins, streaks, badges ---------------- */
   var KEY = "tt-practice";
   var today = function () { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); };
   var dayDiff = function (a, b) { return Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 864e5); };
-  function blank(name) { return { name: name, coins: 0, last: "", streak: 0, best: 0, badges: {}, daily: {}, dailyCount: 0, stats: {}, tot: { r: 0, n: 0 } }; }
+  function blank(name) { return { name: name, avatar: "owl", owned: ["owl", "cat"], speed: {}, coins: 0, last: "", streak: 0, best: 0, badges: {}, daily: {}, dailyCount: 0, stats: {}, tot: { r: 0, n: 0 } }; }
   function loadAll() {
     var d; try { d = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { d = {}; }
     if (d.v !== 2) { var old = d, nd = { v: 2, cur: "k1", kids: { k1: blank("My child") } }; Object.keys(old).forEach(function (k) { if (/^p[3-6]-/.test(k)) { nd.kids.k1.stats[k] = old[k]; Object.keys(old[k]).forEach(function (t) { if (t !== "mixed") { nd.kids.k1.tot.r += old[k][t].r; nd.kids.k1.tot.n += old[k][t].n; } }); } }); d = nd; }
@@ -238,77 +353,166 @@
     fire: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-4 2-5 0 2 1 3 2 3 0-4 1-6 1-9z" fill="#ef6a2b"/></svg>',
     medal: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h3l1 5-3 1zM16 2h-3l-1 5 3 1z" fill="#1f3c88"/><circle cx="12" cy="15" r="7" fill="#f2b705"/><path d="m12 11 1.2 2.6 2.8.3-2.1 1.9.6 2.8L12 17.2l-2.5 1.4.6-2.8-2.1-1.9 2.8-.3z" fill="#fff"/></svg>' };
 
+
+  /* ---------------- avatars (bought with coins) ---------------- */
+  var AV = [["owl", "Owl", 0, "#8b5e34", "#e8d5b5"], ["cat", "Cat", 0, "#f2a541", "#fde7c4"], ["dog", "Dog", 50, "#a86b3c", "#f1dcc4"], ["rabbit", "Rabbit", 80, "#b9bcc6", "#f2f3f6"], ["penguin", "Penguin", 120, "#22283a", "#ffffff"], ["panda", "Panda", 160, "#ffffff", "#22283a"], ["fox", "Fox", 200, "#e5672a", "#ffffff"], ["bear", "Bear", 250, "#7a4a2a", "#d9b48f"], ["tiger", "Tiger", 300, "#f08a24", "#22283a"], ["koala", "Koala", 400, "#9aa0ad", "#e9ebf0"]];
+  var AVBG = { owl: "#eaf0fb", cat: "#fff3d9", dog: "#f6efe6", rabbit: "#eef3fb", penguin: "#e3ecfa", panda: "#eaf5ec", fox: "#fff0e6", bear: "#f7efe6", tiger: "#fff4e0", koala: "#eef1f5" };
+  function avatar(id, size) {
+    var a = AV.filter(function (x) { return x[0] === id; })[0] || AV[0], c = a[3], c2 = a[4], e = '<circle cx="25" cy="33" r="3.2" fill="#1b2134"/><circle cx="39" cy="33" r="3.2" fill="#1b2134"/>', b = "";
+    if (id === "cat" || id === "fox" || id === "tiger") b = '<path d="M14 24 18 9 28 19zM50 24 46 9 36 19z" fill="' + c + '"/><circle cx="32" cy="35" r="17" fill="' + c + '"/>' + (id === "fox" ? '<path d="M18 38q14 16 28 0q-6 10-14 10t-14-10z" fill="#fff"/>' : "") + (id === "tiger" ? '<path d="M32 18v6M24 20l2 5M40 20l-2 5M15 34h5M44 34h5" stroke="#22283a" stroke-width="2.4" stroke-linecap="round"/>' : "") + e + '<path d="M30 39h4l-2 2.5z" fill="#d1495b"/>';
+    else if (id === "dog") b = '<circle cx="32" cy="35" r="17" fill="' + c + '"/><ellipse cx="15" cy="30" rx="5" ry="10" fill="#6b4226"/><ellipse cx="49" cy="30" rx="5" ry="10" fill="#6b4226"/><ellipse cx="32" cy="41" rx="8" ry="6" fill="' + c2 + '"/>' + e + '<ellipse cx="32" cy="39" rx="3" ry="2.2" fill="#1b2134"/>';
+    else if (id === "rabbit") b = '<ellipse cx="25" cy="14" rx="4.5" ry="12" fill="' + c + '"/><ellipse cx="39" cy="14" rx="4.5" ry="12" fill="' + c + '"/><ellipse cx="25" cy="14" rx="2" ry="8" fill="#f3b6c2"/><ellipse cx="39" cy="14" rx="2" ry="8" fill="#f3b6c2"/><circle cx="32" cy="37" r="16" fill="' + c2 + '"/>' + e + '<path d="M30 41h4l-2 2z" fill="#d1495b"/>';
+    else if (id === "penguin") b = '<circle cx="32" cy="35" r="18" fill="' + c + '"/><ellipse cx="32" cy="38" rx="12" ry="13" fill="#fff"/>' + e + '<path d="M28 40h8l-4 5z" fill="#f2a541"/>';
+    else if (id === "panda" || id === "bear" || id === "koala") b = '<circle cx="18" cy="21" r="' + (id === "koala" ? 9 : 6) + '" fill="' + (id === "panda" ? "#22283a" : c) + '"/><circle cx="46" cy="21" r="' + (id === "koala" ? 9 : 6) + '" fill="' + (id === "panda" ? "#22283a" : c) + '"/><circle cx="32" cy="35" r="17" fill="' + (id === "panda" ? "#fff" : c) + '"/>' + (id === "panda" ? '<ellipse cx="25" cy="33" rx="5" ry="6" fill="#22283a"/><ellipse cx="39" cy="33" rx="5" ry="6" fill="#22283a"/><circle cx="25" cy="33" r="1.8" fill="#fff"/><circle cx="39" cy="33" r="1.8" fill="#fff"/>' : e) + (id === "bear" ? '<ellipse cx="32" cy="41" rx="7" ry="5" fill="' + c2 + '"/>' : "") + '<ellipse cx="32" cy="' + (id === "koala" ? 38 : 39) + '" rx="' + (id === "koala" ? 4 : 2.8) + '" ry="' + (id === "koala" ? 5 : 2.2) + '" fill="#1b2134"/>';
+    else b = '<path d="M16 22 20 12 28 20zM48 22 44 12 36 20z" fill="' + c + '"/><circle cx="32" cy="35" r="17" fill="' + c + '"/><circle cx="25" cy="33" r="7" fill="#fff"/><circle cx="39" cy="33" r="7" fill="#fff"/>' + e + '<path d="M29 39h6l-3 4z" fill="#f2a541"/>';
+    return '<svg class="ttp-av" viewBox="0 0 64 64" width="' + (size || 36) + '" height="' + (size || 36) + '" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="' + (AVBG[id] || "#eaf0fb") + '"/>' + b + "</svg>";
+  }
+
+  /* ---------------- sync across devices (optional code, stored by the site) ---------------- */
+  var SYNC_KEY = "tt-sync", SYNC_URL = "/api/practice-sync";
+  var syncCode = function () { try { return localStorage.getItem(SYNC_KEY) || ""; } catch (e) { return ""; } };
+  function mergeDB(remote) {
+    if (!remote || remote.v !== 2 || !remote.kids) return;
+    Object.keys(remote.kids).forEach(function (id) { var r = remote.kids[id], l = DB.kids[id];
+      if (!l) { DB.kids[id] = r; return; }
+      var win = (r.tot && r.tot.n || 0) > (l.tot && l.tot.n || 0) ? r : l, lose = win === r ? l : r;
+      Object.keys(lose.badges || {}).forEach(function (b) { if (!win.badges[b]) win.badges[b] = lose.badges[b]; });
+      win.owned = (win.owned || []).concat((lose.owned || []).filter(function (x) { return (win.owned || []).indexOf(x) < 0; }));
+      DB.kids[id] = win; });
+    saveAll(DB);
+  }
+  function api(body) { return fetch(SYNC_URL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }).then(function (r) { return r.json(); }); }
+  function syncNow(cb) { var c = syncCode(); if (!c) return cb && cb(); api({ action: "get", code: c }).then(function (r) { if (r && r.data) mergeDB(r.data); return api({ action: "put", code: c, data: DB }); }).then(function () { cb && cb(true); }).catch(function () { cb && cb(false); }); }
+
   /* ---------------- UI ---------------- */
-  window.TTP_TEST = { G: G, MATHS: MATHS, check: check, showAns: showAns };
+  window.TTP_TEST = { G: G, MATHS: MATHS, SCI: SCI, LEARN: LEARN, check: check, showAns: showAns, avatar: avatar };
   var root = document.getElementById("ttp"); if (!root) return;
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function shuffle(a) { return shuffleA(a); }
+  var SPK = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  function speak(el) { try { var s = window.speechSynthesis; if (!s) return; s.cancel(); var c = el.cloneNode(true); [].forEach.call(c.querySelectorAll(".fr"), function (f) { f.textContent = " " + f.children[0].textContent + " over " + f.children[1].textContent + " "; }); [].forEach.call(c.querySelectorAll("svg,table"), function (x) { x.remove(); });
+    var u = new SpeechSynthesisUtterance(c.textContent.replace(/_{3,}/g, " blank ").replace(/\s+/g, " ").trim()); u.lang = "en-GB"; u.rate = .92; var v = s.getVoices().filter(function (x) { return /en-(GB|SG|AU)/.test(x.lang); })[0]; if (v) u.voice = v; s.speak(u); } catch (e) {} }
   function profileBar(onChange) {
     var k = kid(), streakLive = k.last && dayDiff(k.last, today()) <= 1 ? k.streak : 0;
     var opts = Object.keys(DB.kids).map(function (id) { return '<option value="' + id + '"' + (id === DB.cur ? " selected" : "") + ">" + esc(DB.kids[id].name) + "</option>"; }).join("") + '<option value="__add">+ Add a child</option><option value="__ren">Rename this child</option>';
-    var h = '<div class="ttp-dash"><label class="ttp-who">Practising as <select class="ttp-kid">' + opts + "</select></label>" +
+    var h = '<div class="ttp-dash">' + avatar(k.avatar || "owl", 40) + '<label class="ttp-who"><select class="ttp-kid" aria-label="Who is practising">' + opts + "</select></label>" +
       '<span class="ttp-stat" title="Coins">' + ICON.coin + "<b>" + k.coins + "</b> coins</span>" +
       '<span class="ttp-stat" title="Days in a row">' + ICON.fire + "<b>" + streakLive + "</b>-day streak</span>" +
-      '<span class="ttp-stat" title="Badges">' + ICON.medal + "<b>" + Object.keys(k.badges).length + "</b>/" + BADGES.length + " badges</span></div>";
+      '<span class="ttp-stat" title="Badges">' + ICON.medal + "<b>" + Object.keys(k.badges).length + "</b>/" + BADGES.length + " badges</span>" +
+      '<span class="ttp-links"><button class="ttp-lk" data-go="shop">Avatar shop</button><button class="ttp-lk" data-go="sync">' + (syncCode() ? "Synced ✓" : "Sync devices") + "</button></span></div>";
     setTimeout(function () { var sel = root.querySelector(".ttp-kid"); if (!sel) return; sel.onchange = function () {
       var v = sel.value; if (v === "__add") { var n = (window.prompt("Child's name (first name or nickname only)") || "").trim().slice(0, 20); if (n) { var id = "k" + Date.now(); DB.kids[id] = blank(n); DB.cur = id; } }
       else if (v === "__ren") { var r = (window.prompt("New name", kid().name) || "").trim().slice(0, 20); if (r) kid().name = r; } else DB.cur = v;
-      saveAll(DB); onChange(); }; }, 0);
+      saveAll(DB); onChange(); };
+      [].forEach.call(root.querySelectorAll(".ttp-lk"), function (b) { b.onclick = function () { b.dataset.go === "shop" ? shop(onChange) : syncPanel(onChange); }; }); }, 0);
     return h;
   }
-  if (root.dataset.mode === "report") return report(root);
+  function shop(back) {
+    var k = kid(); k.owned = k.owned || ["owl", "cat"];
+    root.innerHTML = profileBar(back) + '<div class="ttp-card"><h2>Avatar shop</h2><p class="ttp-sum">Spend coins on a new avatar. You earn coins for every right answer.</p><div class="ttp-shop">' + AV.map(function (a) { var own = k.owned.indexOf(a[0]) >= 0, on = (k.avatar || "owl") === a[0];
+      return '<div class="ttp-item' + (on ? " on" : "") + '">' + avatar(a[0], 72) + "<b>" + a[1] + "</b>" + (on ? '<span class="ttp-tag">Using</span>' : own ? '<button data-use="' + a[0] + '">Use</button>' : '<button data-buy="' + a[0] + '"' + (k.coins < a[2] ? " disabled" : "") + ">" + ICON.coin + " " + a[2] + "</button>") + "</div>"; }).join("") + '</div><div class="ttp-act"><button class="ttp-back">Back</button></div></div>';
+    [].forEach.call(root.querySelectorAll("[data-buy]"), function (b) { b.onclick = function () { var a = AV.filter(function (x) { return x[0] === b.dataset.buy; })[0]; if (k.coins < a[2]) return; k.coins -= a[2]; k.owned.push(a[0]); k.avatar = a[0]; saveAll(DB); track("ttp_buy", { item: a[0] }); syncNow(); shop(back); }; });
+    [].forEach.call(root.querySelectorAll("[data-use]"), function (b) { b.onclick = function () { k.avatar = b.dataset.use; saveAll(DB); shop(back); }; });
+    root.querySelector(".ttp-back").onclick = back;
+  }
+  function syncPanel(back) {
+    var c = syncCode();
+    root.innerHTML = profileBar(back) + '<div class="ttp-card"><h2>Use on more than one device</h2>' + (c ? '<p>This device is synced. Your code is:</p><p class="ttp-code">' + c + '</p><p class="ttp-sum">Enter this code on another phone, tablet or computer to see the same children, coins and progress. Keep it private, like a password.</p><div class="ttp-act"><button class="ttp-sn">Sync now</button> <button class="ttp-off">Stop syncing on this device</button> <button class="ttp-back">Back</button></div>'
+      : '<p>Get a code to keep progress on more than one device, such as a phone and an iPad. No email or sign-up needed.</p><div class="ttp-act"><button class="ttp-new">Get a sync code</button></div><p style="margin-top:18px"><b>Already have a code?</b></p><input class="ttp-in" maxlength="9" placeholder="ABCD-2345" style="text-transform:uppercase;max-width:220px"> <div class="ttp-act"><button class="ttp-join">Connect this device</button> <button class="ttp-back">Back</button></div>') + '<p class="ttp-msg ttp-sum"></p></div>';
+    var msg = root.querySelector(".ttp-msg"), q = function (s) { return root.querySelector(s); };
+    q(".ttp-back").onclick = back;
+    if (q(".ttp-new")) q(".ttp-new").onclick = function () { msg.textContent = "Creating your code…"; api({ action: "create", data: DB }).then(function (r) { if (!r.code) throw 0; localStorage.setItem(SYNC_KEY, r.code); track("ttp_sync_on"); syncPanel(back); }).catch(function () { msg.textContent = "Sorry, that did not work. Please check your internet connection and try again."; }); };
+    if (q(".ttp-join")) q(".ttp-join").onclick = function () { var v = q(".ttp-in").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, ""); if (v.length !== 8) { msg.textContent = "The code has 8 letters and numbers."; return; } v = v.slice(0, 4) + "-" + v.slice(4); msg.textContent = "Connecting…";
+      api({ action: "get", code: v }).then(function (r) { if (!r || !r.data) { msg.textContent = "We could not find that code. Please check it and try again."; return; } localStorage.setItem(SYNC_KEY, v); mergeDB(r.data); return api({ action: "put", code: v, data: DB }).then(function () { track("ttp_sync_join"); syncPanel(back); }); }).catch(function () { msg.textContent = "Sorry, that did not work. Please try again."; }); };
+    if (q(".ttp-sn")) q(".ttp-sn").onclick = function () { msg.textContent = "Syncing…"; syncNow(function (ok) { msg.textContent = ok ? "Up to date." : "Could not sync. Please check your internet connection."; }); };
+    if (q(".ttp-off")) q(".ttp-off").onclick = function () { localStorage.removeItem(SYNC_KEY); syncPanel(back); };
+  }
+  if (root.dataset.mode === "report") { syncNow(function () { report(root); }); return report(root); }
   var LV = root.dataset.level, SUB = root.dataset.subject, KEYSUB = LV + "-" + SUB;
   var BANK = window.TTP_BANK || [];
   var topics = [];
   if (SUB === "maths") { MATHS[LV].forEach(function (k) { topics.push({ id: k, name: G[k].name, gen: true }); }); if (BANK.length) topics.push({ id: "paper", name: "Exam-style MCQ", items: BANK }); }
-  else { var by = {}; BANK.forEach(function (q) { var t = q.topic.split(":")[0].trim(); (by[t] = by[t] || []).push(q); }); Object.keys(by).forEach(function (t) { topics.push({ id: t, name: t, items: by[t] }); });
+  else { var MAPT = { "sci-animals": /animal|insect/i, "sci-materials": /material|absorb/i, "sci-magnets": /magnet/i, "sci-matter": /matter/i, "sci-heat": /heat|conductors of heat|expansion/i, "sci-light": /light|shadow/i, "sci-digest": /digest/i, "sci-cycles": /life cycle|germination/i, "sci-cells": /cell/i, "sci-systems": /respirat|circulat|transport|system/i, "sci-elec": /electric|circuit|conductor/i, "sci-water": /water|evaporat|condens/i, "sci-energy": /energy/i, "sci-forces": /force|friction|gravity/i, "sci-food": /food chain|food web/i, "sci-adapt": /adapt/i };
+    var gens = SUB === "science" ? SCI[LV].map(function (k) { return { id: k, name: G[k].name, gen: true, eng: true, items: [] }; }) : [];
+    var by = {}; BANK.forEach(function (q) { var t = q.topic.split(":")[0].trim(), home2 = gens.filter(function (g) { return MAPT[g.id] && MAPT[g.id].test(t); })[0]; if (home2) home2.items.push(q); else (by[t] = by[t] || []).push(q); });
+    gens.forEach(function (g) { if (!g.items.length) delete g.items; topics.push(g); });
+    Object.keys(by).forEach(function (t) { topics.push({ id: t, name: t, items: by[t] }); });
     if (SUB === "english") Object.keys(EG).forEach(function (k) { topics.push({ id: k, name: EG[k].name, gen: true, eng: true }); }); }
-  var S = null;
+  var S = null, TIMER = null;
   function statsOf(id) { var s = kid().stats[KEYSUB]; return s && s[id]; }
   function home() {
-    var k = kid(), d = today(), doneToday = k.daily[KEYSUB] === d;
+    clearInterval(TIMER); var k = kid(), d = today(), doneToday = k.daily[KEYSUB] === d, best = (k.speed || {})[KEYSUB] || 0;
     var scored = topics.map(function (t) { return { t: t, m: mastery(t.id, statsOf(t.id)) }; });
     var rec2 = scored.filter(function (x) { return x.m != null && x.m < 70; }).sort(function (a, b) { return a.m - b.m; }).slice(0, 3);
     root.innerHTML = profileBar(home) +
-      '<div class="ttp-daily' + (doneToday ? " done" : "") + '"><div><b>' + (doneToday ? "Today’s challenge: done ✓" : "Today’s challenge") + "</b><span>" + (doneToday ? "Come back tomorrow to keep your streak going." : "5 mixed questions · double coins · keeps your streak going") + "</span></div>" + (doneToday ? "" : '<button class="ttp-dgo">Start</button>') + "</div>" +
+      '<div class="ttp-modes"><div class="ttp-daily' + (doneToday ? " done" : "") + '"><div><b>' + (doneToday ? "Today’s challenge: done ✓" : "Today’s challenge") + "</b><span>" + (doneToday ? "Come back tomorrow to keep your streak going." : "5 mixed questions · double coins · keeps your streak going") + "</span></div>" + (doneToday ? "" : '<button class="ttp-dgo">Start</button>') + "</div>" +
+      (SUB === "maths" ? '<div class="ttp-daily ttp-speed"><div><b>Speed round</b><span>How many can you get right in 60 seconds?' + (best ? " Your best: " + best : "") + '</span></div><button class="ttp-sgo">Go</button></div>' : "") + "</div>" +
       (rec2.length ? '<h2 class="ttp-h">Recommended for you</h2><div class="ttp-topics">' + rec2.map(function (x) { return card(x.t, x.m, true); }).join("") + "</div>" : "") +
       '<h2 class="ttp-h">All topics</h2><div class="ttp-topics">' + scored.map(function (x) { return card(x.t, x.m); }).join("") + "</div>" +
-      '<p class="ttp-note">Progress is saved on this device. <a href="' + root.dataset.report + '">Parent progress report →</a></p>';
-    root.querySelectorAll(".ttp-topic").forEach(function (b) { b.onclick = function () { start(topics.filter(function (t) { return t.id === b.dataset.id; })[0]); }; });
+      '<p class="ttp-note">' + (syncCode() ? "Progress is synced with your other devices. " : "Progress is saved on this device. ") + '<a href="' + root.dataset.report + '">Parent progress report →</a></p>';
+    root.querySelectorAll(".ttp-topic").forEach(function (b) { b.onclick = function () { var t = topics.filter(function (x) { return x.id === b.dataset.id; })[0], s = statsOf(t.id); if (LEARN[t.id] && (!s || s.n < 5)) lesson(t); else start(t); }; });
     var dg = root.querySelector(".ttp-dgo"); if (dg) dg.onclick = function () { start({ id: "daily", name: "Today’s challenge", mixed: true, daily: true }); };
+    var sg = root.querySelector(".ttp-sgo"); if (sg) sg.onclick = speed;
   }
   function card(t, m, rec) {
     var s = statsOf(t.id), sub = m == null ? (s && s.n ? s.n + " done · keep going" : t.gen ? "Unlimited questions" : t.items.length + " questions") : m + "% mastery" + (t.gen && !t.eng ? " · level " + (s.lvl || 1) : "");
     var col = m == null ? "#cfdaf3" : m >= 80 ? "#16a34a" : m >= 60 ? "#f2b705" : "#dc2626";
-    return '<button class="ttp-topic' + (rec ? " rec" : "") + '" data-id="' + esc(t.id) + '"><b>' + esc(t.name) + "</b><small>" + sub + '</small><span class="ttp-m"><i style="width:' + (m || 0) + "%;background:" + col + '"></i></span></button>';
+    return '<button class="ttp-topic' + (rec ? " rec" : "") + '" data-id="' + esc(t.id) + '"><b>' + esc(t.name) + "</b><small>" + sub + (LEARN[t.id] ? " · lesson" : "") + '</small><span class="ttp-m"><i style="width:' + (m || 0) + "%;background:" + col + '"></i></span></button>';
+  }
+  function lesson(t) {
+    var L = LEARN[t.id], ex = [G[t.id].g(1), G[t.id].g(2)];
+    root.innerHTML = '<div class="ttp-card ttp-lesson"><div class="ttp-top"><span>' + esc(t.name) + '</span><span>Lesson</span></div><div class="ttp-bar"><i style="width:0"></i></div>' +
+      '<div class="ttp-step on"><span class="ttp-sn1">1</span><div><b>The key idea</b><p>' + L[0] + "</p></div></div>" +
+      ex.map(function (e, i) { return '<div class="ttp-step"><span class="ttp-sn1">' + (i + 2) + '</span><div><b>Worked example ' + (i + 1) + '</b><p class="ttp-exq">' + e.t + '</p><div class="ttp-exs" hidden><p><b>Answer: ' + showAns(e.a) + "</b></p><p>" + String(e.w).split(/;\s*/).map(function (x, j) { return "<span>Step " + (j + 1) + ": " + x + "</span>"; }).join("<br>") + '</p></div><button class="ttp-reveal">Show the working</button></div></div>'; }).join("") +
+      '<div class="ttp-step"><span class="ttp-sn1">4</span><div><b>Watch out</b><p>' + L[1] + '</p></div></div><div class="ttp-act"><button class="ttp-go">Start practising</button> <button class="ttp-skip">Back to topics</button></div></div>';
+    [].forEach.call(root.querySelectorAll(".ttp-reveal"), function (b) { b.onclick = function () { b.previousElementSibling.hidden = false; b.remove(); }; });
+    var steps = root.querySelectorAll(".ttp-step"), n = 0, bar = root.querySelector(".ttp-bar i"); (function next() { if (n >= steps.length) return; steps[n].classList.add("on"); bar.style.width = (100 * (n + 1) / steps.length) + "%"; n++; setTimeout(next, 450); })();
+    root.querySelector(".ttp-go").onclick = function () { track("ttp_lesson_done", { topic: t.id }); start(t); }; root.querySelector(".ttp-skip").onclick = home; toTop();
   }
   function start(t) {
     var qs = [], n = t.daily ? 5 : 10;
     if (t.mixed) { var pool = shuffle(topics.filter(function (x) { return !x.mixed; })); for (var i = 0; i < n; i++) { var tp = pool[i % pool.length]; qs.push({ tp: tp, item: tp.items ? P(tp.items) : null }); } }
-    else if (t.gen) { for (var j = 0; j < n; j++) qs.push({ tp: t }); }
+    else if (t.gen) { var its = t.items ? shuffle(t.items) : []; for (var j = 0; j < n; j++) qs.push(its.length && j % 2 === 1 ? { tp: t, item: its.pop() } : { tp: t }); }
     else shuffle(t.items).slice(0, n).forEach(function (it) { qs.push({ tp: t, item: it }); });
     S = { t: t, qs: qs, i: 0, right: 0, coins: 0, lv: {}, streak: {}, run: 0 };
     topics.forEach(function (x) { if (x.gen) { var s = statsOf(x.id); S.lv[x.id] = (s && s.lvl) || 1; } });
     track("ttp_start", { level: LV, subject: SUB, topic: t.id }); ask();
   }
+  function speed() {
+    var pool = MATHS[LV].filter(function (id) { return LEARN[id]; });
+    S = { t: { id: "speed", name: "Speed round" }, speed: true, end: Date.now() + 60000, i: 0, right: 0, n: 0, coins: 0, lv: {}, streak: {}, run: 0, qs: [] };
+    for (var i = 0, tries = 0; S.qs.length < 80 && tries < 2000; tries++) { var id = P(pool), L = P([1, 1, 2]), g = G[id].g(L); if (g.a && g.a.type === "num") S.qs.push({ tp: { id: id, name: G[id].name, gen: true, eng: true }, g0: g }); }
+    track("ttp_speed_start", { level: LV }); ask();
+    TIMER = setInterval(function () { var left = Math.max(0, Math.ceil((S.end - Date.now()) / 1000)), el = root.querySelector(".ttp-clock"); if (el) el.textContent = left + "s"; if (left <= 0) { clearInterval(TIMER); doneSpeed(); } }, 250);
+  }
+  function doneSpeed() {
+    var k = kid(); k.speed = k.speed || {}; var best = k.speed[KEYSUB] || 0, nb = S.right > best; if (nb) k.speed[KEYSUB] = S.right; var c = S.right * 3; k.coins += c; var bs = checkBadges(k); saveAll(DB); syncNow();
+    track("ttp_speed_done", { level: LV, score: S.right });
+    root.innerHTML = profileBar(home) + '<div class="ttp-card ttp-end"><p class="ttp-sum">Speed round</p><h2>' + S.right + " right in 60 seconds</h2><p>" + (nb ? "New personal best!" : "Your best is " + best + ". Try again to beat it.") + '</p><p class="ttp-earn">' + ICON.coin + " +" + c + ' coins</p><div class="ttp-act"><button class="ttp-again">Play again</button> <button class="ttp-back">Back to topics</button></div></div>';
+    root.querySelector(".ttp-again").onclick = speed; root.querySelector(".ttp-back").onclick = home;
+  }
   function toTop() { try { var r = root.getBoundingClientRect(); if (r.top < 60 || r.top > innerHeight * .6) window.scrollTo({ top: window.scrollY + r.top - 100, behavior: "smooth" }); } catch (e) {} }
   function ask() {
-    if (S.i >= S.qs.length) { done(); return toTop(); }
+    if (!S.speed && S.i >= S.qs.length) { done(); return toTop(); }
     if (S.i === 0) toTop();
     var q = S.qs[S.i], tp = q.tp, html, body = "", hint = "";
-    if (tp.gen) { var L = S.lv[tp.id]; q.g = G[tp.id].g(L); q.L = L;
+    if (tp.gen && !q.item) { var L = S.lv[tp.id] || 1; q.g = q.g0 || G[tp.id].g(L); q.L = L;
       if (q.g.k === "mcq") { q.item = { k: "mcq", t: q.g.t, o: q.g.o, a: q.g.a, w: q.g.w }; }
       else { html = q.g.t; body = '<input class="ttp-in" inputmode="' + (q.g.a.type === "text" ? "text" : "decimal") + '" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your answer"><p class="ttp-hint">' + (q.g.a.type === "frac" ? "Type fractions like 3/4 and mixed numbers like 1 2/3." : q.g.a.type === "num" && q.g.a.unit ? "Units are optional." : "") + "</p>";
-        var first = String(q.g.w).split(/;\s*/)[0]; if (!tp.eng && String(q.g.w).indexOf(";") > 0) hint = first; } }
+        if (!S.speed && !tp.eng && String(q.g.w).indexOf(";") > 0) hint = String(q.g.w).split(/;\s*/)[0]; } }
     if (q.item) { var it = q.item; html = it.k === "fix" ? it.t + '<div class="ttp-ctx">' + it.ctx + "</div>" : it.k === "syn" ? 'Rewrite as one sentence, starting with the given words:<div class="ttp-ctx">' + it.t + '</div><div class="ttp-ctx"><b>' + it.start + "</b> …" + (it.end ? " <b>" + it.end + "</b>" : "") + "</div>" : it.t;
       if (it.fig) html += '<div class="ttp-fig">' + it.fig + "</div>";
       body = it.k === "mcq" ? '<div class="ttp-opts">' + it.o.map(function (o, k) { return '<button class="ttp-opt" data-k="' + k + '"><span>' + (k + 1) + "</span>" + o + "</button>"; }).join("") + "</div>" : it.k === "syn" ? '<textarea class="ttp-in" rows="2" placeholder="Write your sentence"></textarea>' : '<input class="ttp-in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Correct word">'; }
-    root.innerHTML = '<div class="ttp-card"><div class="ttp-top"><span>' + esc(S.t.name) + (S.t.mixed ? " · " + esc(tp.name) : "") + "</span><span>" + (S.i + 1) + " / " + S.qs.length + (tp.gen && !tp.eng && q.L ? " · level " + q.L : "") + '</span><span class="ttp-c">' + ICON.coin + "+" + S.coins + '</span></div><div class="ttp-bar"><i style="width:' + (100 * S.i / S.qs.length) + '%"></i></div><div class="ttp-q">' + html + "</div>" + body +
-      (hint ? '<button class="ttp-hbtn">Show a hint</button><div class="ttp-htxt" hidden>Hint: ' + hint + "</div>" : "") + '<div class="ttp-fb" hidden></div><div class="ttp-act"><button class="ttp-go">' + (q.item && q.item.k === "syn" ? "Show model answer" : "Check") + '</button> <button class="ttp-skip">Back to topics</button></div></div>';
-    var go = root.querySelector(".ttp-go"), inp = root.querySelector(".ttp-in"), hb = root.querySelector(".ttp-hbtn");
-    root.querySelector(".ttp-skip").onclick = home;
+    var top = S.speed ? '<span>Speed round · ' + S.right + ' right</span><span class="ttp-clock">' + Math.max(0, Math.ceil((S.end - Date.now()) / 1000)) + "s</span>"
+      : "<span>" + esc(S.t.name) + (S.t.mixed ? " · " + esc(tp.name) : "") + "</span><span>" + (S.i + 1) + " / " + S.qs.length + (tp.gen && !tp.eng && q.L ? " · level " + q.L : "") + "</span>";
+    root.innerHTML = '<div class="ttp-card"><div class="ttp-top">' + top + '<span class="ttp-tools"><button class="ttp-say" title="Read aloud" aria-label="Read the question aloud">' + SPK + "</button>" + (S.speed ? "" : '<span class="ttp-c">' + ICON.coin + "+" + S.coins + "</span>") + '</span></div><div class="ttp-bar"><i style="width:' + (S.speed ? 100 * Math.max(0, S.end - Date.now()) / 60000 : 100 * S.i / S.qs.length) + '%"></i></div><div class="ttp-q">' + html + "</div>" + body +
+      (hint ? '<button class="ttp-hbtn">Show a hint</button><div class="ttp-htxt" hidden>Hint: ' + hint + "</div>" : "") + '<div class="ttp-fb" hidden></div><div class="ttp-act"><button class="ttp-go">' + (q.item && q.item.k === "syn" ? "Show model answer" : "Check") + '</button> <button class="ttp-skip">' + (S.speed ? "Stop" : "Back to topics") + "</button>" + (LEARN[tp.id] && !S.speed && !S.t.mixed ? ' <button class="ttp-les">Lesson</button>' : "") + "</div></div>";
+    var go = root.querySelector(".ttp-go"), inp = root.querySelector(".ttp-in"), hb = root.querySelector(".ttp-hbtn"), ls = root.querySelector(".ttp-les");
+    root.querySelector(".ttp-skip").onclick = function () { clearInterval(TIMER); home(); };
+    root.querySelector(".ttp-say").onclick = function () { speak(root.querySelector(".ttp-q")); };
+    if (ls) ls.onclick = function () { lesson(tp); };
     if (hb) hb.onclick = function () { root.querySelector(".ttp-htxt").hidden = false; hb.remove(); q.hinted = true; };
-    if (q.item && q.item.k === "mcq") root.querySelectorAll(".ttp-opt").forEach(function (b) { b.onclick = function () { root.querySelectorAll(".ttp-opt").forEach(function (x) { x.classList.remove("sel"); }); b.classList.add("sel"); q.pick = +b.dataset.k; }; });
+    if (q.item && q.item.k === "mcq") root.querySelectorAll(".ttp-opt").forEach(function (b) { b.onclick = function () { root.querySelectorAll(".ttp-opt").forEach(function (x) { x.classList.remove("sel"); }); b.classList.add("sel"); q.pick = +b.dataset.k; if (S.speed) go.click(); }; });
     if (inp) { inp.focus({ preventScroll: true }); inp.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); go.click(); } }); }
     go.onclick = function () { mark(q, inp); };
   }
@@ -318,13 +522,15 @@
     if (q.tp.gen && !q.item) { if (!inp.value.trim()) return; var c = check(q.g.a, inp.value); ok = c.ok; msg = c.msg || ""; sol = "<b>Answer: " + showAns(q.g.a) + "</b><br>" + q.g.w;
       var id = q.tp.id, st = S.streak[id] = S.streak[id] || { r: 0, w: 0 };
       if (!q.tp.eng) { if (ok) { st.r++; st.w = 0; if (st.r >= 3 && S.lv[id] < 3) { S.lv[id]++; st.r = 0; } } else { st.w++; st.r = 0; if (st.w >= 2 && S.lv[id] > 1) { S.lv[id]--; st.w = 0; } } }
-      rec(KEYSUB, id, ok, S.lv[id]); }
+      if (!S.speed) rec(KEYSUB, id, ok, S.lv[id]); }
     else { var it = q.item;
       if (it.k === "mcq") { if (q.pick == null) return; ok = q.pick === it.a; root.querySelectorAll(".ttp-opt").forEach(function (b, k) { b.disabled = true; if (k === it.a) b.classList.add("ok"); else if (k === q.pick) b.classList.add("bad"); }); sol = "<b>Answer: (" + (it.a + 1) + ")</b> " + (it.w || ""); }
       else if (it.k === "fix") { if (!inp.value.trim()) return; ok = it.ans.some(function (x) { return x.toLowerCase() === inp.value.trim().toLowerCase(); }); sol = "<b>Answer: " + esc(it.ans.join(" / ")) + "</b><br>" + (it.w || ""); }
       else { fb.hidden = false; fb.className = "ttp-fb"; fb.innerHTML = "<b>Model answer:</b> " + it.model + '<p>Compare it with your sentence. Did you get it right?</p><button class="ttp-self" data-ok="1">Yes</button> <button class="ttp-self" data-ok="0">Not yet</button>'; go.remove();
         fb.querySelectorAll(".ttp-self").forEach(function (b) { b.onclick = function () { var y = b.dataset.ok === "1"; if (y) S.right++; rec(KEYSUB, q.tp.id, y); gain(y, q); S.i++; ask(); }; }); return; }
-      rec(KEYSUB, q.tp.id, ok); }
+      if (!S.speed) rec(KEYSUB, q.tp.id, ok); }
+    if (S.speed) { if (ok) S.right++; S.n++; fb.hidden = false; fb.className = "ttp-fb " + (ok ? "ok" : "bad"); fb.innerHTML = ok ? "Correct!" : "Answer: " + (q.g && !q.item ? showAns(q.g.a) : "(" + (q.item.a + 1) + ")"); if (inp) inp.disabled = true; go.disabled = true;
+      setTimeout(function () { if (Date.now() < S.end) { S.i++; ask(); } }, ok ? 450 : 1300); return; }
     if (ok) S.right++; var got = gain(ok, q);
     fb.hidden = false; fb.className = "ttp-fb " + (ok ? "ok" : "bad"); fb.innerHTML = (ok ? "Correct! <span class=\"ttp-plus\">+" + got + " coins</span>" : "Not quite. " + msg) + '<div class="ttp-sol">' + sol + "</div>";
     var cc = root.querySelector(".ttp-c"); if (cc) cc.innerHTML = ICON.coin + "+" + S.coins;
@@ -334,14 +540,15 @@
   function done() {
     var n = S.qs.length, r = S.right, k = kid(), stars = r >= n * .9 ? 3 : r >= n * .7 ? 2 : r >= n * .4 ? 1 : 0;
     if (S.t.daily) { k.daily[KEYSUB] = today(); k.dailyCount++; }
-    var nb = []; if (r === n && n >= 10) award(k, "perfect", nb); nb = nb.concat(checkBadges(k)); saveAll(DB);
+    var nb = []; if (r === n && n >= 10) award(k, "perfect", nb); nb = nb.concat(checkBadges(k)); saveAll(DB); syncNow();
     track("ttp_done", { level: LV, subject: SUB, topic: S.t.id, score: r });
     var bn = function (id) { return BADGES.filter(function (b) { return b[0] === id; })[0]; };
     root.innerHTML = profileBar(home) + '<div class="ttp-card ttp-end"><div class="ttp-stars">' + [0, 1, 2].map(function (i) { return '<svg viewBox="0 0 24 24" class="' + (i < stars ? "on" : "") + '"><path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg>'; }).join("") + "</div><h2>" + r + " out of " + n + "</h2><p>" + (stars === 3 ? "Excellent work!" : stars === 2 ? "Good job! One more try for 3 stars?" : "Read the worked solutions, then try again.") + '</p><p class="ttp-earn">' + ICON.coin + " +" + S.coins + " coins" + (S.t.daily ? " (double coins for today’s challenge)" : "") + "</p>" +
       (nb.length ? '<div class="ttp-newb">' + nb.map(function (id) { var b = bn(id); return '<span>' + ICON.medal + "<b>New badge: " + b[1] + "</b><small>" + b[2] + "</small></span>"; }).join("") + "</div>" : "") +
-      '<div class="ttp-act">' + (S.t.daily ? "" : '<button class="ttp-again">Practise again</button> ') + '<button class="ttp-back">Choose another topic</button></div><p class="ttp-note"><a href="' + root.dataset.report + '">Parent progress report →</a> · Need 1-to-1 help? <a href="' + root.dataset.tutor + '">Get free tutor profiles in 24 hours</a></p></div>';
-    var ag = root.querySelector(".ttp-again"); if (ag) ag.onclick = function () { start(S.t); }; root.querySelector(".ttp-back").onclick = home;
+      '<div class="ttp-act">' + (S.t.daily ? "" : '<button class="ttp-again">Practise again</button> ') + '<button class="ttp-back">Choose another topic</button> <button class="ttp-shopb">Avatar shop</button></div><p class="ttp-note"><a href="' + root.dataset.report + '">Parent progress report →</a> · Need 1-to-1 help? <a href="' + root.dataset.tutor + '">Get free tutor profiles in 24 hours</a></p></div>';
+    var ag = root.querySelector(".ttp-again"); if (ag) ag.onclick = function () { start(S.t); }; root.querySelector(".ttp-back").onclick = home; root.querySelector(".ttp-shopb").onclick = function () { shop(home); };
   }
+  syncNow(function (ok) { if (ok && !S) home(); });
   home();
 
   function report(el) {
@@ -355,8 +562,8 @@
         var weak = rows.filter(function (r) { return r.m != null && r.m < 60; }).map(function (r) { return r.t; });
         return '<div class="ttp-card"><h2>' + LVN[p[0]] + " " + SUBN[p[1]] + '</h2>' + (weak.length ? '<p class="ttp-sum"><b>Needs work:</b> ' + esc(weak.join(", ")) + "</p>" : "") + '<table class="ttp-rep"><tr><th>Topic</th><th>Mastery</th><th>Correct</th><th>Done</th></tr>' + rows.map(function (r) { var col = r.m == null ? "#cfdaf3" : r.m >= 80 ? "#16a34a" : r.m >= 60 ? "#f2b705" : "#dc2626";
           return "<tr><td>" + esc(r.t) + (r.lvl ? " <small>(level " + r.lvl + ")</small>" : "") + '</td><td><span class="ttp-pbar"><i style="width:' + (r.m || 0) + "%;background:" + col + '"></i></span> ' + (r.m == null ? "too few" : r.m + "%") + "</td><td>" + r.pct + "%</td><td>" + r.n + "</td></tr>"; }).join("") + "</table></div>"; }).join("") +
-        '<p class="ttp-note"><button class="ttp-print" onclick="window.print()">Print this report</button> <button class="ttp-clear">Clear this child’s progress</button></p>';
-      var c = el.querySelector(".ttp-clear"); if (c) c.onclick = function () { if (window.confirm("Clear all practice progress for " + kid().name + " on this device?")) { DB.kids[DB.cur] = blank(kid().name); saveAll(DB); draw(); } };
+        '<p class="ttp-note"><button class="ttp-print" onclick="window.print()">Print this report</button> <a class="ttp-wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(k.name + "'s practice report: " + k.tot.n + " questions, " + (k.tot.n ? Math.round(100 * k.tot.r / k.tot.n) : 0) + "% correct. Needs work: " + (keys.map(function (ks) { return Object.keys(k.stats[ks]).filter(function (t) { var m = mastery(t, k.stats[ks][t]); return t !== "mixed" && m != null && m < 60; }).map(name).join(", "); }).filter(Boolean).join("; ") || "nothing yet") + ". (Tutor Trust SG online practice)") + '">Share on WhatsApp</a> <button class="ttp-clear">Clear this child’s progress</button></p>';
+      var c = el.querySelector(".ttp-clear"); if (c) c.onclick = function () { if (window.confirm("Clear all practice progress for " + kid().name + " on this device?")) { var nm = kid().name; DB.kids[DB.cur] = blank(nm); saveAll(DB); draw(); } };
     };
     draw();
   }

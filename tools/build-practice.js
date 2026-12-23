@@ -17,7 +17,9 @@ module.exports = ({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, O
     p4: ["Factors and multiples", "Multiplication and division", "Fraction of a set", "Mixed numbers and improper fractions", "Decimals", "Rounding", "Area and perimeter", "Angles and turns"],
     p5: ["Order of operations", "Fractions: multiply and divide", "Decimals", "Percentage", "Ratio", "Rate", "Area of triangle", "Volume", "Average"],
     p6: ["Algebra", "Percentage change", "Circles", "Speed", "Fractions: remainder problems", "Ratio", "Percentage", "Volume"] };
-  const topicsOf = (lv, sub) => sub === "maths" ? MTOP[lv].concat(["Exam-style MCQ"]) : [...new Set(BANK[lv][sub].map(q => q.topic.split(":")[0].trim()))];
+  const SCIT = { p3: ["Classifying animals", "Materials and their properties", "Magnets"], p4: ["States of matter", "Heat and temperature", "Light and shadows", "Digestive system", "Life cycles"], p5: ["Cells", "Body and plant systems", "Electricity", "Water cycle and changes of state"], p6: ["Energy conversion", "Forces", "Food chains", "Adaptations", "Cells", "Electricity", "Water cycle and changes of state"] };
+  const ENT = ["Past tense verbs", "Plurals", "Comparing words", "Subject–verb agreement", "Spelling", "Words with similar meanings", "Joining words"];
+  const topicsOf = (lv, sub) => sub === "maths" ? MTOP[lv].concat(["Exam-style MCQ"]) : [...new Set((sub === "science" ? SCIT[lv] : []).concat(BANK[lv][sub].map(q => q.topic.split(":")[0].trim()), sub === "english" ? ENT : []))];
   const PAPERS = { p3: "resources/primary-practice-papers/p3-", p4: "resources/primary-practice-papers/p4-", p5: "resources/primary-practice-papers/p5-", p6: "resources/psle-practice-papers/" };
   const paperUrl = (lv, sub) => lv === "p6" ? `resources/psle-practice-papers/${sub}/` : `${PAPERS[lv]}${sub}/`;
   const CSS = `<style>
@@ -72,13 +74,28 @@ module.exports = ({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, O
 .tp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.tp-lv{border:1px solid #e3e8f2;border-radius:12px;padding:16px 18px;background:#fff}
 .tp-lv h3{margin:0 0 8px;color:#121a33}.tp-lv a{display:inline-block;margin:4px 6px 4px 0;padding:7px 14px;border-radius:8px;background:#eaf0fb;color:#1f3c88;font-weight:700;text-decoration:none}
 .tp-lv a:hover{background:#1f3c88;color:#fff}
+.ttp-dash .ttp-av{flex:none;border-radius:50%}.ttp-who{margin-right:auto}
+.ttp-links{display:flex;gap:6px;flex-wrap:wrap}.ttp-lk{background:none;border:1px solid var(--l);border-radius:8px;padding:6px 10px;font-weight:600;color:var(--n);cursor:pointer;font-size:.86rem}.ttp-lk:hover{border-color:var(--n)}
+.ttp-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-bottom:22px}.ttp-modes .ttp-daily{margin:0}
+.ttp-speed{background:linear-gradient(160deg,#f2b705,#e09d00)!important;color:#121a33!important}.ttp-speed span{color:#4b3a00!important}.ttp-sgo{flex:none;background:#121a33;color:#fff;border:0;border-radius:8px;padding:10px 22px;font-weight:700;cursor:pointer}
+.ttp-tools{display:inline-flex;align-items:center;gap:10px}.ttp-say{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:8px;border:1px solid var(--l);background:#fff;color:var(--n);cursor:pointer}.ttp-say:hover{border-color:var(--n)}
+.ttp-clock{font-size:1.1rem;color:var(--n);font-weight:800;min-width:44px;text-align:right}
+.ttp-shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:10px}.ttp-item{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border:1px solid var(--l);border-radius:12px;background:#fff}
+.ttp-item.on{border-color:var(--n);box-shadow:inset 0 0 0 1px var(--n)}.ttp-item button{display:inline-flex;align-items:center;gap:5px;font-weight:700;padding:6px 12px;border-radius:8px;border:0;background:var(--n);color:#fff;cursor:pointer}.ttp-item button svg{width:14px;height:14px}.ttp-item button:disabled{background:#c9d4ea;cursor:not-allowed}
+.ttp-tag{font-size:.8rem;font-weight:700;color:var(--n);padding:6px 0}.ttp-code{font-size:1.8rem;font-weight:800;letter-spacing:.12em;color:var(--n);margin:6px 0}
+.ttp-sn,.ttp-new,.ttp-join{background:var(--n);color:#fff}.ttp-off{background:var(--s);color:var(--n)}
+.ttp-step{display:flex;gap:14px;padding:14px 0;border-top:1px solid #eef1f7;opacity:0;transform:translateY(8px);transition:.45s}.ttp-step.on{opacity:1;transform:none}.ttp-step p{margin:4px 0 0;line-height:1.6}
+.ttp-sn1{flex:none;width:30px;height:30px;border-radius:8px;background:var(--s);color:var(--n);display:grid;place-items:center;font-weight:800}
+.ttp-exq{font-size:1.05rem;color:var(--ink)}.ttp-exs{margin-top:8px;padding:10px 12px;border-radius:8px;background:#effaf3;border-left:3px solid #16a34a}
+.ttp-reveal{margin-top:8px;background:none;border:1px solid #cfdaf3;border-radius:8px;padding:7px 12px;font-weight:700;color:var(--n);cursor:pointer}.ttp-les{background:var(--s);color:var(--n)}
+.ttp-wa{display:inline-block;font-weight:700;padding:11px 22px;border-radius:8px;background:#25d366;color:#fff;text-decoration:none}
 @media(max-width:640px){.ttp-card{padding:18px 16px}.ttp-who{width:100%}.ttp-daily{flex-wrap:wrap}}
 @media print{header.site,.topbar,footer,.page-hero,.ttp-note,.wa-float,.ttp-dash{display:none!important}}
 </style>`;
   const bankFor = (lv, sub) => JSON.stringify(BANK[lv][sub]).replace(/</g, "\\u003c");
   const FAQ = (lv, sub) => [
     [`Is this ${LV[lv]} ${SUB[sub]} practice free?`, "Yes. It is free, with no sign-up and no subscription. Progress is saved on your device."],
-    [`What does it cover?`, sub === "maths" ? `${topicsOf(lv, sub).length - 1} ${LVL[lv]} Maths topics with questions generated fresh each time, so the practice never runs out, plus exam-style multiple-choice questions. Questions get harder as your child gets them right.` : `${LVL[lv]} ${SUB[sub]} topics from the MOE syllabus, with an explanation for every answer.`],
+    [`What does it cover?`, sub === "maths" ? `${topicsOf(lv, sub).length - 1} ${LVL[lv]} Maths topics with questions generated fresh each time, so the practice never runs out, plus exam-style multiple-choice questions. Questions get harder as your child gets them right.` : `${LVL[lv]} ${SUB[sub]} topics from the MOE syllabus, with an explanation for every answer. ${sub === "science" ? "Science question sets are generated fresh, so practice never runs out." : "Grammar, spelling, vocabulary and joining-word drills are generated fresh, so practice never runs out."}`],
     ["How do I see my child's progress?", "Open the parent progress report. It shows each topic's score and which topics need more work, and you can print it."],
     ["Does it follow the MOE syllabus?", `Yes. The topics follow the MOE ${LVL[lv]} ${SUB[sub]} syllabus, and the questions are written by Tutor Trust SG.`]];
   const pages = [];
@@ -98,7 +115,7 @@ module.exports = ({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, O
 </div></div>
 <div class="section"><div class="wrap" style="max-width:860px">
   <h2>About this ${esc(name)} practice</h2>
-  <p>This online practice is free from Tutor Trust SG. ${sub === "maths" ? "Every Maths question is generated fresh, so your child never runs out of practice. Each topic has three levels: three right answers in a row moves up a level, and two wrong answers moves down." : "Every question comes with the answer and an explanation."}</p>
+  <p>This online practice is free from Tutor Trust SG. ${sub === "maths" ? "Every Maths topic starts with a short lesson with worked examples. Questions are generated fresh, so your child never runs out of practice, and each topic has three levels: three right answers in a row moves up a level, and two wrong answers moves down. Try the 60-second Speed Round too." : "Every question comes with the answer and an explanation, and a read-aloud button."}</p>
   <p><b>Topics:</b> ${tops.map(esc).join(", ")}.</p>
   <h2 style="margin-top:28px">Questions parents ask</h2>
   <div class="faq-list">${faq.map(([q, a]) => `<details class="faq-d"><summary>${esc(q)}</summary><div class="faq-a"><p>${esc(a)}</p></div></details>`).join("")}</div>
@@ -116,7 +133,9 @@ module.exports = ({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, O
   /* hub: landing page with a live demo question and real product snippets (personalised learning, learning science, rewards, parent report) */
   const HFAQ = [["Is the online practice free?", "Yes. All 12 practice sets (P3 to P6 Maths, Science and English) are free, with no sign-up and no ads."],
     ["How is it different from an assessment book?", "Every answer is marked straight away with a worked solution, Maths questions never run out, and the difficulty adjusts to your child. Coins, badges and a daily challenge keep children coming back, and a parent report shows strong and weak topics."],
-    ["Can I track more than one child?", "Yes. Add each child by first name or nickname, and each gets their own coins, badges and progress report. Progress is saved on the device you use."],
+    ["Can I track more than one child?", "Yes. Add each child by first name or nickname, and each gets their own coins, badges, avatar and progress report."],
+    ["Can we use it on more than one device?", "Yes. Tap Sync devices to get an 8-character code, then enter it on your other phone, tablet or computer. No email or sign-up is needed."],
+    ["Are there lessons, or only questions?", "Every Maths topic starts with a short lesson: the key idea, two worked examples you can reveal step by step, and a common mistake to avoid. Every question also has a read-aloud button."],
     ["Does it follow the MOE syllabus?", "Yes. Topics follow the MOE primary syllabus for each level, and every question is written or checked by Tutor Trust SG."],
     ["Does it work on an iPad or phone?", "Yes. It runs in the web browser on iPads, tablets, phones and computers. There is nothing to install."]];
   const DEMO = [
@@ -172,7 +191,7 @@ module.exports = ({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, O
     ${crumbs(2, [["Learn", "learn/"], ["Online Practice", ""]])}
     <h1>Free online practice for P3 to P6</h1>
     <p class="sub">Maths, Science and English practice that marks every answer straight away, explains the working, and gets harder as your child improves.</p>
-    <ul class="lp-pts"><li>MOE syllabus</li><li>Instant marking</li><li>Parent report</li><li>No sign-up</li></ul>
+    <ul class="lp-pts"><li>MOE syllabus</li><li>Step-by-step lessons</li><li>Instant marking</li><li>Parent report</li><li>No sign-up</li></ul>
     <div class="lp-cta"><a class="p" href="#levels" data-cta="practice-hero-start">Choose a level</a><a class="s" href="report/">Parent report</a></div>
   </div>
   <div class="lp-demo" id="lpDemo"><span class="lp-label">Try one now</span><span class="lp-pop" id="lpPop">+10 coins</span>
@@ -185,7 +204,7 @@ module.exports = ({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, O
 
 <section class="lp-sec" id="levels"><div class="wrap">
   <span class="lp-eyebrow">Start here</span><h2>Pick your child’s level</h2>
-  <div class="lp-levels">${Object.keys(LV).map(lv => `<div class="lp-lv"><h3>${LV[lv]}</h3><p>${LVTOP[lv]} and more</p>${Object.keys(SUB).map(sub => `<a href="${lv}-${sub}/">${SUB[sub]}<small>${sub === "maths" ? "Unlimited" : BANK[lv][sub].length + (sub === "english" ? "+ drills" : " Qs")}</small></a>`).join("")}</div>`).join("")}</div>
+  <div class="lp-levels">${Object.keys(LV).map(lv => `<div class="lp-lv"><h3>${LV[lv]}</h3><p>${LVTOP[lv]} and more</p>${Object.keys(SUB).map(sub => `<a href="${lv}-${sub}/">${SUB[sub]}<small>Unlimited</small></a>`).join("")}</div>`).join("")}</div>
   <div class="lp-p1"><span><b>Younger child?</b> Our P1 learning games teach phonics, counting and early science with short lessons and mini games.</span><a href="../" style="font-weight:700;white-space:nowrap">P1 learning games →</a></div>
 </div></section>
 
@@ -229,7 +248,7 @@ module.exports = ({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, O
   <div class="snip"><h4>Badges to collect</h4><div class="bdg" id="lpBdg">${[["First step", "Answer a question"], ["Ten right", "10 right answers"], ["Perfect set", "10 out of 10"], ["3-day streak", "3 days in a row"], ["Top level", "Level 3 in Maths"], ["All-rounder", "All 3 subjects"]].map(([b, s], i) => `<button class="${i > 2 ? "lock" : ""}" title="${s}">${MEDAL}<b>${b}</b><small>${s}</small></button>`).join("")}</div></div>
   <div>
     <span class="lp-eyebrow">Rewards</span><h2>Coins, streaks and badges keep them coming back</h2>
-    <p>Children earn coins for every right answer, a bonus for three in a row, and double coins in the daily challenge. Practising on consecutive days builds a streak, and 11 badges mark the milestones.</p>
+    <p>Children earn coins for every right answer, a bonus for three in a row, and double coins in the daily challenge. Coins buy new avatars in the shop. Practising on consecutive days builds a streak, 11 badges mark the milestones, and the 60-second Speed Round is a race against their own best score.</p>
     <ul class="lp-list"><li>Fewer coins when a hint is used, so children try first</li><li>Each child in the family has their own coins and badges</li></ul>
   </div>
 </div></section>
