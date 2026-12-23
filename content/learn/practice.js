@@ -186,92 +186,178 @@
   }
   function showAns(a) { if (a.type === "num") return (a.unit === "$" ? "$" + (a.dp ? a.v.toFixed(a.dp) : a.v) : fmt(a.v, a.dp) + (a.unit ? (/^[°%]$/.test(a.unit) ? "" : " ") + a.unit : "")); if (a.type === "frac") return a.form === "improper" || a.n < a.d ? F(a.n, a.d) : MX(a.n, a.d); return a.v[0]; }
 
-  /* ---------------- progress ---------------- */
-  var KEY = "tt-practice";
-  function load() { try { return JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { return {}; } }
-  function save(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} }
-  function rec(sub, topic, ok, lvl) { var d = load(); d[sub] = d[sub] || {}; var t = d[sub][topic] = d[sub][topic] || { r: 0, n: 0, lvl: 1 }; t.n++; if (ok) t.r++; if (lvl) t.lvl = lvl; t.last = Date.now(); save(d); }
-  function track(ev, p) { try { if (window.gtag) window.gtag("event", ev, p || {}); } catch (e) {} }
 
-  window.TTP_TEST = { G: G, MATHS: MATHS, check: check, showAns: showAns };
+  /* ---------------- English grammar drills (generated) ---------------- */
+  var VERBS = [["go", "went", "to the library after school"], ["eat", "ate", "all the noodles"], ["see", "saw", "a rainbow over the field"], ["take", "took", "the bus to school"], ["write", "wrote", "a letter to Grandma"], ["buy", "bought", "a new pencil case"], ["bring", "brought", "an umbrella"], ["catch", "caught", "the ball with one hand"], ["teach", "taught", "us a new song"], ["think", "thought", "about the question carefully"], ["swim", "swam", "ten laps in the pool"], ["run", "ran", "to the canteen"], ["sing", "sang", "at the school concert"], ["drink", "drank", "a glass of milk"], ["fly", "flew", "a kite at the beach"], ["throw", "threw", "the rubbish into the bin"], ["choose", "chose", "a storybook"], ["speak", "spoke", "to the principal"], ["break", "broke", "a plate by accident"], ["wake", "woke", "up early"], ["feel", "felt", "tired after the walk"], ["keep", "kept", "the secret"], ["sleep", "slept", "for ten hours"], ["leave", "left", "the house at seven"], ["lose", "lost", "the house key"], ["find", "found", "a coin under the sofa"], ["sell", "sold", "cookies at the fair"], ["tell", "told", "us a funny story"], ["build", "built", "a sandcastle"], ["send", "sent", "a message to a friend"], ["spend", "spent", "ten dollars at the bookshop"], ["ride", "rode", "a bicycle around the park"], ["forget", "forgot", "to bring the homework"], ["begin", "began", "the test at nine"], ["wear", "wore", "a red cap"], ["fall", "fell", "off the swing"], ["feed", "fed", "the fish"], ["meet", "met", "an old friend"], ["hide", "hid", "behind the door"], ["draw", "drew", "a picture of a tiger"]];
+  var PLURALS = [["child", "children"], ["mouse", "mice"], ["tooth", "teeth"], ["foot", "feet"], ["woman", "women"], ["leaf", "leaves"], ["knife", "knives"], ["wolf", "wolves"], ["half", "halves"], ["shelf", "shelves"], ["potato", "potatoes"], ["tomato", "tomatoes"], ["hero", "heroes"], ["baby", "babies"], ["city", "cities"], ["lady", "ladies"], ["box", "boxes"], ["bus", "buses"], ["church", "churches"], ["dish", "dishes"], ["sheep", "sheep"], ["deer", "deer"], ["goose", "geese"], ["story", "stories"], ["toy", "toys"], ["monkey", "monkeys"], ["piano", "pianos"], ["photo", "photos"], ["roof", "roofs"], ["cliff", "cliffs"], ["butterfly", "butterflies"], ["key", "keys"], ["watch", "watches"], ["fox", "foxes"], ["glass", "glasses"]];
+  var ADJ = [["tall", "taller", "tallest", "tree"], ["big", "bigger", "biggest", "box"], ["happy", "happier", "happiest", "puppy"], ["good", "better", "best", "drawing"], ["bad", "worse", "worst", "storm"], ["heavy", "heavier", "heaviest", "bag"], ["easy", "easier", "easiest", "question"], ["hot", "hotter", "hottest", "drink"], ["thin", "thinner", "thinnest", "book"], ["careful", "more careful", "most careful", "driver"], ["beautiful", "more beautiful", "most beautiful", "painting"], ["interesting", "more interesting", "most interesting", "story"], ["quiet", "quieter", "quietest", "room"], ["busy", "busier", "busiest", "road"], ["fast", "faster", "fastest", "car"], ["expensive", "more expensive", "most expensive", "watch"], ["funny", "funnier", "funniest", "joke"], ["noisy", "noisier", "noisiest", "classroom"]];
+  var SVA = [["Each of the pupils ___ a library card.", ["has", "have"], 0, "“Each” is singular, so use “has”."], ["The box of apples ___ very heavy.", ["is", "are"], 0, "The subject is “the box” (one box), so use “is”."], ["My brother and I ___ in the same school.", ["is", "are"], 1, "Two people joined by “and” take a plural verb: “are”."], ["Everyone in the class ___ excited about the trip.", ["is", "are"], 0, "“Everyone” is singular: “is”."], ["The children ___ playing in the field now.", ["is", "are"], 1, "“Children” is plural: “are”."], ["Neither of the girls ___ the answer.", ["knows", "know"], 0, "“Neither of” takes a singular verb: “knows”."], ["The teacher, together with her pupils, ___ planting trees.", ["is", "are"], 0, "The subject is “the teacher”; “together with her pupils” does not change it."], ["There ___ many books on the shelf.", ["is", "are"], 1, "“Many books” is plural: “are”."], ["Bread and butter ___ my favourite breakfast.", ["is", "are"], 0, "“Bread and butter” is one dish, so it takes “is”."], ["The news ___ very surprising.", ["was", "were"], 0, "“News” is uncountable and takes a singular verb."], ["A pair of scissors ___ on the table.", ["is", "are"], 0, "The subject is “a pair”: singular."], ["My shoes ___ too tight.", ["is", "are"], 1, "“Shoes” is plural: “are”."], ["One of my friends ___ a pet rabbit.", ["has", "have"], 0, "The subject is “one”: singular."], ["Both Tom and Ali ___ good at football.", ["is", "are"], 1, "“Both … and” makes a plural subject."], ["Either Mei or her sisters ___ going to help.", ["is", "are"], 1, "With “either … or”, the verb agrees with the nearer subject, “sisters”."], ["The number of cars on the road ___ increasing.", ["is", "are"], 0, "“The number of” is singular."], ["A number of pupils ___ absent today.", ["is", "are"], 1, "“A number of” means “many” and is plural."], ["Mathematics ___ my favourite subject.", ["is", "are"], 0, "Subjects ending in -s, like mathematics, are singular."]];
+  var NM = ["Ali", "Mei", "Ravi", "Siti", "Jun", "Hana", "Ken", "Priya"];
+  var EG = {
+    "en-past": { name: "Past tense verbs", g: function (L) { var v = P(VERBS); return { t: "Yesterday, " + P(NM) + " ______ (" + v[0] + ") " + v[2] + ".", a: txt([v[1]]), w: "“" + v[0] + "” is an irregular verb. Its past tense is “" + v[1] + "”." }; } },
+    "en-plural": { name: "Plurals", g: function (L) { var p = P(PLURALS); return { t: "Write the plural of “" + p[0] + "”.", a: txt([p[1]]), w: "One " + p[0] + ", two " + p[1] + "." }; } },
+    "en-compare": { name: "Comparing words", g: function (L) { var a = P(ADJ), two = Math.random() < .5;
+      return two ? { t: "This " + a[3] + " is ______ (" + a[0] + ") than that one.", a: txt([a[1]]), w: "Comparing two things: “" + a[1] + "”." } : { t: "It is the ______ (" + a[0] + ") " + a[3] + " of them all.", a: txt([a[2]]), w: "Comparing three or more: “" + a[2] + "”." }; } },
+    "en-sva": { name: "Subject–verb agreement", mcq: true, g: function (L) { var s = P(SVA); return { k: "mcq", t: s[0].replace("___", "______"), o: s[1], a: s[2], w: s[3] }; } },
+  };
+  Object.keys(EG).forEach(function (k) { G[k] = EG[k]; });
+
+  /* ---------------- store: child profiles, coins, streaks, badges ---------------- */
+  var KEY = "tt-practice";
+  var today = function () { var d = new Date(); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); };
+  var dayDiff = function (a, b) { return Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 864e5); };
+  function blank(name) { return { name: name, coins: 0, last: "", streak: 0, best: 0, badges: {}, daily: {}, dailyCount: 0, stats: {}, tot: { r: 0, n: 0 } }; }
+  function loadAll() {
+    var d; try { d = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { d = {}; }
+    if (d.v !== 2) { var old = d, nd = { v: 2, cur: "k1", kids: { k1: blank("My child") } }; Object.keys(old).forEach(function (k) { if (/^p[3-6]-/.test(k)) { nd.kids.k1.stats[k] = old[k]; Object.keys(old[k]).forEach(function (t) { if (t !== "mixed") { nd.kids.k1.tot.r += old[k][t].r; nd.kids.k1.tot.n += old[k][t].n; } }); } }); d = nd; }
+    if (!d.kids[d.cur]) d.cur = Object.keys(d.kids)[0];
+    return d;
+  }
+  function saveAll(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} }
+  var DB = loadAll(); var kid = function () { return DB.kids[DB.cur]; };
+  var BADGES = [["first", "First step", "Answer your first question"], ["ten", "Ten right", "Get 10 answers right"], ["fifty", "Fifty right", "Get 50 answers right"], ["century", "Century", "Answer 100 questions"], ["perfect", "Perfect set", "Score 10 out of 10"],
+    ["streak3", "3-day streak", "Practise 3 days in a row"], ["streak7", "7-day streak", "Practise 7 days in a row"], ["level3", "Top level", "Reach level 3 in a Maths topic"], ["master", "Topic master", "Reach 80% mastery in a topic"], ["daily5", "Challenger", "Finish 5 daily challenges"], ["allsub", "All-rounder", "Practise Maths, Science and English"]];
+  function award(k, id, out) { if (!k.badges[id]) { k.badges[id] = Date.now(); out.push(id); } }
+  function checkBadges(k) {
+    var out = []; if (k.tot.n >= 1) award(k, "first", out); if (k.tot.r >= 10) award(k, "ten", out); if (k.tot.r >= 50) award(k, "fifty", out); if (k.tot.n >= 100) award(k, "century", out);
+    if (k.streak >= 3) award(k, "streak3", out); if (k.streak >= 7) award(k, "streak7", out); if (k.dailyCount >= 5) award(k, "daily5", out);
+    var subs = {}; Object.keys(k.stats).forEach(function (ks) { subs[ks.split("-")[1]] = 1; Object.keys(k.stats[ks]).forEach(function (t) { var s = k.stats[ks][t]; if (s.lvl >= 3 && G[t]) award(k, "level3", out); if (mastery(t, s) >= 80) award(k, "master", out); }); });
+    if (subs.maths && subs.science && subs.english) award(k, "allsub", out);
+    return out;
+  }
+  function mastery(t, s) { if (!s || s.n < 3) return null; var h = s.h || [], acc = h.length ? h.reduce(function (a, b) { return a + b; }, 0) / h.length : s.r / s.n; var m = acc * 100; if (G[t] && !G[t].mcq && t.indexOf("en-") !== 0) m *= (0.5 + 0.25 * ((s.lvl || 1) - 1)); return Math.round(m); }
+  function rec(sub, topic, ok, lvl) {
+    var k = kid(), st = k.stats[sub] = k.stats[sub] || {}, t = st[topic] = st[topic] || { r: 0, n: 0, lvl: 1 };
+    t.n++; if (ok) t.r++; if (lvl) t.lvl = lvl; t.h = (t.h || []).concat(ok ? 1 : 0).slice(-10); t.last = Date.now();
+    k.tot.n++; if (ok) k.tot.r++;
+    var d = today(); if (k.last !== d) { k.streak = k.last && dayDiff(k.last, d) === 1 ? k.streak + 1 : 1; k.best = Math.max(k.best, k.streak); k.last = d; }
+    saveAll(DB);
+  }
+  function track(ev, p) { try { if (window.gtag) window.gtag("event", ev, p || {}); } catch (e) {} }
+  var ICON = { coin: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#f2b705"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#fff6d6" stroke-width="1.6"/><path d="M12 8.5v7" stroke="#8a6400" stroke-width="2" stroke-linecap="round"/></svg>',
+    fire: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-4 2-5 0 2 1 3 2 3 0-4 1-6 1-9z" fill="#ef6a2b"/></svg>',
+    medal: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h3l1 5-3 1zM16 2h-3l-1 5 3 1z" fill="#1f3c88"/><circle cx="12" cy="15" r="7" fill="#f2b705"/><path d="m12 11 1.2 2.6 2.8.3-2.1 1.9.6 2.8L12 17.2l-2.5 1.4.6-2.8-2.1-1.9 2.8-.3z" fill="#fff"/></svg>' };
+
   /* ---------------- UI ---------------- */
+  window.TTP_TEST = { G: G, MATHS: MATHS, check: check, showAns: showAns };
   var root = document.getElementById("ttp"); if (!root) return;
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function profileBar(onChange) {
+    var k = kid(), streakLive = k.last && dayDiff(k.last, today()) <= 1 ? k.streak : 0;
+    var opts = Object.keys(DB.kids).map(function (id) { return '<option value="' + id + '"' + (id === DB.cur ? " selected" : "") + ">" + esc(DB.kids[id].name) + "</option>"; }).join("") + '<option value="__add">+ Add a child</option><option value="__ren">Rename this child</option>';
+    var h = '<div class="ttp-dash"><label class="ttp-who">Practising as <select class="ttp-kid">' + opts + "</select></label>" +
+      '<span class="ttp-stat" title="Coins">' + ICON.coin + "<b>" + k.coins + "</b> coins</span>" +
+      '<span class="ttp-stat" title="Days in a row">' + ICON.fire + "<b>" + streakLive + "</b>-day streak</span>" +
+      '<span class="ttp-stat" title="Badges">' + ICON.medal + "<b>" + Object.keys(k.badges).length + "</b>/" + BADGES.length + " badges</span></div>";
+    setTimeout(function () { var sel = root.querySelector(".ttp-kid"); if (!sel) return; sel.onchange = function () {
+      var v = sel.value; if (v === "__add") { var n = (window.prompt("Child's name (first name or nickname only)") || "").trim().slice(0, 20); if (n) { var id = "k" + Date.now(); DB.kids[id] = blank(n); DB.cur = id; } }
+      else if (v === "__ren") { var r = (window.prompt("New name", kid().name) || "").trim().slice(0, 20); if (r) kid().name = r; } else DB.cur = v;
+      saveAll(DB); onChange(); }; }, 0);
+    return h;
+  }
   if (root.dataset.mode === "report") return report(root);
   var LV = root.dataset.level, SUB = root.dataset.subject, KEYSUB = LV + "-" + SUB;
   var BANK = window.TTP_BANK || [];
   var topics = [];
   if (SUB === "maths") { MATHS[LV].forEach(function (k) { topics.push({ id: k, name: G[k].name, gen: true }); }); if (BANK.length) topics.push({ id: "paper", name: "Exam-style MCQ", items: BANK }); }
-  else { var by = {}; BANK.forEach(function (q) { var t = q.topic.split(":")[0].trim(); (by[t] = by[t] || []).push(q); }); Object.keys(by).forEach(function (t) { topics.push({ id: t, name: t, items: by[t] }); }); }
-  topics.unshift({ id: "mixed", name: "Mixed: all topics", mixed: true });
+  else { var by = {}; BANK.forEach(function (q) { var t = q.topic.split(":")[0].trim(); (by[t] = by[t] || []).push(q); }); Object.keys(by).forEach(function (t) { topics.push({ id: t, name: t, items: by[t] }); });
+    if (SUB === "english") Object.keys(EG).forEach(function (k) { topics.push({ id: k, name: EG[k].name, gen: true, eng: true }); }); }
   var S = null;
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function statsOf(id) { var s = kid().stats[KEYSUB]; return s && s[id]; }
   function home() {
-    var d = (load()[KEYSUB]) || {};
-    root.innerHTML = '<div class="ttp-pick"><h2>Choose a topic</h2><div class="ttp-topics">' + topics.map(function (t, i) {
-      var s = d[t.id], pct = s && s.n ? Math.round(100 * s.r / s.n) : null;
-      return '<button class="ttp-topic" data-i="' + i + '"><b>' + esc(t.name) + '</b><small>' + (t.mixed ? "10 questions from every topic" : pct == null ? (t.gen ? "Unlimited questions" : (t.items.length + " questions")) : pct + "% correct · " + s.n + " done" + (t.gen ? " · level " + s.lvl : "")) + "</small></button>";
-    }).join("") + '</div><p class="ttp-note">Progress is saved on this device. <a href="' + root.dataset.report + '">See the parent progress report →</a></p></div>';
-    root.querySelectorAll(".ttp-topic").forEach(function (b) { b.onclick = function () { start(topics[+b.dataset.i]); }; });
+    var k = kid(), d = today(), doneToday = k.daily[KEYSUB] === d;
+    var scored = topics.map(function (t) { return { t: t, m: mastery(t.id, statsOf(t.id)) }; });
+    var rec2 = scored.filter(function (x) { return x.m != null && x.m < 70; }).sort(function (a, b) { return a.m - b.m; }).slice(0, 3);
+    root.innerHTML = profileBar(home) +
+      '<div class="ttp-daily' + (doneToday ? " done" : "") + '"><div><b>' + (doneToday ? "Today’s challenge: done ✓" : "Today’s challenge") + "</b><span>" + (doneToday ? "Come back tomorrow to keep your streak going." : "5 mixed questions · double coins · keeps your streak going") + "</span></div>" + (doneToday ? "" : '<button class="ttp-dgo">Start</button>') + "</div>" +
+      (rec2.length ? '<h2 class="ttp-h">Recommended for you</h2><div class="ttp-topics">' + rec2.map(function (x) { return card(x.t, x.m, true); }).join("") + "</div>" : "") +
+      '<h2 class="ttp-h">All topics</h2><div class="ttp-topics">' + scored.map(function (x) { return card(x.t, x.m); }).join("") + "</div>" +
+      '<p class="ttp-note">Progress is saved on this device. <a href="' + root.dataset.report + '">Parent progress report →</a></p>';
+    root.querySelectorAll(".ttp-topic").forEach(function (b) { b.onclick = function () { start(topics.filter(function (t) { return t.id === b.dataset.id; })[0]); }; });
+    var dg = root.querySelector(".ttp-dgo"); if (dg) dg.onclick = function () { start({ id: "daily", name: "Today’s challenge", mixed: true, daily: true }); };
   }
-  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function card(t, m, rec) {
+    var s = statsOf(t.id), sub = m == null ? (s && s.n ? s.n + " done · keep going" : t.gen ? "Unlimited questions" : t.items.length + " questions") : m + "% mastery" + (t.gen && !t.eng ? " · level " + (s.lvl || 1) : "");
+    var col = m == null ? "#cfdaf3" : m >= 80 ? "#16a34a" : m >= 60 ? "#f2b705" : "#dc2626";
+    return '<button class="ttp-topic' + (rec ? " rec" : "") + '" data-id="' + esc(t.id) + '"><b>' + esc(t.name) + "</b><small>" + sub + '</small><span class="ttp-m"><i style="width:' + (m || 0) + "%;background:" + col + '"></i></span></button>';
+  }
   function start(t) {
-    var qs = [];
-    if (t.mixed) { var pool = topics.filter(function (x) { return !x.mixed; }); for (var i = 0; i < 10; i++) { var tp = pool[i % pool.length]; qs.push({ tp: tp, item: tp.items ? P(tp.items) : null }); } qs = shuffle(qs); }
-    else if (t.gen) { for (var j = 0; j < 10; j++) qs.push({ tp: t }); }
-    else shuffle(t.items).slice(0, 10).forEach(function (it) { qs.push({ tp: t, item: it }); });
-    var d = (load()[KEYSUB]) || {};
-    S = { t: t, qs: qs, i: 0, right: 0, lv: {}, streak: {} };
-    topics.forEach(function (x) { if (x.gen) S.lv[x.id] = (d[x.id] && d[x.id].lvl) || 1; });
+    var qs = [], n = t.daily ? 5 : 10;
+    if (t.mixed) { var pool = shuffle(topics.filter(function (x) { return !x.mixed; })); for (var i = 0; i < n; i++) { var tp = pool[i % pool.length]; qs.push({ tp: tp, item: tp.items ? P(tp.items) : null }); } }
+    else if (t.gen) { for (var j = 0; j < n; j++) qs.push({ tp: t }); }
+    else shuffle(t.items).slice(0, n).forEach(function (it) { qs.push({ tp: t, item: it }); });
+    S = { t: t, qs: qs, i: 0, right: 0, coins: 0, lv: {}, streak: {}, run: 0 };
+    topics.forEach(function (x) { if (x.gen) { var s = statsOf(x.id); S.lv[x.id] = (s && s.lvl) || 1; } });
     track("ttp_start", { level: LV, subject: SUB, topic: t.id }); ask();
   }
+  function toTop() { try { var r = root.getBoundingClientRect(); if (r.top < 60 || r.top > innerHeight * .6) window.scrollTo({ top: window.scrollY + r.top - 100, behavior: "smooth" }); } catch (e) {} }
   function ask() {
-    if (S.i >= S.qs.length) return done();
-    var q = S.qs[S.i], tp = q.tp, html, body = "";
-    if (tp.gen) { var L = S.lv[tp.id]; q.g = G[tp.id].g(L); q.L = L; html = q.g.t; body = '<input class="ttp-in" inputmode="text" autocomplete="off" placeholder="Your answer"><p class="ttp-hint">' + (q.g.a.type === "frac" ? "Type fractions like 3/4 and mixed numbers like 1 2/3." : q.g.a.type === "num" && q.g.a.unit ? "Units are optional." : "") + "</p>"; }
-    else { var it = q.item; html = it.k === "fix" ? it.t + '<div class="ttp-ctx">' + it.ctx + "</div>" : it.k === "syn" ? 'Rewrite as one sentence, starting with the given words:<div class="ttp-ctx">' + it.t + '</div><div class="ttp-ctx"><b>' + it.start + "</b> …" + (it.end ? " <b>" + it.end + "</b>" : "") + "</div>" : it.t;
+    if (S.i >= S.qs.length) { done(); return toTop(); }
+    if (S.i === 0) toTop();
+    var q = S.qs[S.i], tp = q.tp, html, body = "", hint = "";
+    if (tp.gen) { var L = S.lv[tp.id]; q.g = G[tp.id].g(L); q.L = L;
+      if (q.g.k === "mcq") { q.item = { k: "mcq", t: q.g.t, o: q.g.o, a: q.g.a, w: q.g.w }; }
+      else { html = q.g.t; body = '<input class="ttp-in" inputmode="' + (q.g.a.type === "text" ? "text" : "decimal") + '" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your answer"><p class="ttp-hint">' + (q.g.a.type === "frac" ? "Type fractions like 3/4 and mixed numbers like 1 2/3." : q.g.a.type === "num" && q.g.a.unit ? "Units are optional." : "") + "</p>";
+        var first = String(q.g.w).split(/;\s*/)[0]; if (!tp.eng && String(q.g.w).indexOf(";") > 0) hint = first; } }
+    if (q.item) { var it = q.item; html = it.k === "fix" ? it.t + '<div class="ttp-ctx">' + it.ctx + "</div>" : it.k === "syn" ? 'Rewrite as one sentence, starting with the given words:<div class="ttp-ctx">' + it.t + '</div><div class="ttp-ctx"><b>' + it.start + "</b> …" + (it.end ? " <b>" + it.end + "</b>" : "") + "</div>" : it.t;
       if (it.fig) html += '<div class="ttp-fig">' + it.fig + "</div>";
-      body = it.k === "mcq" ? '<div class="ttp-opts">' + it.o.map(function (o, k) { return '<button class="ttp-opt" data-k="' + k + '"><span>' + (k + 1) + "</span>" + o + "</button>"; }).join("") + "</div>" : it.k === "syn" ? '<textarea class="ttp-in" rows="2" placeholder="Write your sentence"></textarea>' : '<input class="ttp-in" autocomplete="off" placeholder="Correct word">'; }
-    root.innerHTML = '<div class="ttp-card"><div class="ttp-top"><span>' + esc(S.t.name) + "</span><span>Question " + (S.i + 1) + " of " + S.qs.length + (tp.gen ? " · level " + q.L : "") + '</span></div><div class="ttp-bar"><i style="width:' + (100 * S.i / S.qs.length) + '%"></i></div><div class="ttp-q">' + html + "</div>" + body + '<div class="ttp-fb" hidden></div><div class="ttp-act"><button class="ttp-go">' + (q.item && q.item.k === "syn" ? "Show model answer" : "Check") + '</button> <button class="ttp-skip">Back to topics</button></div></div>';
-    var go = root.querySelector(".ttp-go"), inp = root.querySelector(".ttp-in");
+      body = it.k === "mcq" ? '<div class="ttp-opts">' + it.o.map(function (o, k) { return '<button class="ttp-opt" data-k="' + k + '"><span>' + (k + 1) + "</span>" + o + "</button>"; }).join("") + "</div>" : it.k === "syn" ? '<textarea class="ttp-in" rows="2" placeholder="Write your sentence"></textarea>' : '<input class="ttp-in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Correct word">'; }
+    root.innerHTML = '<div class="ttp-card"><div class="ttp-top"><span>' + esc(S.t.name) + (S.t.mixed ? " · " + esc(tp.name) : "") + "</span><span>" + (S.i + 1) + " / " + S.qs.length + (tp.gen && !tp.eng && q.L ? " · level " + q.L : "") + '</span><span class="ttp-c">' + ICON.coin + "+" + S.coins + '</span></div><div class="ttp-bar"><i style="width:' + (100 * S.i / S.qs.length) + '%"></i></div><div class="ttp-q">' + html + "</div>" + body +
+      (hint ? '<button class="ttp-hbtn">Show a hint</button><div class="ttp-htxt" hidden>Hint: ' + hint + "</div>" : "") + '<div class="ttp-fb" hidden></div><div class="ttp-act"><button class="ttp-go">' + (q.item && q.item.k === "syn" ? "Show model answer" : "Check") + '</button> <button class="ttp-skip">Back to topics</button></div></div>';
+    var go = root.querySelector(".ttp-go"), inp = root.querySelector(".ttp-in"), hb = root.querySelector(".ttp-hbtn");
     root.querySelector(".ttp-skip").onclick = home;
-    if (q.item && q.item.k === "mcq") { root.querySelectorAll(".ttp-opt").forEach(function (b) { b.onclick = function () { root.querySelectorAll(".ttp-opt").forEach(function (x) { x.classList.remove("sel"); }); b.classList.add("sel"); q.pick = +b.dataset.k; }; }); }
-    if (inp) { inp.focus(); inp.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); go.click(); } }); }
+    if (hb) hb.onclick = function () { root.querySelector(".ttp-htxt").hidden = false; hb.remove(); q.hinted = true; };
+    if (q.item && q.item.k === "mcq") root.querySelectorAll(".ttp-opt").forEach(function (b) { b.onclick = function () { root.querySelectorAll(".ttp-opt").forEach(function (x) { x.classList.remove("sel"); }); b.classList.add("sel"); q.pick = +b.dataset.k; }; });
+    if (inp) { inp.focus({ preventScroll: true }); inp.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); go.click(); } }); }
     go.onclick = function () { mark(q, inp); };
   }
+  function gain(ok, q) { if (!ok) { S.run = 0; return 0; } S.run++; var c = (q.hinted ? 5 : 10) + (S.run >= 3 ? 5 : 0); if (S.t.daily) c *= 2; S.coins += c; kid().coins += c; saveAll(DB); return c; }
   function mark(q, inp) {
     var fb = root.querySelector(".ttp-fb"), go = root.querySelector(".ttp-go"), ok, msg = "", sol = "";
-    if (q.tp.gen) { if (!inp.value.trim()) return; var c = check(q.g.a, inp.value); ok = c.ok; msg = c.msg || ""; sol = "<b>Answer: " + showAns(q.g.a) + "</b><br>" + q.g.w;
-      var id = q.tp.id, st = S.streak[id] = S.streak[id] || { r: 0, w: 0 }; if (ok) { st.r++; st.w = 0; if (st.r >= 3 && S.lv[id] < 3) { S.lv[id]++; st.r = 0; } } else { st.w++; st.r = 0; if (st.w >= 2 && S.lv[id] > 1) { S.lv[id]--; st.w = 0; } }
-      rec(KEYSUB, id, ok, S.lv[id]); if (S.t.mixed) rec(KEYSUB, "mixed", ok); }
+    if (q.tp.gen && !q.item) { if (!inp.value.trim()) return; var c = check(q.g.a, inp.value); ok = c.ok; msg = c.msg || ""; sol = "<b>Answer: " + showAns(q.g.a) + "</b><br>" + q.g.w;
+      var id = q.tp.id, st = S.streak[id] = S.streak[id] || { r: 0, w: 0 };
+      if (!q.tp.eng) { if (ok) { st.r++; st.w = 0; if (st.r >= 3 && S.lv[id] < 3) { S.lv[id]++; st.r = 0; } } else { st.w++; st.r = 0; if (st.w >= 2 && S.lv[id] > 1) { S.lv[id]--; st.w = 0; } } }
+      rec(KEYSUB, id, ok, S.lv[id]); }
     else { var it = q.item;
       if (it.k === "mcq") { if (q.pick == null) return; ok = q.pick === it.a; root.querySelectorAll(".ttp-opt").forEach(function (b, k) { b.disabled = true; if (k === it.a) b.classList.add("ok"); else if (k === q.pick) b.classList.add("bad"); }); sol = "<b>Answer: (" + (it.a + 1) + ")</b> " + (it.w || ""); }
       else if (it.k === "fix") { if (!inp.value.trim()) return; ok = it.ans.some(function (x) { return x.toLowerCase() === inp.value.trim().toLowerCase(); }); sol = "<b>Answer: " + esc(it.ans.join(" / ")) + "</b><br>" + (it.w || ""); }
-      else { fb.hidden = false; fb.className = "ttp-fb"; fb.innerHTML = "<b>Model answer:</b> " + it.model + '<p>Compare with your sentence. Did you get it right?</p><button class="ttp-self" data-ok="1">Yes</button> <button class="ttp-self" data-ok="0">Not yet</button>'; go.remove();
-        fb.querySelectorAll(".ttp-self").forEach(function (b) { b.onclick = function () { var y = b.dataset.ok === "1"; if (y) S.right++; rec(KEYSUB, q.tp.id, y); if (S.t.mixed) rec(KEYSUB, "mixed", y); S.i++; ask(); }; }); return; }
-      rec(KEYSUB, q.tp.id, ok); if (S.t.mixed) rec(KEYSUB, "mixed", ok); }
-    if (ok) S.right++;
-    fb.hidden = false; fb.className = "ttp-fb " + (ok ? "ok" : "bad"); fb.innerHTML = (ok ? "✓ Correct!" : "✗ Not quite. " + msg) + '<div class="ttp-sol">' + sol + "</div>";
-    if (inp) inp.disabled = true;
-    go.textContent = S.i + 1 >= S.qs.length ? "See my score" : "Next question"; go.onclick = function () { S.i++; ask(); }; go.focus();
+      else { fb.hidden = false; fb.className = "ttp-fb"; fb.innerHTML = "<b>Model answer:</b> " + it.model + '<p>Compare it with your sentence. Did you get it right?</p><button class="ttp-self" data-ok="1">Yes</button> <button class="ttp-self" data-ok="0">Not yet</button>'; go.remove();
+        fb.querySelectorAll(".ttp-self").forEach(function (b) { b.onclick = function () { var y = b.dataset.ok === "1"; if (y) S.right++; rec(KEYSUB, q.tp.id, y); gain(y, q); S.i++; ask(); }; }); return; }
+      rec(KEYSUB, q.tp.id, ok); }
+    if (ok) S.right++; var got = gain(ok, q);
+    fb.hidden = false; fb.className = "ttp-fb " + (ok ? "ok" : "bad"); fb.innerHTML = (ok ? "Correct! <span class=\"ttp-plus\">+" + got + " coins</span>" : "Not quite. " + msg) + '<div class="ttp-sol">' + sol + "</div>";
+    var cc = root.querySelector(".ttp-c"); if (cc) cc.innerHTML = ICON.coin + "+" + S.coins;
+    if (inp) inp.disabled = true; var hb = root.querySelector(".ttp-hbtn"); if (hb) hb.remove();
+    go.textContent = S.i + 1 >= S.qs.length ? "See my score" : "Next question"; go.onclick = function () { S.i++; ask(); }; go.focus({ preventScroll: true });
   }
   function done() {
-    var n = S.qs.length, r = S.right, stars = r >= n * .9 ? 3 : r >= n * .7 ? 2 : r >= n * .4 ? 1 : 0;
+    var n = S.qs.length, r = S.right, k = kid(), stars = r >= n * .9 ? 3 : r >= n * .7 ? 2 : r >= n * .4 ? 1 : 0;
+    if (S.t.daily) { k.daily[KEYSUB] = today(); k.dailyCount++; }
+    var nb = []; if (r === n && n >= 10) award(k, "perfect", nb); nb = nb.concat(checkBadges(k)); saveAll(DB);
     track("ttp_done", { level: LV, subject: SUB, topic: S.t.id, score: r });
-    root.innerHTML = '<div class="ttp-card ttp-end"><div class="ttp-stars">' + "★★★".slice(0, stars) + '<span>' + "★★★".slice(stars) + "</span></div><h2>" + r + " / " + n + "</h2><p>" + (stars === 3 ? "Excellent work!" : stars === 2 ? "Good job! Try again to get 3 stars." : "Keep practising. Read the worked solutions, then try again.") + '</p><div class="ttp-act"><button class="ttp-again">Practise again</button> <button class="ttp-back">Choose another topic</button></div><p class="ttp-note"><a href="' + root.dataset.report + '">Parent progress report →</a> · Need 1-to-1 help? <a href="' + root.dataset.tutor + '">Get free tutor profiles in 24 hours</a></p></div>';
-    root.querySelector(".ttp-again").onclick = function () { start(S.t); }; root.querySelector(".ttp-back").onclick = home;
+    var bn = function (id) { return BADGES.filter(function (b) { return b[0] === id; })[0]; };
+    root.innerHTML = profileBar(home) + '<div class="ttp-card ttp-end"><div class="ttp-stars">' + [0, 1, 2].map(function (i) { return '<svg viewBox="0 0 24 24" class="' + (i < stars ? "on" : "") + '"><path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg>'; }).join("") + "</div><h2>" + r + " out of " + n + "</h2><p>" + (stars === 3 ? "Excellent work!" : stars === 2 ? "Good job! One more try for 3 stars?" : "Read the worked solutions, then try again.") + '</p><p class="ttp-earn">' + ICON.coin + " +" + S.coins + " coins" + (S.t.daily ? " (double coins for today’s challenge)" : "") + "</p>" +
+      (nb.length ? '<div class="ttp-newb">' + nb.map(function (id) { var b = bn(id); return '<span>' + ICON.medal + "<b>New badge: " + b[1] + "</b><small>" + b[2] + "</small></span>"; }).join("") + "</div>" : "") +
+      '<div class="ttp-act">' + (S.t.daily ? "" : '<button class="ttp-again">Practise again</button> ') + '<button class="ttp-back">Choose another topic</button></div><p class="ttp-note"><a href="' + root.dataset.report + '">Parent progress report →</a> · Need 1-to-1 help? <a href="' + root.dataset.tutor + '">Get free tutor profiles in 24 hours</a></p></div>';
+    var ag = root.querySelector(".ttp-again"); if (ag) ag.onclick = function () { start(S.t); }; root.querySelector(".ttp-back").onclick = home;
   }
   home();
 
   function report(el) {
-    var d = load(), LVN = { p3: "Primary 3", p4: "Primary 4", p5: "Primary 5", p6: "Primary 6 (PSLE)" }, SUBN = { maths: "Maths", science: "Science", english: "English" };
-    var keys = Object.keys(d).filter(function (k) { return /^p[3-6]-/.test(k); }).sort();
-    if (!keys.length) { el.innerHTML = '<div class="ttp-card"><h2>No practice yet on this device</h2><p>Once your child completes a few questions, this page shows their strong and weak topics.</p><p><a class="ttp-link" href="' + el.dataset.hub + '">Start practising →</a></p></div>'; return; }
-    var name = function (k, t) { return t === "mixed" ? "Mixed practice" : t === "paper" ? "Exam-style MCQ" : (G[t] ? G[t].name : t); };
-    el.innerHTML = keys.map(function (k) { var p = k.split("-"), rows = Object.keys(d[k]).filter(function (t) { return t !== "mixed"; }).map(function (t) { var s = d[k][t], pct = Math.round(100 * s.r / s.n); return { t: name(k, t), pct: pct, n: s.n, lvl: G[t] ? s.lvl : null }; }).sort(function (a, b) { return a.pct - b.pct; });
-      var tot = rows.reduce(function (a, b) { return a + b.n; }, 0), right = Object.keys(d[k]).filter(function (t) { return t !== "mixed"; }).reduce(function (a, t) { return a + d[k][t].r; }, 0);
-      var weak = rows.filter(function (r) { return r.pct < 60 && r.n >= 3; }).map(function (r) { return r.t; });
-      return '<div class="ttp-card"><h2>' + LVN[p[0]] + " " + SUBN[p[1]] + '</h2><p class="ttp-sum">' + tot + " questions · " + (tot ? Math.round(100 * right / tot) : 0) + "% correct" + (weak.length ? " · <b>Needs work:</b> " + esc(weak.join(", ")) : "") + '</p><table class="ttp-rep"><tr><th>Topic</th><th>Correct</th><th>Done</th><th></th></tr>' + rows.map(function (r) { return "<tr><td>" + esc(r.t) + (r.lvl ? " <small>(level " + r.lvl + ")</small>" : "") + '</td><td><span class="ttp-pbar"><i style="width:' + r.pct + "%;background:" + (r.pct >= 80 ? "#16a34a" : r.pct >= 60 ? "#f59e0b" : "#dc2626") + '"></i></span> ' + r.pct + "%</td><td>" + r.n + "</td><td>" + (r.n < 3 ? "Try more" : r.pct >= 80 ? "Strong" : r.pct >= 60 ? "Getting there" : "Needs work") + "</td></tr>"; }).join("") + "</table></div>"; }).join("") +
-      '<p class="ttp-note"><button class="ttp-print" onclick="window.print()">Print this report</button> <button class="ttp-clear">Clear progress on this device</button></p>';
-    var c = el.querySelector(".ttp-clear"); if (c) c.onclick = function () { if (window.confirm("Clear all practice progress on this device?")) { try { localStorage.removeItem(KEY); } catch (e) {} report(el); } };
+    var draw = function () {
+      var k = kid(), LVN = { p3: "Primary 3", p4: "Primary 4", p5: "Primary 5", p6: "Primary 6 (PSLE)" }, SUBN = { maths: "Maths", science: "Science", english: "English" };
+      var keys = Object.keys(k.stats).sort(), name = function (t) { return t === "mixed" ? "Mixed practice" : t === "paper" ? "Exam-style MCQ" : (G[t] ? G[t].name : t); };
+      var top = profileBar(draw) + '<div class="ttp-card"><h2>' + esc(k.name) + '’s summary</h2><p class="ttp-sum">' + k.tot.n + " questions answered · " + (k.tot.n ? Math.round(100 * k.tot.r / k.tot.n) : 0) + "% correct · best streak " + k.best + (k.best === 1 ? " day" : " days") + "</p>" +
+        '<div class="ttp-badges">' + BADGES.map(function (b) { var got = !!k.badges[b[0]]; return '<span class="' + (got ? "got" : "") + '" title="' + esc(b[2]) + '">' + ICON.medal + "<b>" + b[1] + "</b><small>" + b[2] + "</small></span>"; }).join("") + "</div></div>";
+      if (!keys.length) { el.innerHTML = top + '<div class="ttp-card"><h2>No practice yet</h2><p>Once your child answers a few questions, this page shows their strong and weak topics.</p><p><a href="' + el.dataset.hub + '">Start practising →</a></p></div>'; return; }
+      el.innerHTML = top + keys.map(function (ks) { var p = ks.split("-"), rows = Object.keys(k.stats[ks]).filter(function (t) { return t !== "mixed"; }).map(function (t) { var s = k.stats[ks][t]; return { t: name(t), m: mastery(t, s), pct: Math.round(100 * s.r / s.n), n: s.n, lvl: G[t] && !G[t].mcq && t.indexOf("en-") ? s.lvl : null }; }).sort(function (a, b) { return (a.m == null ? 101 : a.m) - (b.m == null ? 101 : b.m); });
+        var weak = rows.filter(function (r) { return r.m != null && r.m < 60; }).map(function (r) { return r.t; });
+        return '<div class="ttp-card"><h2>' + LVN[p[0]] + " " + SUBN[p[1]] + '</h2>' + (weak.length ? '<p class="ttp-sum"><b>Needs work:</b> ' + esc(weak.join(", ")) + "</p>" : "") + '<table class="ttp-rep"><tr><th>Topic</th><th>Mastery</th><th>Correct</th><th>Done</th></tr>' + rows.map(function (r) { var col = r.m == null ? "#cfdaf3" : r.m >= 80 ? "#16a34a" : r.m >= 60 ? "#f2b705" : "#dc2626";
+          return "<tr><td>" + esc(r.t) + (r.lvl ? " <small>(level " + r.lvl + ")</small>" : "") + '</td><td><span class="ttp-pbar"><i style="width:' + (r.m || 0) + "%;background:" + col + '"></i></span> ' + (r.m == null ? "too few" : r.m + "%") + "</td><td>" + r.pct + "%</td><td>" + r.n + "</td></tr>"; }).join("") + "</table></div>"; }).join("") +
+        '<p class="ttp-note"><button class="ttp-print" onclick="window.print()">Print this report</button> <button class="ttp-clear">Clear this child’s progress</button></p>';
+      var c = el.querySelector(".ttp-clear"); if (c) c.onclick = function () { if (window.confirm("Clear all practice progress for " + kid().name + " on this device?")) { DB.kids[DB.cur] = blank(kid().name); saveAll(DB); draw(); } };
+    };
+    draw();
   }
 })();

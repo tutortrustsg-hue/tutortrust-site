@@ -21,36 +21,59 @@ module.exports = ({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, O
   const PAPERS = { p3: "resources/primary-practice-papers/p3-", p4: "resources/primary-practice-papers/p4-", p5: "resources/primary-practice-papers/p5-", p6: "resources/psle-practice-papers/" };
   const paperUrl = (lv, sub) => lv === "p6" ? `resources/psle-practice-papers/${sub}/` : `${PAPERS[lv]}${sub}/`;
   const CSS = `<style>
-.tp-hero{background:linear-gradient(#4cc3ff,#a8e4ff);padding:26px 0 30px}.tp-hero h1{margin:6px 0 6px;color:#1d2b53}.tp-hero .lead{max-width:760px;color:#1d2b53}
-#ttp{max-width:820px;margin:0 auto}
-.ttp-pick h2{margin:0 0 12px}.ttp-topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
-.ttp-topic{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px 16px;border:2px solid #dbe5f7;border-radius:14px;background:#fff;cursor:pointer;font:inherit}
-.ttp-topic:hover{border-color:#1f3c88}.ttp-topic b{color:#1d2b53}.ttp-topic small{color:#6b7591}
-.ttp-card{background:#fff;border:1px solid #e3e8f2;border-radius:18px;padding:22px;box-shadow:0 8px 24px rgba(17,34,85,.07);margin-bottom:16px}
-.ttp-top{display:flex;justify-content:space-between;gap:10px;font-size:.86rem;color:#6b7591;font-weight:600}
-.ttp-bar{height:6px;background:#eef3fc;border-radius:9px;margin:8px 0 16px;overflow:hidden}.ttp-bar i{display:block;height:100%;background:#1f3c88}
-.ttp-q{font-size:1.12rem;line-height:1.55;color:#1d2b53;margin-bottom:14px}.ttp-q table{font-size:.95rem}
-.ttp-ctx{background:#f6f8fd;border-radius:10px;padding:10px 14px;margin-top:10px}
+#ttp{max-width:880px;margin:0 auto;--n:#1f3c88;--nd:#142a66;--g:#f2b705;--gs:#fff6d6;--s:#eaf0fb;--l:#e3e8f2;--ink:#121a33;--mu:#5a6479}
+#ttp button{font:inherit}
+.ttp-dash{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:12px 16px;border:1px solid var(--l);border-radius:12px;background:#fff;margin-bottom:14px}
+.ttp-who{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--mu);margin-right:auto}
+.ttp-who select{font:inherit;font-weight:700;color:var(--ink);padding:6px 10px;border:1px solid var(--l);border-radius:8px;background:#fff;width:auto}
+.ttp-stat{display:inline-flex;align-items:center;gap:6px;color:var(--mu);font-size:.92rem}.ttp-stat svg{width:20px;height:20px}.ttp-stat b{color:var(--ink)}
+.ttp-daily{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;border-radius:12px;background:linear-gradient(160deg,var(--n),var(--nd));color:#fff;margin-bottom:22px}
+.ttp-daily b{display:block;font-size:1.05rem}.ttp-daily span{color:#c9d6f2;font-size:.92rem}.ttp-daily.done{background:var(--s);color:var(--ink)}.ttp-daily.done span{color:var(--mu)}
+.ttp-dgo{flex:none;background:var(--g);color:var(--ink);border:0;border-radius:8px;padding:10px 22px;font-weight:700;cursor:pointer}
+.ttp-h{font-size:1.1rem;margin:0 0 10px;color:var(--ink)}
+.ttp-topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-bottom:22px}
+.ttp-topic{display:flex;flex-direction:column;align-items:stretch;gap:5px;text-align:left;padding:13px 15px;border:1px solid var(--l);border-radius:12px;background:#fff;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.ttp-topic:hover{border-color:var(--n);box-shadow:0 4px 14px rgba(20,42,102,.08)}.ttp-topic b{color:var(--ink);font-size:.98rem}.ttp-topic small{color:var(--mu);font-size:.84rem}
+.ttp-topic.rec{border-left:4px solid var(--g)}
+.ttp-m{display:block;height:5px;border-radius:9px;background:var(--s);overflow:hidden}.ttp-m i{display:block;height:100%}
+.ttp-card{background:#fff;border:1px solid var(--l);border-radius:14px;padding:22px 24px;box-shadow:0 6px 20px rgba(20,42,102,.06);margin-bottom:16px}
+.ttp-top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.86rem;color:var(--mu);font-weight:600}
+.ttp-c{display:inline-flex;align-items:center;gap:4px;color:var(--ink)}.ttp-c svg{width:16px;height:16px}
+.ttp-bar{height:5px;background:var(--s);border-radius:9px;margin:10px 0 18px;overflow:hidden}.ttp-bar i{display:block;height:100%;background:var(--n);transition:width .3s}
+.ttp-q{font-size:1.12rem;line-height:1.6;color:var(--ink);margin-bottom:14px}.ttp-q table{font-size:.95rem}
+.ttp-ctx{background:#f6f8fc;border-left:3px solid var(--n);border-radius:6px;padding:10px 14px;margin-top:10px}
 .ttp-fig svg{max-width:100%;height:auto}.ttp-fig{margin:10px 0}
-.ttp-in{width:100%;max-width:420px;font:inherit;font-size:1.1rem;padding:12px 14px;border:2px solid #c9d7f0;border-radius:12px}
-.ttp-hint{font-size:.82rem;color:#6b7591;margin:6px 0 0}
-.ttp-opts{display:grid;gap:8px}.ttp-opt{display:flex;gap:10px;align-items:center;text-align:left;font:inherit;padding:11px 14px;border:2px solid #dbe5f7;border-radius:12px;background:#fff;cursor:pointer}
-.ttp-opt span{flex:none;width:26px;height:26px;border-radius:50%;background:#eef3fc;display:grid;place-items:center;font-weight:700;color:#1f3c88}
-.ttp-opt:disabled{color:#1d2b53;opacity:1;cursor:default}.ttp-opt.sel{border-color:#1f3c88;background:#f2f6ff}.ttp-opt.ok{border-color:#16a34a;background:#ecfdf3}.ttp-opt.bad{border-color:#dc2626;background:#fef2f2}
-.ttp-act{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
-.ttp-act button,.ttp-self,.ttp-print,.ttp-clear{font:inherit;font-weight:700;padding:11px 20px;border-radius:999px;border:0;cursor:pointer}
-.ttp-go,.ttp-again,.ttp-self[data-ok="1"],.ttp-print{background:#f2b705;color:#1d2b53}.ttp-skip,.ttp-back,.ttp-self[data-ok="0"],.ttp-clear{background:#eef3fc;color:#1f3c88}
-.ttp-fb{margin-top:14px;padding:12px 14px;border-radius:12px;background:#f6f8fd;line-height:1.55}.ttp-fb.ok{background:#ecfdf3;color:#14532d}.ttp-fb.bad{background:#fef2f2;color:#7f1d1d}
-.ttp-sol{margin-top:6px;color:#1d2b53}
-.ttp-end{text-align:center}.ttp-end .ttp-act{justify-content:center}.ttp-stars{font-size:2.4rem;color:#f2b705;letter-spacing:4px}.ttp-stars span{color:#dbe5f7}
-.ttp-note{font-size:.9rem;color:#4a5578;margin-top:14px}
+.ttp-in{width:100%;max-width:420px;font:inherit;font-size:1.1rem;padding:11px 14px;border:1px solid #c9d4ea;border-radius:10px;background:#fff}.ttp-in:focus{outline:2px solid var(--n);outline-offset:1px}
+.ttp-hint{font-size:.82rem;color:var(--mu);margin:6px 0 0}
+.ttp-hbtn{margin-top:10px;background:none;border:0;color:var(--n);font-weight:600;text-decoration:underline;cursor:pointer;padding:0}
+.ttp-htxt{margin-top:8px;padding:9px 12px;border-radius:8px;background:var(--gs);color:#5c4300;font-size:.95rem}
+.ttp-opts{display:grid;gap:8px}.ttp-opt{display:flex;gap:12px;align-items:center;text-align:left;padding:11px 14px;border:1px solid #c9d4ea;border-radius:10px;background:#fff;cursor:pointer;color:var(--ink)}
+.ttp-opt span{flex:none;width:26px;height:26px;border-radius:6px;background:var(--s);display:grid;place-items:center;font-weight:700;color:var(--n)}
+.ttp-opt:hover{border-color:var(--n)}.ttp-opt:disabled{color:var(--ink);opacity:1;cursor:default}
+.ttp-opt.sel{border-color:var(--n);background:#f3f6fd;box-shadow:inset 0 0 0 1px var(--n)}.ttp-opt.ok{border-color:#16a34a;background:#effaf3}.ttp-opt.bad{border-color:#dc2626;background:#fdf2f2}
+.ttp-act{margin-top:18px;display:flex;gap:10px;flex-wrap:wrap}
+.ttp-act button,.ttp-self,.ttp-print,.ttp-clear{font-weight:700;padding:11px 22px;border-radius:8px;border:0;cursor:pointer}
+.ttp-go,.ttp-again,.ttp-self[data-ok="1"],.ttp-print{background:var(--n);color:#fff}.ttp-go:hover,.ttp-again:hover{background:var(--nd)}
+.ttp-skip,.ttp-back,.ttp-self[data-ok="0"],.ttp-clear{background:var(--s);color:var(--n)}
+.ttp-fb{margin-top:16px;padding:12px 14px;border-radius:10px;background:#f6f8fc;line-height:1.6}.ttp-fb.ok{background:#effaf3;color:#14532d;border-left:3px solid #16a34a}.ttp-fb.bad{background:#fdf2f2;color:#7f1d1d;border-left:3px solid #dc2626}
+.ttp-plus{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;background:var(--gs);color:#6b4e00;font-size:.85rem;font-weight:700}
+.ttp-sol{margin-top:6px;color:var(--ink)}
+.ttp-end{text-align:center}.ttp-end h2{margin:6px 0}.ttp-end .ttp-act{justify-content:center}
+.ttp-stars{display:flex;justify-content:center;gap:6px}.ttp-stars svg{width:40px;height:40px;fill:#dfe6f3}.ttp-stars svg.on{fill:var(--g)}
+.ttp-earn{display:inline-flex;align-items:center;gap:6px;font-weight:700;color:var(--ink)}.ttp-earn svg{width:20px;height:20px}
+.ttp-newb{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:10px 0}
+.ttp-newb span,.ttp-badges span{display:inline-flex;flex-direction:column;align-items:center;gap:2px;padding:10px 12px;border:1px solid var(--l);border-radius:10px;background:#fff;min-width:120px;text-align:center}
+.ttp-newb svg,.ttp-badges svg{width:30px;height:30px}.ttp-newb b,.ttp-badges b{font-size:.88rem;color:var(--ink)}.ttp-newb small,.ttp-badges small{font-size:.74rem;color:var(--mu)}
+.ttp-badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-top:10px}.ttp-badges span:not(.got){opacity:.45;filter:grayscale(1)}
+.ttp-note{font-size:.9rem;color:var(--mu);margin-top:14px}.ttp-sum{color:var(--mu)}
 .ttp-rep{width:100%;border-collapse:collapse;font-size:.95rem}.ttp-rep td,.ttp-rep th{padding:8px 10px;border-bottom:1px solid #eef1f7;text-align:left}
-.ttp-pbar{display:inline-block;width:90px;height:8px;background:#eef1f7;border-radius:9px;vertical-align:middle;overflow:hidden}.ttp-pbar i{display:block;height:100%}
+.ttp-pbar{display:inline-block;width:90px;height:7px;background:#eef1f7;border-radius:9px;vertical-align:middle;overflow:hidden}.ttp-pbar i{display:block;height:100%}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.15;font-size:.92em}.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em}
-.tp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.tp-lv{border:1px solid #e3e8f2;border-radius:16px;padding:16px 18px;background:#fff}
-.tp-lv h3{margin:0 0 8px;color:#1d2b53}.tp-lv a{display:inline-block;margin:4px 6px 4px 0;padding:7px 14px;border-radius:999px;background:#eef3fc;color:#1f3c88;font-weight:700;text-decoration:none}
+.tp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.tp-lv{border:1px solid #e3e8f2;border-radius:12px;padding:16px 18px;background:#fff}
+.tp-lv h3{margin:0 0 8px;color:#121a33}.tp-lv a{display:inline-block;margin:4px 6px 4px 0;padding:7px 14px;border-radius:8px;background:#eaf0fb;color:#1f3c88;font-weight:700;text-decoration:none}
 .tp-lv a:hover{background:#1f3c88;color:#fff}
-@media print{header.site,.topbar,footer,.tp-hero,.ttp-note,.wa-float{display:none!important}}
+@media(max-width:640px){.ttp-card{padding:18px 16px}.ttp-who{width:100%}.ttp-daily{flex-wrap:wrap}}
+@media print{header.site,.topbar,footer,.page-hero,.ttp-note,.wa-float,.ttp-dash{display:none!important}}
 </style>`;
   const bankFor = (lv, sub) => JSON.stringify(BANK[lv][sub]).replace(/</g, "\\u003c");
   const FAQ = (lv, sub) => [
@@ -65,11 +88,11 @@ module.exports = ({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, O
     const lead = sub === "maths" ? `Free online ${LVL[lv]} Maths practice that adapts to your child: pick a topic, answer 10 questions, and get instant marking with worked solutions.`
       : `Free online ${LVL[lv]} ${SUB[sub]} practice: pick a topic, answer the questions, and get instant marking with an explanation for every answer.`;
     const main = `${CSS}
-<div class="tp-hero"><div class="wrap">
+<section class="page-hero slim"><div class="wrap">
   ${crumbs(3, [["Learn", "learn/"], ["Practice", "learn/practice/"], [name, ""]])}
   <h1>Free ${esc(name)} Practice Online</h1>
-  <p class="lead">${esc(lead)} No sign-up.</p>
-</div></div>
+  <p>${esc(lead)} No sign-up.</p>
+</div></section>
 <div class="section white"><div class="wrap">
   <div id="ttp" data-level="${lv}" data-subject="${sub}" data-report="../report/" data-tutor="${up(3)}get-a-tutor/"><p>Loading practice…</p><noscript>Please turn on JavaScript to practise.</noscript></div>
 </div></div>
@@ -92,21 +115,21 @@ module.exports = ({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, O
   }
   /* hub */
   const HFAQ = [["Is Tutu Practice free?", "Yes. All 12 practice pages (P3 to P6 Maths, Science and English) are free, with no sign-up."],
-    ["How is it different from an assessment book?", "Answers are marked instantly with a worked solution, Maths questions never run out, and the difficulty adjusts to your child. A parent report shows strong and weak topics."],
-    ["Can I track more than one child?", "Progress is saved per device. For now, use a different browser or device for each child."]];
+    ["How is it different from an assessment book?", "Answers are marked instantly with a worked solution, Maths questions never run out, and the difficulty adjusts to your child. Coins, badges and a daily challenge keep children coming back, and a parent report shows strong and weak topics."],
+    ["Can I track more than one child?", "Yes. Add each child by first name or nickname, and each gets their own coins, badges and progress report. Progress is saved on the device you use."]];
   const hmain = `${CSS}
-<div class="tp-hero"><div class="wrap">
+<section class="page-hero slim"><div class="wrap">
   ${crumbs(2, [["Learn", "learn/"], ["Practice", ""]])}
   <h1>Free P3 to P6 Practice Online: Maths, Science and English</h1>
-  <p class="lead">Adaptive practice for Singapore primary pupils with instant marking, worked solutions and a parent progress report. Free, no sign-up.</p>
-</div></div>
+  <p>Adaptive practice for Singapore primary pupils with instant marking, worked solutions, coins, badges, a daily challenge and a parent progress report. Free, no sign-up.</p>
+</div></section>
 <div class="section white"><div class="wrap">
   <div class="tp-grid">${Object.keys(LV).map(lv => `<div class="tp-lv"><h3>${LV[lv]}</h3>${Object.keys(SUB).map(sub => `<a href="${lv}-${sub}/">${SUB[sub]}</a>`).join("")}</div>`).join("")}</div>
   <p style="margin-top:18px"><a href="report/">Parent progress report →</a> · <a href="../">P1 games with Tutu →</a></p>
 </div></div>
 <div class="section"><div class="wrap" style="max-width:860px">
   <h2>How Tutu Practice works</h2>
-  <ol style="line-height:1.7"><li>Pick your child's level and subject, then a topic (or Mixed).</li><li>Answer 10 questions. Each answer is marked instantly with a worked solution.</li><li>Maths adjusts to your child: it gets harder after three right answers in a row and easier after two wrong ones.</li><li>Check the parent progress report to see which topics need more work.</li></ol>
+  <ol style="line-height:1.7"><li>Pick your child\'s level and subject, then a topic. Topics that need work are recommended first.</li><li>Answer 10 questions. Each answer is marked instantly with a worked solution, and Maths has a hint button.</li><li>Maths adjusts to your child: it gets harder after three right answers in a row and easier after two wrong ones.</li><li>Earn coins for right answers, keep a daily streak with the 5-question daily challenge, and collect 11 badges.</li><li>Check the parent progress report to see mastery by topic.</li></ol>
   <h2 style="margin-top:28px">Questions parents ask</h2>
   <div class="faq-list">${HFAQ.map(([q, a]) => `<details class="faq-d"><summary>${esc(q)}</summary><div class="faq-a"><p>${esc(a)}</p></div></details>`).join("")}</div>
 </div></div>`;
@@ -120,11 +143,11 @@ module.exports = ({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, O
     main: hmain }), SRC);
   /* parent report: noindex and not in the sitemap (written directly, not through writeOut) */
   const rmain = `${CSS}
-<div class="tp-hero"><div class="wrap">
+<section class="page-hero slim"><div class="wrap">
   ${crumbs(3, [["Learn", "learn/"], ["Practice", "learn/practice/"], ["Parent report", ""]])}
   <h1>Parent Progress Report</h1>
-  <p class="lead">Your child's scores by topic on this device, from the weakest topic to the strongest.</p>
-</div></div>
+  <p>Your child's mastery by topic on this device, from the weakest topic to the strongest.</p>
+</div></section>
 <div class="section white"><div class="wrap"><div id="ttp" data-mode="report" data-hub="../"><p>Loading…</p></div></div></div>
 <script src="../practice.js" defer></script>`;
   fs.mkdirSync(path.join(OUT, "learn/practice/report"), { recursive: true });

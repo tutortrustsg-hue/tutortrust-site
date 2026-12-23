@@ -26,31 +26,29 @@ module.exports = ({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, w
   };
 
   const CSS = `<style>
-.tl-hero{background:linear-gradient(#4cc3ff,#a8e4ff);padding:28px 0 34px}
-.tl-hero h1{margin:6px 0 6px;color:#1d2b53}
-.tl-hero p.lead{color:#1d2b53;max-width:62ch}
-.tl-frame{position:relative;width:100%;aspect-ratio:16/10;border-radius:24px;overflow:hidden;box-shadow:0 0 0 5px #1d2b53;background:#4cc3ff;margin-top:18px}
+.tl-hero{background:linear-gradient(160deg,#1f3c88 0%,#142a66 100%);padding:40px 0 40px;color:#fff}
+.tl-hero h1{margin:6px 0 8px;color:#fff}
+.tl-hero p.lead{color:#dbe4f7;max-width:62ch}
+.tl-frame{position:relative;width:100%;aspect-ratio:16/10;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(20,42,102,.18),0 0 0 1px #cfdaf3;background:#142a66;margin-top:18px}
 .tl-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 @media(max-width:640px){.tl-frame{aspect-ratio:3/4;border-radius:18px}}
 .tl-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:8px}
-.tl-steps div{background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 0 0 1px #e3e7f2}
+.tl-steps div{background:#fff;border-radius:12px;padding:16px 18px;box-shadow:0 0 0 1px #e3e7f2}
 .tl-steps b{display:block;font-size:17px;margin-bottom:4px}
 .tl-ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px;margin-top:8px}
-.tl-ch div,.tl-ch a{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 0 0 1px #e3e7f2;color:inherit;text-decoration:none}
-.tl-ch .n{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:20px;background:#ffd23f;color:#1d2b53}
+.tl-ch div,.tl-ch a{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 0 0 1px #e3e8f2;color:inherit;text-decoration:none}
+.tl-ch .n{width:46px;height:46px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:20px;background:#eaf0fb;color:#1f3c88}
 .tl-ch .soon .n{background:#eef1f8;color:#7a849e}
 .tl-ch small{display:block;color:#5b6787}
 .tl-pill{font-size:13px;font-weight:700;border-radius:99px;padding:3px 10px;white-space:nowrap}
-.tl-free{background:#3ccf6e;color:#06331a}.tl-soon{background:#eef1f8;color:#5b6787}
+.tl-free{background:#fff6d6;color:#6b4e00}.tl-soon{background:#eef1f8;color:#5b6787}
 .tl-courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
-.tl-course{display:block;background:#fff;border-radius:20px;padding:18px;box-shadow:0 0 0 1px #e3e7f2;color:inherit;text-decoration:none}
+.tl-course{display:block;background:#fff;border-radius:12px;padding:18px;box-shadow:0 0 0 1px #e3e7f2;color:inherit;text-decoration:none}
 .tl-course b{display:block;font-size:19px;margin:6px 0 2px}
 .tl-course small{color:#5b6787}
-.tl-course.live{box-shadow:0 0 0 3px #ffd23f}
+.tl-course.live{box-shadow:0 0 0 1px #cfdaf3;border-top:4px solid #f2b705}.tl-course.live:hover{box-shadow:0 0 0 1px #1f3c88,0 6px 18px rgba(20,42,102,.08)}
 .tl-course.soon{opacity:.75}
-.tl-hero.tl-maths{background:linear-gradient(#2a1f6e,#5a44b8)}.tl-hero.tl-maths h1,.tl-hero.tl-maths p,.tl-hero.tl-maths p a,.tl-hero.tl-maths .crumbs,.tl-hero.tl-maths .crumbs a{color:#fff!important}
-.tl-hero.tl-science{background:linear-gradient(#7fd8a6,#e6fad2)}
-.tl-hero.tl-chinese{background:linear-gradient(#ff8a5c,#ffe2aa)}
+.tl-hero p a{color:#f2b705}
 </style>`;
   const notify = (what, tag) => `<a class="btn btn-wa" href="${waLink(`Hi Tutor Trust SG, please tell me when ${what} is ready.\nMy child's level: `)}" target="_blank" rel="noopener" data-cta="${tag}">${WA_ICON}<span>Get notified on WhatsApp</span></a>`;
 
@@ -272,11 +270,11 @@ ${o.faq ? `<div class="section white"><div class="wrap">
     ? `<a class="tl-course live" href="${href}"><span class="tl-pill tl-free">Play now</span><b>${esc(n)}</b><small>${esc(s)}</small></a>`
     : `<div class="tl-course soon"><span class="tl-pill tl-soon">Coming soon</span><b>${esc(n)}</b><small>${esc(s)}</small></div>`).join("")}</div>
   <p style="margin-top:20px">${notify("new Tutu lessons", "learn-hub-notify")}</p>
-  <div style="margin-top:26px;padding:20px 22px;border-radius:18px;background:#1f3c88;color:#fff;max-width:860px">
+  <div style="margin-top:26px;padding:20px 22px;border-radius:14px;background:#eaf0fb;border-left:4px solid #f2b705;color:#121a33;max-width:860px">
     <b style="font-size:1.2rem">New: free P3 to P6 practice</b>
-    <p style="margin:6px 0 12px;color:#dbe5f7">Adaptive Maths, Science and English practice with instant marking, worked solutions and a parent progress report.</p>
-    ${["p3", "p4", "p5", "p6"].map(l => `<a href="practice/${l}-maths/" style="display:inline-block;margin:4px 6px 4px 0;padding:8px 14px;border-radius:999px;background:#f2b705;color:#1d2b53;font-weight:700;text-decoration:none">${l.toUpperCase()} Maths</a>`).join("")}
-    <a href="practice/" style="display:inline-block;margin:4px 0;padding:8px 14px;border-radius:999px;background:#fff;color:#1f3c88;font-weight:700;text-decoration:none">All levels and subjects →</a>
+    <p style="margin:6px 0 12px;color:#5a6479">Adaptive Maths, Science and English practice with instant marking, worked solutions, coins, badges, a daily challenge and a parent progress report.</p>
+    ${["p3", "p4", "p5", "p6"].map(l => `<a href="practice/${l}-maths/" style="display:inline-block;margin:4px 6px 4px 0;padding:8px 14px;border-radius:8px;background:#1f3c88;color:#fff;font-weight:700;text-decoration:none">${l.toUpperCase()} Maths</a>`).join("")}
+    <a href="practice/" style="display:inline-block;margin:4px 0;padding:8px 14px;border-radius:8px;background:#fff;color:#1f3c88;font-weight:700;text-decoration:none;border:1px solid #cfdaf3">All levels and subjects →</a>
   </div>
 </div></div>
 <div class="section"><div class="wrap">
