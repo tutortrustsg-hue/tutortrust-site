@@ -36,8 +36,8 @@ self.addEventListener("fetch", e => {
     p6: ["Algebra", "Percentage change", "Circles", "Speed", "Fractions: remainder problems", "Ratio", "Percentage", "Volume"] };
   const SCIT = { p3: ["Classifying animals", "Materials and their properties", "Magnets"], p4: ["States of matter", "Heat and temperature", "Light and shadows", "Digestive system", "Life cycles"], p5: ["Cells", "Body and plant systems", "Electricity", "Water cycle and changes of state"], p6: ["Energy conversion", "Forces", "Food chains", "Adaptations", "Cells", "Electricity", "Water cycle and changes of state"] };
   const ENT = ["Past tense verbs", "Plurals", "Comparing words", "Subject–verb agreement", "Spelling", "Words with similar meanings", "Joining words"];
-  const ZHT = { p3: ["汉语拼音 Hanyu Pinyin", "词语意思 Word meanings", "量词 Measure words", "反义词 Opposite words", "选词填空 Fill in the blank"] };
-  ["p4", "p5", "p6"].forEach(l => { ZHT[l] = ["汉语拼音 Hanyu Pinyin", "词语意思 Word meanings", "量词 Measure words", "近义词 Similar words", "反义词 Opposite words", "选词填空 Fill in the blank"].concat(l === "p6" ? ["语文应用 Exam-style questions"] : []); });
+  const ZHT = { p3: ["汉语拼音 Hanyu Pinyin", "词语意思 Word meanings", "量词 Measure words", "反义词 Opposite words", "选词填空 Fill in the blank", "阅读理解 Reading"] };
+  ["p4", "p5", "p6"].forEach(l => { ZHT[l] = ["汉语拼音 Hanyu Pinyin", "词语意思 Word meanings", "量词 Measure words", "近义词 Similar words", "反义词 Opposite words", "选词填空 Fill in the blank", "阅读理解 Reading"].concat(l !== "p4" ? ["成语 Idioms", "高级华文词语 Higher Chinese words"] : [], l === "p6" ? ["语文应用 Exam-style questions"] : []); });
   const topicsOf = (lv, sub) => sub === "chinese" ? ZHT[lv] : sub === "maths" ? MTOP[lv].concat(["Exam-style MCQ"]) : [...new Set((sub === "science" ? SCIT[lv] : []).concat(BANK[lv][sub].map(q => q.topic.split(":")[0].trim()), sub === "english" ? ENT : []))];
   const PAPERS = { p3: "resources/primary-practice-papers/p3-", p4: "resources/primary-practice-papers/p4-", p5: "resources/primary-practice-papers/p5-", p6: "resources/psle-practice-papers/" };
   const paperUrl = (lv, sub) => lv === "p6" ? `resources/psle-practice-papers/${sub}/` : sub === "chinese" ? `resources/${lv}-chinese/` : `${PAPERS[lv]}${sub}/`;
@@ -114,13 +114,30 @@ self.addEventListener("fetch", e => {
 .lp-tablet{background:#121a33;border-radius:28px;padding:16px;max-width:440px;margin:0 auto;box-shadow:0 24px 50px rgba(5,14,40,.25)}.lp-screen{background:#f6f8fc;border-radius:14px;padding:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .lp-app-ic{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:.72rem;color:#121a33}.lp-app-ic i{width:54px;height:54px;border-radius:13px;background:#dfe6f3;display:block}.lp-app-ic img{width:54px;height:54px;border-radius:13px;box-shadow:0 4px 10px rgba(20,42,102,.25)}
 @media(max-width:900px){.lp-app{grid-template-columns:1fr}}
+.ttp-rev{background:#fff!important;color:#121a33!important;border:1px solid #f5c2c2;border-left:4px solid #dc2626}.ttp-rev span{color:#5a6479!important}.ttp-rgo{flex:none;background:#dc2626;color:#fff;border:0;border-radius:8px;padding:10px 18px;font-weight:700;cursor:pointer}
+.ttp-test{background:#fff!important;color:#121a33!important;border:1px solid #cfdaf3;border-left:4px solid #1f3c88}.ttp-test span{color:#5a6479!important}.ttp-tb{display:flex;gap:6px;flex:none}.ttp-tgo{background:#1f3c88;color:#fff;border:0;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer}.ttp-tgo[data-k=paper]{background:#eaf0fb;color:#1f3c88}
+.ttp-grid{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 16px}.ttp-grid button{width:34px;height:34px;border-radius:7px;border:1px solid #cfdaf3;background:#fff;font-weight:700;color:#5a6479;cursor:pointer}.ttp-grid button.done{background:#eaf0fb;color:#1f3c88;border-color:#1f3c88}.ttp-grid button.cur{box-shadow:0 0 0 2px #f2b705}
+.ttp-clock.low{color:#dc2626}.ttp-prev:disabled{opacity:.45;cursor:default}.ttp-sub{background:#f2b705;color:#121a33}
+.ttp-res{border-top:1px solid #eef1f7;padding:10px 0}.ttp-res summary{cursor:pointer;font-weight:600}.ttp-res.ok summary{color:#15803d}.ttp-res.bad summary{color:#b91c1c}.ttp-res .ttp-q{font-size:1rem;margin:10px 0}
+.ttp-passage{line-height:1.9;font-size:1.02rem;max-height:340px;overflow:auto;margin:0 0 12px}
+.ttp-watch{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0 14px}.ttp-wgo{display:inline-flex;align-items:center;gap:10px;font-weight:800;padding:11px 18px;border-radius:10px;border:0;background:#121a33;color:#fff;cursor:pointer}.ttp-watch span{color:#5a6479;font-size:.88rem}
+.ttp-player .pl-stage{position:relative;background:linear-gradient(160deg,#1f3c88,#142a66);color:#fff;border-radius:14px;min-height:340px;padding:26px 28px 84px;margin-top:12px;overflow:hidden}
+.pl-title{font-size:.8rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#f2b705;margin-bottom:12px}
+.pl-body{opacity:0;transform:translateY(10px);transition:.5s}.pl-body.go{opacity:1;transform:none}.pl-big{font-size:1.35rem;line-height:1.55;margin:0}.pl-q{font-size:1.25rem;line-height:1.55;margin:0 0 12px}
+.pl-steps{margin:0;padding-left:22px;font-size:1.08rem;line-height:1.7}.pl-steps li.new{color:#f2b705;animation:plin .5s}.pl-ans{display:inline-block;background:#f2b705;color:#121a33;font-weight:800;font-size:1.3rem;padding:8px 16px;border-radius:10px;animation:plin .5s}
+@keyframes plin{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+.pl-cap{position:absolute;left:18px;right:18px;bottom:14px;background:rgba(0,0,0,.35);border-radius:8px;padding:8px 12px;font-size:.92rem;color:#e9eefb}
+.pl-bar{height:4px;background:#eaf0fb;border-radius:9px;margin-top:10px;overflow:hidden}.pl-bar i{display:block;height:100%;background:#f2b705;transition:width .4s}
+.vz{width:100%;max-width:520px;display:block;margin:4px auto 0}.vz-cell{fill:rgba(255,255,255,.08);stroke:#c9d6f2;stroke-width:1.5;transition:fill .5s}.vz-cell.vz-on.in{fill:#f2b705}.vz-cell.vz-on2.in{fill:#6ea8fe}.vz-cell.vz-on3.in{fill:rgba(255,255,255,.12)}
+.vz-dot{fill:#c9d6f2;transition:fill .5s}.vz-dot.vz-on.in{fill:#f2b705}.vz-box{fill:none;stroke:#f2b705;stroke-width:2;stroke-dasharray:4 4;opacity:0;transition:opacity .5s}.vz-box.in{opacity:1}
+.vz-tri{fill:#f2b705;opacity:0;transition:opacity .8s}.vz-tri.in{opacity:.9}.vz-t{fill:#fff;font-weight:700;font-size:15px}.vz-late{opacity:0;transition:opacity .6s}.vz-late.in{opacity:1}
 @media(max-width:640px){.ttp-card{padding:18px 16px}.ttp-who{width:100%}.ttp-daily{flex-wrap:wrap}}
 @media print{header.site,.topbar,footer,.page-hero,.ttp-note,.wa-float,.ttp-dash{display:none!important}}
 </style>`;
   const bankFor = (lv, sub) => JSON.stringify(BANK[lv][sub]).replace(/</g, "\\u003c");
   const FAQ = (lv, sub) => [
     [`Is this ${LV[lv]} ${SUB[sub]} practice free?`, "Yes. It is free, with no sign-up and no subscription. Progress is saved on your device."],
-    [`What does it cover?`, sub === "maths" ? `${topicsOf(lv, sub).length - 1} ${LVL[lv]} Maths topics with questions generated fresh each time, so the practice never runs out, plus exam-style multiple-choice questions. Questions get harder as your child gets them right.` : `${LVL[lv]} ${SUB[sub]} topics from the MOE syllabus, with an explanation for every answer. ${sub === "science" ? "Science question sets are generated fresh, so practice never runs out." : sub === "chinese" ? "Hanyu Pinyin, word meanings, measure words (量词), similar and opposite words and fill-in-the-blank questions are mixed fresh every time, and every question can be read aloud in Mandarin." : "Grammar, spelling, vocabulary and joining-word drills are generated fresh, so practice never runs out."}`],
+    [`What does it cover?`, sub === "maths" ? `${topicsOf(lv, sub).length - 1} ${LVL[lv]} Maths topics with questions generated fresh each time, so the practice never runs out, plus exam-style multiple-choice questions. Questions get harder as your child gets them right.` : `${LVL[lv]} ${SUB[sub]} topics from the MOE syllabus, with an explanation for every answer. ${sub === "science" ? "Science question sets are generated fresh, so practice never runs out." : sub === "chinese" ? "Hanyu Pinyin, word meanings, measure words (量词), similar and opposite words fill-in-the-blank and reading comprehension questions are mixed fresh every time, P5 and P6 add 成语 idioms and Higher Chinese words, and every question can be read aloud in Mandarin." : "Grammar, spelling, vocabulary and joining-word drills are generated fresh, so practice never runs out."}`],
     ["How do I see my child's progress?", "Open the parent progress report. It shows each topic's score and which topics need more work, and you can print it."],
     ["Does it follow the MOE syllabus?", `Yes. The topics follow the MOE ${LVL[lv]} ${SUB[sub]} syllabus, and the questions are written by Tutor Trust SG.`]];
   const pages = [];
@@ -147,7 +164,7 @@ document.getElementById("ttpInsX").onclick=function(){b.hidden=true;try{localSto
 </div></div>
 <div class="section"><div class="wrap" style="max-width:860px">
   <h2>About this ${esc(name)} practice</h2>
-  <p>This online practice is free from Tutor Trust SG. ${sub === "maths" ? "Every Maths topic starts with a short lesson with worked examples. Questions are generated fresh, so your child never runs out of practice, and each topic has three levels: three right answers in a row moves up a level, and two wrong answers moves down. Try the 60-second Speed Round too." : "Every question comes with the answer and an explanation, and a read-aloud button."}</p>
+  <p>This online practice is free from Tutor Trust SG. ${sub === "maths" ? "Every Maths topic has an animated, narrated lesson and a step-by-step lesson with worked examples. Questions are generated fresh, so your child never runs out of practice, and each topic has three levels: three right answers in a row moves up a level, and two wrong answers moves down. Try the 60-second Speed Round too." : "Every question comes with the answer and an explanation, and a read-aloud button."}</p>
   <p><b>Topics:</b> ${tops.map(esc).join(", ")}.</p>
   <h2 style="margin-top:28px">Questions parents ask</h2>
   <div class="faq-list">${faq.map(([q, a]) => `<details class="faq-d"><summary>${esc(q)}</summary><div class="faq-a"><p>${esc(a)}</p></div></details>`).join("")}</div>
@@ -167,7 +184,9 @@ document.getElementById("ttpInsX").onclick=function(){b.hidden=true;try{localSto
     ["How is it different from an assessment book?", "Every answer is marked straight away with a worked solution, Maths questions never run out, and the difficulty adjusts to your child. Coins, badges and a daily challenge keep children coming back, and a parent report shows strong and weak topics."],
     ["Can I track more than one child?", "Yes. Add each child by first name or nickname, and each gets their own coins, badges, avatar and progress report."],
     ["Can we use it on more than one device?", "Yes. Tap Sync devices to get an 8-character code, then enter it on your other phone, tablet or computer. No email or sign-up is needed."],
-    ["Are there lessons, or only questions?", "Every Maths topic starts with a short lesson: the key idea, two worked examples you can reveal step by step, and a common mistake to avoid. Every question also has a read-aloud button."],
+    ["Are there lessons, or only questions?", "Every Maths topic has an animated, narrated lesson that plays like a short video, plus a step-by-step lesson with worked examples. Every question also has a read-aloud button."],
+    ["What happens to wrong answers?", "They go into Review my mistakes and come back after 1, 3 and 7 days, until your child gets them right three times. This spaced review is how children remember for the exam."],
+    ["Can my child do a timed test?", "Yes. Every subject has a 30-minute mock test, and most have Booklet A online: the exam-style multiple-choice questions from our practice papers, timed and marked when your child submits."],
     ["Does it follow the MOE syllabus?", "Yes. Topics follow the MOE primary syllabus for each level, and every question is written or checked by Tutor Trust SG."],
     ["Is there an app for iPad?", "Yes. Open the Online Practice page in Safari, tap Share, then Add to Home Screen. It then opens full screen from its own icon, like an app. On Android or a computer, use the Install button."]];
   const DEMO = [
@@ -223,7 +242,7 @@ document.getElementById("ttpInsX").onclick=function(){b.hidden=true;try{localSto
     ${crumbs(2, [["Learn", "learn/"], ["Online Practice", ""]])}
     <h1>Free online practice for P3 to P6</h1>
     <p class="sub">Maths, Science, English and Chinese practice that marks every answer straight away, explains the working, and gets harder as your child improves.</p>
-    <ul class="lp-pts"><li>MOE syllabus</li><li>Step-by-step lessons</li><li>Instant marking</li><li>Parent report</li><li>No sign-up</li></ul>
+    <ul class="lp-pts"><li>MOE syllabus</li><li>Animated lessons</li><li>Timed tests</li><li>Mistakes review</li><li>Parent report</li><li>No sign-up</li></ul>
     <div class="lp-cta"><a class="p" href="#levels" data-cta="practice-hero-start">Choose a level</a><a class="s" href="report/">Parent report</a></div>
   </div>
   <div class="lp-demo" id="lpDemo"><span class="lp-label">Try one now</span><span class="lp-pop" id="lpPop">+10 coins</span>
@@ -244,7 +263,7 @@ document.getElementById("ttpInsX").onclick=function(){b.hidden=true;try{localSto
   <div>
     <span class="lp-eyebrow">Personalised learning</span><h2>Practice that adjusts to your child</h2>
     <p>Every Maths topic has three levels. Three right answers in a row moves your child up a level, and two wrong answers moves them back down, so questions are never too easy for long or too hard to try.</p>
-    <ul class="lp-list"><li>Weak topics are recommended first</li><li>Maths questions are generated fresh, so practice never runs out</li><li>Mastery for every topic, updated after each answer</li></ul>
+    <ul class="lp-list"><li>Weak topics are recommended first</li><li>Questions are generated fresh, so practice never runs out</li><li>Wrong answers come back after 1, 3 and 7 days in Review my mistakes</li><li>Mastery for every topic, updated after each answer</li></ul>
   </div>
   <div class="snip" id="snipM"><h4>P5 Maths · your child’s topics</h4>
     <div class="mrow"><span>Percentage</span><span class="mb"><i data-w="88" style="background:#16a34a"></i></span><b>88%</b></div>
