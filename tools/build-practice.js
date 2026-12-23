@@ -5,15 +5,18 @@
    Engine: content/learn/practice.js. Question bank: content/learn/practice-bank.json (tools/papers/export_practice.py). */
 module.exports = ({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, ORG, GA4_TAG }) => {
   const fs = require("fs"), path = require("path");
-  const ENG = fs.readFileSync(path.join(ROOT, "content/learn/practice.js"), "utf8");
+  const PLAYER = fs.readFileSync(path.join(ROOT, "content/learn/player-viz.js"), "utf8") + "\n" + fs.readFileSync(path.join(ROOT, "content/learn/player.js"), "utf8");
+  const PLV = require("crypto").createHash("md5").update(PLAYER).digest("hex").slice(0, 8);
+  const ENG = fs.readFileSync(path.join(ROOT, "content/learn/practice.js"), "utf8").replace("__PLV__", PLV);
   const BANK = JSON.parse(fs.readFileSync(path.join(ROOT, "content/learn/practice-bank.json"), "utf8"));
   fs.mkdirSync(path.join(OUT, "learn/practice"), { recursive: true });
   fs.writeFileSync(path.join(OUT, "learn/practice/practice.js"), ENG);
+  fs.writeFileSync(path.join(OUT, "learn/practice/player.js"), PLAYER);
   /* installable app (PWA): manifest, service worker for /learn/, iPad/iPhone home-screen tags */
   fs.writeFileSync(path.join(OUT, "learn/practice/manifest.webmanifest"), JSON.stringify({ name: "Tutor Trust SG Online Practice", short_name: "TT Practice", description: "Free P3 to P6 Maths, Science, English and Chinese practice with lessons, instant marking and a parent report.",
     id: "/learn/practice/", start_url: "/learn/practice/?app=1", scope: "/learn/", display: "standalone", orientation: "any", background_color: "#ffffff", theme_color: "#1f3c88", lang: "en-SG", categories: ["education", "kids"],
     icons: [{ src: "/images/app/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "/images/app/icon-512.png", sizes: "512x512", type: "image/png" }, { src: "/images/app/icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" }] }, null, 2));
-  const SWV = require("crypto").createHash("md5").update(ENG + JSON.stringify(BANK)).digest("hex").slice(0, 8);
+  const SWV = require("crypto").createHash("md5").update(ENG + PLAYER + JSON.stringify(BANK)).digest("hex").slice(0, 8);
   fs.writeFileSync(path.join(OUT, "learn/sw.js"), `/* Online Practice app: keeps practice pages working on a weak connection. Version ${SWV} */
 const C = "ttp-${SWV}";
 self.addEventListener("install", e => { e.waitUntil(caches.open(C).then(c => c.addAll(["/learn/practice/", "/learn/practice/practice.js", "/images/app/icon-192.png"])).then(() => self.skipWaiting())); });
@@ -26,7 +29,7 @@ self.addEventListener("fetch", e => {
 });
 `);
   const APPHEAD = `<link rel="manifest" href="/learn/practice/manifest.webmanifest"><link rel="apple-touch-icon" href="/images/app/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TT Practice"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>@media (display-mode: standalone){.topbar{display:none!important}}</style><script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/learn/sw.js",{scope:"/learn/"}).catch(function(){})});</script>`;
-  const SRC = ["content/learn/practice.js", "content/learn/practice-bank.json", "tools/build-practice.js"];
+  const SRC = ["content/learn/practice.js", "content/learn/player.js", "content/learn/player-viz.js", "content/learn/practice-bank.json", "tools/build-practice.js"];
   const LV = { p3: "P3", p4: "P4", p5: "P5", p6: "P6 (PSLE)" }, LVL = { p3: "Primary 3", p4: "Primary 4", p5: "Primary 5", p6: "Primary 6" };
   const SUB = { maths: "Maths", science: "Science", english: "English", chinese: "Chinese" };
   const MTOP = {
