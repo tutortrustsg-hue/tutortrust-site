@@ -9,9 +9,26 @@ module.exports = ({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, O
   const BANK = JSON.parse(fs.readFileSync(path.join(ROOT, "content/learn/practice-bank.json"), "utf8"));
   fs.mkdirSync(path.join(OUT, "learn/practice"), { recursive: true });
   fs.writeFileSync(path.join(OUT, "learn/practice/practice.js"), ENG);
+  /* installable app (PWA): manifest, service worker for /learn/, iPad/iPhone home-screen tags */
+  fs.writeFileSync(path.join(OUT, "learn/practice/manifest.webmanifest"), JSON.stringify({ name: "Tutor Trust SG Online Practice", short_name: "TT Practice", description: "Free P3 to P6 Maths, Science, English and Chinese practice with lessons, instant marking and a parent report.",
+    id: "/learn/practice/", start_url: "/learn/practice/?app=1", scope: "/learn/", display: "standalone", orientation: "any", background_color: "#ffffff", theme_color: "#1f3c88", lang: "en-SG", categories: ["education", "kids"],
+    icons: [{ src: "/images/app/icon-192.png", sizes: "192x192", type: "image/png" }, { src: "/images/app/icon-512.png", sizes: "512x512", type: "image/png" }, { src: "/images/app/icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" }] }, null, 2));
+  const SWV = require("crypto").createHash("md5").update(ENG + JSON.stringify(BANK)).digest("hex").slice(0, 8);
+  fs.writeFileSync(path.join(OUT, "learn/sw.js"), `/* Online Practice app: keeps practice pages working on a weak connection. Version ${SWV} */
+const C = "ttp-${SWV}";
+self.addEventListener("install", e => { e.waitUntil(caches.open(C).then(c => c.addAll(["/learn/practice/", "/learn/practice/practice.js", "/images/app/icon-192.png"])).then(() => self.skipWaiting())); });
+self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith("ttp-") && k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+self.addEventListener("fetch", e => {
+  const u = new URL(e.request.url);
+  if (e.request.method !== "GET" || u.origin !== location.origin || u.pathname.startsWith("/api/")) return;
+  if (e.request.mode === "navigate") { e.respondWith(fetch(e.request).then(r => { const k = r.clone(); caches.open(C).then(c => c.put(e.request, k)); return r; }).catch(() => caches.match(e.request).then(r => r || caches.match("/learn/practice/")))); return; }
+  if (u.pathname.startsWith("/learn/") || u.pathname.startsWith("/images/app/")) e.respondWith(caches.match(e.request).then(hit => { const net = fetch(e.request).then(r => { const k = r.clone(); caches.open(C).then(c => c.put(e.request, k)); return r; }); return hit || net; }));
+});
+`);
+  const APPHEAD = `<link rel="manifest" href="/learn/practice/manifest.webmanifest"><link rel="apple-touch-icon" href="/images/app/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="TT Practice"><meta name="apple-mobile-web-app-status-bar-style" content="default"><style>@media (display-mode: standalone){.topbar{display:none!important}}</style><script>if("serviceWorker" in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/learn/sw.js",{scope:"/learn/"}).catch(function(){})});</script>`;
   const SRC = ["content/learn/practice.js", "content/learn/practice-bank.json", "tools/build-practice.js"];
   const LV = { p3: "P3", p4: "P4", p5: "P5", p6: "P6 (PSLE)" }, LVL = { p3: "Primary 3", p4: "Primary 4", p5: "Primary 5", p6: "Primary 6" };
-  const SUB = { maths: "Maths", science: "Science", english: "English" };
+  const SUB = { maths: "Maths", science: "Science", english: "English", chinese: "Chinese" };
   const MTOP = {
     p3: ["Addition and subtraction", "Multiplication", "Division", "Fractions", "Money", "Time", "Length, mass and volume", "Area and perimeter"],
     p4: ["Factors and multiples", "Multiplication and division", "Fraction of a set", "Mixed numbers and improper fractions", "Decimals", "Rounding", "Area and perimeter", "Angles and turns"],
@@ -19,9 +36,11 @@ module.exports = ({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, O
     p6: ["Algebra", "Percentage change", "Circles", "Speed", "Fractions: remainder problems", "Ratio", "Percentage", "Volume"] };
   const SCIT = { p3: ["Classifying animals", "Materials and their properties", "Magnets"], p4: ["States of matter", "Heat and temperature", "Light and shadows", "Digestive system", "Life cycles"], p5: ["Cells", "Body and plant systems", "Electricity", "Water cycle and changes of state"], p6: ["Energy conversion", "Forces", "Food chains", "Adaptations", "Cells", "Electricity", "Water cycle and changes of state"] };
   const ENT = ["Past tense verbs", "Plurals", "Comparing words", "Subject–verb agreement", "Spelling", "Words with similar meanings", "Joining words"];
-  const topicsOf = (lv, sub) => sub === "maths" ? MTOP[lv].concat(["Exam-style MCQ"]) : [...new Set((sub === "science" ? SCIT[lv] : []).concat(BANK[lv][sub].map(q => q.topic.split(":")[0].trim()), sub === "english" ? ENT : []))];
+  const ZHT = { p3: ["汉语拼音 Hanyu Pinyin", "词语意思 Word meanings", "量词 Measure words", "反义词 Opposite words", "选词填空 Fill in the blank"] };
+  ["p4", "p5", "p6"].forEach(l => { ZHT[l] = ["汉语拼音 Hanyu Pinyin", "词语意思 Word meanings", "量词 Measure words", "近义词 Similar words", "反义词 Opposite words", "选词填空 Fill in the blank"].concat(l === "p6" ? ["语文应用 Exam-style questions"] : []); });
+  const topicsOf = (lv, sub) => sub === "chinese" ? ZHT[lv] : sub === "maths" ? MTOP[lv].concat(["Exam-style MCQ"]) : [...new Set((sub === "science" ? SCIT[lv] : []).concat(BANK[lv][sub].map(q => q.topic.split(":")[0].trim()), sub === "english" ? ENT : []))];
   const PAPERS = { p3: "resources/primary-practice-papers/p3-", p4: "resources/primary-practice-papers/p4-", p5: "resources/primary-practice-papers/p5-", p6: "resources/psle-practice-papers/" };
-  const paperUrl = (lv, sub) => lv === "p6" ? `resources/psle-practice-papers/${sub}/` : `${PAPERS[lv]}${sub}/`;
+  const paperUrl = (lv, sub) => lv === "p6" ? `resources/psle-practice-papers/${sub}/` : sub === "chinese" ? `resources/${lv}-chinese/` : `${PAPERS[lv]}${sub}/`;
   const CSS = `<style>
 #ttp{max-width:880px;margin:0 auto;--n:#1f3c88;--nd:#142a66;--g:#f2b705;--gs:#fff6d6;--s:#eaf0fb;--l:#e3e8f2;--ink:#121a33;--mu:#5a6479}
 #ttp button{font:inherit}
@@ -89,13 +108,19 @@ module.exports = ({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, O
 .ttp-exq{font-size:1.05rem;color:var(--ink)}.ttp-exs{margin-top:8px;padding:10px 12px;border-radius:8px;background:#effaf3;border-left:3px solid #16a34a}
 .ttp-reveal{margin-top:8px;background:none;border:1px solid #cfdaf3;border-radius:8px;padding:7px 12px;font-weight:700;color:var(--n);cursor:pointer}.ttp-les{background:var(--s);color:var(--n)}
 .ttp-wa{display:inline-block;font-weight:700;padding:11px 22px;border-radius:8px;background:#25d366;color:#fff;text-decoration:none}
+.ttp-install{display:flex;align-items:center;gap:12px;max-width:880px;margin:0 auto 14px;padding:10px 14px;border:1px solid #cfdaf3;border-radius:12px;background:#f6f8fc;font-size:.92rem}.ttp-install img{border-radius:10px}.ttp-install>span{flex:1}
+.ttp-install button{font:inherit;font-weight:700;border:0;border-radius:8px;cursor:pointer}#ttpInsGo{background:#1f3c88;color:#fff;padding:8px 14px}#ttpInsX{background:none;font-size:1.4rem;color:#5a6479;padding:0 6px}
+.lp-app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}.lp-steps{counter-reset:s;list-style:none;padding:0;margin:14px 0 0}.lp-steps li{counter-increment:s;padding:10px 0 10px 44px;position:relative;border-top:1px solid #e3e8f2}.lp-steps li:before{content:counter(s);position:absolute;left:0;top:8px;width:30px;height:30px;border-radius:8px;background:#1f3c88;color:#fff;display:grid;place-items:center;font-weight:800}
+.lp-tablet{background:#121a33;border-radius:28px;padding:16px;max-width:440px;margin:0 auto;box-shadow:0 24px 50px rgba(5,14,40,.25)}.lp-screen{background:#f6f8fc;border-radius:14px;padding:16px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.lp-app-ic{display:flex;flex-direction:column;align-items:center;gap:5px;font-size:.72rem;color:#121a33}.lp-app-ic i{width:54px;height:54px;border-radius:13px;background:#dfe6f3;display:block}.lp-app-ic img{width:54px;height:54px;border-radius:13px;box-shadow:0 4px 10px rgba(20,42,102,.25)}
+@media(max-width:900px){.lp-app{grid-template-columns:1fr}}
 @media(max-width:640px){.ttp-card{padding:18px 16px}.ttp-who{width:100%}.ttp-daily{flex-wrap:wrap}}
 @media print{header.site,.topbar,footer,.page-hero,.ttp-note,.wa-float,.ttp-dash{display:none!important}}
 </style>`;
   const bankFor = (lv, sub) => JSON.stringify(BANK[lv][sub]).replace(/</g, "\\u003c");
   const FAQ = (lv, sub) => [
     [`Is this ${LV[lv]} ${SUB[sub]} practice free?`, "Yes. It is free, with no sign-up and no subscription. Progress is saved on your device."],
-    [`What does it cover?`, sub === "maths" ? `${topicsOf(lv, sub).length - 1} ${LVL[lv]} Maths topics with questions generated fresh each time, so the practice never runs out, plus exam-style multiple-choice questions. Questions get harder as your child gets them right.` : `${LVL[lv]} ${SUB[sub]} topics from the MOE syllabus, with an explanation for every answer. ${sub === "science" ? "Science question sets are generated fresh, so practice never runs out." : "Grammar, spelling, vocabulary and joining-word drills are generated fresh, so practice never runs out."}`],
+    [`What does it cover?`, sub === "maths" ? `${topicsOf(lv, sub).length - 1} ${LVL[lv]} Maths topics with questions generated fresh each time, so the practice never runs out, plus exam-style multiple-choice questions. Questions get harder as your child gets them right.` : `${LVL[lv]} ${SUB[sub]} topics from the MOE syllabus, with an explanation for every answer. ${sub === "science" ? "Science question sets are generated fresh, so practice never runs out." : sub === "chinese" ? "Hanyu Pinyin, word meanings, measure words (量词), similar and opposite words and fill-in-the-blank questions are mixed fresh every time, and every question can be read aloud in Mandarin." : "Grammar, spelling, vocabulary and joining-word drills are generated fresh, so practice never runs out."}`],
     ["How do I see my child's progress?", "Open the parent progress report. It shows each topic's score and which topics need more work, and you can print it."],
     ["Does it follow the MOE syllabus?", `Yes. The topics follow the MOE ${LVL[lv]} ${SUB[sub]} syllabus, and the questions are written by Tutor Trust SG.`]];
   const pages = [];
@@ -103,14 +128,21 @@ module.exports = ({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, O
     const url = `/learn/practice/${lv}-${sub}/`, name = `${LV[lv]} ${SUB[sub]}`, tops = topicsOf(lv, sub), faq = FAQ(lv, sub);
     pages.push({ lv, sub, url, name });
     const lead = sub === "maths" ? `Free online ${LVL[lv]} Maths practice that adapts to your child: pick a topic, answer 10 questions, and get instant marking with worked solutions.`
+      : sub === "chinese" ? `Free online ${LVL[lv]} Chinese (华文) practice: Hanyu Pinyin, 量词, 近义词, 反义词 and fill-in-the-blank questions with instant marking and explanations.`
       : `Free online ${LVL[lv]} ${SUB[sub]} practice: pick a topic, answer the questions, and get instant marking with an explanation for every answer.`;
     const main = `${CSS}
 <section class="page-hero slim"><div class="wrap">
   ${crumbs(3, [["Learn", "learn/"], ["Online Practice", "learn/practice/"], [name, ""]])}
-  <h1>Free ${esc(name)} Practice Online</h1>
+  <h1>Free ${esc(name)} Practice Online${sub === "chinese" ? " (华文)" : ""}</h1>
   <p>${esc(lead)} No sign-up.</p>
 </div></section>
 <div class="section white"><div class="wrap">
+  <div class="ttp-install" id="ttpInstall" hidden><img src="/images/app/icon-192.png" alt="" width="40" height="40"><span><b>Get the app</b> <span id="ttpInsTxt">Add Online Practice to your home screen.</span></span><button id="ttpInsGo" hidden>Install</button><button id="ttpInsX" aria-label="Close">×</button></div>
+<script>(function(){var b=document.getElementById("ttpInstall");if(!b)return;var sa=matchMedia("(display-mode: standalone)").matches||navigator.standalone;try{if(sa||localStorage.getItem("ttp-ins-x"))return}catch(e){}
+var ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),ev=null;
+if(ios){document.getElementById("ttpInsTxt").innerHTML="On iPad or iPhone: tap <b>Share</b> (the square with an arrow), then <b>Add to Home Screen</b>.";b.hidden=false}
+addEventListener("beforeinstallprompt",function(e){e.preventDefault();ev=e;var g=document.getElementById("ttpInsGo");g.hidden=false;b.hidden=false;g.onclick=function(){ev.prompt();b.hidden=true}});
+document.getElementById("ttpInsX").onclick=function(){b.hidden=true;try{localStorage.setItem("ttp-ins-x","1")}catch(e){}}})();</script>
   <div id="ttp" data-level="${lv}" data-subject="${sub}" data-report="../report/" data-tutor="${up(3)}get-a-tutor/"><p>Loading practice…</p><noscript>Please turn on JavaScript to practise.</noscript></div>
 </div></div>
 <div class="section"><div class="wrap" style="max-width:860px">
@@ -119,25 +151,25 @@ module.exports = ({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, O
   <p><b>Topics:</b> ${tops.map(esc).join(", ")}.</p>
   <h2 style="margin-top:28px">Questions parents ask</h2>
   <div class="faq-list">${faq.map(([q, a]) => `<details class="faq-d"><summary>${esc(q)}</summary><div class="faq-a"><p>${esc(a)}</p></div></details>`).join("")}</div>
-  <p style="margin-top:20px">Want a full paper? <a href="${up(3)}${paperUrl(lv, sub)}">Free ${esc(name)} exam paper with answers →</a><br>Need 1-to-1 help? <a href="${up(3)}get-a-tutor/">Get free home tutor profiles in 24 hours →</a></p>
+  <p style="margin-top:20px">${sub === "chinese" && lv !== "p6" ? `Want notes too? <a href="${up(3)}${paperUrl(lv, sub)}">Free ${esc(name)} notes →</a>` : `Want a full paper? <a href="${up(3)}${paperUrl(lv, sub)}">Free ${esc(name)} exam paper with answers →</a>`}<br>Need 1-to-1 help? <a href="${up(3)}get-a-tutor/">Get free home tutor profiles in 24 hours →</a></p>
 </div></div>
 <script>window.TTP_BANK=${bankFor(lv, sub)};</script><script src="../practice.js" defer></script>`;
-    writeOut(url.slice(1) + "index.html", page({ depth: 3, nav: "resources", url,
-      title: `Free ${name} Practice Online with Answers | Tutor Trust SG`,
+    writeOut(url.slice(1) + "index.html", page({ depth: 3, nav: "resources", url, extraHead: APPHEAD,
+      title: sub === "chinese" ? `Free ${name} Practice Online (华文练习) | Tutor Trust SG` : `Free ${name} Practice Online with Answers | Tutor Trust SG`,
       desc: `Free ${LVL[lv]} ${SUB[sub]} practice online for Singapore pupils: ${tops.slice(0, 4).join(", ").toLowerCase()} and more. Instant marking, worked answers, no sign-up.`,
       lds: [crumbLD([["Learn", "/learn/"], ["Online Practice", "/learn/practice/"], [name, url]]),
-        { "@context": "https://schema.org", "@type": "LearningResource", "@id": BASE + url + "#practice", name: `${name} online practice`, url: BASE + url, description: lead, learningResourceType: ["Quiz", "Practice problems"], educationalLevel: LVL[lv], teaches: tops.join(", "), inLanguage: "en-SG", isAccessibleForFree: true, provider: ORG, audience: { "@type": "EducationalAudience", educationalRole: "student" } },
+        { "@context": "https://schema.org", "@type": "LearningResource", "@id": BASE + url + "#practice", name: `${name} online practice`, url: BASE + url, description: lead, learningResourceType: ["Quiz", "Practice problems"], educationalLevel: LVL[lv], teaches: tops.join(", "), inLanguage: sub === "chinese" ? "zh-SG" : "en-SG", isAccessibleForFree: true, provider: ORG, audience: { "@type": "EducationalAudience", educationalRole: "student" } },
         { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }],
       main }), SRC);
   }
   /* hub: landing page with a live demo question and real product snippets (personalised learning, learning science, rewards, parent report) */
-  const HFAQ = [["Is the online practice free?", "Yes. All 12 practice sets (P3 to P6 Maths, Science and English) are free, with no sign-up and no ads."],
+  const HFAQ = [["Is the online practice free?", "Yes. All 16 practice sets (P3 to P6 Maths, Science, English and Chinese) are free, with no sign-up and no ads."],
     ["How is it different from an assessment book?", "Every answer is marked straight away with a worked solution, Maths questions never run out, and the difficulty adjusts to your child. Coins, badges and a daily challenge keep children coming back, and a parent report shows strong and weak topics."],
     ["Can I track more than one child?", "Yes. Add each child by first name or nickname, and each gets their own coins, badges, avatar and progress report."],
     ["Can we use it on more than one device?", "Yes. Tap Sync devices to get an 8-character code, then enter it on your other phone, tablet or computer. No email or sign-up is needed."],
     ["Are there lessons, or only questions?", "Every Maths topic starts with a short lesson: the key idea, two worked examples you can reveal step by step, and a common mistake to avoid. Every question also has a read-aloud button."],
     ["Does it follow the MOE syllabus?", "Yes. Topics follow the MOE primary syllabus for each level, and every question is written or checked by Tutor Trust SG."],
-    ["Does it work on an iPad or phone?", "Yes. It runs in the web browser on iPads, tablets, phones and computers. There is nothing to install."]];
+    ["Is there an app for iPad?", "Yes. Open the Online Practice page in Safari, tap Share, then Add to Home Screen. It then opens full screen from its own icon, like an app. On Android or a computer, use the Install button."]];
   const DEMO = [
     { tag: "P5 Maths · Fractions", q: `Find the value of <span class="fr"><span>2</span><span>3</span></span> × 18.`, type: "in", ans: ["12"], sol: "18 ÷ 3 × 2 = 12" },
     { tag: "P4 Science · Heat", q: "Why are the handles of cooking pots usually made of plastic?", type: "mcq", o: ["Plastic is shiny.", "Plastic is a poor conductor of heat.", "Plastic is heavy.", "Plastic is a good conductor of heat."], a: 1, sol: "A poor conductor of heat stops the handle from getting too hot to hold." },
@@ -190,7 +222,7 @@ module.exports = ({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, O
   <div>
     ${crumbs(2, [["Learn", "learn/"], ["Online Practice", ""]])}
     <h1>Free online practice for P3 to P6</h1>
-    <p class="sub">Maths, Science and English practice that marks every answer straight away, explains the working, and gets harder as your child improves.</p>
+    <p class="sub">Maths, Science, English and Chinese practice that marks every answer straight away, explains the working, and gets harder as your child improves.</p>
     <ul class="lp-pts"><li>MOE syllabus</li><li>Step-by-step lessons</li><li>Instant marking</li><li>Parent report</li><li>No sign-up</li></ul>
     <div class="lp-cta"><a class="p" href="#levels" data-cta="practice-hero-start">Choose a level</a><a class="s" href="report/">Parent report</a></div>
   </div>
@@ -269,7 +301,17 @@ module.exports = ({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, O
   </div>
 </div></section>
 
-<section class="lp-sec alt"><div class="wrap" style="max-width:860px">
+<section class="lp-sec alt" id="app"><div class="wrap lp-app">
+  <div>
+    <span class="lp-eyebrow">On iPad and phones</span><h2>Add it to your child’s home screen</h2>
+    <p>Online Practice works like an app: it opens full screen from its own icon, with no app store and no download size to worry about.</p>
+    <ol class="lp-steps"><li>On the iPad, open this page in <b>Safari</b>.</li><li>Tap <b>Share</b> (the square with an arrow pointing up).</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>. On Android or a computer, use the Install button instead.</li></ol>
+    <div class="lp-cta" style="margin-top:18px"><a class="p" href="#" id="lpInstall" hidden>Install the app</a></div>
+  </div>
+  <div class="lp-tablet"><div class="lp-screen">${["Photos", "Notes", "Calendar", "", "Clock", "Camera", "", "Maps"].map(n => `<span class="lp-app-ic"><i></i>${n}</span>`).join("")}<span class="lp-app-ic"><img src="/images/app/icon-192.png" alt="Online Practice app icon">TT Practice</span>${["Music", "", "Books"].map(n => `<span class="lp-app-ic"><i></i>${n}</span>`).join("")}</div></div>
+</div></section>
+<script>addEventListener("beforeinstallprompt",function(e){e.preventDefault();var b=document.getElementById("lpInstall");if(!b)return;b.hidden=false;b.onclick=function(x){x.preventDefault();e.prompt()}});</script>
+<section class="lp-sec"><div class="wrap" style="max-width:860px">
   <h2>Questions parents ask</h2>
   <div class="faq-list">${HFAQ.map(([q, a]) => `<details class="faq-d"><summary>${esc(q)}</summary><div class="faq-a"><p>${esc(a)}</p></div></details>`).join("")}</div>
   <p style="margin-top:20px">Need 1-to-1 help as well? <a href="${up(2)}get-a-tutor/">Get free home tutor profiles in 24 hours →</a></p>
@@ -294,9 +336,9 @@ var tabs=document.querySelectorAll("#lpTabs button"),panes=document.querySelecto
 function sel(n){[].forEach.call(tabs,function(t,k){t.classList.toggle("on",k===n)});[].forEach.call(panes,function(p,k){p.classList.toggle("on",k===n)})}
 [].forEach.call(tabs,function(t){t.onclick=function(){clearInterval(auto);sel(+t.dataset.t)}});
 [].forEach.call(document.querySelectorAll("#lpBdg button"),function(b){b.onclick=function(){b.classList.toggle("lock")}});})();</script>`;
-  writeOut("learn/practice/index.html", page({ depth: 2, nav: "resources", url: "/learn/practice/",
-    title: "Free Online Practice for P3 to P6: Maths, Science, English | Tutor Trust SG",
-    desc: "Free online practice for Singapore P3 to P6 pupils in Maths, Science and English. Instant marking, worked solutions, adaptive Maths and a parent progress report. No sign-up.",
+  writeOut("learn/practice/index.html", page({ depth: 2, nav: "resources", url: "/learn/practice/", extraHead: APPHEAD,
+    title: "Free Online Practice for P3 to P6: Maths, Science, English, Chinese | Tutor Trust SG",
+    desc: "Free online practice for Singapore P3 to P6 pupils in Maths, Science, English and Chinese. Instant marking, worked solutions, adaptive Maths and a parent progress report. No sign-up.",
     lds: [crumbLD([["Learn", "/learn/"], ["Online Practice", "/learn/practice/"]]),
       { "@context": "https://schema.org", "@type": "CollectionPage", url: BASE + "/learn/practice/", name: "Free P3 to P6 online practice", description: "Adaptive online practice for Singapore primary pupils with instant marking, worked solutions and a parent progress report.", inLanguage: "en-SG", publisher: ORG, isAccessibleForFree: true,
         mainEntity: { "@type": "ItemList", itemListElement: pages.map((p, k) => ({ "@type": "ListItem", position: k + 1, url: BASE + p.url, name: p.name + " practice" })) } },
@@ -312,7 +354,7 @@ function sel(n){[].forEach.call(tabs,function(t,k){t.classList.toggle("on",k===n
 <div class="section white"><div class="wrap"><div id="ttp" data-mode="report" data-hub="../"><p>Loading…</p></div></div></div>
 <script src="../practice.js" defer></script>`;
   fs.mkdirSync(path.join(OUT, "learn/practice/report"), { recursive: true });
-  fs.writeFileSync(path.join(OUT, "learn/practice/report/index.html"), page({ depth: 3, nav: "resources", url: "/learn/practice/report/", noindex: true,
+  fs.writeFileSync(path.join(OUT, "learn/practice/report/index.html"), page({ depth: 3, nav: "resources", url: "/learn/practice/report/", noindex: true, extraHead: APPHEAD,
     title: "Parent Progress Report | Tutor Trust SG", desc: "See your child's practice scores by topic.", main: rmain }));
   return pages;
 };

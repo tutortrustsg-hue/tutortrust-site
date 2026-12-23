@@ -273,6 +273,38 @@
   Object.keys(SG).forEach(function (k) { G[k] = SG[k]; });
   var SCI = { p3: ["sci-animals", "sci-materials", "sci-magnets"], p4: ["sci-matter", "sci-heat", "sci-light", "sci-digest", "sci-cycles"], p5: ["sci-cells", "sci-systems", "sci-elec", "sci-water"], p6: ["sci-energy", "sci-forces", "sci-food", "sci-adapt", "sci-cells", "sci-elec", "sci-water"] };
 
+
+  /* ---------------- Chinese (华文) question sets ---------------- */
+  var ZLV = "p3";
+  var ZW1 = [["学校", "xué xiào", "school"], ["老师", "lǎo shī", "teacher"], ["同学", "tóng xué", "classmate"], ["教室", "jiào shì", "classroom"], ["作业", "zuò yè", "homework"], ["考试", "kǎo shì", "exam"], ["苹果", "píng guǒ", "apple"], ["电脑", "diàn nǎo", "computer"], ["飞机", "fēi jī", "aeroplane"], ["公园", "gōng yuán", "park"], ["医生", "yī shēng", "doctor"], ["熊猫", "xióng māo", "panda"], ["蝴蝶", "hú dié", "butterfly"], ["太阳", "tài yáng", "sun"], ["下雨", "xià yǔ", "to rain"], ["快乐", "kuài lè", "happy"], ["帮助", "bāng zhù", "to help"], ["生日", "shēng rì", "birthday"], ["礼物", "lǐ wù", "present (gift)"], ["厨房", "chú fáng", "kitchen"], ["超市", "chāo shì", "supermarket"], ["地铁", "dì tiě", "MRT train"], ["天气", "tiān qì", "weather"], ["图书馆", "tú shū guǎn", "library"], ["自行车", "zì xíng chē", "bicycle"], ["比赛", "bǐ sài", "competition"], ["冰淇淋", "bīng qí lín", "ice cream"], ["动物园", "dòng wù yuán", "zoo"], ["游泳", "yóu yǒng", "to swim"]];
+  var ZW2 = [["环境", "huán jìng", "environment"], ["健康", "jiàn kāng", "healthy"], ["安全", "ān quán", "safe"], ["成绩", "chéng jì", "results (grades)"], ["准备", "zhǔn bèi", "to prepare"], ["骄傲", "jiāo ào", "proud"], ["勇敢", "yǒng gǎn", "brave"], ["鼓励", "gǔ lì", "to encourage"], ["失望", "shī wàng", "disappointed"], ["惊讶", "jīng yà", "surprised"], ["犹豫", "yóu yù", "to hesitate"], ["珍惜", "zhēn xī", "to treasure"], ["道歉", "dào qiàn", "to apologise"], ["责任", "zé rèn", "responsibility"], ["尊重", "zūn zhòng", "to respect"], ["坚持", "jiān chí", "to persevere"], ["耐心", "nài xīn", "patient"], ["邻居", "lín jū", "neighbour"], ["社区", "shè qū", "community"], ["浪费", "làng fèi", "to waste"], ["保护", "bǎo hù", "to protect"], ["经验", "jīng yàn", "experience"], ["挑战", "tiǎo zhàn", "challenge"], ["满意", "mǎn yì", "satisfied"], ["紧张", "jǐn zhāng", "nervous"], ["感激", "gǎn jī", "grateful"], ["体贴", "tǐ tiē", "considerate"], ["诚实", "chéng shí", "honest"]];
+  var ZWORDS = function () { return /p[56]/.test(ZLV) ? (Math.random() < .7 ? ZW2 : ZW1) : ZW1; };
+  var TONE = { a: "āáǎà", e: "ēéěè", i: "īíǐì", o: "ōóǒò", u: "ūúǔù", "ü": "ǖǘǚǜ" };
+  function retone(py) { var syl = py.split(" "), idx = []; syl.forEach(function (s, i) { for (var v in TONE) if (new RegExp("[" + TONE[v] + "]").test(s)) idx.push(i); }); if (!idx.length) return py;
+    var i = P(idx), s = syl[i]; for (var v in TONE) { var m = s.match(new RegExp("[" + TONE[v] + "]")); if (m) { var cur = TONE[v].indexOf(m[0]), nt = (cur + R(1, 3)) % 4; syl[i] = s.replace(m[0], TONE[v][nt]); break; } } return syl.join(" "); }
+  function pyWrong(py) { var out = []; for (var t = 0; t < 40 && out.length < 3; t++) { var w = retone(Math.random() < .5 ? py : retone(py)); if (w !== py && out.indexOf(w) < 0) out.push(w); } return out; }
+  var MW = [["书", "本"], ["猫", "只"], ["鱼", "条", "只"], ["纸", "张"], ["汽车", "辆", "台"], ["雨伞", "把"], ["衣服", "件"], ["花", "朵", "支"], ["树", "棵"], ["马", "匹", "只"], ["山", "座"], ["飞机", "架", "台"], ["信", "封"], ["铅笔", "支"], ["饭", "碗"], ["帽子", "顶"], ["蛋糕", "块"], ["电脑", "台"], ["鸟", "只"], ["桌子", "张"], ["河", "条"], ["椅子", "把", "张"]];
+  var ZSYN = [["美丽", "漂亮"], ["高兴", "快乐"], ["立刻", "马上"], ["突然", "忽然"], ["着急", "焦急"], ["温暖", "暖和"], ["特别", "格外"], ["帮助", "帮忙"], ["喜欢", "喜爱"], ["宽阔", "宽广"], ["仔细", "细心"], ["生气", "愤怒"], ["安静", "宁静"], ["害怕", "恐惧"], ["发现", "发觉"], ["朋友", "伙伴"], ["赶快", "赶紧"], ["本领", "本事"], ["惊讶", "吃惊"], ["讨厌", "厌恶"]];
+  var ZANT = [["高", "矮"], ["快", "慢"], ["冷", "热"], ["早", "晚"], ["胖", "瘦"], ["长", "短"], ["开心", "难过"], ["安全", "危险"], ["干净", "肮脏"], ["勇敢", "胆小"], ["进步", "退步"], ["成功", "失败"], ["简单", "复杂"], ["热闹", "冷清"], ["粗心", "细心"], ["增加", "减少"], ["坚强", "软弱"], ["节约", "浪费"], ["前进", "后退"], ["熟悉", "陌生"], ["光明", "黑暗"], ["整齐", "凌乱"]];
+  var ZFILL = [["妹妹把房间打扫得很（　　）。", "干净", ["安静", "认真", "热闹"]], ["下雨了，我们（　　）把衣服收进来吧。", "赶快", ["慢慢", "偶尔", "已经"]], ["他做功课很（　　），从来不出错。", "仔细", ["粗心", "马虎", "着急"]], ["小明（　　）了自己的错误，向老师道歉。", "承认", ["否认", "拒绝", "浪费"]], ["我们要（　　）用水，不要浪费。", "节约", ["浪费", "污染", "打开"]], ["这道题太（　　）了，我一下子就做完了。", "简单", ["复杂", "困难", "奇怪"]], ["比赛开始了，大家都很（　　），手心都出汗了。", "紧张", ["轻松", "舒服", "满意"]], ["奶奶生病了，妈妈（　　）地照顾她。", "耐心", ["粗心", "生气", "骄傲"]], ["他每天坚持跑步，身体越来越（　　）。", "健康", ["危险", "安静", "失望"]], ["这件事是我的（　　），我会负责到底。", "责任", ["经验", "挑战", "成绩"]], ["看到妈妈送的礼物，我（　　）得跳了起来。", "高兴", ["难过", "害怕", "生气"]], ["我们要（　　）环境，不要乱丢垃圾。", "保护", ["浪费", "破坏", "污染"]]];
+  var ZG = {
+    "zh-pinyin": { name: "汉语拼音 Hanyu Pinyin", mcq: true, g: function () { var w = P(ZWORDS());
+      if (Math.random() < .6) return MC("选出词语的正确汉语拼音：<b>" + w[0] + "</b>", w[1], pyWrong(w[1]), w[0] + " 读作 " + w[1] + "。");
+      var pool = ZWORDS().filter(function (x) { return x !== w; }); return MC("哪一个词语的汉语拼音是 <b>" + w[1] + "</b>？", w[0], shuffleA(pool).slice(0, 3).map(function (x) { return x[0]; }), w[1] + " 是 " + w[0] + "。"); } },
+    "zh-meaning": { name: "词语意思 Word meanings", mcq: true, g: function () { var all = ZWORDS(), w = P(all), oth = shuffleA(all.filter(function (x) { return x !== w; })).slice(0, 3);
+      if (Math.random() < .5) return MC("Which word means “" + w[2] + "”?", w[0], oth.map(function (x) { return x[0]; }), w[0] + " (" + w[1] + ") means “" + w[2] + "”.");
+      return MC("“" + w[0] + "” (" + w[1] + ") means ______.", w[2], oth.map(function (x) { return x[2]; }), w[0] + " means “" + w[2] + "”."); } },
+    "zh-mw": { name: "量词 Measure words", mcq: true, g: function () { var m = P(MW), wrong = MW.map(function (x) { return x[1]; }).filter(function (x) { return x !== m[1] && x !== m[2]; });
+      return MC("选出正确的量词：一（　　）" + m[0], m[1], wrong, "我们说“一" + m[1] + m[0] + "”。"); } },
+    "zh-syn": { name: "近义词 Similar words", mcq: true, g: function () { var p = P(ZSYN), f = Math.random() < .5, a = f ? p[0] : p[1], b = f ? p[1] : p[0];
+      return MC("选出“" + a + "”的近义词。", b, ZSYN.filter(function (x) { return x !== p; }).map(function (x) { return x[R(0, 1)]; }), "“" + a + "”和“" + b + "”的意思相近。"); } },
+    "zh-ant": { name: "反义词 Opposite words", mcq: true, g: function () { var p = P(ZANT), f = Math.random() < .5, a = f ? p[0] : p[1], b = f ? p[1] : p[0];
+      return MC("选出“" + a + "”的反义词。", b, ZANT.filter(function (x) { return x !== p; }).map(function (x) { return x[R(0, 1)]; }), "“" + a + "”的反义词是“" + b + "”。"); } },
+    "zh-fill": { name: "选词填空 Fill in the blank", mcq: true, g: function () { var f = P(ZFILL); return MC(f[0], f[1], f[2], "正确答案是“" + f[1] + "”：" + f[0].replace("（　　）", "“" + f[1] + "”")); } },
+  };
+  Object.keys(ZG).forEach(function (k) { G[k] = ZG[k]; });
+  var ZH = { p3: ["zh-pinyin", "zh-meaning", "zh-mw", "zh-ant", "zh-fill"], p4: ["zh-pinyin", "zh-meaning", "zh-mw", "zh-syn", "zh-ant", "zh-fill"], p5: ["zh-pinyin", "zh-meaning", "zh-mw", "zh-syn", "zh-ant", "zh-fill"], p6: ["zh-pinyin", "zh-meaning", "zh-mw", "zh-syn", "zh-ant", "zh-fill"] };
+
   /* ---------------- more English drills ---------------- */
   var SPELL = [["necessary", "neccessary", "necesary"], ["separate", "seperate", "seprate"], ["beautiful", "beutiful", "beatiful"], ["because", "becuase", "becaus"], ["friend", "freind", "frend"], ["believe", "beleive", "belive"], ["receive", "recieve", "receeve"], ["environment", "enviroment", "envirnment"], ["Wednesday", "Wensday", "Wednsday"], ["February", "Febuary", "Febrary"], ["definitely", "definately", "definitly"], ["tomorrow", "tommorow", "tomorow"], ["library", "libary", "librery"], ["surprise", "suprise", "surprize"], ["address", "adress", "addres"], ["different", "diffrent", "diferent"], ["government", "goverment", "govermant"], ["embarrass", "embarass", "embarras"], ["restaurant", "restaraunt", "resturant"], ["exercise", "excercise", "exersise"], ["interesting", "intresting", "interisting"], ["knowledge", "knowlege", "knoledge"], ["neighbour", "nieghbour", "neighbor"], ["favourite", "favourate", "favorite"], ["immediately", "immediatly", "imediately"], ["probably", "probly", "probabaly"]];
   var SYN = [["big", "large"], ["happy", "glad"], ["angry", "furious"], ["small", "tiny"], ["quick", "fast"], ["brave", "courageous"], ["tired", "exhausted"], ["begin", "start"], ["finish", "end"], ["shout", "yell"], ["gift", "present"], ["rich", "wealthy"], ["difficult", "hard"], ["close", "shut"], ["scared", "afraid"], ["clever", "smart"], ["quiet", "silent"], ["kind", "caring"], ["sad", "unhappy"], ["rush", "hurry"]];
@@ -385,13 +417,13 @@
   function syncNow(cb) { var c = syncCode(); if (!c) return cb && cb(); api({ action: "get", code: c }).then(function (r) { if (r && r.data) mergeDB(r.data); return api({ action: "put", code: c, data: DB }); }).then(function () { cb && cb(true); }).catch(function () { cb && cb(false); }); }
 
   /* ---------------- UI ---------------- */
-  window.TTP_TEST = { G: G, MATHS: MATHS, SCI: SCI, LEARN: LEARN, check: check, showAns: showAns, avatar: avatar };
+  window.TTP_TEST = { G: G, MATHS: MATHS, SCI: SCI, ZH: ZH, setZ: function (l) { ZLV = l; }, LEARN: LEARN, check: check, showAns: showAns, avatar: avatar };
   var root = document.getElementById("ttp"); if (!root) return;
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function shuffle(a) { return shuffleA(a); }
   var SPK = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
   function speak(el) { try { var s = window.speechSynthesis; if (!s) return; s.cancel(); var c = el.cloneNode(true); [].forEach.call(c.querySelectorAll(".fr"), function (f) { f.textContent = " " + f.children[0].textContent + " over " + f.children[1].textContent + " "; }); [].forEach.call(c.querySelectorAll("svg,table"), function (x) { x.remove(); });
-    var u = new SpeechSynthesisUtterance(c.textContent.replace(/_{3,}/g, " blank ").replace(/\s+/g, " ").trim()); u.lang = "en-GB"; u.rate = .92; var v = s.getVoices().filter(function (x) { return /en-(GB|SG|AU)/.test(x.lang); })[0]; if (v) u.voice = v; s.speak(u); } catch (e) {} }
+    var u = new SpeechSynthesisUtterance(c.textContent.replace(/_{3,}/g, " blank ").replace(/\s+/g, " ").trim()); var zh = /chinese/.test(root.dataset.subject || ""); u.lang = zh ? "zh-CN" : "en-GB"; u.rate = zh ? .8 : .92; var v = s.getVoices().filter(function (x) { return zh ? /zh/.test(x.lang) : /en-(GB|SG|AU)/.test(x.lang); })[0]; if (v) u.voice = v; s.speak(u); } catch (e) {} }
   function profileBar(onChange) {
     var k = kid(), streakLive = k.last && dayDiff(k.last, today()) <= 1 ? k.streak : 0;
     var opts = Object.keys(DB.kids).map(function (id) { return '<option value="' + id + '"' + (id === DB.cur ? " selected" : "") + ">" + esc(DB.kids[id].name) + "</option>"; }).join("") + '<option value="__add">+ Add a child</option><option value="__ren">Rename this child</option>';
@@ -431,7 +463,9 @@
   var LV = root.dataset.level, SUB = root.dataset.subject, KEYSUB = LV + "-" + SUB;
   var BANK = window.TTP_BANK || [];
   var topics = [];
-  if (SUB === "maths") { MATHS[LV].forEach(function (k) { topics.push({ id: k, name: G[k].name, gen: true }); }); if (BANK.length) topics.push({ id: "paper", name: "Exam-style MCQ", items: BANK }); }
+  ZLV = LV;
+  if (SUB === "chinese") { ZH[LV].forEach(function (k) { topics.push({ id: k, name: G[k].name, gen: true, eng: true }); }); if (BANK.length) topics.push({ id: "zh-lu", name: "语文应用 Exam-style questions", items: BANK }); }
+  else if (SUB === "maths") { MATHS[LV].forEach(function (k) { topics.push({ id: k, name: G[k].name, gen: true }); }); if (BANK.length) topics.push({ id: "paper", name: "Exam-style MCQ", items: BANK }); }
   else { var MAPT = { "sci-animals": /animal|insect/i, "sci-materials": /material|absorb/i, "sci-magnets": /magnet/i, "sci-matter": /matter/i, "sci-heat": /heat|conductors of heat|expansion/i, "sci-light": /light|shadow/i, "sci-digest": /digest/i, "sci-cycles": /life cycle|germination/i, "sci-cells": /cell/i, "sci-systems": /respirat|circulat|transport|system/i, "sci-elec": /electric|circuit|conductor/i, "sci-water": /water|evaporat|condens/i, "sci-energy": /energy/i, "sci-forces": /force|friction|gravity/i, "sci-food": /food chain|food web/i, "sci-adapt": /adapt/i };
     var gens = SUB === "science" ? SCI[LV].map(function (k) { return { id: k, name: G[k].name, gen: true, eng: true, items: [] }; }) : [];
     var by = {}; BANK.forEach(function (q) { var t = q.topic.split(":")[0].trim(), home2 = gens.filter(function (g) { return MAPT[g.id] && MAPT[g.id].test(t); })[0]; if (home2) home2.items.push(q); else (by[t] = by[t] || []).push(q); });
@@ -553,7 +587,7 @@
 
   function report(el) {
     var draw = function () {
-      var k = kid(), LVN = { p3: "Primary 3", p4: "Primary 4", p5: "Primary 5", p6: "Primary 6 (PSLE)" }, SUBN = { maths: "Maths", science: "Science", english: "English" };
+      var k = kid(), LVN = { p3: "Primary 3", p4: "Primary 4", p5: "Primary 5", p6: "Primary 6 (PSLE)" }, SUBN = { maths: "Maths", science: "Science", english: "English", chinese: "Chinese" };
       var keys = Object.keys(k.stats).sort(), name = function (t) { return t === "mixed" ? "Mixed practice" : t === "paper" ? "Exam-style MCQ" : (G[t] ? G[t].name : t); };
       var top = profileBar(draw) + '<div class="ttp-card"><h2>' + esc(k.name) + '’s summary</h2><p class="ttp-sum">' + k.tot.n + " questions answered · " + (k.tot.n ? Math.round(100 * k.tot.r / k.tot.n) : 0) + "% correct · best streak " + k.best + (k.best === 1 ? " day" : " days") + "</p>" +
         '<div class="ttp-badges">' + BADGES.map(function (b) { var got = !!k.badges[b[0]]; return '<span class="' + (got ? "got" : "") + '" title="' + esc(b[2]) + '">' + ICON.medal + "<b>" + b[1] + "</b><small>" + b[2] + "</small></span>"; }).join("") + "</div></div>";

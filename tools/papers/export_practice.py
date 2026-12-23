@@ -26,7 +26,11 @@ for lv, (m, s, e) in L.items():
         prev = b
     for (q, start, end, ans) in E.SYN:
         eq.append({'k': 'syn', 'topic': 'Synthesis', 't': q, 'start': start, 'end': end, 'model': ans})
-    out[lv] = {'maths': mq, 'science': sq, 'english': eq}
+    zq = []
+    if lv == 'p6':
+        Z = importlib.import_module('psle_chinese')
+        zq = [{'k': 'mcq', 'topic': '语文应用', 't': q['t'], 'o': q['o'], 'a': q['a'] - 1, 'w': q.get('w', '')} for q in Z.LU]
+    out[lv] = {'maths': mq, 'science': sq, 'english': eq, 'chinese': zq}
     print(lv, len(mq), len(sq), len(eq))
 json.dump(out, open(os.path.join(ROOT, 'content', 'learn', 'practice-bank.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 print(os.path.getsize(os.path.join(ROOT, 'content', 'learn', 'practice-bank.json')))
