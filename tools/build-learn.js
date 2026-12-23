@@ -251,22 +251,56 @@ ${o.faq ? `<div class="section white"><div class="wrap">
 
   /* hub */
   const COURSES = [["P1 English", "Phonics with Tutu · Chapters 1 to 4 free", "p1-english/", true], ["P1 Maths", "Counting, adding, subtracting and shapes · Chapters 1 to 5 free", "p1-maths/", true], ["P1 Science", "Living things and my 5 senses · Chapters 1 and 2 free", "p1-science/", true], ["P1 Chinese", "数字 Numbers 一 to 十 · Chapter 1 free", "p1-chinese/", true], ["P2 English", "Blends, sight words and grammar"], ["P2 Maths", "Multiplication, money and time"], ["P3 Science", "Living things, materials and magnets"]];
+  const HFAQ = [
+    ["Is Learn with Tutu really free?", "Yes. Every live chapter is free to play, with no sign-up, no subscription, no ads and no in-app purchases. It is made by Tutor Trust SG, a Singapore home tuition agency."],
+    ["What age and level is it for?", "Primary 1 children (6 to 7 years old) and K2 children getting ready for Primary 1. Each lesson follows the Singapore MOE Primary 1 topics."],
+    ["Which subjects can my child play?", "P1 English phonics (4 chapters), P1 Maths (5 chapters: numbers to 10, addition, subtraction, numbers to 20, shapes), early Science (living things and the five senses) and P1 Chinese (numbers 一 to 十). P2 English, P2 Maths and P3 Science are coming next."],
+    ["Is there a free alternative to Geniebook or KooBits?", "Learn with Tutu is a free option for Primary 1. Geniebook and KooBits are paid subscription platforms (both offer a free trial or demo) that cover more levels and track progress with an account. Learn with Tutu covers fewer topics for now, but needs no account or payment, so many parents use it alongside school work or a paid platform."],
+    ["Does it work on an iPad, tablet or phone?", "Yes. It runs in the web browser on iPads, Android tablets, phones and computers. There is nothing to download or install."],
+    ["How long is each lesson?", "About 10 to 15 minutes: a short tap-along lesson with Tutu the chick, then four mini games. Children earn up to 3 stars per game, so they want to replay and improve."],
+    ["Does my child's progress get saved?", "Stars are saved in the browser on the device your child uses, so no account is needed. We only collect anonymous usage statistics, such as which games are played, to improve the lessons."],
+    ["What if my child needs more help?", "For older levels, use our free notes and exam papers. If your child needs 1-to-1 help, Tutor Trust SG can match a vetted home tutor, with free tutor profiles in 24 hours."]];
   const hmain = `${CSS}
 <div class="tl-hero"><div class="wrap">
   ${crumbs(1, [["Learn", ""]])}
-  <h1>Learn with Tutu</h1>
-  <p class="lead">Free interactive lessons and games for Singapore primary school kids. Each chapter has a short tap-along lesson with Tutu the chick, then mini games to practise.</p>
+  <h1>Free Learning Games for Kids: Learn with Tutu</h1>
+  <p class="lead">Free online lessons and games for Singapore Primary 1 kids in English, Maths, Science and Chinese. No sign-up, no subscription, works on iPad and phones.</p>
 </div></div>
 <div class="section white"><div class="wrap">
+  <p style="max-width:780px;margin:0 0 22px"><b>Learn with Tutu</b> is a free online learning platform by Tutor Trust SG for Singapore primary school children. Each chapter is a short tap-along lesson with Tutu the chick, followed by four mini games, and follows the MOE Primary 1 syllabus.</p>
   <div class="tl-courses">${COURSES.map(([n, s, href, live]) => live
     ? `<a class="tl-course live" href="${href}"><span class="tl-pill tl-free">Play now</span><b>${esc(n)}</b><small>${esc(s)}</small></a>`
     : `<div class="tl-course soon"><span class="tl-pill tl-soon">Coming soon</span><b>${esc(n)}</b><small>${esc(s)}</small></div>`).join("")}</div>
   <p style="margin-top:20px">${notify("new Tutu lessons", "learn-hub-notify")}</p>
-  <p style="margin-top:12px">Looking for notes instead? <a href="${up(1)}resources/">Free study notes by level and subject →</a></p>
+</div></div>
+<div class="section"><div class="wrap">
+  <h2>How Learn with Tutu works</h2>
+  <ol style="max-width:780px;line-height:1.7"><li><b>Learn:</b> Tutu the chick explains one idea at a time, with sounds and pictures your child taps along with.</li>
+  <li><b>Play:</b> four mini games (Balloon Pop, Word or Number Train, Feed the Cat and Tutu's Bridge) practise the same idea.</li>
+  <li><b>Earn stars:</b> up to 3 stars a game, so children replay to beat their score. Each chapter takes about 10 to 15 minutes.</li></ol>
+  <h2 style="margin-top:34px">Learn with Tutu and paid learning platforms</h2>
+  <p style="max-width:780px">Many Singapore parents compare online learning platforms such as Geniebook and KooBits. Here is how this free option fits in.</p>
+  <div style="overflow-x:auto"><style>.tt-cmp{border-collapse:collapse;width:100%;min-width:560px;max-width:860px;background:#fff;font-size:.95rem}.tt-cmp td,.tt-cmp th{border:1px solid #dfe6f3;padding:9px 12px;text-align:left;vertical-align:top}.tt-cmp th{background:#eef3fc;color:#1f3c88}</style><table class="tt-cmp"><tr><th></th><th>Learn with Tutu</th><th>Paid platforms (e.g. Geniebook, KooBits)</th></tr>
+  <tr><td><b>Cost</b></td><td>Free, no subscription</td><td>Monthly or yearly subscription, with a free trial or demo</td></tr>
+  <tr><td><b>Account</b></td><td>No sign-up needed</td><td>Account and payment needed</td></tr>
+  <tr><td><b>Levels</b></td><td>Primary 1 (and K2), more coming</td><td>Many levels, from Primary 1 upwards</td></tr>
+  <tr><td><b>Style</b></td><td>Short lessons and mini games</td><td>Practice questions, videos and progress reports; some include live classes</td></tr>
+  <tr><td><b>Best for</b></td><td>Fun daily practice for young children</td><td>Structured practice across many topics</td></tr></table></div>
+  <p class="muted" style="font-size:.86rem;max-width:780px">Details of other platforms are from their public websites in December 2026 and may change; check their sites for current plans.</p>
+  <h2 style="margin-top:34px">Questions parents ask</h2>
+  <div class="faq-list">${HFAQ.map(([q, a]) => `<details class="faq-d"><summary>${esc(q)}</summary><div class="faq-a"><p>${esc(a)}</p></div></details>`).join("")}</div>
+  <h2 style="margin-top:34px">More free learning from Tutor Trust SG</h2>
+  <ul style="line-height:1.8"><li><a href="${up(1)}resources/">Free study notes</a> for Primary, Secondary and JC</li>
+  <li><a href="${up(1)}resources/primary-practice-papers/">Free P3 to P5 exam papers with answers</a> and <a href="${up(1)}resources/psle-practice-papers/">PSLE practice papers</a></li>
+  <li><a href="${up(1)}free-tools/">Free tools</a> such as the PSLE score calculator and revision planner</li>
+  <li><a href="${up(1)}get-a-tutor/">Free home tutor profiles in 24 hours</a></li></ul>
 </div></div>`;
   writeOut("learn/index.html", page({ depth: 1, nav: "resources", url: "/learn/",
-    title: "Free Learning Games for Primary Kids | Learn with Tutu",
-    desc: "Free interactive lessons and games for Singapore primary school kids with Tutu the chick. Start with P1 English phonics; Maths, Science and Chinese coming soon.",
-    lds: [crumbLD([["Learn", "/learn/"]]), { "@context": "https://schema.org", "@type": "CollectionPage", url: BASE + "/learn/", name: "Learn with Tutu", publisher: ORG }],
+    title: "Free Learning Games for Kids in Singapore | Learn with Tutu",
+    desc: "Free online learning games for Singapore Primary 1 kids: English phonics, Maths, Science and Chinese with Tutu the chick. MOE-aligned, no sign-up, no subscription.",
+    lds: [crumbLD([["Learn", "/learn/"]]),
+      { "@context": "https://schema.org", "@type": "CollectionPage", url: BASE + "/learn/", name: "Learn with Tutu: free learning games for kids", description: "Free interactive lessons and games for Singapore Primary 1 children in English, Maths, Science and Chinese.", inLanguage: "en-SG", isAccessibleForFree: true, publisher: ORG,
+        mainEntity: { "@type": "ItemList", itemListElement: COURSES.filter(c => c[3]).map(([n, d, href], k) => ({ "@type": "ListItem", position: k + 1, item: { "@type": "LearningResource", name: `${n} with Tutu`, description: d, url: BASE + "/learn/" + href, educationalLevel: "Primary 1", learningResourceType: ["Interactive lesson", "Game"], isAccessibleForFree: true, inLanguage: n === "P1 Chinese" ? "zh-SG" : "en-SG", provider: ORG } })) } },
+      { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: HFAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }],
     main: hmain }), ["content/learn/p1-english-play.html"]);
 };
