@@ -21,7 +21,7 @@ pig:`<svg viewBox="0 0 100 100"><path d="M24 30 20 12l18 10M76 30l4-18-18 10" fi
 bed:`<svg viewBox="0 0 100 100"><path d="M10 30v52M90 56v26" stroke="#7a4a1e" stroke-width="8" stroke-linecap="round"/><rect x="10" y="54" width="80" height="16" rx="4" fill="#c9844a"/><rect x="14" y="44" width="76" height="14" rx="6" fill="#fff"/><rect x="16" y="36" width="20" height="12" rx="6" fill="#ffd23f"/><path d="M40 44h50v14H40z" fill="#4cc3ff"/></svg>`,
 apple:`<svg viewBox="0 0 100 100"><path d="M50 30C30 18 12 32 16 58c4 26 22 36 34 30 12 6 30-4 34-30 4-26-14-40-34-28z" fill="#ff4b4b"/><path d="M50 30c0-8 2-14 6-18" stroke="#7a4a1e" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M56 18c8-8 20-6 22-2-8 6-16 6-22 2z" fill="#3ccf6e"/></svg>`
 };
-const PIP=`<svg class="pip" viewBox="0 0 120 120" aria-label="Tutu the chick"><ellipse cx="60" cy="112" rx="30" ry="5" fill="#1d2b5322"/><path d="M50 104v8M70 104v8" stroke="#ff8a1f" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="66" r="42" fill="#ffd23f"/><path d="M24 60q-14 12-4 26 12-2 14-14zM96 60q14 12 4 26-12-2-14-14z" fill="#ffbf1f"/><path d="M36 24 60 12l24 12-24 12z" fill="#1d2b53"/><path d="M46 29v9q14 7 28 0v-9l-14 7z" fill="#2f3f73"/><path d="M84 24v14" stroke="#ff6b5b" stroke-width="3"/><circle cx="84" cy="40" r="4" fill="#ff6b5b"/><circle cx="46" cy="58" r="7" fill="#1d2b53"/><circle cx="74" cy="58" r="7" fill="#1d2b53"/><circle cx="48" cy="56" r="2.5" fill="#fff"/><circle cx="76" cy="56" r="2.5" fill="#fff"/><circle cx="36" cy="72" r="6" fill="#ff9b8b" opacity=".7"/><circle cx="84" cy="72" r="6" fill="#ff9b8b" opacity=".7"/><path d="M52 68h16l-8 9z" fill="#ff8a1f"/></svg>`;
+const PIP=`<svg class="pip" viewBox="0 0 120 120" aria-label="Chick guide"><ellipse cx="60" cy="112" rx="30" ry="5" fill="#1d2b5322"/><path d="M50 104v8M70 104v8" stroke="#ff8a1f" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="66" r="42" fill="#ffd23f"/><path d="M24 60q-14 12-4 26 12-2 14-14zM96 60q14 12 4 26-12-2-14-14z" fill="#ffbf1f"/><path d="M36 24 60 12l24 12-24 12z" fill="#1d2b53"/><path d="M46 29v9q14 7 28 0v-9l-14 7z" fill="#2f3f73"/><path d="M84 24v14" stroke="#ff6b5b" stroke-width="3"/><circle cx="84" cy="40" r="4" fill="#ff6b5b"/><circle cx="46" cy="58" r="7" fill="#1d2b53"/><circle cx="74" cy="58" r="7" fill="#1d2b53"/><circle cx="48" cy="56" r="2.5" fill="#fff"/><circle cx="76" cy="56" r="2.5" fill="#fff"/><circle cx="36" cy="72" r="6" fill="#ff9b8b" opacity=".7"/><circle cx="84" cy="72" r="6" fill="#ff9b8b" opacity=".7"/><path d="M52 68h16l-8 9z" fill="#ff8a1f"/></svg>`;
 const ENGINE=`<svg class="engine" viewBox="0 0 120 100"><rect x="10" y="30" width="70" height="50" rx="8" fill="#3ccf6e"/><rect x="60" y="8" width="44" height="72" rx="8" fill="#2fb45d"/><rect x="68" y="18" width="28" height="22" rx="4" fill="#bfe6ff"/><rect x="20" y="10" width="16" height="22" fill="#1d2b53"/><circle cx="30" cy="84" r="12" fill="#1d2b53"/><circle cx="78" cy="84" r="12" fill="#1d2b53"/><circle cx="30" cy="84" r="4" fill="#ffd23f"/><circle cx="78" cy="84" r="4" fill="#ffd23f"/></svg>`;
 Object.assign(P,{
 pin:`<svg viewBox="0 0 100 100"><circle cx="50" cy="30" r="20" fill="#ff4b4b"/><ellipse cx="44" cy="24" rx="6" ry="4" fill="#fff" opacity=".6"/><rect x="38" y="46" width="24" height="8" rx="3" fill="#c22"/><path d="M50 54v38" stroke="#9aa4b8" stroke-width="5" stroke-linecap="round"/></svg>`,
@@ -69,7 +69,7 @@ function phon(o){const V=o.vowel;
  const words=[...new Set([...o.blends,...o.recap,...o.bridge,...o.family.flatMap(([f,e])=>f.map(c=>c+e))])];
  return {id:o.id,vowel:V,title:o.title,next:o.next,
   clips:['hello','meet','taphint','family','recap','g_balloon','g_train','g_feed','g_bridge','p_yay','p_woohoo','p_gotit','p_high5','p_amazing','t_oops','t_almost','yum','bleh','level','hooray',...letters.map(c=>'s_'+c),...words.map(w=>'w_'+w)],
-  slides:[{t:'hello',v:'hello',text:`Hi! I'm <b>Tutu</b>! Today we learn the short <b>${V}</b> sound, like in <b>${o.keyword}</b>.`},
+  slides:[{t:'hello',v:'hello',text:`Hi there! Today we learn the short <b>${V}</b> sound, like in <b>${o.keyword}</b>.`},
    {t:'meet',v:'meet',letter:V,pic:o.key,text:`<b>${V}</b> says “${V}” as in <b>${V}</b>${o.keyword.slice(1)}. ${o.mouth}`},
    ...o.blends.map(w=>({t:'blend',w,v:'taphint'})),
    {t:'family',v:'family',rows:o.family},
@@ -78,7 +78,7 @@ function phon(o){const V=o.vowel;
    {id:'balloon',type:'balloon',name:'Balloon Pop',icon:o.key,title:'🎈 Balloon Pop',hint:'Pop the word for this picture!',rounds:()=>shuffle(o.balloon).map(([a,...d])=>({show:P[a],ans:a,opts:[a,...d]}))},
    {id:'train',type:'train',name:'Word Train',icon:o.train[0][0],title:'🚂 Word Train',hint:'Which letter fixes the train?',rounds:()=>shuffle(o.train).map(([w,x,y])=>({pic:P[w],cars:[w[0],null,w[2]],ans:V,opts:[V,x,y]}))},
    {id:'cat',type:'feed',name:'Feed the Cat',icon:'cat',title:'😺 Feed the Cat',hint:`This cat only eats <b style="color:#ff6b5b">${V}</b> words! Tap them.`,good:o.good,bad:o.bad,render:w=>P[w]+`<span>${hlv(w)}</span>`},
-   {id:'bridge',type:'bridge',name:'Tutu’s Bridge',icon:o.bridge[1],title:'🌉 Tutu’s Bridge',hint:'Spell the picture to build the bridge!',say:ch=>'s_'+ch,rounds:()=>shuffle(o.bridge).slice(0,4).map(w=>({sign:P[w],seq:[...w]}))}]};
+   {id:'bridge',type:'bridge',name:'Bridge Builder',icon:o.bridge[1],title:'🌉 Bridge Builder',hint:'Spell the picture to build the bridge!',say:ch=>'s_'+ch,rounds:()=>shuffle(o.bridge).slice(0,4).map(w=>({sign:P[w],seq:[...w]}))}]};
 }
 const C=(()=>{/*CONFIG*/})();
 const hlv=w=>[...String(w)].map(ch=>ch===C.vowel?`<b>${ch}</b>`:ch).join('');
@@ -121,7 +121,7 @@ const prog=(n,of)=>{const p=$('#prog');if(p)p.textContent=`${n} / ${of}`};
 function gameMap(){run++;drawTotal();
   const open=i=>i===0||best[LEVELS[i-1].id]>0;
   const nextI=LEVELS.findIndex((l,i)=>open(i)&&!best[l.id]);
-  stage.innerHTML=`<div class="center"><p class="big">🎮 Tutu's Game Island</p>
+  stage.innerHTML=`<div class="center"><p class="big">🎮 Game Island</p>
    <div class="levels">${LEVELS.map((l,i)=>`<button class="lv ${open(i)?'':'locked'} ${i===nextI?'next':''}" data-i="${i}" style="animation-delay:${i*.08}s" ${open(i)?'':'aria-disabled="true"'}>${P[l.icon]||numCard(l.icon)}${l.name}<span class="st">${'★'.repeat(best[l.id]||0)}${'☆'.repeat(3-(best[l.id]||0))}</span></button>`).join('')}</div></div>`;
   stage.querySelectorAll('.lv').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;if(!open(i)){sfx.boing();shake(b);return}sfx.click();startAudio();play(i)}));
 }
@@ -188,7 +188,7 @@ function feed(r,l){
   }
   spawn();
 }
-/* 4. Tutu's bridge: tap the planks in the right order */
+/* 4. Bridge: tap the planks in the right order */
 function bridge(r,l){
   const rounds=l.rounds();let k=0;const n=rounds.length;
   function round(){if(r!==run)return;if(k===n)return done(r);

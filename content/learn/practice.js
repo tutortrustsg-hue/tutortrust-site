@@ -1,4 +1,4 @@
-/* Tutu Practice: adaptive practice for P3 to P6 (Maths generators + question bank for Science and English).
+/* Online Practice: adaptive practice for P3 to P6 (Maths generators + question bank for Science and English).
    Progress is kept in localStorage under "tt-practice". No account, nothing sent except anonymous GA events. */
 (function () {
   "use strict";

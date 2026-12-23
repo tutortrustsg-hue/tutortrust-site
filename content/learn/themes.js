@@ -1,4 +1,4 @@
-/* Per-subject look for the Tutu game screen: scenery behind the game and colour overrides. */
+/* Per-subject look for the game screen: scenery behind the game and colour overrides. */
 const rnd = (seed) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const stars = (() => { const r = rnd(7); let s = ""; for (let i = 0; i < 46; i++) s += `<circle cx="${(r() * 160).toFixed(1)}" cy="${(r() * 70).toFixed(1)}" r="${(0.25 + r() * 0.6).toFixed(2)}" fill="#fff" opacity="${(0.5 + r() * 0.5).toFixed(2)}"/>`; return s; })();
 module.exports = {

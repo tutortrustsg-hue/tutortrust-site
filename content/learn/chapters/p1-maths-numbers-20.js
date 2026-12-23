@@ -1,8 +1,8 @@
 const near=(n,lo,hi)=>{const s=new Set([n]);while(s.size<3){const v=n+pick([-2,-1,1,2]);if(v>=lo&&v<=hi)s.add(v)}return [...s]};
-return {id:'tutu-m4',title:"Tutu's<br>Twenty Island",
+return {id:'tutu-m4',title:"Twenty Island",
  clips:['hello','join1','line','recap','p_yay','p_woohoo','p_gotit','p_high5','p_amazing','t_oops','t_almost','yum','bleh','level','hooray','g_balloon','g_train','g_feed','g_bridge',...range(10,20).map(n=>'n_'+n)],
  slides:[
-  {t:'hello',v:'hello',text:"Hi! I'm <b>Tutu</b>! Today we count all the way to <b>20</b>!"},
+  {t:'hello',v:'hello',text:"Hi there! Today we count all the way to <b>20</b>!"},
   {t:'join',v:'join1',a:10,b:3,icon:'star',text:'<b>10</b> stars and <b>3</b> more. Put them together!'},
   {t:'join',v:'join2',a:10,b:6,icon:'apple',text:'<b>1 ten</b> and <b>6 ones</b>. How many?'},
   {t:'line',v:'line',from:11,to:20,text:'Help me hop! Tap the numbers from 11 to 20 in order.',done:'11, 12 … <b>20</b>! You counted to 20!'},
@@ -13,6 +13,6 @@ return {id:'tutu-m4',title:"Tutu's<br>Twenty Island",
   {id:'train',type:'train',name:'Number Train',icon:15,title:'🚂 Number Train',hint:'Which number is missing?',
    rounds:()=>range(1,5).map(()=>{const s=10+Math.floor(Math.random()*7),seq=range(s,s+3),g=1+Math.floor(Math.random()*3);return {cars:seq.map((v,i)=>i===g?null:v),ans:seq[g],opts:near(seq[g],10,20)}})},
   {id:'cat',type:'feed',name:'Feed the Cat',icon:'cat',title:'😺 Feed the Cat',hint:'This cat only eats numbers <b style="color:#ff6b5b">more than 15</b>!',good:[16,17,18,19,20],bad:[11,12,13,14,15],render:n=>numCard(n)},
-  {id:'bridge',type:'bridge',name:'Tutu’s Bridge',icon:'star',title:'🌉 Tutu’s Bridge',hint:'Smallest number first, then bigger!',
+  {id:'bridge',type:'bridge',name:'Bridge Builder',icon:'star',title:'🌉 Bridge Builder',hint:'Smallest number first, then bigger!',
    rounds:()=>range(1,4).map(()=>({seq:shuffle(range(10,20)).slice(0,3).sort((a,b)=>a-b)}))}],
  next:{href:'../shapes/',label:'Chapter 5: shapes'}};

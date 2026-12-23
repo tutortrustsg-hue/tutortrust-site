@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tutu's Short-a Island: P1 English lesson and game | Tutor Trust SG</title>
+<title>Short-a Island: P1 English lesson and game | Tutor Trust SG</title>
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://tutortrust.sg/learn/p1-english/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: an arcade-bright game for six-year-olds
-   IDEA Tutu's Short-a Island: a level map of four mini games, like a kids' handheld game
+   IDEA Short-a Island: a level map of four mini games, like a kids' handheld game
    PICTURE the game screen itself, sky-blue with rolling hills, balloons, a train, a hungry cat and a river
    COLOUR sky #4cc3ff, sunshine #ffd23f, grass #3ccf6e, coral #ff6b5b, ink #1d2b53
    TYPE Baloo 2 for titles, Andika (single-storey a, made for early readers) for every word kids read
@@ -201,7 +201,7 @@ pig:`<svg viewBox="0 0 100 100"><path d="M24 30 20 12l18 10M76 30l4-18-18 10" fi
 bed:`<svg viewBox="0 0 100 100"><path d="M10 30v52M90 56v26" stroke="#7a4a1e" stroke-width="8" stroke-linecap="round"/><rect x="10" y="54" width="80" height="16" rx="4" fill="#c9844a"/><rect x="14" y="44" width="76" height="14" rx="6" fill="#fff"/><rect x="16" y="36" width="20" height="12" rx="6" fill="#ffd23f"/><path d="M40 44h50v14H40z" fill="#4cc3ff"/></svg>`,
 apple:`<svg viewBox="0 0 100 100"><path d="M50 30C30 18 12 32 16 58c4 26 22 36 34 30 12 6 30-4 34-30 4-26-14-40-34-28z" fill="#ff4b4b"/><path d="M50 30c0-8 2-14 6-18" stroke="#7a4a1e" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M56 18c8-8 20-6 22-2-8 6-16 6-22 2z" fill="#3ccf6e"/></svg>`
 };
-const PIP=`<svg class="pip" viewBox="0 0 120 120" aria-label="Tutu the chick"><ellipse cx="60" cy="112" rx="30" ry="5" fill="#1d2b5322"/><path d="M50 104v8M70 104v8" stroke="#ff8a1f" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="66" r="42" fill="#ffd23f"/><path d="M24 60q-14 12-4 26 12-2 14-14zM96 60q14 12 4 26-12-2-14-14z" fill="#ffbf1f"/><path d="M36 24 60 12l24 12-24 12z" fill="#1d2b53"/><path d="M46 29v9q14 7 28 0v-9l-14 7z" fill="#2f3f73"/><path d="M84 24v14" stroke="#ff6b5b" stroke-width="3"/><circle cx="84" cy="40" r="4" fill="#ff6b5b"/><circle cx="46" cy="58" r="7" fill="#1d2b53"/><circle cx="74" cy="58" r="7" fill="#1d2b53"/><circle cx="48" cy="56" r="2.5" fill="#fff"/><circle cx="76" cy="56" r="2.5" fill="#fff"/><circle cx="36" cy="72" r="6" fill="#ff9b8b" opacity=".7"/><circle cx="84" cy="72" r="6" fill="#ff9b8b" opacity=".7"/><path d="M52 68h16l-8 9z" fill="#ff8a1f"/></svg>`;
+const PIP=`<svg class="pip" viewBox="0 0 120 120" aria-label="Chick guide"><ellipse cx="60" cy="112" rx="30" ry="5" fill="#1d2b5322"/><path d="M50 104v8M70 104v8" stroke="#ff8a1f" stroke-width="5" stroke-linecap="round"/><circle cx="60" cy="66" r="42" fill="#ffd23f"/><path d="M24 60q-14 12-4 26 12-2 14-14zM96 60q14 12 4 26-12-2-14-14z" fill="#ffbf1f"/><path d="M36 24 60 12l24 12-24 12z" fill="#1d2b53"/><path d="M46 29v9q14 7 28 0v-9l-14 7z" fill="#2f3f73"/><path d="M84 24v14" stroke="#ff6b5b" stroke-width="3"/><circle cx="84" cy="40" r="4" fill="#ff6b5b"/><circle cx="46" cy="58" r="7" fill="#1d2b53"/><circle cx="74" cy="58" r="7" fill="#1d2b53"/><circle cx="48" cy="56" r="2.5" fill="#fff"/><circle cx="76" cy="56" r="2.5" fill="#fff"/><circle cx="36" cy="72" r="6" fill="#ff9b8b" opacity=".7"/><circle cx="84" cy="72" r="6" fill="#ff9b8b" opacity=".7"/><path d="M52 68h16l-8 9z" fill="#ff8a1f"/></svg>`;
 const ENGINE=`<svg class="engine" viewBox="0 0 120 100"><rect x="10" y="30" width="70" height="50" rx="8" fill="#3ccf6e"/><rect x="60" y="8" width="44" height="72" rx="8" fill="#2fb45d"/><rect x="68" y="18" width="28" height="22" rx="4" fill="#bfe6ff"/><rect x="20" y="10" width="16" height="22" fill="#1d2b53"/><circle cx="30" cy="84" r="12" fill="#1d2b53"/><circle cx="78" cy="84" r="12" fill="#1d2b53"/><circle cx="30" cy="84" r="4" fill="#ffd23f"/><circle cx="78" cy="84" r="4" fill="#ffd23f"/></svg>`;
 const BIGCAT=`<svg viewBox="0 0 120 130"><ellipse cx="60" cy="96" rx="40" ry="30" fill="#ff9f2e"/>${P.cat.replace('<svg viewBox="0 0 100 100">','<g transform="translate(10 0)">').replace('</svg>','</g>')}<path d="M100 100q22-10 12-34" stroke="#ff9f2e" stroke-width="10" fill="none" stroke-linecap="round"/></svg>`;
 const hl=w=>w.replace('a','<b>a</b>');
@@ -221,7 +221,7 @@ const sfx={
  bleh:()=>tone([[300,.4,120]],'sawtooth',.08),
  win:()=>tone([[523,.18],[523,.12],[523,.12],[698,.5],[880,.2],[784,.2],[1047,.6]])
 };
-/* Tutu's recorded voice: one clip per line, decoded on first tap */
+/* Recorded voice: one clip per line, decoded on first tap */
 const CLIPS=["hello", "meet", "taphint", "blend_cat", "blend_hat", "blend_bag", "family", "recap", "s_a", "s_c", "s_t", "s_h", "s_b", "s_g", "s_f", "s_v", "s_n", "s_m", "s_p", "w_cat", "w_hat", "w_bag", "w_fan", "w_van", "w_map", "g_balloon", "g_train", "g_cat", "g_bridge", "p_yay", "p_woohoo", "p_gotit", "p_high5", "p_amazing", "t_oops", "t_almost", "yum", "bleh", "level", "hooray"];
 const raw={},dec={};let curSrc=null,voiceUntil=0;
 CLIPS.forEach(k=>raw[k]=fetch('audio/'+k+'.mp3').then(r=>r.ok?r.arrayBuffer():null).catch(()=>null));
@@ -243,7 +243,7 @@ const LEVELS=[
  {id:'balloon',name:'Balloon Pop',icon:'apple'},
  {id:'train',name:'Word Train',icon:'van'},
  {id:'cat',name:'Feed the Cat',icon:'cat'},
- {id:'bridge',name:'Tutu’s Bridge',icon:'map'}
+ {id:'bridge',name:'Bridge Builder',icon:'map'}
 ];
 let best={};try{best=JSON.parse(localStorage.getItem('pip-a')||'{}')||{}}catch(e){}
 const save=()=>{try{localStorage.setItem('pip-a',JSON.stringify(best))}catch(e){}};
@@ -256,7 +256,7 @@ function drawTotal(){$('#total').textContent='★ '+total()+' / 12'}
 function gameMap(){run++;drawTotal();
   const open=i=>i===0||best[LEVELS[i-1].id]>0;
   const nextI=LEVELS.findIndex((l,i)=>open(i)&&!best[l.id]);
-  stage.innerHTML=`<div class="center"><p class="big">🎮 Tutu's Game Island</p>
+  stage.innerHTML=`<div class="center"><p class="big">🎮 Game Island</p>
    <div class="levels">${LEVELS.map((l,i)=>`<button class="lv ${open(i)?'':'locked'} ${i===nextI?'next':''}" data-i="${i}" style="animation-delay:${i*.08}s" ${open(i)?'':'aria-disabled="true"'}>${P[l.icon]}${l.name}<span class="st">${'★'.repeat(best[l.id]||0)}${'☆'.repeat(3-(best[l.id]||0))}</span></button>`).join('')}</div></div>`;
   stage.querySelectorAll('.lv').forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.i;if(!open(i)){sfx.boing();shake(b);return}sfx.click();ctx();if(musicOn&&!mTimer)music();play(i)}));
 }
@@ -328,12 +328,12 @@ function feed(r){
   spawn();
 }
 
-/* 4. Tutu's bridge: tap letter planks in order to cross the river */
+/* 4. Bridge: tap letter planks in order to cross the river */
 function bridge(r){
   const words=shuffle(['cat','bag','map','van','fan']).slice(0,4);let k=0;
   function round(){if(r!==run)return;if(k===words.length)return done(r);
     const w=words[k];let got=0;
-    stage.innerHTML=hud('🌉 Tutu’s Bridge',`${k} / 4`)+`<div class="bank l"></div><div class="river"></div><div class="bank r"></div>
+    stage.innerHTML=hud('🌉 Bridge Builder',`${k} / 4`)+`<div class="bank l"></div><div class="river"></div><div class="bank r"></div>
       <div class="walker" id="pip">${PIP}</div><div class="sign card" style="animation:none">${P[w]}</div>
       <div class="slots">${[0,1,2].map(()=>'<span></span>').join('')}</div>
       <p class="hint" style="position:absolute;left:50%;transform:translateX(-50%);top:52px;white-space:nowrap">Spell the picture to build the bridge!</p>
@@ -350,7 +350,7 @@ $('#home').addEventListener('click',()=>{sfx.click();home()});
 let lessonDone=false;try{lessonDone=localStorage.getItem('tutu-a-lesson')==='1'}catch(e){}
 function home(){run++;drawTotal();
   const gDone=LEVELS.every(l=>best[l.id]);
-  stage.innerHTML=`<div class="center"><div style="display:flex;align-items:center;gap:12px">${PIP}<p class="big">Tutu's<br>Short-a Island</p></div>
+  stage.innerHTML=`<div class="center"><div style="display:flex;align-items:center;gap:12px">${PIP}<p class="big">Short-a Island</p></div>
    <div class="segs"><button class="seg ${lessonDone?'done':'go'}" id="segL"><span class="ico">📖</span>1. Lesson<small>${lessonDone?'Done! ✔':'Start here'}</small></button>
    <button class="seg ${lessonDone?(gDone?'done':'go'):'locked'}" id="segG" style="animation-delay:.1s"><span class="ico">${lessonDone?'🎮':'🔒'}</span>2. Game<small>${lessonDone?total()+' / 12 stars':'Finish the lesson first'}</small></button></div></div>`;
   $('#segL').addEventListener('click',()=>{sfx.click();ctx();if(musicOn&&!mTimer)music();lesson(0)});
@@ -363,7 +363,7 @@ function lesson(i){const r=++run;const id=SLIDES[i];
   const top=`<div class="hud"><span>📖 Lesson</span><span class="dots">${SLIDES.map((_,k)=>`<i class="${k<=i?'on':''}"></i>`).join('')}</span></div>`;
   const ready=()=>{const n=$('#nxt');if(n&&n.hidden){n.hidden=false;sfx.yay()}};
   let html='',wire=()=>{};
-  if(id==='hello'){html=`<div class="center">${PIP}<div class="bubble">Hi! I'm <b>Tutu</b>! Today we learn the short <b>a</b> sound, like in <b>apple</b>.</div></div>`;wire=()=>setTimeout(ready,600)}
+  if(id==='hello'){html=`<div class="center">${PIP}<div class="bubble">Hi there! Today we learn the short <b>a</b> sound, like in <b>apple</b>.</div></div>`;wire=()=>setTimeout(ready,600)}
   if(id==='meet'){html=`<div class="center"><div style="display:flex;align-items:center;gap:clamp(16px,5vw,50px)"><div class="bigA">a</div><button class="tapme" id="ap" aria-label="apple">${P.apple}</button></div><div class="bubble"><b>a</b> says “a” as in <b>a</b>pple. Open your mouth wide: a, a, a!</div></div>`;
     wire=()=>$('#ap').addEventListener('click',e=>{const b=e.currentTarget;b.classList.remove('spin');void b.offsetWidth;b.classList.add('spin');voice('s_a');ready()})}
   if(['cat','hat','bag'].includes(id)){const w=id;

@@ -1,4 +1,4 @@
-/* Tutu Practice: free adaptive online practice for P3 to P6 (part of Learn with Tutu, /learn/).
+/* Online Practice: free adaptive online practice for P3 to P6 (/learn/practice/), alongside the P1 learning games (/learn/).
    /learn/practice/                 hub (12 level/subject pages)
    /learn/practice/<p3..p6>-<maths|science|english>/   practice page (questions run in the browser)
    /learn/practice/report/          parent progress report (noindex, kept out of the sitemap)
@@ -89,7 +89,7 @@ module.exports = ({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, O
       : `Free online ${LVL[lv]} ${SUB[sub]} practice: pick a topic, answer the questions, and get instant marking with an explanation for every answer.`;
     const main = `${CSS}
 <section class="page-hero slim"><div class="wrap">
-  ${crumbs(3, [["Learn", "learn/"], ["Practice", "learn/practice/"], [name, ""]])}
+  ${crumbs(3, [["Learn", "learn/"], ["Online Practice", "learn/practice/"], [name, ""]])}
   <h1>Free ${esc(name)} Practice Online</h1>
   <p>${esc(lead)} No sign-up.</p>
 </div></section>
@@ -98,7 +98,7 @@ module.exports = ({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, O
 </div></div>
 <div class="section"><div class="wrap" style="max-width:860px">
   <h2>About this ${esc(name)} practice</h2>
-  <p>Tutu Practice is part of <a href="${up(3)}learn/">Learn with Tutu</a>, free learning from Tutor Trust SG. ${sub === "maths" ? "Every Maths question is generated fresh, so your child never runs out of practice. Each topic has three levels: three right answers in a row moves up a level, and two wrong answers moves down." : "Every question comes with the answer and an explanation."}</p>
+  <p>This online practice is free from Tutor Trust SG. ${sub === "maths" ? "Every Maths question is generated fresh, so your child never runs out of practice. Each topic has three levels: three right answers in a row moves up a level, and two wrong answers moves down." : "Every question comes with the answer and an explanation."}</p>
   <p><b>Topics:</b> ${tops.map(esc).join(", ")}.</p>
   <h2 style="margin-top:28px">Questions parents ask</h2>
   <div class="faq-list">${faq.map(([q, a]) => `<details class="faq-d"><summary>${esc(q)}</summary><div class="faq-a"><p>${esc(a)}</p></div></details>`).join("")}</div>
@@ -106,45 +106,187 @@ module.exports = ({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, O
 </div></div>
 <script>window.TTP_BANK=${bankFor(lv, sub)};</script><script src="../practice.js" defer></script>`;
     writeOut(url.slice(1) + "index.html", page({ depth: 3, nav: "resources", url,
-      title: `Free ${name} Practice Online with Answers | Learn with Tutu`,
+      title: `Free ${name} Practice Online with Answers | Tutor Trust SG`,
       desc: `Free ${LVL[lv]} ${SUB[sub]} practice online for Singapore pupils: ${tops.slice(0, 4).join(", ").toLowerCase()} and more. Instant marking, worked answers, no sign-up.`,
-      lds: [crumbLD([["Learn", "/learn/"], ["Practice", "/learn/practice/"], [name, url]]),
-        { "@context": "https://schema.org", "@type": "LearningResource", "@id": BASE + url + "#practice", name: `${name} practice with Tutu`, url: BASE + url, description: lead, learningResourceType: ["Quiz", "Practice problems"], educationalLevel: LVL[lv], teaches: tops.join(", "), inLanguage: "en-SG", isAccessibleForFree: true, provider: ORG, audience: { "@type": "EducationalAudience", educationalRole: "student" } },
+      lds: [crumbLD([["Learn", "/learn/"], ["Online Practice", "/learn/practice/"], [name, url]]),
+        { "@context": "https://schema.org", "@type": "LearningResource", "@id": BASE + url + "#practice", name: `${name} online practice`, url: BASE + url, description: lead, learningResourceType: ["Quiz", "Practice problems"], educationalLevel: LVL[lv], teaches: tops.join(", "), inLanguage: "en-SG", isAccessibleForFree: true, provider: ORG, audience: { "@type": "EducationalAudience", educationalRole: "student" } },
         { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }],
       main }), SRC);
   }
-  /* hub */
-  const HFAQ = [["Is Tutu Practice free?", "Yes. All 12 practice pages (P3 to P6 Maths, Science and English) are free, with no sign-up."],
-    ["How is it different from an assessment book?", "Answers are marked instantly with a worked solution, Maths questions never run out, and the difficulty adjusts to your child. Coins, badges and a daily challenge keep children coming back, and a parent report shows strong and weak topics."],
-    ["Can I track more than one child?", "Yes. Add each child by first name or nickname, and each gets their own coins, badges and progress report. Progress is saved on the device you use."]];
-  const hmain = `${CSS}
-<section class="page-hero slim"><div class="wrap">
-  ${crumbs(2, [["Learn", "learn/"], ["Practice", ""]])}
-  <h1>Free P3 to P6 Practice Online: Maths, Science and English</h1>
-  <p>Adaptive practice for Singapore primary pupils with instant marking, worked solutions, coins, badges, a daily challenge and a parent progress report. Free, no sign-up.</p>
+  /* hub: landing page with a live demo question and real product snippets (personalised learning, learning science, rewards, parent report) */
+  const HFAQ = [["Is the online practice free?", "Yes. All 12 practice sets (P3 to P6 Maths, Science and English) are free, with no sign-up and no ads."],
+    ["How is it different from an assessment book?", "Every answer is marked straight away with a worked solution, Maths questions never run out, and the difficulty adjusts to your child. Coins, badges and a daily challenge keep children coming back, and a parent report shows strong and weak topics."],
+    ["Can I track more than one child?", "Yes. Add each child by first name or nickname, and each gets their own coins, badges and progress report. Progress is saved on the device you use."],
+    ["Does it follow the MOE syllabus?", "Yes. Topics follow the MOE primary syllabus for each level, and every question is written or checked by Tutor Trust SG."],
+    ["Does it work on an iPad or phone?", "Yes. It runs in the web browser on iPads, tablets, phones and computers. There is nothing to install."]];
+  const DEMO = [
+    { tag: "P5 Maths · Fractions", q: `Find the value of <span class="fr"><span>2</span><span>3</span></span> × 18.`, type: "in", ans: ["12"], sol: "18 ÷ 3 × 2 = 12" },
+    { tag: "P4 Science · Heat", q: "Why are the handles of cooking pots usually made of plastic?", type: "mcq", o: ["Plastic is shiny.", "Plastic is a poor conductor of heat.", "Plastic is heavy.", "Plastic is a good conductor of heat."], a: 1, sol: "A poor conductor of heat stops the handle from getting too hot to hold." },
+    { tag: "P3 English · Grammar", q: "Yesterday, Mei ______ (bring) an umbrella to school.", type: "in", ans: ["brought"], sol: "“bring” is an irregular verb. Its past tense is “brought”." },
+    { tag: "P6 Maths · Speed", q: "A bus travels 216 km in 3 hours. Find its average speed in km/h.", type: "in", ans: ["72", "72km/h"], sol: "216 ÷ 3 = 72 km/h" }];
+  const HCSS = `<style>
+.lp-hero{background:linear-gradient(160deg,#1f3c88 0%,#142a66 100%);color:#fff;padding:46px 0 54px;overflow:hidden}
+.lp-hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:44px;align-items:center}
+.lp-hero .crumbs-light,.lp-hero .crumbs-light span{color:#c9d5f5}.lp-hero .crumbs-light a{color:#fff}
+.lp-hero h1{color:#fff;font-size:clamp(2rem,4vw,2.9rem);line-height:1.1;margin:10px 0 14px}.lp-hero p.sub{color:#cdd8f2;font-size:1.08rem;max-width:520px}
+.lp-pts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 24px;padding:0;list-style:none;color:#e6ecfa;font-size:.95rem}.lp-pts li:before{content:"";display:inline-block;width:7px;height:7px;border-radius:2px;background:#f2b705;margin-right:8px;vertical-align:middle}
+.lp-cta{display:flex;gap:10px;flex-wrap:wrap}.lp-cta a{padding:12px 22px;border-radius:8px;font-weight:700;text-decoration:none}.lp-cta .p{background:#f2b705;color:#121a33}.lp-cta .s{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.3)}
+.lp-demo{background:#fff;color:#121a33;border-radius:16px;padding:20px 22px;box-shadow:0 24px 60px rgba(5,14,40,.45);position:relative}
+.lp-demo .bar{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:#5a6479;font-weight:600;margin-bottom:10px}
+.lp-demo .tag{background:#eaf0fb;color:#1f3c88;padding:3px 10px;border-radius:6px}.lp-demo .coins{display:inline-flex;align-items:center;gap:5px;color:#121a33}.lp-demo .coins i{width:16px;height:16px;border-radius:50%;background:#f2b705;box-shadow:inset 0 0 0 3px #ffd75a}
+.lp-demo .q{font-size:1.1rem;line-height:1.55;min-height:58px}.lp-demo input{width:100%;font:inherit;font-size:1.05rem;padding:10px 12px;border:1px solid #c9d4ea;border-radius:9px;margin-top:10px}
+.lp-demo .opts{display:grid;gap:7px;margin-top:10px}.lp-demo .opt{text-align:left;font:inherit;padding:9px 12px;border:1px solid #c9d4ea;border-radius:9px;background:#fff;cursor:pointer;color:#121a33}.lp-demo .opt.sel{border-color:#1f3c88;box-shadow:inset 0 0 0 1px #1f3c88}.lp-demo .opt.ok{border-color:#16a34a;background:#effaf3}.lp-demo .opt.bad{border-color:#dc2626;background:#fdf2f2}
+.lp-demo .row{display:flex;gap:8px;align-items:center;margin-top:12px}.lp-demo .go{font:inherit;font-weight:700;padding:10px 18px;border:0;border-radius:8px;background:#1f3c88;color:#fff;cursor:pointer}
+.lp-demo .fb{margin-top:10px;padding:9px 12px;border-radius:9px;font-size:.95rem;display:none}.lp-demo .fb.ok{display:block;background:#effaf3;color:#14532d;border-left:3px solid #16a34a}.lp-demo .fb.bad{display:block;background:#fdf2f2;color:#7f1d1d;border-left:3px solid #dc2626}
+.lp-demo .dots{display:flex;gap:6px;justify-content:center;margin-top:14px}.lp-demo .dots b{width:8px;height:8px;border-radius:50%;background:#dbe3f3}.lp-demo .dots b.on{background:#1f3c88}
+.lp-pop{position:absolute;right:18px;top:40px;background:#fff6d6;color:#6b4e00;font-weight:800;padding:3px 10px;border-radius:99px;opacity:0;transform:translateY(6px);transition:.4s}.lp-pop.show{opacity:1;transform:none}
+.lp-label{position:absolute;left:-14px;top:-12px;background:#f2b705;color:#121a33;font-size:.78rem;font-weight:800;padding:4px 10px;border-radius:6px;transform:rotate(-3deg)}
+.lp-sec{padding:64px 0}.lp-sec.alt{background:#f6f8fc}.lp-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.lp-eyebrow{color:#b58600;font-weight:800;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}.lp-sec h2{font-size:clamp(1.5rem,3vw,2.1rem);margin:8px 0 12px;color:#121a33}.lp-sec p{color:#4a5578;line-height:1.65}
+.lp-list{list-style:none;padding:0;margin:16px 0 0}.lp-list li{padding:10px 0 10px 30px;position:relative;border-top:1px solid #e3e8f2;color:#121a33}.lp-list li:before{content:"";position:absolute;left:4px;top:15px;width:14px;height:8px;border-left:3px solid #1f3c88;border-bottom:3px solid #1f3c88;transform:rotate(-45deg)}
+.snip{background:#fff;border:1px solid #e3e8f2;border-radius:14px;padding:18px;box-shadow:0 16px 40px rgba(20,42,102,.1)}
+.snip h4{margin:0 0 10px;font-size:.95rem;color:#121a33}.snip .mrow{display:grid;grid-template-columns:1fr 120px 44px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #eef1f7;font-size:.92rem}
+.snip .mb{height:7px;border-radius:9px;background:#eef1f7;overflow:hidden}.snip .mb i{display:block;height:100%;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.snip .lvl{display:flex;align-items:center;gap:8px;margin:14px 0 4px}.snip .lvl span{flex:1;text-align:center;padding:8px 0;border-radius:8px;background:#eef1f7;color:#5a6479;font-weight:700;font-size:.85rem;transition:.4s}.snip .lvl span.on{background:#1f3c88;color:#fff}.snip .lvl em{color:#b58600;font-style:normal;font-weight:800}
+.snip .note{font-size:.82rem;color:#5a6479;margin-top:6px}.snip .rec{display:inline-block;margin-top:12px;padding:7px 12px;border-left:4px solid #f2b705;background:#fffbea;border-radius:6px;font-size:.88rem}
+.lp-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:22px 0 18px}.lp-tabs button{font:inherit;font-weight:700;padding:9px 14px;border-radius:8px;border:1px solid #cfdaf3;background:#fff;color:#1f3c88;cursor:pointer}.lp-tabs button.on{background:#1f3c88;color:#fff;border-color:#1f3c88}
+.lp-pane{display:none}.lp-pane.on{display:grid}.lp-cite{font-size:.8rem;color:#6b7591;margin-top:10px}
+.sq{font-size:.98rem;line-height:1.5}.sq .opt2{display:block;padding:7px 10px;border:1px solid #c9d4ea;border-radius:8px;margin-top:6px}.sq .opt2.ok{border-color:#16a34a;background:#effaf3}.sq .opt2.bad{border-color:#dc2626;background:#fdf2f2}
+.sq .ws{margin-top:10px;padding:10px 12px;border-radius:8px;background:#effaf3;border-left:3px solid #16a34a;font-size:.92rem}.sq .wsx{margin-top:10px;padding:10px 12px;border-radius:8px;background:#fdf2f2;border-left:3px solid #dc2626;font-size:.92rem}
+.mix{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.mix span{padding:6px 10px;border-radius:6px;background:#eaf0fb;color:#1f3c88;font-weight:700;font-size:.82rem}.mix span:nth-child(2n){background:#fff6d6;color:#6b4e00}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}.cal b{aspect-ratio:1;border-radius:6px;background:#eef1f7;display:grid;place-items:center;font-size:.72rem;color:#8a93a8;font-weight:600}.cal b.on{background:#1f3c88;color:#fff}
+.bdg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.bdg button{font:inherit;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;border:1px solid #e3e8f2;border-radius:10px;background:#fff;cursor:pointer;color:#121a33;transition:transform .2s}.bdg button:hover{transform:translateY(-2px)}
+.bdg svg{width:34px;height:34px}.bdg button.lock{filter:grayscale(1);opacity:.45}.bdg small{font-size:.74rem;color:#5a6479}.bdg b{font-size:.85rem}
+.stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.stat3 div{background:#f6f8fc;border-radius:10px;padding:10px;text-align:center}.stat3 b{display:block;font-size:1.3rem;color:#1f3c88}.stat3 small{color:#5a6479;font-size:.78rem}
+.lp-levels{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:22px}.lp-lv{border:1px solid #e3e8f2;border-radius:14px;padding:18px;background:#fff}.lp-lv h3{margin:0 0 4px}.lp-lv p{margin:0 0 12px;font-size:.88rem;min-height:2.8em}
+.lp-lv a{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:8px;background:#f6f8fc;color:#121a33;font-weight:700;text-decoration:none;margin-top:6px}.lp-lv a:hover{background:#1f3c88;color:#fff}.lp-lv a small{font-weight:600;color:inherit;opacity:.7}
+.lp-p1{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:18px;padding:16px 18px;border-radius:12px;background:#fff6d6}
+@media(max-width:900px){.lp-hero .wrap,.lp-split{grid-template-columns:1fr}.lp-levels{grid-template-columns:1fr 1fr}.lp-split .snip{order:2}}
+@media(max-width:520px){.lp-levels{grid-template-columns:1fr}.lp-label{left:8px}.snip .mrow{grid-template-columns:1fr 80px 38px}.lp-p1{flex-direction:column;align-items:flex-start}}
+</style>`;
+  const MEDAL = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 2h3l1 5-3 1zM16 2h-3l-1 5 3 1z" fill="#1f3c88"/><circle cx="12" cy="15" r="7" fill="#f2b705"/><path d="m12 11 1.2 2.6 2.8.3-2.1 1.9.6 2.8L12 17.2l-2.5 1.4.6-2.8-2.1-1.9 2.8-.3z" fill="#fff"/></svg>`;
+  const LVTOP = { p3: "Fractions, money, time", p4: "Decimals, factors, angles", p5: "Ratio, percentage, volume", p6: "Algebra, circles, speed" };
+  const hmain = `${CSS}${HCSS}
+<section class="lp-hero"><div class="wrap">
+  <div>
+    ${crumbs(2, [["Learn", "learn/"], ["Online Practice", ""]])}
+    <h1>Free online practice for P3 to P6</h1>
+    <p class="sub">Maths, Science and English practice that marks every answer straight away, explains the working, and gets harder as your child improves.</p>
+    <ul class="lp-pts"><li>MOE syllabus</li><li>Instant marking</li><li>Parent report</li><li>No sign-up</li></ul>
+    <div class="lp-cta"><a class="p" href="#levels" data-cta="practice-hero-start">Choose a level</a><a class="s" href="report/">Parent report</a></div>
+  </div>
+  <div class="lp-demo" id="lpDemo"><span class="lp-label">Try one now</span><span class="lp-pop" id="lpPop">+10 coins</span>
+    <div class="bar"><span class="tag" id="lpTag"></span><span class="coins"><i></i><b id="lpCoins">0</b></span></div>
+    <div class="q" id="lpQ"></div><div id="lpBody"></div>
+    <div class="row"><button class="go" id="lpGo">Check</button></div>
+    <div class="fb" id="lpFb"></div><div class="dots" id="lpDots"></div>
+  </div>
 </div></section>
-<div class="section white"><div class="wrap">
-  <div class="tp-grid">${Object.keys(LV).map(lv => `<div class="tp-lv"><h3>${LV[lv]}</h3>${Object.keys(SUB).map(sub => `<a href="${lv}-${sub}/">${SUB[sub]}</a>`).join("")}</div>`).join("")}</div>
-  <p style="margin-top:18px"><a href="report/">Parent progress report →</a> · <a href="../">P1 games with Tutu →</a></p>
-</div></div>
-<div class="section"><div class="wrap" style="max-width:860px">
-  <h2>How Tutu Practice works</h2>
-  <ol style="line-height:1.7"><li>Pick your child\'s level and subject, then a topic. Topics that need work are recommended first.</li><li>Answer 10 questions. Each answer is marked instantly with a worked solution, and Maths has a hint button.</li><li>Maths adjusts to your child: it gets harder after three right answers in a row and easier after two wrong ones.</li><li>Earn coins for right answers, keep a daily streak with the 5-question daily challenge, and collect 11 badges.</li><li>Check the parent progress report to see mastery by topic.</li></ol>
-  <h2 style="margin-top:28px">Questions parents ask</h2>
+
+<section class="lp-sec" id="levels"><div class="wrap">
+  <span class="lp-eyebrow">Start here</span><h2>Pick your child’s level</h2>
+  <div class="lp-levels">${Object.keys(LV).map(lv => `<div class="lp-lv"><h3>${LV[lv]}</h3><p>${LVTOP[lv]} and more</p>${Object.keys(SUB).map(sub => `<a href="${lv}-${sub}/">${SUB[sub]}<small>${sub === "maths" ? "Unlimited" : BANK[lv][sub].length + (sub === "english" ? "+ drills" : " Qs")}</small></a>`).join("")}</div>`).join("")}</div>
+  <div class="lp-p1"><span><b>Younger child?</b> Our P1 learning games teach phonics, counting and early science with short lessons and mini games.</span><a href="../" style="font-weight:700;white-space:nowrap">P1 learning games →</a></div>
+</div></section>
+
+<section class="lp-sec alt"><div class="wrap lp-split">
+  <div>
+    <span class="lp-eyebrow">Personalised learning</span><h2>Practice that adjusts to your child</h2>
+    <p>Every Maths topic has three levels. Three right answers in a row moves your child up a level, and two wrong answers moves them back down, so questions are never too easy for long or too hard to try.</p>
+    <ul class="lp-list"><li>Weak topics are recommended first</li><li>Maths questions are generated fresh, so practice never runs out</li><li>Mastery for every topic, updated after each answer</li></ul>
+  </div>
+  <div class="snip" id="snipM"><h4>P5 Maths · your child’s topics</h4>
+    <div class="mrow"><span>Percentage</span><span class="mb"><i data-w="88" style="background:#16a34a"></i></span><b>88%</b></div>
+    <div class="mrow"><span>Ratio</span><span class="mb"><i data-w="71" style="background:#f2b705"></i></span><b>71%</b></div>
+    <div class="mrow"><span>Area of triangle</span><span class="mb"><i data-w="64" style="background:#f2b705"></i></span><b>64%</b></div>
+    <div class="mrow"><span>Fractions: multiply and divide</span><span class="mb"><i data-w="42" style="background:#dc2626"></i></span><b>42%</b></div>
+    <div class="lvl"><span class="on">Level 1</span><em>→</em><span id="lv2">Level 2</span><em>→</em><span id="lv3">Level 3</span></div>
+    <p class="note">Ratio: 3 right in a row, moving up a level</p>
+    <span class="rec"><b>Recommended next:</b> Fractions: multiply and divide</span>
+  </div>
+</div></section>
+
+<section class="lp-sec"><div class="wrap">
+  <span class="lp-eyebrow">Built on learning science</span><h2>Designed the way children remember best</h2>
+  <p style="max-width:720px">Three well-researched study habits are built into every practice set. Tap each one to see it in action.</p>
+  <div class="lp-tabs" id="lpTabs"><button class="on" data-t="0">Practise by answering</button><button data-t="1">Feedback straight away</button><button data-t="2">Mixed, little and often</button></div>
+  <div class="lp-pane on lp-split">
+    <div><h3>Answering questions beats re-reading notes</h3><p>Pulling an answer from memory strengthens it more than reading the same page again. That is why every set is questions, not notes.</p><p class="lp-cite">Research: Roediger &amp; Karpicke (2006), “Test-enhanced learning”, <i>Psychological Science</i>.</p></div>
+    <div class="snip sq"><h4>P4 Science · Question 3 of 10</h4>Which material is the best conductor of heat?<span class="opt2">plastic</span><span class="opt2">wood</span><span class="opt2 ok">metal</span><span class="opt2">cloth</span></div>
+  </div>
+  <div class="lp-pane lp-split">
+    <div><h3>Mistakes are fixed while they are fresh</h3><p>Each answer is marked the moment your child checks it, with the working shown, so a wrong method is corrected before it becomes a habit.</p><p class="lp-cite">Research: Hattie &amp; Timperley (2007), “The power of feedback”, <i>Review of Educational Research</i>.</p></div>
+    <div class="snip sq"><h4>P5 Maths · Percentage</h4>A bag costs $80. It is sold at a 15% discount. What is the sale price?<div class="wsx">Your answer: $12 · Not quite.</div><div class="ws"><b>Answer: $68</b><br>Discount = 15% of $80 = $12; $80 − $12 = $68</div></div>
+  </div>
+  <div class="lp-pane lp-split">
+    <div><h3>Short, mixed sessions every day</h3><p>Spreading practice over days, and mixing topics instead of doing one at a time, helps children remember longer and choose the right method. The 5-question daily challenge does both.</p><p class="lp-cite">Research: Cepeda et al. (2006), <i>Psychological Bulletin</i>; Rohrer &amp; Taylor (2007), <i>Instructional Science</i>.</p></div>
+    <div class="snip"><h4>Today’s challenge · 5 mixed questions</h4><div class="mix"><span>Ratio</span><span>Volume</span><span>Percentage</span><span>Rate</span><span>Average</span></div>
+      <p class="note" style="margin-top:14px">This month</p><div class="cal">${Array.from({ length: 21 }, (_, i) => `<b class="${[1, 2, 3, 5, 6, 7, 8, 9, 12, 13, 14, 15, 16, 17, 19, 20].includes(i) ? "on" : ""}">${i + 1}</b>`).join("")}</div></div>
+  </div>
+</div></section>
+
+<section class="lp-sec alt"><div class="wrap lp-split">
+  <div class="snip"><h4>Badges to collect</h4><div class="bdg" id="lpBdg">${[["First step", "Answer a question"], ["Ten right", "10 right answers"], ["Perfect set", "10 out of 10"], ["3-day streak", "3 days in a row"], ["Top level", "Level 3 in Maths"], ["All-rounder", "All 3 subjects"]].map(([b, s], i) => `<button class="${i > 2 ? "lock" : ""}" title="${s}">${MEDAL}<b>${b}</b><small>${s}</small></button>`).join("")}</div></div>
+  <div>
+    <span class="lp-eyebrow">Rewards</span><h2>Coins, streaks and badges keep them coming back</h2>
+    <p>Children earn coins for every right answer, a bonus for three in a row, and double coins in the daily challenge. Practising on consecutive days builds a streak, and 11 badges mark the milestones.</p>
+    <ul class="lp-list"><li>Fewer coins when a hint is used, so children try first</li><li>Each child in the family has their own coins and badges</li></ul>
+  </div>
+</div></section>
+
+<section class="lp-sec"><div class="wrap lp-split">
+  <div>
+    <span class="lp-eyebrow">For parents</span><h2>See exactly where your child needs help</h2>
+    <p>The parent report lists every topic from weakest to strongest, with mastery, accuracy and the number of questions done. Print it, or bring it to your child’s tutor.</p>
+    <div class="lp-cta" style="margin-top:18px"><a class="p" href="#levels">Start practising</a><a class="s" href="report/" style="color:#1f3c88;border-color:#cfdaf3;background:#fff">Open the report</a></div>
+  </div>
+  <div class="snip" id="snipR"><h4>Parent report · Primary 5</h4>
+    <div class="stat3"><div><b>146</b><small>questions</small></div><div><b>78%</b><small>correct</small></div><div><b>6</b><small>day streak</small></div></div>
+    <div class="mrow"><span>Fractions</span><span class="mb"><i data-w="42" style="background:#dc2626"></i></span><b>42%</b></div>
+    <div class="mrow"><span>Area of triangle</span><span class="mb"><i data-w="64" style="background:#f2b705"></i></span><b>64%</b></div>
+    <div class="mrow"><span>Ratio</span><span class="mb"><i data-w="71" style="background:#f2b705"></i></span><b>71%</b></div>
+    <div class="mrow"><span>Percentage</span><span class="mb"><i data-w="88" style="background:#16a34a"></i></span><b>88%</b></div>
+    <p class="note">Sample report for illustration.</p>
+  </div>
+</div></section>
+
+<section class="lp-sec alt"><div class="wrap" style="max-width:860px">
+  <h2>Questions parents ask</h2>
   <div class="faq-list">${HFAQ.map(([q, a]) => `<details class="faq-d"><summary>${esc(q)}</summary><div class="faq-a"><p>${esc(a)}</p></div></details>`).join("")}</div>
-</div></div>`;
+  <p style="margin-top:20px">Need 1-to-1 help as well? <a href="${up(2)}get-a-tutor/">Get free home tutor profiles in 24 hours →</a></p>
+</div></section>
+<script>(function(){var D=${JSON.stringify(DEMO).replace(/</g, "\\u003c")},i=0,coins=0,pick=null,done=false,$=function(id){return document.getElementById(id)};
+function show(){var d=D[i];done=false;pick=null;$("lpTag").textContent=d.tag;$("lpQ").innerHTML=d.q;$("lpFb").className="fb";$("lpGo").textContent="Check";
+$("lpBody").innerHTML=d.type==="mcq"?'<div class="opts">'+d.o.map(function(o,k){return '<button class="opt" data-k="'+k+'">'+o+"</button>"}).join("")+"</div>":'<input id="lpIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your answer">';
+$("lpDots").innerHTML=D.map(function(_,k){return '<b class="'+(k===i?"on":"")+'"></b>'}).join("");
+[].forEach.call(document.querySelectorAll("#lpBody .opt"),function(b){b.onclick=function(){if(done)return;[].forEach.call(document.querySelectorAll("#lpBody .opt"),function(x){x.classList.remove("sel")});b.classList.add("sel");pick=+b.dataset.k}});
+var inp=$("lpIn");if(inp)inp.onkeydown=function(e){if(e.key==="Enter")$("lpGo").click()}}
+$("lpGo").onclick=function(){var d=D[i];if(done){i=(i+1)%D.length;return show()}var ok;
+if(d.type==="mcq"){if(pick==null)return;ok=pick===d.a;[].forEach.call(document.querySelectorAll("#lpBody .opt"),function(b,k){if(k===d.a)b.classList.add("ok");else if(k===pick)b.classList.add("bad")})}
+else{var v=($("lpIn").value||"").toLowerCase().replace(/\\s+/g,"");if(!v)return;ok=d.ans.indexOf(v)>=0;$("lpIn").disabled=true}
+done=true;$("lpFb").className="fb "+(ok?"ok":"bad");$("lpFb").innerHTML=(ok?"<b>Correct!</b> ":"<b>Not quite.</b> ")+d.sol;$("lpGo").textContent="Next question";
+if(ok){coins+=10;$("lpCoins").textContent=coins;var p=$("lpPop");p.classList.add("show");setTimeout(function(){p.classList.remove("show")},1200)}
+try{if(window.gtag)gtag("event","practice_demo_answer",{ok:ok?1:0})}catch(e){}};
+show();
+var io="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;[].forEach.call(e.target.querySelectorAll(".mb i"),function(b){b.style.width=b.dataset.w+"%"});
+if(e.target.id==="snipM"){setTimeout(function(){$("lv2").classList.add("on")},900);setTimeout(function(){$("lv3").classList.add("on")},1900)}io.unobserve(e.target)})},{threshold:.35}):null;
+["snipM","snipR"].forEach(function(id){var el=$(id);if(io)io.observe(el);else [].forEach.call(el.querySelectorAll(".mb i"),function(b){b.style.width=b.dataset.w+"%"})});
+var tabs=document.querySelectorAll("#lpTabs button"),panes=document.querySelectorAll(".lp-pane"),auto=setInterval(function(){var n=([].indexOf.call(tabs,document.querySelector("#lpTabs .on"))+1)%tabs.length;sel(n)},6000);
+function sel(n){[].forEach.call(tabs,function(t,k){t.classList.toggle("on",k===n)});[].forEach.call(panes,function(p,k){p.classList.toggle("on",k===n)})}
+[].forEach.call(tabs,function(t){t.onclick=function(){clearInterval(auto);sel(+t.dataset.t)}});
+[].forEach.call(document.querySelectorAll("#lpBdg button"),function(b){b.onclick=function(){b.classList.toggle("lock")}});})();</script>`;
   writeOut("learn/practice/index.html", page({ depth: 2, nav: "resources", url: "/learn/practice/",
-    title: "Free P3 to P6 Practice Online: Maths, Science, English | Learn with Tutu",
-    desc: "Free adaptive online practice for Singapore P3 to P6 pupils in Maths, Science and English. Instant marking, worked solutions and a parent progress report. No sign-up.",
-    lds: [crumbLD([["Learn", "/learn/"], ["Practice", "/learn/practice/"]]),
-      { "@context": "https://schema.org", "@type": "CollectionPage", url: BASE + "/learn/practice/", name: "Tutu Practice: free P3 to P6 practice online", publisher: ORG, isAccessibleForFree: true,
+    title: "Free Online Practice for P3 to P6: Maths, Science, English | Tutor Trust SG",
+    desc: "Free online practice for Singapore P3 to P6 pupils in Maths, Science and English. Instant marking, worked solutions, adaptive Maths and a parent progress report. No sign-up.",
+    lds: [crumbLD([["Learn", "/learn/"], ["Online Practice", "/learn/practice/"]]),
+      { "@context": "https://schema.org", "@type": "CollectionPage", url: BASE + "/learn/practice/", name: "Free P3 to P6 online practice", description: "Adaptive online practice for Singapore primary pupils with instant marking, worked solutions and a parent progress report.", inLanguage: "en-SG", publisher: ORG, isAccessibleForFree: true,
         mainEntity: { "@type": "ItemList", itemListElement: pages.map((p, k) => ({ "@type": "ListItem", position: k + 1, url: BASE + p.url, name: p.name + " practice" })) } },
       { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: HFAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }],
     main: hmain }), SRC);
   /* parent report: noindex and not in the sitemap (written directly, not through writeOut) */
   const rmain = `${CSS}
 <section class="page-hero slim"><div class="wrap">
-  ${crumbs(3, [["Learn", "learn/"], ["Practice", "learn/practice/"], ["Parent report", ""]])}
+  ${crumbs(3, [["Learn", "learn/"], ["Online Practice", "learn/practice/"], ["Parent report", ""]])}
   <h1>Parent Progress Report</h1>
   <p>Your child's mastery by topic on this device, from the weakest topic to the strongest.</p>
 </div></section>
@@ -152,6 +294,6 @@ module.exports = ({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, O
 <script src="../practice.js" defer></script>`;
   fs.mkdirSync(path.join(OUT, "learn/practice/report"), { recursive: true });
   fs.writeFileSync(path.join(OUT, "learn/practice/report/index.html"), page({ depth: 3, nav: "resources", url: "/learn/practice/report/", noindex: true,
-    title: "Parent Progress Report | Learn with Tutu", desc: "See your child's practice scores by topic.", main: rmain }));
+    title: "Parent Progress Report | Tutor Trust SG", desc: "See your child's practice scores by topic.", main: rmain }));
   return pages;
 };
