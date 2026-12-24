@@ -145,8 +145,14 @@ module.exports = ({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, w
     const inner = `<span class="n">${i + 1}</span><span><b>${esc(c[0])}</b><small>${esc(c[1])}</small></span><span class="tl-pill ${live ? "tl-free" : "tl-soon"}">${i === here ? "You are here" : live ? "Free · play now" : "Coming soon"}</span>`;
     return live && i !== here ? `<a href="${href || "./"}">${inner}</a>` : `<div class="${live ? "" : "soon"}">${inner}</div>`;
   }).join("");
+  const { ytCard, ytLD, YTJS, YTCSS, P1V } = require(path.join(ROOT, "content/learn/yt.js"))({ BASE, esc });
   const chapterPage = (o) => {
     const depth = o.url.split("/").filter(Boolean).length;
+    /* P1 Maths story videos: the course page lists every one, each chapter page shows its own topics */
+    const vids = !o.cfg.startsWith("p1-maths") ? [] : o.url === "/learn/p1-maths/" ? P1V : P1V.filter(v => v.page && "/learn/p1-maths/" + v.page === o.url);
+    const vidSec = vids.length ? `<div class="section"><div class="wrap" style="max-width:1000px"><style>${YTCSS}</style>
+  <div class="section-head"><h2>${o.url === "/learn/p1-maths/" ? "P1 Maths story lessons with Panda and Bunny" : "Watch the story lesson"}</h2><p class="lead">Short animated stories, about a minute each, that teach a Primary 1 Maths topic. Watch one, then play the game above to practise.</p></div>
+  ${vids.map(ytCard).join("")}</div></div>${YTJS}` : "";
     buildPlay(o.cfg, o.url.slice(1) + "play", o.gameTitle + " | Tutor Trust SG", BASE + o.url);
     const isCourse = o.toCourse === "";
     const main = `${CSS}
@@ -157,6 +163,7 @@ module.exports = ({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, w
   <div class="tl-frame"><iframe src="play/" title="${esc(o.gameTitle)}" allow="autoplay; fullscreen" loading="eager"></iframe></div>
   <p style="margin-top:10px;color:#1d2b53">Turn the sound on. <a href="play/" target="_blank" rel="noopener">Open full screen →</a></p>
 </div></div>
+${vidSec}
 <div class="section white"><div class="wrap">
   <div class="section-head"><h2>What your child learns</h2></div>
   <div class="tl-steps">${o.steps.map(([b, t]) => `<div><b>${esc(b)}</b>${esc(t)}</div>`).join("")}</div>
@@ -173,6 +180,7 @@ ${o.faq ? `<div class="section white"><div class="wrap">
 <div class="section"><div class="wrap"><p>Want a ${esc(o.courseName)} tutor at home? <a href="${up(depth)}get-a-tutor/">Get free tutor profiles in 24 hours →</a></p></div></div>`;
     const lds = [crumbLD(o.crumbs.map(([n], i) => [n, "/" + o.crumbUrls[i]])),
       { "@context": "https://schema.org", "@type": "LearningResource", "@id": BASE + o.url + "#lesson", name: o.h1, url: BASE + o.url, description: o.lead, learningResourceType: ["Interactive lesson", "Game"], educationalLevel: "Primary 1", inLanguage: "en-SG", isAccessibleForFree: true, teaches: o.teaches, provider: ORG }];
+    vids.forEach(v => lds.push(ytLD(v, o.url)));
     if (o.faq) lds.push({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: o.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) });
     writeOut(o.url.slice(1) + "index.html", page({ depth, nav: "resources", url: o.url, title: o.title, desc: o.desc, lds, main }), ["content/learn/engine.js", `content/learn/chapters/${o.cfg}.js`]);
   };
