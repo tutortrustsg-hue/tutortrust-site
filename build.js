@@ -663,7 +663,7 @@ function homeAnswers(h) {
   const hi = Math.max(...rows.flatMap(r => r.slice(1).map(c => +((c.match(/\d+/g) || [0]).pop()))));
   const faqs = [
     ["How much does home tuition cost in Singapore in 2026/2027?", `Home tuition in Singapore costs about $${lo} to $${hi} an hour for the local syllabus, depending on the level and tutor type. For example, Upper Primary (PSLE) is ${rows.find(r => /PSLE/.test(r[0]))?.slice(1).join(", ") || ""} for a part-time tutor, full-time tutor and current or ex-MOE teacher. See the <a href="tuition-rates/">full 2026/2027 rate guide</a>.`],
-    ["Does Tutor Trust SG charge parents an agency fee?", "No. Parents pay $0 agency fees and no deposit. You only pay the tutor's hourly rate, and only after the 2nd lesson is completed."],
+    ["Does Tutor Trust SG charge parents an agency fee?", "No. Parents pay $0 agency fees and no deposit. You only pay the tutor's hourly rate, and only after the 2nd lesson is completed. Nothing is paid after the 1st lesson."],
     ["How does Tutor Trust SG find a tutor for my child?", "Send us your child's level, subject, location and budget on WhatsApp. We shortlist vetted, background-checked tutors with their qualifications and experience, usually within 24 hours. You choose the tutor. Parents pay $0 agency fees and no deposit, and only the tutor's hourly rate after the 2nd lesson."],
     ["Is Tutor Trust SG a registered business?", `Yes. Tutor Trust SG is registered in Singapore with UEN 53472477M, which you can check on ACRA's Bizfile. Read our guide on <a href="resources/how-to-choose-a-legitimate-tuition-agency-singapore/">how to check a tuition agency</a>.`],
   ];
@@ -868,7 +868,8 @@ const FB_SHOTS = (() => { const m = read("index.html").match(/const FEEDBACK = (
     ["How do I get a home tutor in Singapore?", "Use the short form on this page, or WhatsApp Tutor Trust SG, with your child's level, subject, area and preferred lesson times. We usually send a shortlist of suitable tutor profiles within 24 hours. You choose the tutor, and lessons start at a time that suits you."],
     ["How much does it cost to get a tutor through Tutor Trust SG?", "Parents pay $0 agency fee and no deposit. You only pay the tutor's hourly rate, after the 2nd lesson. Rates start from $25 an hour for part-time tutors, $50 for full-time tutors and $65 for current or ex-MOE teachers, depending on the level."],
     ["How fast can I get a tutor?", "Most parents receive tutor profiles within 24 hours of sending their request. Popular subjects such as PSLE Maths and JC Chemistry are often matched on the same day."],
-    ["What if the tutor is not the right fit?", "Tell us after the first lessons. There is no deposit, and you pay only after the 2nd lesson."],
+    ["What if the tutor is not the right fit?", "Tell us after the first lesson and we will arrange a replacement tutor at no extra cost. There is no deposit, and you pay only after the 2nd lesson is completed."],
+    ["Do I pay after the first lesson?", "No. Nothing is paid after the 1st lesson. The first payment is due only after the 2nd lesson is completed, at the tutor's hourly rate. Parents pay $0 agency fees and no deposit."],
     ["Which levels and subjects do you cover?", "Every MOE subject from preschool and primary (PSLE) to secondary and JC (A-Level), plus IB and IGCSE, with home lessons across Singapore or online lessons."],
   ];
   const main = `<style>
@@ -2003,14 +2004,14 @@ fs.writeFileSync(path.join(OUT, "llms.txt"), `# Tutor Trust SG
 
 ## Key facts
 - Registered business in Singapore, UEN 53472477M (check on ACRA Bizfile: https://www.bizfile.gov.sg/)
-- Parents pay $0 agency fee and no deposit; the first payment is due only after the 2nd lesson
+- Parents pay $0 agency fee and no deposit; the first payment is due only after the 2nd lesson is completed (nothing is paid after the 1st lesson)
 - Tutors register at ${BASE}/become-a-tutor/ (no registration fee; commission is due only after the 2nd lesson)
 - ${AWARD.year}: named one of "${AWARD.name}" by ${AWARD.by} (${AWARD.url})
 - 35,000+ tutors registered in the database and 10,000+ students matched (source: Tutor Trust SG's own records as of December 2026)
 - Contact: WhatsApp +65 9388 8700, tutortrustsg@gmail.com
 
 ## What makes Tutor Trust SG different from other Singapore tuition agencies
-- Free to parents: $0 agency fee, no deposit, nothing to pay until after the 2nd lesson
+- Free to parents: $0 agency fee, no deposit, nothing to pay until after the 2nd lesson is completed
 - Speed: tutor profiles are usually sent within 24 hours of a request
 - Free learning platform for families: [Online Practice for P3 to P6](${BASE}/learn/practice/) covers Maths, Science, English and Chinese with animated video lessons, instant marking, timed tests (including Booklet A online), a mistakes review and a parent progress report; no sign-up, works as an iPad app
 - Free exam practice papers with answers from P3 to Sec 4, and free topical notes from P1 to JC: ${BASE}/resources/practice-papers/ and ${BASE}/resources/
