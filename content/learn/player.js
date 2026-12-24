@@ -124,30 +124,82 @@
 .tv-chalk{font-size:3.9cqw}.tv-chalk .tv-qq{font-size:4cqw}.tv-opts{grid-template-columns:1fr}.tv-opt{font-size:3.7cqw;padding:2cqw 2.6cqw}.tv-skip{font-size:3.2cqw}
 .tv-stamp b{font-size:8cqw}.tv-stamp small{font-size:3.6cqw}.tv-end h3{font-size:8cqw}.tv-end p{font-size:3.8cqw}.tv-endb button{font-size:3.7cqw;padding:2.2cqw 3.6cqw}
 .tv-warn svg{width:20cqw;height:20cqw}.tv-poster b{font-size:5.6cqw}.tv-poster i{width:22cqw;height:22cqw}.tv-go{margin-left:0;width:100%}}
+
+/* ---------- soft 3D look (Panda and Bunny, like the YouTube story lessons) ---------- */
+.tv-stage{background:#cfe6f6;border-radius:28px;box-shadow:0 24px 60px rgba(40,34,96,.22),0 2px 0 rgba(255,255,255,.6) inset}
+.tv-bg{background:url(/images/learn/stage/playroom.webp) center/cover;transform:scale(1.04)}
+.tv-glow{position:absolute;inset:0;background:radial-gradient(120% 80% at 70% 30%,rgba(255,255,255,.28),transparent 60%),linear-gradient(180deg,rgba(255,244,230,.18),rgba(40,30,80,.10))}
+.tv-board{left:26%;right:3%;top:5%;bottom:27%;background:linear-gradient(180deg,rgba(255,255,255,.93),rgba(255,255,255,.84));-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-radius:30px;border:1.5px solid rgba(255,255,255,.9);box-shadow:0 2px 0 #fff inset,0 -6px 18px rgba(124,92,255,.06) inset,0 22px 44px rgba(46,36,110,.20)}
+.tv-board.chalk{background:radial-gradient(120% 90% at 30% 15%,#3f8a78,#2b6157 60%,#21504a);border:0;border-radius:30px;box-shadow:inset 0 0 0 10px #e2a86a,inset 0 0 0 13px #c98b4b,inset 0 3px 0 13px rgba(255,255,255,.25),inset 0 0 50px rgba(0,0,0,.25),0 22px 44px rgba(46,36,110,.22)}
+.tv-pip{left:0;bottom:0;width:25.5%;z-index:3;filter:drop-shadow(0 14px 16px rgba(40,30,80,.28))}
+.tv-pip .tvc,.tv-bun .tvc{width:100%;height:auto;display:block}
+.tv-bun{position:absolute;right:.5%;bottom:0;width:15%;z-index:3;filter:drop-shadow(0 12px 14px rgba(40,30,80,.25))}
+.tv-q{left:20%;top:30%;background:linear-gradient(#fff,#f1ecff);box-shadow:0 8px 18px rgba(46,36,110,.22)}
+.tv-bubble{left:26%;right:16.5%;bottom:3.2%;height:19%;border-radius:24px;background:linear-gradient(180deg,#fff,#f7f5ff);box-shadow:0 2px 0 #fff inset,0 14px 30px rgba(46,36,110,.20);padding-top:1.2cqw}
+.tv-bubble::before{border-right-color:#fff}
+.tv-who{position:absolute;left:2cqw;top:-1.5cqw;background:linear-gradient(#8b6dff,#6a4dff);color:#fff;font-weight:600;font-size:1.6cqw;line-height:1;padding:.6cqw 1.5cqw;border-radius:99px;box-shadow:0 4px 10px rgba(106,77,255,.35)}
+.tv-bubble .w.c{background:#ffe27a;box-shadow:0 0 0 2px #ffe27a}
+.tv-poster{background:linear-gradient(180deg,rgba(30,24,70,.05),rgba(30,24,70,.38));-webkit-backdrop-filter:none;backdrop-filter:none}
+.tv-poster i{background:radial-gradient(circle at 35% 28%,#fff3b8 0 12%,#ffd54a 38%,#ffb81f 100%);box-shadow:0 10px 0 #e09a12,0 22px 40px rgba(0,0,0,.28),inset 0 -6px 12px rgba(200,110,0,.25)}
+.tv-poster b{font-size:3.8cqw;letter-spacing:.01em;text-shadow:0 3px 0 rgba(0,0,0,.12),0 6px 20px rgba(0,0,0,.35)}
+.tv-ttl small{background:linear-gradient(#8b6dff,#6a4dff);box-shadow:0 5px 14px rgba(106,77,255,.35)}
+.tv-ttl h3{font-size:6.6cqw;color:#ff6a3d;text-shadow:0 .35cqw 0 #fff,.35cqw 0 0 #fff,-.35cqw 0 0 #fff,0 -.35cqw 0 #fff,.25cqw .25cqw 0 #fff,-.25cqw .25cqw 0 #fff,0 1.2cqw 1.6cqw rgba(60,30,90,.25)}
+.tv-ttl p{color:#4b4f6b}
+.tv-h{color:#6a4dff}
+.tv-card{background:linear-gradient(180deg,#fff,#f4f6ff);border-radius:20px;box-shadow:0 2px 0 #fff inset,0 8px 18px rgba(46,36,110,.10)}
+.tv-card i{background-image:radial-gradient(circle at 35% 28%,rgba(255,255,255,.55),transparent 45%)!important;box-shadow:0 4px 8px rgba(0,0,0,.15),inset 0 -3px 6px rgba(0,0,0,.12)}
+.tv-opt{border-radius:20px;background:linear-gradient(180deg,#fff,#eef2ff);box-shadow:0 6px 0 #c6cdea,0 12px 20px rgba(0,0,0,.18)}
+.tv-opt:hover{background:linear-gradient(180deg,#fffdf2,#fff3c4)}
+.tv-opt.ok{background:linear-gradient(180deg,#d6ffe9,#a6efc8);box-shadow:0 6px 0 #5cc794,0 12px 20px rgba(0,0,0,.18)}
+.tv-opt.no{background:linear-gradient(180deg,#ffe8e1,#ffc9ba);box-shadow:0 6px 0 #ef9479,0 12px 20px rgba(0,0,0,.18)}
+.tv-stamp b{background:radial-gradient(circle at 30% 25%,#fff3b8 0 10%,#ffd54a 40%,#ffbd2e);box-shadow:0 8px 0 #e09a12,0 18px 30px rgba(0,0,0,.18);border-radius:26px}
+.tv-endb .p{background:linear-gradient(#ff8a66,#ff6a3d);box-shadow:0 6px 0 #d9502c,0 12px 22px rgba(255,106,61,.35)}
+.tv-endb button{border-radius:20px}
+.tv-ib{background:linear-gradient(#fff,#eef2ff);box-shadow:0 3px 0 #d3daf0,0 6px 14px rgba(46,36,110,.10)}
+.tv-pp{background:radial-gradient(circle at 35% 28%,#ffb39c,#ff6a3d 55%)!important;box-shadow:0 5px 0 #d9502c,0 10px 20px rgba(255,106,61,.35)}
+.tv-go{border-radius:18px;background:linear-gradient(#3a5bd0,#1f3c88);box-shadow:0 5px 0 #142a66,0 10px 20px rgba(31,60,136,.3)}
+.tv-prog{height:10px;background:#e8ecf7;box-shadow:inset 0 1px 2px rgba(0,0,0,.08)}
+.tv-chap button{border-radius:99px}
+@media(max-width:620px){
+.tv-bg{background-position:30% center}
+.tv-board{left:2.5%;right:2.5%;top:3%;bottom:33%}
+.tv-pip{width:31%}.tv-bun{width:19%}
+.tv-bubble{left:31%;right:19%;height:26%;padding-top:2.4cqw}
+.tv-who{font-size:3cqw;top:-2.6cqw;padding:1cqw 2.4cqw}}
+
+.tv-soft :is(circle,rect,ellipse,path,polygon,polyline){filter:url(#tvSoft)}
+.tv-poster{flex-direction:row;justify-content:center;align-items:flex-end;gap:1.6cqw;padding:0 0 18.5% 23%}
+.tv-poster i{width:11cqw;height:11cqw}
+.tv-poster b{font-size:3.4cqw;margin-bottom:3cqw;color:#3b2f7a;text-shadow:none}
+.tv-stage:has(.tv-poster) .tv-bubble,.tv-stage:has(.tv-poster) .tv-who{opacity:0}
+.tv-stage:has(.tv-poster) .tv-ttl{margin-top:-10cqw}
+@media(max-width:620px){.tv-q{top:auto;left:26%;bottom:29%}
+.tv-poster{padding:0 0 46% 0}.tv-poster i{width:18cqw;height:18cqw}.tv-poster b{font-size:5cqw;margin-bottom:5cqw}.tv-stage:has(.tv-poster) .tv-ttl{margin-top:-22cqw}}
+
+.tv-meter{position:absolute;left:2.2%;top:4%;z-index:4;display:flex;gap:.6cqw;background:rgba(255,255,255,.75);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:.7cqw 1cqw;border-radius:99px;box-shadow:0 6px 16px rgba(46,36,110,.18)}
+.tv-meter i{width:3.2cqw;height:3.2cqw;background:#d6dbea;clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);transition:background .3s}
+.tv-meter i.on{background:radial-gradient(circle at 40% 30%,#fff6c2,#ffc83d 45%,#f0a500);animation:tvStarPop .6s cubic-bezier(.2,1.8,.4,1)}
+@keyframes tvStarPop{0%{transform:scale(.3)}60%{transform:scale(1.5)}}
+.tv-who.b{background:linear-gradient(#ff9cc0,#ff6fa3);box-shadow:0 4px 10px rgba(255,111,163,.35)}
+.bsay .tv-bubble::before{left:auto;right:-13px;border-right-color:transparent;border-left:14px solid #fff}
+.tv-tap{cursor:pointer}.tv-tap .ck{opacity:0;transform:translateY(-120px)}.tv-tap.full .ck{opacity:1;transform:none;transition:transform .55s cubic-bezier(.3,1.5,.5,1),opacity .2s}
+.tv-tap.full .ck:nth-of-type(2){transition-delay:.12s}.tv-tap.full .ck:nth-of-type(3){transition-delay:.24s}
+.tv-tap .ring{opacity:0}.tapping .tv-tap:not(.full) .ring{opacity:1;animation:tvRing 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes tvRing{50%{transform:scale(1.08);opacity:.5}}
+.tv-tap .lab{opacity:0}.tv-tap.full .lab{opacity:1;transition:opacity .3s .5s}
+.tv-tap:hover:not(.full) ellipse{filter:brightness(1.03)}
+.tv-guess{display:flex;flex-direction:column;height:100%;justify-content:center;gap:1.2cqw}.tv-guess .tv-viz{height:auto;flex:none}
+.tv-opts.g3{grid-template-columns:repeat(3,1fr);gap:2cqw}.tv-opts.g3 .tv-opt{text-align:center;font-size:4.6cqw;font-weight:700;padding:1.6cqw 0;border-radius:24px}
+.tv .tv-opt{font-size:2.6cqw!important;font-weight:600!important}.tv .tv-opts.g3 .tv-opt{font-size:4.6cqw!important;font-weight:700!important}
+@media(max-width:620px){.tv-meter i{width:5cqw;height:5cqw}.tv .tv-opt{font-size:3.9cqw!important}.tv .tv-opts.g3 .tv-opt{font-size:7cqw!important}}
 `;
 
-  /* ---------------- Pip the owl (original character) ---------------- */
-  var PIP = '<svg viewBox="0 0 200 236" aria-hidden="true"><ellipse cx="100" cy="228" rx="56" ry="7" fill="rgba(29,43,83,.14)"/><g class="pip-body">' +
-    '<path class="pip-wl" d="M44 118c-28 20-30 58-10 80 10-8 20-24 22-44z" fill="#4351d4"/>' +
-    '<path class="pip-wr" d="M156 118c28 20 30 58 10 80-10-8-20-24-22-44z" fill="#4351d4"/>' +
-    '<ellipse cx="78" cy="221" rx="13" ry="6" fill="#ff9f1c"/><ellipse cx="122" cy="221" rx="13" ry="6" fill="#ff9f1c"/>' +
-    '<path d="M100 52c44 0 70 36 70 88 0 50-30 80-70 80s-70-30-70-80c0-52 26-88 70-88z" fill="#5b6cff"/>' +
-    '<path d="M46 66l-6-30 30 20zM154 66l6-30-30 20z" fill="#5b6cff"/>' +
-    '<ellipse cx="100" cy="165" rx="42" ry="46" fill="#ffe7a8"/><path d="M84 150q8 7 16 0q8 7 16 0M78 170q11 8 22 0q11 8 22 0M86 190q7 6 14 0q7 6 14 0" fill="none" stroke="#f2c96a" stroke-width="3" stroke-linecap="round"/>' +
-    '<circle cx="72" cy="112" r="27" fill="#fff"/><circle cx="128" cy="112" r="27" fill="#fff"/>' +
-    '<g class="pip-eyes"><circle cx="76" cy="114" r="12" fill="#1d2b53"/><circle cx="132" cy="114" r="12" fill="#1d2b53"/><circle cx="80" cy="109" r="4" fill="#fff"/><circle cx="136" cy="109" r="4" fill="#fff"/></g>' +
-    '<ellipse class="pip-lid" cx="72" cy="112" rx="28" ry="28" fill="#5b6cff"/><ellipse class="pip-lid" cx="128" cy="112" rx="28" ry="28" fill="#5b6cff"/>' +
-    '<circle cx="58" cy="142" r="8" fill="#ff8fb1" opacity=".55"/><circle cx="142" cy="142" r="8" fill="#ff8fb1" opacity=".55"/>' +
-    '<path d="M88 132h24l-12 13z" fill="#ff9f1c"/><path class="pip-jaw" d="M92 144h16l-8 7z" fill="#f07f00"/>' +
-    '<path d="M100 26l46 16-46 16-46-16z" fill="#1d2b53"/><rect x="80" y="42" width="40" height="14" rx="3" fill="#1d2b53"/><g class="pip-tassel"><path d="M138 44v22" stroke="#f2b705" stroke-width="4" stroke-linecap="round"/><circle cx="138" cy="69" r="5" fill="#f2b705"/></g>' +
-    "</g></svg>";
-  var BG = '<svg class="tv-bg" viewBox="0 0 960 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
-    '<g transform="translate(870 70)"><g class="tv-sunr">' + Array.from({ length: 12 }, function (_, i) { return '<rect x="-4" y="-62" width="8" height="18" rx="4" fill="#ffd45c" transform="rotate(' + i * 30 + ')"/>'; }).join("") + '</g><circle r="34" fill="#ffd45c"/></g>' +
-    '<g class="tv-cl"><ellipse cx="0" cy="90" rx="60" ry="22" fill="#fff" opacity=".9"/><ellipse cx="35" cy="76" rx="38" ry="24" fill="#fff" opacity=".9"/></g>' +
-    '<g class="tv-cl tv-cl2"><ellipse cx="0" cy="190" rx="48" ry="16" fill="#fff" opacity=".8"/><ellipse cx="26" cy="180" rx="28" ry="18" fill="#fff" opacity=".8"/></g>' +
-    '<g class="tv-cl tv-cl3"><ellipse cx="0" cy="40" rx="40" ry="14" fill="#fff" opacity=".85"/><ellipse cx="22" cy="31" rx="24" ry="15" fill="#fff" opacity=".85"/></g>' +
-    '<path d="M0 520q180-70 360-20t360-10 240 0V600H0z" fill="#9fdc8c"/><path d="M0 560q220-50 480-10t480-30V600H0z" fill="#7fcf74"/>' +
-    '<g fill="#5fb85a"><circle cx="70" cy="545" r="16"/><circle cx="92" cy="540" r="20"/><circle cx="890" cy="548" r="18"/><circle cx="912" cy="540" r="14"/></g></svg>';
+  /* ---------------- Panda (teacher) and Bunny (sidekick): soft 3D clips, the same characters as the YouTube story lessons ---------------- */
+  var IMG = "/images/learn/stage/";
+  var PIP = '<img class="tvc" src="' + IMG + 'panda-idle.webp" alt="" width="241" height="280">';
+  var BUN = '<img class="tvc" src="' + IMG + 'bunny-idle.webp" alt="" width="241" height="280">';
+  function preload() { ["panda-talk", "panda-point", "panda-cheer", "bunny-talk", "bunny-yay", "bunny-oh"].forEach(function (n) { var im = new Image(); im.src = IMG + n + ".webp"; }); }
+  var BG = '<div class="tv-bg" aria-hidden="true"></div><div class="tv-glow" aria-hidden="true"></div>';
   var ICON = {
     play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg>',
     pause: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>',
@@ -190,19 +242,58 @@
     return { o: out, a: out.indexOf(right) };
   }
 
+
+  /* ---------------- story lessons: short lines, Panda and Bunny take turns, something to tap every few seconds ---------------- */
+  var COOKIE = function (x, y, r, cls) { return '<g class="' + (cls || "") + '"><circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#d99a52"/><circle cx="' + (x - r * .35) + '" cy="' + (y - r * .25) + '" r="' + r * .16 + '" fill="#6b3e1e"/><circle cx="' + (x + r * .3) + '" cy="' + (y - r * .05) + '" r="' + r * .14 + '" fill="#6b3e1e"/><circle cx="' + (x - r * .05) + '" cy="' + (y + r * .38) + '" r="' + r * .15 + '" fill="#6b3e1e"/></g>'; };
+  var PLATE = function (x, y, rx) { return '<ellipse cx="' + x + '" cy="' + (y + 6) + '" rx="' + rx + '" ry="' + rx * .3 + '" fill="#d9def0"/><ellipse cx="' + x + '" cy="' + y + '" rx="' + rx + '" ry="' + rx * .32 + '" fill="#fff" stroke="#e3e8f6" stroke-width="3"/>'; };
+  var SOFT = '<defs><filter id="tvSoft" x="-10%" y="-10%" width="120%" height="130%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="b"/><feSpecularLighting in="b" surfaceScale="3" specularConstant=".55" specularExponent="16" lighting-color="#fff" result="sp"><feDistantLight azimuth="235" elevation="52"/></feSpecularLighting><feComposite in="sp" in2="SourceAlpha" operator="in" result="hl"/><feComposite in="SourceGraphic" in2="hl" operator="arithmetic" k2="1" k3=".55"/><feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#2e246e" flood-opacity=".18"/></filter></defs>';
+  var STORY = {
+    "p3-mul": function () {
+      var plates = [0, 1, 2, 3].map(function (k) { var x = 90 + k * 140, y = 228;
+        return '<g class="tv-tap" data-k="' + k + '"><ellipse class="ring" cx="' + x + '" cy="' + y + '" rx="70" ry="30" fill="none" stroke="#7c5cff" stroke-width="4" stroke-dasharray="10 9"/>' + PLATE(x, y, 58) +
+          COOKIE(x - 24, y - 12, 18, "ck") + COOKIE(x + 24, y - 12, 18, "ck") + COOKIE(x, y - 34, 18, "ck") +
+          '<text class="tt lab" x="' + x + '" y="' + (y + 64) + '" text-anchor="middle" font-size="30" fill="#7c5cff">' + (3 * (k + 1)) + "</text></g>"; }).join("");
+      var five = [0, 1, 2, 3, 4].map(function (k) { var x = 70 + k * 115, y = 120; return PLATE(x, y, 44) + COOKIE(x - 15, y - 10, 15) + COOKIE(x + 15, y - 10, 15); }).join("");
+      return [
+        { name: "Party!", html: '<div class="tv-ttl"><small>P3 Maths · Multiplication</small><h3>Bunny\u2019s Cookie Party</h3><p>Help Bunny get ready!</p></div>',
+          beats: [{ who: "B", say: "Panda! My party starts soon!", pose: "wave", bun: "bunny-yay", fx: "tada" },
+            { who: "P", say: "Yay, a party! What do you need?", pose: "look" },
+            { who: "B", say: "Cookies! Lots and lots of cookies!", bun: "bunny-yay" }] },
+        { name: "Fill the plates", html: '<svg class="tv-viz" viewBox="0 0 600 340">' + SOFT + '<text class="tt" x="22" y="44" font-size="26" fill="#5a6479">4 plates</text>' +
+            '<g data-x="2"><text class="tt cnt" x="300" y="92" text-anchor="middle" font-size="76" fill="#ff6a3d">?</text></g>' +
+            '<g data-b="2" class="a-pop"><rect x="150" y="34" width="300" height="78" rx="39" fill="#ffd54a"/><text class="tt" x="300" y="92" text-anchor="middle" font-size="54" fill="#1d2b53">4 × 3 = 12</text></g>' +
+            '<g class="tv-soft">' + plates + "</g></svg>",
+          beats: [{ who: "B", say: "I have 4 plates.", bun: "bunny-talk" },
+            { who: "P", say: "Let's put 3 cookies on each plate. Tap a plate!", pose: "point",
+              tap: function (b, done, H) { var n = 0, cnt = b.querySelector(".cnt"); b.classList.add("tapping");
+                [].forEach.call(b.querySelectorAll(".tv-tap"), function (g) { g.onclick = function () { if (g.classList.contains("full")) return; g.classList.add("full"); n++;
+                  cnt.textContent = 3 * n; H.fx("pop"); H.say(["Three!", "Six!", "Nine!", "Twelve!"][n - 1], "P");
+                  if (n === 4) { b.classList.remove("tapping"); setTimeout(done, 1500); } }; }); } },
+            { who: "P", say: "4 groups of 3 make 12.", pose: "point" },
+            { who: "B", say: "4 times 3 is 12! That's multiplication!", pose: "cheer", bun: "bunny-yay", fx: "tada", conf: true, star: true }] },
+        { name: "Quick guess", html: '<div class="tv-guess"><svg class="tv-viz" viewBox="0 0 600 175">' + SOFT + '<g class="tv-soft">' + five + '</g><text class="tt" x="300" y="172" text-anchor="middle" font-size="24" fill="#5a6479">5 plates · 2 cookies on each</text></svg>' +
+            '<div class="tv-opts g3">' + ["7", "10", "52"].map(function (o, i) { return '<button class="tv-opt" data-i="' + i + '">' + o + "</button>"; }).join("") + "</div></div>",
+          wait: { a: 1, free: true, ok: "Yes! 5 groups of 2 make 10!", no: "Let's count by twos. 2, 4, 6, 8, 10!" },
+          beats: [{ who: "B", say: "Oh! More friends are coming!", bun: "bunny-oh", fx: "whoosh" },
+            { who: "B", say: "Now I have 5 plates, with 2 cookies each.", bun: "bunny-talk" },
+            { who: "P", say: "How many cookies? Tap your guess!", pose: "think", act: function (b) { [].forEach.call(b.querySelectorAll(".tv-opt"), function (o, i) { setTimeout(function () { o.classList.add("on"); }, 150 + i * 160); }); } }] }
+      ];
+    }
+  };
+
   /* ---------------- the scenes of one lesson ---------------- */
   function build(t, X) {
     var L = X.LEARN[t.id], ex = X.G[t.id].g(1), sc = [], idea = sentences(L[0]), oops = sentences(L[1]);
-    var hi = pick(["Hi there! I'm Pip.", "Hello, friend! It's me, Pip.", "Hey! Pip here. Ready to learn?"]);
+    var hi = pick(["Hi there! I'm Panda, and this is Bunny.", "Hello, friend! It's Panda and Bunny.", "Hey! Panda here, with my friend Bunny. Ready to learn?"]);
     var li = 0, title = t.name.split(" ").map(function (w) { return '<span style="white-space:nowrap;animation:none">' + w.split("").map(function (ch) { return '<span style="animation-delay:' + (li++ * 0.04).toFixed(2) + 's">' + esc(ch) + "</span>"; }).join("") + "</span>"; }).join(" ");
-    sc.push({ name: "Hello", html: '<div class="tv-ttl"><small>' + esc(X.levelName) + " " + esc(X.subjectName) + "</small><h3>" + title + "</h3><p>A short lesson with Pip</p></div>",
+    sc.push({ name: "Hello", html: '<div class="tv-ttl"><small>' + esc(X.levelName) + " " + esc(X.subjectName) + "</small><h3>" + title + "</h3><p>A story lesson with Panda and Bunny</p></div>",
       beats: [{ say: hi, pose: "wave", fx: "tada" }, { say: "Today, we're learning about " + t.name.toLowerCase().replace(/^p\d /, "") + ". Let's go!", pose: "look" }] });
     while (idea.length > 3) { idea[idea.length - 2] += " " + idea.pop(); }
     var COL = ["#ff7a59", "#2fbf9b", "#7c5cff"];
     sc.push({ name: "Big idea", html: '<div><p class="tv-h">The big idea</p>' + idea.map(function (s, i) { return '<div class="tv-card a-left" data-b="' + i + '"><i style="background:' + COL[i] + '">' + (i + 1) + "</i><span>" + esc(s) + "</span></div>"; }).join("") + "</div>",
       beats: idea.map(function (s, i) { return { say: s, pose: i % 2 ? "look" : "point", fx: "pop" }; }) });
     var v = VIZ[t.id] && VIZ[t.id]();
-    if (v) sc.push({ name: "See it", html: '<svg class="tv-viz" viewBox="0 0 600 340">' + v.svg + "</svg>", beats: v.beats.map(function (s, i) { return { say: s, pose: i === v.beats.length - 1 ? "cheer" : i % 2 ? "look" : "point", fx: "pop" }; }) });
+    if (v) sc.push({ name: "See it", html: '<svg class="tv-viz" viewBox="0 0 600 340"><defs><filter id="tvSoft" x="-10%" y="-10%" width="120%" height="130%"><feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="b"/><feSpecularLighting in="b" surfaceScale="3" specularConstant=".55" specularExponent="16" lighting-color="#fff" result="sp"><feDistantLight azimuth="235" elevation="52"/></feSpecularLighting><feComposite in="sp" in2="SourceAlpha" operator="in" result="hl"/><feComposite in="SourceGraphic" in2="hl" operator="arithmetic" k2="1" k3=".55"/><feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#2e246e" flood-opacity=".18"/></filter></defs><g class="tv-soft">' + v.svg + "</g></svg>", beats: v.beats.map(function (s, i) { return { say: s, pose: i === v.beats.length - 1 ? "cheer" : i % 2 ? "look" : "point", fx: "pop" }; }) });
     var ch = choices(ex, X, t.id), q = X.exQPlain(ex);
     if (ch) sc.push({ name: "Your turn", board: "chalk", html: '<div class="tv-chalk"><div class="tv-qq">' + q + '</div><div class="tv-opts">' + ch.o.map(function (o, i) { return '<button class="tv-opt" data-i="' + i + '">' + o + "</button>"; }).join("") + '</div><button class="tv-skip" hidden>Show me how</button></div>',
       beats: [{ say: pick(["Your turn!", "Now you try!", "Let's see what you think!"]) + " " + X.sayText(ex.t), pose: "think" }, { say: "Tap the answer you think is right.", pose: "think", act: function (b) { [].forEach.call(b.querySelectorAll(".tv-opt"), function (o, i) { setTimeout(function () { o.classList.add("on"); }, i * 120); }); b.querySelector(".tv-skip").hidden = false; } }],
@@ -219,6 +310,14 @@
       beats: oops.map(function (s, i) { return { say: (i ? "" : pick(["Watch out! ", "Careful! ", "Here's a tip. "])) + s, pose: i ? "look" : "oops", fx: i ? "pop" : "oops" }; }) });
     sc.push({ name: "Great job", end: true, html: '<div class="tv-end"><div class="tv-stars">' + ICON.star + ICON.star + ICON.star + '</div><h3>Great job!</h3><p>You finished the lesson. Now show what you know!</p><div class="tv-endb"><button class="p" data-e="go">Start practising</button><button data-e="again">Watch again</button><button data-e="all">All lessons</button></div></div>',
       beats: [{ say: pick(["Great job! You're ready to practise.", "Awesome work! Now let's practise.", "You did it! Time to practise."]), pose: "cheer", fx: "tada", conf: true }] });
+    if (STORY[t.id]) { var g = {}; sc.forEach(function (x) { g[x.name] = x; });
+      var yt = g["Your turn"]; if (yt.wait) yt.wait.ok = pick(["Yes! You're a multiplication star!", "Correct! Bunny is so happy!"]);
+      yt.beats[0].who = "P"; yt.beats[1].who = "B"; yt.beats[1].say = "You can do it! Tap your answer.";
+      if (g["How to solve"]) g["How to solve"].ifWrong = true; g["Answer"].ifWrong = true;
+      var end = g["Great job"]; end.name = "Party time"; end.html = end.html.replace("<h3>Great job!</h3>", "<h3>Party time!</h3>").replace("You finished the lesson. Now show what you know!", "You helped Bunny's party. Now try 10 quick questions!");
+      end.beats = [{ who: "B", say: "Thank you for helping my party!", bun: "bunny-yay", fx: "tada", conf: true, act: function (b) { [].forEach.call(document.querySelectorAll(".tv-meter i"), function (m) { m.classList.add("on"); }); } },
+        { who: "P", say: "You're ready to practise. Let's go!", pose: "cheer" }];
+      sc = STORY[t.id]().concat([yt].concat(g["How to solve"] ? [g["How to solve"]] : [], [g["Answer"], end])); }
     return sc;
   }
 
@@ -227,13 +326,19 @@
     addCSS(); loadFont();
     var scenes = build(t, X), S = { i: 0, b: 0, playing: false, tok: 0, muted: false, done: {} }, syn = window.speechSynthesis;
     root.innerHTML = '<div class="tv"><div class="tv-top"><b>' + esc(t.name) + "</b><span>Video lesson · about " + Math.max(1, Math.round(scenes.length * 0.3)) + " min</span></div>" +
-      '<div class="tv-stage">' + BG + '<div class="tv-board"></div><div class="tv-pip">' + PIP + '</div><div class="tv-q">?</div><div class="tv-bubble"><p></p></div>' +
+      '<div class="tv-stage">' + BG + '<div class="tv-board"></div><div class="tv-pip">' + PIP + '</div><div class="tv-bun">' + BUN + '</div><div class="tv-q">?</div><div class="tv-meter" aria-label="Stars collected"><i></i><i></i><i></i></div><div class="tv-bubble"><span class="tv-who">Panda</span><p></p></div>' +
       '<button class="tv-poster" type="button" aria-label="Play the video lesson"><i>' + ICON.play.replace("currentColor", "#1d2b53") + "</i><b>Tap to play</b></button></div>" +
       '<div class="tv-prog"><i></i></div><div class="tv-ctrl"><button class="tv-ib tv-pv" aria-label="Previous part">' + ICON.prev + '</button><button class="tv-ib tv-pp" aria-label="Play">' + ICON.play + '</button><button class="tv-ib tv-nx" aria-label="Next part">' + ICON.next + '</button><button class="tv-ib tv-mu" aria-label="Sound off">' + ICON.snd + '</button><button class="tv-ib tv-fs" aria-label="Full screen">' + ICON.full + '</button><button class="tv-go">Start practising</button></div>' +
       '<div class="tv-chap">' + scenes.map(function (s, i) { return '<button data-c="' + i + '">' + s.name + "</button>"; }).join("") + "</div></div>";
     var q = function (s) { return root.querySelector(s); }, stage = q(".tv-stage"), board = q(".tv-board"), pip = q(".tv-pip"), cap = q(".tv-bubble p"), pp = q(".tv-pp");
-    function pose(p) { stage.classList.toggle("think", p === "think"); pip.className = "tv-pip " + (p || "") + (pip.classList.contains("talk") ? " talk" : ""); }
-    function talk(on) { pip.classList.toggle("talk", !!on); }
+    var pim = q(".tv-pip img"), bim = q(".tv-bun img"), who = q(".tv-who"), P = { p: "", t: false, b: "", w: "P" };
+    function clip(im, n) { var src = IMG + n + ".webp"; if (im.getAttribute("src") !== src) im.setAttribute("src", src); }
+    function draw() { var pt = P.t && P.w === "P", bt = P.t && P.w === "B";
+      clip(pim, P.p === "cheer" ? "panda-cheer" : pt ? (P.p === "point" ? "panda-point" : "panda-talk") : P.p === "wave" ? "panda-cheer" : "panda-idle");
+      clip(bim, P.b || (P.p === "cheer" ? "bunny-yay" : P.p === "oops" ? "bunny-oh" : bt ? "bunny-talk" : "bunny-idle")); }
+    function speaker(w) { P.w = w === "B" ? "B" : "P"; who.textContent = P.w === "B" ? "Bunny" : "Panda"; who.classList.toggle("b", P.w === "B"); stage.classList.toggle("bsay", P.w === "B"); }
+    function pose(p, bun) { stage.classList.toggle("think", p === "think"); P.p = p || ""; P.b = bun || ""; pip.className = "tv-pip " + (p || "") + (P.t ? " talk" : ""); draw(); }
+    function talk(on) { P.t = !!on; pip.classList.toggle("talk", !!on); draw(); }
     function guard(fn) { var my = S.tok; return function () { if (my === S.tok) fn.apply(null, arguments); }; }
     function setPlay(on) { S.playing = on; pp.innerHTML = on ? ICON.pause : ICON.play; pp.setAttribute("aria-label", on ? "Pause" : "Play"); }
     function caption(text) { var words = text.split(/\s+/).filter(Boolean), pos = 0, starts = [];
@@ -243,7 +348,7 @@
       var fin = guard(function () { if (done) return; done = true; clearInterval(wt); clearTimeout(timer); talk(false); c.all(); setTimeout(guard(cb), 450); });
       var tick = function (ms) { var k = 0; clearInterval(wt); wt = setInterval(guard(function () { c.at(k++); if (k > c.n) clearInterval(wt); }), ms); };
       if (S.muted || !syn) { talk(false); tick(380); timer = setTimeout(fin, 900 + c.n * 380); return; }
-      try { syn.cancel(); X.pickVoices(); var u = new SpeechSynthesisUtterance(text), v = X.voice(); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "en-GB"; u.rate = .96; u.pitch = 1.12;
+      try { syn.cancel(); X.pickVoices(); var u = new SpeechSynthesisUtterance(text), v = X.voice(); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "en-GB"; u.rate = P.w === "B" ? 1.02 : .95; u.pitch = P.w === "B" ? 1.55 : 1.05;
         var gotB = false; u.onstart = guard(function () { talk(true); setTimeout(guard(function () { if (!gotB) tick(330); }), 700); });
         u.onboundary = guard(function (e) { if (e.name && e.name !== "word") return; gotB = true; c.byChar(e.charIndex); });
         u.onend = fin; u.onerror = fin; syn.speak(u); talk(true); timer = setTimeout(fin, 3500 + c.n * 650); } catch (e) { tick(380); timer = setTimeout(fin, 900 + c.n * 380); } }
@@ -255,18 +360,22 @@
       board.className = "tv-board" + (sc.board === "chalk" ? " chalk" : ""); board.innerHTML = '<div class="tv-scene">' + sc.html + "</div>"; pose(""); cap.textContent = ""; chapters(); wire(sc);
       if (S.playing) setTimeout(guard(step), 350); else { reveal(sc.beats.length - 1); (sc.beats || []).forEach(function (b) { if (b.act) b.act(board); }); } }
     function step() { var sc = scenes[S.i]; chapters();
-      if (S.b >= sc.beats.length) { S.done[S.i] = 1; if (sc.wait) return; if (sc.end) { setPlay(false); X.reward && X.reward(); return; } return setTimeout(guard(function () { show(S.i + 1); }), 500); }
-      var bt = sc.beats[S.b]; reveal(S.b); pose(bt.pose); fx(bt.fx, S.muted); if (bt.conf) confetti(stage); if (bt.act) bt.act(board);
-      speak(bt.say, function () { S.b++; step(); }); }
+      if (S.b >= sc.beats.length) { S.done[S.i] = 1; if (sc.wait) return; if (sc.end) { setPlay(false); X.reward && X.reward(); return; } return setTimeout(guard(function () { show(nextOf(S.i)); }), 500); }
+      var bt = sc.beats[S.b]; reveal(S.b); speaker(bt.who); pose(bt.pose, bt.bun); fx(bt.fx, S.muted); if (bt.conf) confetti(stage); if (bt.star) star(); if (bt.act) bt.act(board);
+      speak(bt.say, function () { if (bt.tap) { pose(bt.pose, bt.bun); return bt.tap(board, guard(function () { S.b++; step(); }), H); } S.b++; step(); }); }
+    function star() { var m = root.querySelectorAll(".tv-meter i:not(.on)")[0]; if (m) { m.classList.add("on"); fx("ding", S.muted); } }
+    function nextOf(i) { var n = i + 1; while (scenes[n] && scenes[n].ifWrong && !S.wrong) n++; return n; }
+    var H = { fx: function (k) { fx(k, S.muted); }, say: function (t, w, cb) { speaker(w); speak(t, cb || function () {}); }, conf: function () { confetti(stage); }, star: star, pose: function (p, b) { pose(p, b); } };
     function wire(sc) { if (sc.wait) { var opts = board.querySelectorAll(".tv-opt"), sk = board.querySelector(".tv-skip"), answered = false;
-        var after = function (txt, p) { S.tok++; S.done[S.i] = 1; pose(p); speak(txt, guard(function () { show(S.i + 1); })); };
+        var after = function (txt, p, bun, w) { S.tok++; S.done[S.i] = 1; speaker(w); pose(p, bun); speak(txt, guard(function () { show(nextOf(S.i)); })); };
         [].forEach.call(opts, function (o) { o.onclick = function () { if (answered) return; answered = true; if (!S.playing) setPlay(true); var ok = +o.dataset.i === sc.wait.a; o.classList.add(ok ? "ok" : "no");
           if (!ok) opts[sc.wait.a].classList.add("ok"); [].forEach.call(opts, function (x) { x.disabled = true; }); fx(ok ? "ding" : "oops", S.muted); if (ok) confetti(stage); X.track("ttp_video_try", { topic: t.id, ok: ok });
-          after(ok ? pick(["Yes! You got it!", "Correct! Well done!", "Brilliant! That's right!"]) + " Let's see how it works." : pick(["Good try! Let's work it out together.", "Nearly! Let's see how to solve it.", "Not quite, but that's okay. Let's work it out."]), ok ? "cheer" : "look"); }; });
-        sk.onclick = function () { if (!S.playing) setPlay(true); answered = true; after("No problem. Let's work it out together.", "point"); }; }
-      [].forEach.call(board.querySelectorAll("[data-e]"), function (b) { b.onclick = function () { var e = b.dataset.e; stop(); if (e === "go") X.practise(t); else if (e === "all") X.all(); else { S.done = {}; setPlay(true); show(0); } }; }); }
+          if (!ok && !sc.wait.free) S.wrong = true; if (ok && sc.wait.star !== false) star();
+          after(ok ? (sc.wait.ok || pick(["Yes! You got it!", "Correct! Well done!", "Brilliant! That's right!"])) : (sc.wait.no || pick(["Good try! Let's work it out together.", "Nearly! Let's see how to solve it."])), ok ? "cheer" : "look", ok ? "bunny-yay" : "bunny-oh", ok ? "B" : "P"); }; });
+        if (sk) sk.onclick = function () { if (!S.playing) setPlay(true); answered = true; S.wrong = true; after("No problem. Let's work it out together.", "point"); }; }
+      [].forEach.call(board.querySelectorAll("[data-e]"), function (b) { b.onclick = function () { var e = b.dataset.e; stop(); if (e === "go") X.practise(t); else if (e === "all") X.all(); else { S.done = {}; S.wrong = false; [].forEach.call(root.querySelectorAll(".tv-meter i"), function (m) { m.classList.remove("on"); }); setPlay(true); show(0); } }; }); }
     function stop() { S.tok++; setPlay(false); try { syn && syn.cancel(); } catch (e) {} talk(false); }
-    function play() { var p = q(".tv-poster"); if (p) p.remove(); if (!S.started) { S.started = true; X.track("ttp_video_start", { topic: t.id }); try { if (syn) syn.cancel(); } catch (e) {} } setPlay(true); S.tok++; if (S.b >= scenes[S.i].beats.length) S.b = 0; setTimeout(guard(step), 150); }
+    function play() { preload(); var p = q(".tv-poster"); if (p) p.remove(); if (!S.started) { S.started = true; X.track("ttp_video_start", { topic: t.id }); try { if (syn) syn.cancel(); } catch (e) {} } setPlay(true); S.tok++; if (S.b >= scenes[S.i].beats.length) S.b = 0; setTimeout(guard(step), 150); }
     q(".tv-poster").onclick = play;
     pp.onclick = function () { if (S.playing) stop(); else play(); };
     q(".tv-pv").onclick = function () { var was = S.playing || !S.started; if (!S.started) q(".tv-poster").remove(), S.started = true; setPlay(was); show(S.i - 1); };
