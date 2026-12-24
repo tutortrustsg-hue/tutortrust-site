@@ -3488,7 +3488,7 @@ collections:
       - label: English
         name: en
         widget: text
-    - label: LI · Start with a first lesson You only pay after the first lesson. If the …
+    - label: LI · Start with a first lesson You only pay after the 2nd lesson. If the t…
       name: li_003
       widget: object
       collapsed: true
@@ -4533,7 +4533,7 @@ collections:
       - label: English
         name: en
         widget: string
-    - label: P · You pay only after your first lesson is completed—never upfront. For o…
+    - label: P · You pay only after the 2nd lesson is completed—never upfront. For other…
       name: p_029
       widget: object
       collapsed: true

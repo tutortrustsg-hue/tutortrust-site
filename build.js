@@ -838,7 +838,7 @@ const FB_SHOTS = (() => { const m = read("index.html").match(/const FEEDBACK = (
     ${crumbs(1, [["Parent reviews", null]])}
     <span class="eyebrow">Parent feedback</span>
     <h1>Tutor Trust SG Reviews: What Parents Say About Our Home Tutors</h1>
-    <p>Feedback from Singapore parents who found a home tutor through Tutor Trust SG, from Primary and PSLE to O-Levels and A-Levels.</p>
+    <p>Feedback from Singapore parents who found a home tutor through Tutor Trust SG, from Primary and PSLE to O-Levels and A-Levels. Parents pay $0 agency fee and no deposit, and pay only after the 2nd lesson.</p>
   </div></div>
   <div class="section"><div class="wrap">
     ${testiCards()}
@@ -856,7 +856,7 @@ const FB_SHOTS = (() => { const m = read("index.html").match(/const FEEDBACK = (
   </div></div></section>`;
   writeOut("reviews/index.html", page({ depth: 1, nav: "feedback", url: "/reviews/",
     title: "Tutor Trust SG Reviews: Parent Feedback on Home Tutors",
-    desc: `Read ${items.length} reviews from Singapore parents who found a home tutor through Tutor Trust SG, for PSLE, O-Level and A-Level subjects. $0 agency fee.`,
+    desc: `Read ${items.length} reviews from Singapore parents who found a home tutor through Tutor Trust SG. $0 agency fee, no deposit, and you pay only after the 2nd lesson.`,
     lds: [crumbLD([["Parent reviews", "/reviews/"]]), { "@context": "https://schema.org", "@type": "WebPage", "@id": BASE + "/reviews/", url: BASE + "/reviews/", name: "Tutor Trust SG reviews from parents", about: { "@id": BASE + "/#organization" }, inLanguage: "en-SG" }],
     main, cms: "collections/settings/entries/testimonials" }), ["content/settings/testimonials.json"]);
 }
