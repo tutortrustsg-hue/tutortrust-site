@@ -211,7 +211,7 @@
 
 .tv-pip.fr{width:19.2%}.tv-bun.fr{width:11.4%}
 .tv-pip.fr.talk .tvc,.tv-bun.fr.talk .tvc{animation:tvTalk .5s ease-in-out infinite;transform-origin:50% 100%}
-@keyframes tvTalk{50%{transform:translateY(-2.5%) scaleY(1.02) rotate(-1deg)}}
+@keyframes tvTalk{50%{transform:translateY(-2.5%) scaleY(1.02) rotate(-1deg)}}.tv-pip.fr:not(.talk) .tvc,.tv-bun.fr:not(.talk) .tvc{animation:tvBreathe 3.2s ease-in-out infinite;transform-origin:50% 100%}@keyframes tvBreathe{50%{transform:translateY(-.8%) scaleY(1.012)}}
 @media(max-width:620px){.tv-pip.fr{width:23.4%}.tv-bun.fr{width:14.3%}}
 `;
 
@@ -357,7 +357,7 @@
     var gb = g.intro.map(L); gb[gb.length - 1].pose = "think"; gb[gb.length - 1].act = function (b) { [].forEach.call(b.querySelectorAll(".tv-opt"), function (o, i) { setTimeout(function () { o.classList.add("on"); }, 150 + i * 160); }); };
     var li = 0, title = esc(d.title).split(" ").map(function (w) { return '<span style="white-space:nowrap;animation:none">' + w.split("").map(function (ch) { return '<span style="animation-delay:' + (li++ * 0.035).toFixed(2) + 's">' + ch + "</span>"; }).join("") + "</span>"; }).join(" ");
     var f = function () { return [
-      { name: "Story", html: '<div class="tv-ttl"><small>' + esc(X.levelName) + " " + esc(X.subjectName) + " · " + esc(t.name) + "</small><h3>" + title + "</h3><p>A story lesson with Panda and Bunny</p></div>", beats: hello },
+      { name: "Story", html: '<div class="tv-ttl"><small>' + esc(X.levelName) + " " + esc(X.subjectName) + " · " + esc(t.name) + "</small><h3>" + title + "</h3><p>A story lesson with " + esc(nT) + " and " + esc(nC) + "</p></div>", beats: hello },
       { name: "Tap and learn", html: tapScene.html, beats: tapBeats.concat(aft) },
       { name: "Quick guess", html: '<div class="tv-guess"><div class="tv-gq">' + esc(g.prompt) + '</div><div class="tv-opts g3">' + go.map(function (o, i) { return '<button class="tv-opt" data-i="' + i + '">' + esc(o[0]) + "</button>"; }).join("") + "</div></div>",
         wait: { a: gA, free: true, ok: g.ok, no: g.no }, beats: gb }]; };
@@ -450,6 +450,8 @@
         a.onended = fin; a.onerror = guard(function () { AUD = null; delete VOICE[text]; speak(text, cb); }); timer = setTimeout(fin, 15000);
         var pr = a.play(); if (pr && pr.catch) pr.catch(guard(function () { tick(380); clearTimeout(timer); timer = setTimeout(fin, 900 + c.n * 380); })); return; }
       if (S.muted || !syn) { talk(false); tick(380); timer = setTimeout(fin, 900 + c.n * 380); return; }
+      /* no robotic device voice: a line that isn't recorded yet is shown word by word while the character talks */
+      if (!window.TT_DEVICE_VOICE) { talk(true); tick(360); timer = setTimeout(fin, 1100 + c.n * 360); return; }
       try { syn.cancel(); X.pickVoices(); var u = new SpeechSynthesisUtterance(text), v = X.voice(); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "en-GB"; u.rate = P.w === "B" ? 1.02 : .96; u.pitch = CH[cast[P.w === "B" ? 1 : 0]].p;
         var gotB = false; u.onstart = guard(function () { talk(true); setTimeout(guard(function () { if (!gotB) tick(330); }), 700); });
         u.onboundary = guard(function (e) { if (e.name && e.name !== "word") return; gotB = true; c.byChar(e.charIndex); });

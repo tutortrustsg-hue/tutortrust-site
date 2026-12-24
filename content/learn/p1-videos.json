@@ -63,7 +63,7 @@
   "desc": "Who will win the big animal race? Kids learn ordinal numbers (first, second, third, fourth, fifth) and position words like first from the left and first from the right with Panda, Bunny and their animal friends. Follows the Singapore MOE primary maths syllabus.",
   "date": "2026-12-24T18:00:00+08:00",
   "dur": "PT0M56S",
-  "page": "numbers-to-20/"
+  "page": "ordinal-numbers/"
  },
  {
   "slug": "numbers-100",
@@ -74,7 +74,7 @@
   "desc": "Bundle sticks into tens at the campsite with Panda and Bunny! Kids learn place value with tens and ones: 3 tens and 4 ones make 34, 5 tens and 2 ones make 52, and 10 tens make 100. Follows the Singapore MOE primary maths syllabus.",
   "date": "2026-12-24T18:00:00+08:00",
   "dur": "PT0M59S",
-  "page": "numbers-to-20/"
+  "page": "numbers-to-100/"
  },
  {
   "slug": "length",
@@ -85,7 +85,7 @@
   "desc": "Which toy snake is longer? Panda and Bunny compare lengths from the same starting line, then measure with paper clips placed end to end: 8 paper clips is 3 longer than 5. Follows the Singapore MOE primary maths syllabus.",
   "date": "2026-12-24T18:00:00+08:00",
   "dur": "PT0M52S",
-  "page": ""
+  "page": "length/"
  },
  {
   "slug": "money",
@@ -96,7 +96,7 @@
   "desc": "Shop with Panda and Bunny at the toy shop! Kids learn to add coins to pay for a toy (50¢ + 20¢ + 10¢ = 80¢) and that $1 and $1 make $2. Follows the Singapore MOE primary maths syllabus.",
   "date": "2026-12-24T18:00:00+08:00",
   "dur": "PT0M51S",
-  "page": ""
+  "page": "money/"
  },
  {
   "slug": "time",
@@ -107,6 +107,6 @@
   "desc": "Learn to tell time with Panda's busy day! Kids learn the long hand and short hand, o'clock times (7 o'clock, 12 o'clock, 8 o'clock) and half past (half past 3). Follows the Singapore MOE primary maths syllabus.",
   "date": "",
   "dur": "PT0M48S",
-  "page": ""
+  "page": "time/"
  }
 ]
