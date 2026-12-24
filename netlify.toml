@@ -16,6 +16,11 @@
   [headers.values]
     Access-Control-Allow-Origin = "*"
 
+[[headers]]
+  for = "/images/videos/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+
 # upgrade-insecure-requests does not set script-src, connect-src or img-src, so it already allows the
 # OpenAI Ads pixel: script-src https://bzrcdn.openai.com, connect-src https://bzr.openai.com and
 # https://bzrcdn.openai.com, img-src https://bzr.openai.com. Keep those hosts if this policy ever lists sources.
