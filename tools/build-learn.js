@@ -18,7 +18,9 @@ module.exports = ({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, w
   const buildPlay = (id, dir, title, canon) => {
     const cfg = fs.readFileSync(path.join(ROOT, `content/learn/chapters/${id}.js`), "utf8");
     const theme = id.split("-")[1], T = THEMES[theme] || THEMES.english;
-    const head = ENG_HEAD.replace('<div class="game" id="game">', `<div class="game theme-${theme}" id="game">`)
+    /* P1 Maths chapters use the same sets as their story videos */
+    const SET = { "p1-maths-numbers": "market", "p1-maths-addition": "busstop", "p1-maths-subtraction": "kitchen", "p1-maths-numbers-20": "campsite", "p1-maths-shapes": "playroom" }[id];
+    const head = ENG_HEAD.replace('<div class="game" id="game">', `<div class="game theme-${theme}" id="game"${SET ? ` style="--bgimg:url(/images/learn/stage/${SET}.webp)"` : ""}>`)
       .replace(/(<svg class="scenery"[^>]*>)[\s\S]*?(<\/svg>)/, (m, o, c) => o + T.svg + c).replace("</style>", T.css + "\n</style>");
     const html = head.replace("%%TITLE%%", title).replace("%%CANON%%", canon).replace("%%GA%%", GA4_TAG || "") + "<script>\n{\n" + ENG.replace("/*CONFIG*/", cfg) + "\n}\n</script>\n</body>\n</html>\n";
     fs.mkdirSync(path.join(OUT, dir), { recursive: true });

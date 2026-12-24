@@ -192,6 +192,22 @@
 .tv-opts.g3{grid-template-columns:repeat(3,1fr);gap:2cqw}.tv-opts.g3 .tv-opt{text-align:center;font-size:4.6cqw;font-weight:700;padding:1.6cqw 0;border-radius:24px}
 .tv .tv-opt{font-size:2.6cqw!important;font-weight:600!important}.tv .tv-opts.g3 .tv-opt{font-size:4.6cqw!important;font-weight:700!important}
 @media(max-width:620px){.tv-meter i{width:5cqw;height:5cqw}.tv .tv-opt{font-size:3.9cqw!important}.tv .tv-opts.g3 .tv-opt{font-size:7cqw!important}}
+
+.tv-cards{display:flex;flex-direction:column;justify-content:center;gap:1.6cqw;height:100%}
+.tv-pic{width:100%;height:auto;max-height:42%;flex:none}
+.tv-eq{align-self:center;background:radial-gradient(circle at 30% 25%,#fff3b8 0 10%,#ffd54a 45%,#ffbd2e);color:#1d2b53;font-weight:700;font-size:3.1cqw;padding:1cqw 2.8cqw;border-radius:99px;box-shadow:0 6px 0 #e09a12,0 12px 22px rgba(0,0,0,.14)}
+.tv-flips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6cqw}.tv-flips.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.tv-flips.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tv-flip{font:inherit;border:0;padding:0;background:none;height:14cqw;perspective:900px;cursor:pointer}.tv-flip .bk small{display:block;font-size:1.55cqw;font-weight:600;color:#7c5cff;margin-bottom:.4cqw}
+.tv-flip .in{position:relative;display:block;width:100%;height:100%;transition:transform .6s cubic-bezier(.3,1.4,.5,1);transform-style:preserve-3d}
+.tv-flip.flip .in{transform:rotateY(180deg)}
+.tv-flip .fr,.tv-flip .bk{position:absolute;inset:0;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.8cqw;text-align:center;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.tv-flip .fr{background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.45),transparent 45%),var(--c);color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.16),0 12px 22px rgba(46,36,110,.18)}
+.tv-flip .fr b{font-size:2.7cqw;font-weight:700;line-height:1.1}.tv-flip .fr small{font-size:1.6cqw;opacity:.9;margin-top:.5cqw}
+.tv-flip .bk{transform:rotateY(180deg);background:linear-gradient(#fff,#f3f5ff);color:#1d2b53;font-weight:600;font-size:2.35cqw;line-height:1.2;box-shadow:0 6px 0 #d3daf0,0 12px 22px rgba(46,36,110,.14)}
+.tv-flip:not(.flip):not(.next) .fr{filter:saturate(.55) brightness(1.08);opacity:.75}
+.tv-flip.next .in{animation:tvNudge 1.2s ease-in-out infinite}@keyframes tvNudge{50%{transform:translateY(-6px) scale(1.04)}}
+.tv-gq{align-self:center;background:linear-gradient(#fff,#f3f5ff);border-radius:24px;padding:1.6cqw 3.4cqw;font-size:4.2cqw;font-weight:700;color:#1d2b53;box-shadow:0 2px 0 #fff inset,0 10px 24px rgba(46,36,110,.14);margin-bottom:2cqw;text-align:center}
+@media(max-width:620px){.tv-flips,.tv-flips.n3,.tv-flips.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.tv-flip{height:17cqw}.tv-flip .fr b{font-size:4cqw}.tv-flip .fr small{font-size:2.8cqw}.tv-flip .bk{font-size:3.4cqw}.tv-eq{font-size:4.4cqw}.tv-gq{font-size:6cqw}}
 `;
 
   /* ---------------- Panda (teacher) and Bunny (sidekick): soft 3D clips, the same characters as the YouTube story lessons ---------------- */
@@ -283,10 +299,61 @@
   };
   Object.assign(STORY["p3-mul"], { ex: { t: "What is 6 × 7?", a: { type: "num", v: 42 }, w: "6 × 7 means 6 groups of 7; count by sevens: 7, 14, 21, 28, 35, 42" },
     ask: "Your turn! What is 6 times 7?", ok: "Yes! You're a multiplication star!", no: "Good try! Let's work it out together.", skip: "No problem. Let's work it out together.",
-    steps: ["6 times 7 means 6 groups of 7.", "Count by sevens. 7, 14, 21, 28, 35, 42!"], ta: "Ta-da! The answer is 42.", voice: null });
+    steps: ["6 times 7 means 6 groups of 7.", "Count by sevens. 7, 14, 21, 28, 35, 42!"], ta: "Ta-da! The answer is 42.", voice: null, custom: true, bg: "playroom" });
+
+
+  /* ---------------- story lessons from data (player-stories.js) ---------------- */
+  var SWEET = function (x, y, r, cls, c) { return '<g class="' + (cls || "") + '"><path d="M' + (x - r * 1.9) + " " + (y - r * .7) + "L" + (x - r * .8) + " " + y + "L" + (x - r * 1.9) + " " + (y + r * .7) + 'z" fill="' + c + '"/><path d="M' + (x + r * 1.9) + " " + (y - r * .7) + "L" + (x + r * .8) + " " + y + "L" + (x + r * 1.9) + " " + (y + r * .7) + 'z" fill="' + c + '"/><circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + c + '"/><path d="M' + (x - r * .5) + " " + (y - r * .55) + "q" + r * .5 + " " + (-r * .3) + " " + r + ' 0" stroke="#fff" stroke-width="2.5" fill="none" opacity=".7"/></g>'; };
+  var PICS = {
+    lshape: '<g class="tv-soft"><rect x="200" y="14" width="198" height="72" rx="6" fill="#8fd3ff"/><rect x="200" y="86" width="66" height="96" rx="6" fill="#ffb3c7"/></g>' +
+      '<text class="tt" x="299" y="58" text-anchor="middle" font-size="26" fill="#1d4e7a">A</text><text class="tt" x="233" y="142" text-anchor="middle" font-size="26" fill="#8a2346">B</text>' +
+      '<text class="tt" x="299" y="9" text-anchor="middle" font-size="17" fill="#5a6479">6 m</text><text class="tt" x="410" y="55" font-size="17" fill="#5a6479">3 m</text><text class="tt" x="233" y="200" text-anchor="middle" font-size="17" fill="#5a6479">2 m</text><text class="tt" x="160" y="140" font-size="17" fill="#5a6479">4 m</text>',
+    triangle: '<rect x="190" y="18" width="220" height="150" rx="4" fill="none" stroke="#c9d3e6" stroke-width="3" stroke-dasharray="9 7"/><g class="tv-soft"><path d="M190 168L300 18L410 168z" fill="#ffd54a"/></g><path d="M300 18V168" stroke="#7c5cff" stroke-width="3" stroke-dasharray="6 5"/>' +
+      '<text class="tt" x="300" y="194" text-anchor="middle" font-size="18" fill="#5a6479">base 8 cm</text><text class="tt" x="310" y="100" font-size="18" fill="#7c5cff">height 6 cm</text>'
+  };
+  var FCOL = ["#ff7a59", "#7c5cff", "#2fbf9b", "#4aa8ff"];
+  function shuffle(a) { var o = a.map(function (x, i) { return [x, i]; }); for (var i = o.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = o[i]; o[i] = o[j]; o[j] = t; } return o; }
+  function mkStory(d, t, X) {
+    var L = function (a) { return { who: a[0], say: a[1], bun: a[0] === "B" ? "bunny-talk" : "" }; };
+    var tp = d.tap, I = d.intro.length, tapScene;
+    if (tp.groups) { var G = tp.groups, cols = ["#ff7a59", "#ffc83d", "#2fbf9b", "#7c5cff", "#ff8fb1"], gap = 520 / G.n;
+      var POS = { 2: [[-16, -10], [16, -10]], 3: [[-24, -12], [24, -12], [0, -34]], 4: [[-24, -10], [24, -10], [-12, -34], [14, -34]] }[G.k];
+      var plates = Array.from({ length: G.n }, function (_, k) { var x = 40 + gap * (k + .5), y = 228;
+        return '<g class="tv-tap" data-k="' + k + '"><ellipse class="ring" cx="' + x + '" cy="' + y + '" rx="70" ry="30" fill="none" stroke="#7c5cff" stroke-width="4" stroke-dasharray="10 9"/>' + PLATE(x, y, 58) +
+          POS.map(function (p, j) { return G.icon === "sweet" ? SWEET(x + p[0], y + p[1], 11, "ck", cols[(k + j) % cols.length]) : COOKIE(x + p[0], y + p[1], 17, "ck"); }).join("") +
+          '<text class="tt lab" x="' + x + '" y="' + (y + 64) + '" text-anchor="middle" font-size="30" fill="#7c5cff">' + (G.each ? G.k : G.k * (k + 1)) + "</text></g>"; }).join("");
+      tapScene = { html: '<svg class="tv-viz" viewBox="0 0 600 340">' + SOFT + '<text class="tt" x="22" y="44" font-size="26" fill="#5a6479">' + esc(G.label) + '</text>' +
+          '<g data-b="' + I + '" class="a-pop"><rect x="150" y="62" width="300" height="78" rx="39" fill="#ffd54a"/><text class="tt" x="300" y="118" text-anchor="middle" font-size="50" fill="#1d2b53">' + esc(d.eq) + "</text></g>" +
+          '<g class="tv-soft">' + plates + "</g></svg>",
+        tap: function (b, done, H) { var n = 0; b.classList.add("tapping");
+          [].forEach.call(b.querySelectorAll(".tv-tap"), function (g) { g.onclick = function () { if (g.classList.contains("full")) return; g.classList.add("full"); n++; H.fx("pop");
+            H.say(G.says[n - 1], "P", n === G.n ? function () { b.classList.remove("tapping"); done(); } : null); }; }); } };
+    } else {
+      tapScene = { html: '<div class="tv-cards">' + (tp.pic ? '<svg class="tv-pic" viewBox="0 -16 600 222">' + SOFT + PICS[tp.pic] + "</svg>" : "") +
+          '<div class="tv-eq a-pop" data-b="' + I + '">' + esc(d.eq) + '</div><div class="tv-flips n' + tp.cards.length + '">' +
+          tp.cards.map(function (c, i) { return '<button class="tv-flip" data-k="' + i + '" style="--c:' + FCOL[i % 4] + '"><span class="in"><span class="fr"><b>' + esc(c[0]) + '</b><small>Tap!</small></span><span class="bk"><small>' + esc(c[0]) + "</small>" + esc(c[1]) + "</span></span></button>"; }).join("") + "</div></div>",
+        tap: function (b, done, H) { var k = 0, cs = b.querySelectorAll(".tv-flip"); cs[0].classList.add("next");
+          [].forEach.call(cs, function (c, i) { c.onclick = function () { if (i !== k) return; c.classList.remove("next"); c.classList.add("flip"); H.fx("pop"); k++;
+            if (cs[k]) cs[k].classList.add("next"); H.say(tp.cards[i][2], "P", k === cs.length ? done : null); }; }); } };
+    }
+    var g = d.guess, go = shuffle(g.opts), gA = go.map(function (x) { return x[1]; }).indexOf(0), to = shuffle(d.turn.opts), tA = to.map(function (x) { return x[1]; }).indexOf(0);
+    var hello = d.hook.map(L); hello[0].pose = "wave"; hello[0].fx = "tada"; hello[0].bun = "bunny-yay";
+    var tapBeats = d.intro.map(L); tapBeats[I - 1].tap = tapScene.tap; tapBeats[I - 1].pose = "point";
+    var aft = d.after.map(L); aft[aft.length - 1].pose = "cheer"; aft[aft.length - 1].bun = "bunny-yay"; aft[aft.length - 1].fx = "tada"; aft[aft.length - 1].conf = true; aft[aft.length - 1].star = true;
+    var gb = g.intro.map(L); gb[gb.length - 1].pose = "think"; gb[gb.length - 1].act = function (b) { [].forEach.call(b.querySelectorAll(".tv-opt"), function (o, i) { setTimeout(function () { o.classList.add("on"); }, 150 + i * 160); }); };
+    var li = 0, title = esc(d.title).split(" ").map(function (w) { return '<span style="white-space:nowrap;animation:none">' + w.split("").map(function (ch) { return '<span style="animation-delay:' + (li++ * 0.035).toFixed(2) + 's">' + ch + "</span>"; }).join("") + "</span>"; }).join(" ");
+    var f = function () { return [
+      { name: "Story", html: '<div class="tv-ttl"><small>' + esc(X.levelName) + " " + esc(X.subjectName) + " · " + esc(t.name) + "</small><h3>" + title + "</h3><p>A story lesson with Panda and Bunny</p></div>", beats: hello },
+      { name: "Tap and learn", html: tapScene.html, beats: tapBeats.concat(aft) },
+      { name: "Quick guess", html: '<div class="tv-guess"><div class="tv-gq">' + esc(g.prompt) + '</div><div class="tv-opts g3">' + go.map(function (o, i) { return '<button class="tv-opt" data-i="' + i + '">' + esc(o[0]) + "</button>"; }).join("") + "</div></div>",
+        wait: { a: gA, free: true, ok: g.ok, no: g.no }, beats: gb }]; };
+    return Object.assign(f, { bg: d.bg, ex: { k: "mcq", t: esc(d.turn.q), o: to.map(function (x) { return esc(x[0]); }), a: tA, w: d.turn.steps.map(esc).join("; ") },
+      ask: d.turn.ask, ok: "Yes! You got it! Bunny is so happy!", no: "Good try! Let's work it out together.", skip: "No problem. Let's work it out together.", steps: d.turn.say, ta: d.turn.ta, voice: d.voice || null });
+  }
 
   /* ---------------- the scenes of one lesson ---------------- */
   function build(t, X) {
+    if (window.TTSTORY && TTSTORY[t.id] && !(STORY[t.id] && STORY[t.id].custom)) STORY[t.id] = mkStory(TTSTORY[t.id], t, X);
     var L = X.LEARN[t.id], ex = (STORY[t.id] && STORY[t.id].ex) || X.G[t.id].g(1), sc = [], idea = sentences(L[0]), oops = sentences(L[1]);
     var hi = pick(["Hi there! I'm Panda, and this is Bunny.", "Hello, friend! It's Panda and Bunny.", "Hey! Panda here, with my friend Bunny. Ready to learn?"]);
     var li = 0, title = t.name.split(" ").map(function (w) { return '<span style="white-space:nowrap;animation:none">' + w.split("").map(function (ch) { return '<span style="animation-delay:' + (li++ * 0.04).toFixed(2) + 's">' + esc(ch) + "</span>"; }).join("") + "</span>"; }).join(" ");
@@ -320,8 +387,8 @@
       if (g["How to solve"]) g["How to solve"].beats.forEach(function (b, i) { b.say = ST.steps[i] || b.say; });
       g["Answer"].beats[0].say = ST.ta;
       if (g["How to solve"]) g["How to solve"].ifWrong = true; g["Answer"].ifWrong = true;
-      var end = g["Great job"]; end.name = "Party time"; end.html = end.html.replace("<h3>Great job!</h3>", "<h3>Party time!</h3>").replace("You finished the lesson. Now show what you know!", "You helped Bunny's party. Now try 10 quick questions!");
-      end.beats = [{ who: "B", say: "Thank you for helping my party!", bun: "bunny-yay", fx: "tada", conf: true, act: function (b) { [].forEach.call(document.querySelectorAll(".tv-meter i"), function (m) { m.classList.add("on"); }); } },
+      var end = g["Great job"]; end.name = "Party time"; end.html = end.html.replace("<h3>Great job!</h3>", "<h3>" + (t.id === "p3-mul" ? "Party time!" : "Great job!") + "</h3>").replace("You finished the lesson. Now show what you know!", (t.id === "p3-mul" ? "You helped Bunny's party. Now try 10 quick questions!" : "You finished the story. Now try 10 quick questions!"));
+      end.beats = [{ who: "B", say: t.id === "p3-mul" ? "Thank you for helping my party!" : "Hooray! Thank you for helping!", bun: "bunny-yay", fx: "tada", conf: true, act: function (b) { [].forEach.call(document.querySelectorAll(".tv-meter i"), function (m) { m.classList.add("on"); }); } },
         { who: "P", say: "You're ready to practise. Let's go!", pose: "cheer" }];
       sc = STORY[t.id]().concat([yt].concat(g["How to solve"] ? [g["How to solve"]] : [], [g["Answer"], end])); }
     return sc;
@@ -330,14 +397,16 @@
   /* ---------------- the player ---------------- */
   function open(root, t, X) {
     addCSS(); loadFont();
-    if (STORY[t.id] && STORY[t.id].voice) Object.assign(VOICE, STORY[t.id].voice);
-    var scenes = build(t, X), S = { i: 0, b: 0, playing: false, tok: 0, muted: false, done: {} }, syn = window.speechSynthesis;
+    var built = build(t, X); if (STORY[t.id] && STORY[t.id].voice) Object.assign(VOICE, STORY[t.id].voice);
+    var scenes = built, S = { i: 0, b: 0, playing: false, tok: 0, muted: false, done: {} }, syn = window.speechSynthesis;
     root.innerHTML = '<div class="tv"><div class="tv-top"><b>' + esc(t.name) + "</b><span>Video lesson · about " + Math.max(1, Math.round(scenes.length * 0.3)) + " min</span></div>" +
       '<div class="tv-stage">' + BG + '<div class="tv-board"></div><div class="tv-pip">' + PIP + '</div><div class="tv-bun">' + BUN + '</div><div class="tv-q">?</div><div class="tv-meter" aria-label="Stars collected"><i></i><i></i><i></i></div><div class="tv-bubble"><span class="tv-who">Panda</span><p></p></div>' +
       '<button class="tv-poster" type="button" aria-label="Play the video lesson"><i>' + ICON.play.replace("currentColor", "#1d2b53") + "</i><b>Tap to play</b></button></div>" +
       '<div class="tv-prog"><i></i></div><div class="tv-ctrl"><button class="tv-ib tv-pv" aria-label="Previous part">' + ICON.prev + '</button><button class="tv-ib tv-pp" aria-label="Play">' + ICON.play + '</button><button class="tv-ib tv-nx" aria-label="Next part">' + ICON.next + '</button><button class="tv-ib tv-mu" aria-label="Sound off">' + ICON.snd + '</button><button class="tv-ib tv-fs" aria-label="Full screen">' + ICON.full + '</button><button class="tv-go">Start practising</button></div>' +
       '<div class="tv-chap">' + scenes.map(function (s, i) { return '<button data-c="' + i + '">' + s.name + "</button>"; }).join("") + "</div></div>";
-    var q = function (s) { return root.querySelector(s); }, stage = q(".tv-stage"), board = q(".tv-board"), pip = q(".tv-pip"), cap = q(".tv-bubble p"), pp = q(".tv-pp");
+    var q = function (s) { return root.querySelector(s); }, stage = q(".tv-stage"), stBg = STORY[t.id] && STORY[t.id].bg;
+    if (stBg) stage.style.setProperty("--tv-bgimg", "url(" + IMG + stBg + ".webp)");
+    var board = q(".tv-board"), pip = q(".tv-pip"), cap = q(".tv-bubble p"), pp = q(".tv-pp");
     var pim = q(".tv-pip img"), bim = q(".tv-bun img"), who = q(".tv-who"), P = { p: "", t: false, b: "", w: "P" };
     function clip(im, n) { var src = IMG + n + ".webp"; if (im.getAttribute("src") !== src) im.setAttribute("src", src); }
     function draw() { var pt = P.t && P.w === "P", bt = P.t && P.w === "B";

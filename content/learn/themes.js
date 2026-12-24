@@ -13,17 +13,21 @@ module.exports = {
       <g fill="#ffd23f"><circle cx="22" cy="93" r="1"/><circle cx="96" cy="94" r="1"/><circle cx="136" cy="93" r="1"/></g>`,
   },
   maths: {
-    css: `.theme-maths{--sky:#1b1446;--sky2:#3e2c93;--grass:#6a4fc8}
-.theme-maths .big{color:#fff;text-shadow:0 3px 0 #1d2b53}
-.theme-maths .pip path[d^="M36 24"]{fill:#ff9f2e}
-.theme-maths .bank{box-shadow:inset 0 10px 0 #5a3fb0}`,
-    svg: `${stars}
-      <circle cx="132" cy="20" r="9" fill="#ff9f2e"/><circle cx="129" cy="17" r="3" fill="#ffb95e"/><ellipse cx="132" cy="20" rx="15" ry="3.4" fill="none" stroke="#ffd23f" stroke-width="1.2" transform="rotate(-18 132 20)"/>
-      <circle cx="24" cy="16" r="7" fill="#fff6c7"/><circle cx="27" cy="14" r="6.4" fill="#231a58"/>
-      <g transform="translate(70 22) rotate(35)"><path d="M0-8q4 4 4 10v6h-8V2q0-6 4-10z" fill="#e8eef8"/><circle cy="0" r="1.6" fill="#4cc3ff"/><path d="M-4 6l-3 4h3zM4 6l3 4H4z" fill="#ff6b5b"/><path d="M-2 8h4l-2 5z" fill="#ffd23f"/></g>
-      <path d="M0 84 Q40 72 80 82 T160 78 V100 H0Z" fill="#7b5cd6"/>
-      <path d="M0 90 Q50 82 100 90 T160 88 V100 H0Z" fill="#5a3fb0"/>
-      <g fill="#4a32a0"><ellipse cx="20" cy="93" rx="5" ry="1.6"/><ellipse cx="74" cy="95" rx="7" ry="2"/><ellipse cx="128" cy="94" rx="5" ry="1.6"/></g>`,
+    /* soft 3D look, like the P1 Maths story videos: a blurred Pixar-style set per chapter (--bgimg), Panda hosting, Bunny watching */
+    css: `.theme-maths{--sky:#cfe6f6;--sky2:#eef7ff;--grass:#7c5cff}
+.theme-maths.game{background:var(--bgimg,linear-gradient(#cfe6f6,#eef7ff)) center/cover;box-shadow:0 0 0 5px #fff,0 22px 50px rgba(46,36,110,.25)}
+.theme-maths .scenery{display:none}
+.theme-maths .stage::before{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 70% 25%,rgba(255,255,255,.3),transparent 60%),linear-gradient(180deg,rgba(255,250,240,.12),rgba(40,30,80,.12));pointer-events:none}
+.theme-maths .stage::after{content:"";position:absolute;left:.5%;bottom:0;width:clamp(64px,11%,120px);aspect-ratio:241/280;background:url(/images/learn/stage/bunny-idle.webp) bottom/contain no-repeat;pointer-events:none;filter:drop-shadow(0 10px 12px rgba(40,30,80,.28));z-index:1;transform:scaleX(-1)}
+.theme-maths .big{color:#ff6a3d;text-shadow:0 3px 0 #fff,3px 0 0 #fff,-3px 0 0 #fff,0 -3px 0 #fff,2px 2px 0 #fff,-2px 2px 0 #fff,0 8px 18px rgba(60,30,90,.28)}
+.theme-maths .hint{background:rgba(255,255,255,.92);box-shadow:0 8px 18px rgba(46,36,110,.16);border-radius:18px}
+.theme-maths .hud span{box-shadow:0 6px 14px rgba(46,36,110,.16)}
+.theme-maths .lv,.theme-maths .card,.theme-maths .seg{background:linear-gradient(#fff,#f3f5ff);box-shadow:0 2px 0 #fff inset,0 6px 0 #d3daf0,0 14px 26px rgba(46,36,110,.18);border-radius:24px}
+.theme-maths .seg.locked{background:rgba(255,255,255,.72)}
+.theme-maths .btn{background:linear-gradient(#ff8a66,#ff6a3d);box-shadow:0 7px 0 #d9502c,0 14px 24px rgba(255,106,61,.35)}
+.theme-maths .pip{width:clamp(110px,19vw,200px);filter:drop-shadow(0 12px 14px rgba(40,30,80,.3))}
+.theme-maths .bank{box-shadow:inset 0 8px 0 rgba(124,92,255,.25)}`,
+    svg: ``,
   },
   science: {
     css: `.theme-science{--sky:#7fd8a6;--sky2:#e6fad2;--grass:#2f9e55}

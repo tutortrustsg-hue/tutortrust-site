@@ -5,7 +5,7 @@
    Engine: content/learn/practice.js. Question bank: content/learn/practice-bank.json (tools/papers/export_practice.py). */
 module.exports = ({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, ORG, GA4_TAG }) => {
   const fs = require("fs"), path = require("path");
-  const PLAYER = fs.readFileSync(path.join(ROOT, "content/learn/player-viz.js"), "utf8") + "\n" + fs.readFileSync(path.join(ROOT, "content/learn/player.js"), "utf8");
+  const PLAYER = ["player-viz.js", "player-stories.js", "player.js"].map(f => fs.readFileSync(path.join(ROOT, "content/learn/" + f), "utf8")).join("\n");
   const PLV = require("crypto").createHash("md5").update(PLAYER).digest("hex").slice(0, 8);
   const ENG = fs.readFileSync(path.join(ROOT, "content/learn/practice.js"), "utf8").replace("__PLV__", PLV);
   const BANK = JSON.parse(fs.readFileSync(path.join(ROOT, "content/learn/practice-bank.json"), "utf8"));
