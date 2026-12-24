@@ -649,7 +649,7 @@
     var vids = topics.filter(function (t) { return LEARN[t.id] && G[t.id]; }), due = dueMistakes().length, saved = mlist().length, pi = paperItems().length;
     var row = function (cls, ico, title, sub, btns) { return '<div class="ttp-row' + (cls ? " " + cls : "") + '"><span class="ttp-ri">' + ico + '</span><div class="ttp-rt"><b>' + title + "</b><span>" + sub + '</span></div><div class="ttp-rb">' + btns + "</div></div>"; };
     root.innerHTML = profileBar(home) +
-      '<div class="ttp-start"><div class="ttp-hero' + (doneToday ? " done" : "") + '"><span class="ttp-kick">' + (doneToday ? "Today’s challenge · done" : "Today’s challenge") + "</span><h2>" + (doneToday ? "Well done! See you tomorrow." : "5 mixed questions, double coins") + "</h2><p>" + (doneToday ? "Your streak is safe. Pick any topic below to keep practising." : "A quick mix from every topic. Do it each day to build your streak.") + "</p>" + (doneToday ? "" : '<button class="ttp-dgo">Start today’s challenge</button>') + "</div>" +
+      '<div class="ttp-start"><div class="ttp-hero' + (doneToday ? " done" : "") + '"><img class="ttp-hero-bud" src="' + BUD + (doneToday ? 'panda-yay' : 'panda-hi') + '.webp" alt="Panda from Tutor Trust SG" width="104" height="120" decoding="async"><span class="ttp-kick">' + (doneToday ? "Today’s challenge · done" : "Today’s challenge") + "</span><h2>" + (doneToday ? "Well done! See you tomorrow." : "5 mixed questions, double coins") + "</h2><p>" + (doneToday ? "Your streak is safe. Pick any topic below to keep practising." : "A quick mix from every topic. Do it each day to build your streak.") + "</p>" + (doneToday ? "" : '<button class="ttp-dgo">Start today’s challenge</button>') + "</div>" +
       '<div class="ttp-rows">' +
       (vids.length ? row("", IC.play, "Video lessons", vids.length + " short animated lessons with sound", '<button class="ttp-vgo">Watch</button>') : "") +
       row("", IC.clock, "Timed test", "Mock test: 20 questions in 30 min" + (pi >= 10 ? " · Booklet A: " + pi + " exam questions in " + Math.ceil(pi * 1.5) + " min" : ""), '<button class="ttp-tgo" data-k="mock">Mock test</button>' + (pi >= 10 ? '<button class="ttp-tgo alt" data-k="paper">Booklet A</button>' : "")) +
@@ -742,7 +742,14 @@
     if (q.item && q.item.k === "mcq") root.querySelectorAll(".ttp-opt").forEach(function (b) { b.onclick = function () { root.querySelectorAll(".ttp-opt").forEach(function (x) { x.classList.remove("sel"); }); b.classList.add("sel"); q.pick = +b.dataset.k; if (S.speed) go.click(); }; });
     if (inp) { inp.focus({ preventScroll: true }); inp.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); go.click(); } }); }
     go.onclick = function () { mark(q, inp); };
+    budPreload();
   }
+  /* Panda and Bunny, the Tutor Trust SG characters, react to answers (animated WebP, loaded after the first question). */
+  var BUD = "/images/buddy/", BUDN = 0;
+  function buddy(kind, text, cls) { return '<div class="ttp-bud' + (cls ? " " + cls : "") + '"><img src="' + BUD + kind + '.webp" alt="" width="96" height="110" decoding="async"><span class="ttp-bub">' + text + "</span></div>"; }
+  function budPreload() { if (budPreload.done) return; budPreload.done = 1; var go = function () { ["panda-yay", "bunny-yay", "bunny-oh", "panda-explain"].forEach(function (n) { var i = new Image(); i.src = BUD + n + ".webp"; }); }; if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 3000 }); else setTimeout(go, 1500); }
+  var BUD_OK = [["panda-yay", "Yay! You got it!"], ["bunny-yay", "Woohoo! Correct!"], ["panda-yay", "Super! Keep going!"], ["bunny-yay", "Amazing work!"]];
+  var BUD_NO = [["bunny-oh", "Oh no! Let’s look at it together."], ["panda-explain", "Not quite. Here’s how it works:"], ["bunny-oh", "Almost! Check the steps below."], ["panda-explain", "Good try! Let me show you:"]];
   function gain(ok, q) { if (!ok) { S.run = 0; return 0; } S.run++; var c = (q.hinted ? 5 : 10) + (S.run >= 3 ? 5 : 0); if (S.t.daily) c *= 2; S.coins += c; kid().coins += c; saveAll(DB); return c; }
   function mark(q, inp) {
     var fb = root.querySelector(".ttp-fb"), go = root.querySelector(".ttp-go"), ok, msg = "", sol = "";
@@ -760,7 +767,7 @@
       setTimeout(function () { if (Date.now() < S.end) { S.i++; ask(); } }, ok ? 450 : 1300); return; }
     if (ok) S.right++; var got = gain(ok, q);
     if (S.t.review) updateMistake(q.mid, ok); else if (!ok) noteMistake(q);
-    fb.hidden = false; fb.className = "ttp-fb " + (ok ? "ok" : "bad"); fb.innerHTML = (ok ? "Correct! <span class=\"ttp-plus\">+" + got + " coins</span>" : "Not quite. " + msg) + '<div class="ttp-sol">' + sol + "</div>";
+    var bd = (ok ? BUD_OK : BUD_NO)[BUDN++ % 4]; fb.hidden = false; fb.className = "ttp-fb " + (ok ? "ok" : "bad"); fb.innerHTML = buddy(bd[0], bd[1]) + (ok ? "Correct! <span class=\"ttp-plus\">+" + got + " coins</span>" : "Not quite. " + msg) + '<div class="ttp-sol">' + sol + "</div>";
     var cc = root.querySelector(".ttp-c"); if (cc) cc.innerHTML = ICON.coin + "+" + S.coins;
     if (inp) inp.disabled = true; var hb = root.querySelector(".ttp-hbtn"); if (hb) hb.remove();
     go.textContent = S.i + 1 >= S.qs.length ? "See my score" : "Next question"; go.onclick = function () { S.i++; ask(); }; go.focus({ preventScroll: true });
@@ -771,7 +778,7 @@
     var nb = []; if (r === n && n >= 10) award(k, "perfect", nb); nb = nb.concat(checkBadges(k)); saveAll(DB); syncNow();
     track("ttp_done", { level: LV, subject: SUB, topic: S.t.id, score: r });
     var bn = function (id) { return BADGES.filter(function (b) { return b[0] === id; })[0]; };
-    root.innerHTML = profileBar(home) + '<div class="ttp-card ttp-end"><div class="ttp-stars">' + [0, 1, 2].map(function (i) { return '<svg viewBox="0 0 24 24" class="' + (i < stars ? "on" : "") + '"><path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg>'; }).join("") + "</div><h2>" + r + " out of " + n + "</h2><p>" + (stars === 3 ? "Excellent work!" : stars === 2 ? "Good job! One more try for 3 stars?" : "Read the worked solutions, then try again.") + '</p><p class="ttp-earn">' + ICON.coin + " +" + S.coins + " coins" + (S.t.daily ? " (double coins for today’s challenge)" : "") + "</p>" +
+    root.innerHTML = profileBar(home) + '<div class="ttp-card ttp-end"><div class="ttp-pair">' + (stars >= 2 ? '<img src="' + BUD + 'panda-yay.webp" alt="" width="110" height="126"><img src="' + BUD + 'bunny-yay.webp" alt="" width="110" height="126">' : '<img src="' + BUD + 'panda-explain.webp" alt="" width="110" height="126"><img src="' + BUD + 'bunny-oh.webp" alt="" width="110" height="126">') + '</div><div class="ttp-stars">' + [0, 1, 2].map(function (i) { return '<svg viewBox="0 0 24 24" class="' + (i < stars ? "on" : "") + '"><path d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></svg>'; }).join("") + "</div><h2>" + r + " out of " + n + "</h2><p>" + (stars === 3 ? "Excellent work!" : stars === 2 ? "Good job! One more try for 3 stars?" : "Read the worked solutions, then try again.") + '</p><p class="ttp-earn">' + ICON.coin + " +" + S.coins + " coins" + (S.t.daily ? " (double coins for today’s challenge)" : "") + "</p>" +
       (nb.length ? '<div class="ttp-newb">' + nb.map(function (id) { var b = bn(id); return '<span>' + ICON.medal + "<b>New badge: " + b[1] + "</b><small>" + b[2] + "</small></span>"; }).join("") + "</div>" : "") +
       '<div class="ttp-act">' + (S.t.daily ? "" : '<button class="ttp-again">Practise again</button> ') + '<button class="ttp-back">Choose another topic</button> <button class="ttp-shopb">Avatar shop</button></div><p class="ttp-note"><a href="' + root.dataset.report + '">Parent progress report →</a> · Need 1-to-1 help? <a href="' + root.dataset.tutor + '">Get free tutor profiles in 24 hours</a></p></div>';
     var ag = root.querySelector(".ttp-again"); if (ag) ag.onclick = function () { start(S.t); }; root.querySelector(".ttp-back").onclick = home; root.querySelector(".ttp-shopb").onclick = function () { shop(home); };
