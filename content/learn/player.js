@@ -208,12 +208,24 @@
 .tv-flip.next .in{animation:tvNudge 1.2s ease-in-out infinite}@keyframes tvNudge{50%{transform:translateY(-6px) scale(1.04)}}
 .tv-gq{align-self:center;background:linear-gradient(#fff,#f3f5ff);border-radius:24px;padding:1.6cqw 3.4cqw;font-size:4.2cqw;font-weight:700;color:#1d2b53;box-shadow:0 2px 0 #fff inset,0 10px 24px rgba(46,36,110,.14);margin-bottom:2cqw;text-align:center}
 @media(max-width:620px){.tv-flips,.tv-flips.n3,.tv-flips.n4{grid-template-columns:repeat(2,minmax(0,1fr))}.tv-flip{height:17cqw}.tv-flip .fr b{font-size:4cqw}.tv-flip .fr small{font-size:2.8cqw}.tv-flip .bk{font-size:3.4cqw}.tv-eq{font-size:4.4cqw}.tv-gq{font-size:6cqw}}
+
+.tv-pip.fr{width:19.2%}.tv-bun.fr{width:11.4%}
+.tv-pip.fr.talk .tvc,.tv-bun.fr.talk .tvc{animation:tvTalk .5s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes tvTalk{50%{transform:translateY(-2.5%) scaleY(1.02) rotate(-1deg)}}
+@media(max-width:620px){.tv-pip.fr{width:23.4%}.tv-bun.fr{width:14.3%}}
 `;
 
   /* ---------------- Panda (teacher) and Bunny (sidekick): soft 3D clips, the same characters as the YouTube story lessons ---------------- */
   var IMG = window.TT_IMG || "/images/learn/stage/";
   var PIP = '<img class="tvc" src="' + IMG + 'panda-idle.webp" alt="" width="241" height="280">';
   var BUN = '<img class="tvc" src="' + IMG + 'bunny-idle.webp" alt="" width="241" height="280">';
+  /* the cast: any two can share a lesson (teacher on the left, co-star on the right) */
+  var CH = { panda: { n: "Panda", p: 1.05 }, bunny: { n: "Bunny", p: 1.55 }, fox: { n: "Fox", p: 1.25 }, koala: { n: "Koala", p: 1.2 }, kitten: { n: "Kitten", p: 1.5 }, puppy: { n: "Puppy", p: 1.35 },
+    piglet: { n: "Piglet", p: 1.42 }, duckling: { n: "Duckling", p: 1.6 }, hedgehog: { n: "Hedgehog", p: 1.3 }, elephant: { n: "Elephant", p: .92 }, lion: { n: "Lion", p: .86 }, polarbear: { n: "Polar Bear", p: .98 } };
+  function art(ch, st) {
+    if (ch === "panda") return { cheer: "panda-cheer", yay: "panda-cheer", talk: "panda-talk", point: "panda-point", idle: "panda-idle", oh: "panda-idle" }[st];
+    if (ch === "bunny") return { cheer: "bunny-yay", yay: "bunny-yay", talk: "bunny-talk", point: "bunny-talk", idle: "bunny-idle", oh: "bunny-oh" }[st];
+    return "f-" + ch; }
   function preload() { ["panda-talk", "panda-point", "panda-cheer", "bunny-talk", "bunny-yay", "bunny-oh"].forEach(function (n) { var im = new Image(); im.src = IMG + n + ".webp"; }); }
   var BG = '<div class="tv-bg" aria-hidden="true"></div><div class="tv-glow" aria-hidden="true"></div>';
   var ICON = {
@@ -314,6 +326,8 @@
   var FCOL = ["#ff7a59", "#7c5cff", "#2fbf9b", "#4aa8ff"];
   function shuffle(a) { var o = a.map(function (x, i) { return [x, i]; }); for (var i = o.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = o[i]; o[i] = o[j]; o[j] = t; } return o; }
   function mkStory(d, t, X) {
+    var cast = d.cast || ["panda", "bunny"], nT = CH[cast[0]].n, nC = CH[cast[1]].n;
+    d = JSON.parse(JSON.stringify(d).replace(/\{T\}/g, nT).replace(/\{C\}/g, nC));
     var L = function (a) { return { who: a[0], say: a[1], bun: a[0] === "B" ? "bunny-talk" : "" }; };
     var tp = d.tap, I = d.intro.length, tapScene;
     if (tp.groups) { var G = tp.groups, cols = ["#ff7a59", "#ffc83d", "#2fbf9b", "#7c5cff", "#ff8fb1"], gap = 520 / G.n;
@@ -347,8 +361,8 @@
       { name: "Tap and learn", html: tapScene.html, beats: tapBeats.concat(aft) },
       { name: "Quick guess", html: '<div class="tv-guess"><div class="tv-gq">' + esc(g.prompt) + '</div><div class="tv-opts g3">' + go.map(function (o, i) { return '<button class="tv-opt" data-i="' + i + '">' + esc(o[0]) + "</button>"; }).join("") + "</div></div>",
         wait: { a: gA, free: true, ok: g.ok, no: g.no }, beats: gb }]; };
-    return Object.assign(f, { bg: d.bg, ex: { k: "mcq", t: esc(d.turn.q), o: to.map(function (x) { return esc(x[0]); }), a: tA, w: d.turn.steps.map(esc).join("; ") },
-      ask: d.turn.ask, ok: "Yes! You got it! Bunny is so happy!", no: "Good try! Let's work it out together.", skip: "No problem. Let's work it out together.", steps: d.turn.say, ta: d.turn.ta, voice: d.voice || null });
+    return Object.assign(f, { cast: cast, bg: d.bg, ex: { k: "mcq", t: esc(d.turn.q), o: to.map(function (x) { return esc(x[0]); }), a: tA, w: d.turn.steps.map(esc).join("; ") },
+      ask: d.turn.ask, ok: "Yes! You got it! Woohoo!", no: "Good try! Let's work it out together.", skip: "No problem. Let's work it out together.", steps: d.turn.say, ta: d.turn.ta, voice: d.voice || null });
   }
 
   /* ---------------- the scenes of one lesson ---------------- */
@@ -397,7 +411,8 @@
   /* ---------------- the player ---------------- */
   function open(root, t, X) {
     addCSS(); loadFont();
-    var built = build(t, X); if (STORY[t.id] && STORY[t.id].voice) Object.assign(VOICE, STORY[t.id].voice);
+    var built = build(t, X); Object.keys(VOICE).forEach(function (k) { delete VOICE[k]; });
+    var vmap = (STORY[t.id] && STORY[t.id].voice) || (window.TTVOICE || {})[t.id]; if (vmap) Object.assign(VOICE, vmap);
     var scenes = built, S = { i: 0, b: 0, playing: false, tok: 0, muted: false, done: {} }, syn = window.speechSynthesis;
     root.innerHTML = '<div class="tv"><div class="tv-top"><b>' + esc(t.name) + "</b><span>Video lesson · about " + Math.max(1, Math.round(scenes.length * 0.3)) + " min</span></div>" +
       '<div class="tv-stage">' + BG + '<div class="tv-board"></div><div class="tv-pip">' + PIP + '</div><div class="tv-bun">' + BUN + '</div><div class="tv-q">?</div><div class="tv-meter" aria-label="Stars collected"><i></i><i></i><i></i></div><div class="tv-bubble"><span class="tv-who">Panda</span><p></p></div>' +
@@ -407,12 +422,17 @@
     var q = function (s) { return root.querySelector(s); }, stage = q(".tv-stage"), stBg = STORY[t.id] && STORY[t.id].bg;
     if (stBg) stage.style.setProperty("--tv-bgimg", "url(" + IMG + stBg + ".webp)");
     var board = q(".tv-board"), pip = q(".tv-pip"), cap = q(".tv-bubble p"), pp = q(".tv-pp");
-    var pim = q(".tv-pip img"), bim = q(".tv-bun img"), who = q(".tv-who"), P = { p: "", t: false, b: "", w: "P" };
+    var pim = q(".tv-pip img"), bim = q(".tv-bun img"), bun = q(".tv-bun"), who = q(".tv-who"), P = { p: "", t: false, b: "", w: "P" };
+    var cast = (STORY[t.id] && STORY[t.id].cast) || ["panda", "bunny"];
+    pip.classList.toggle("fr", !/panda|bunny/.test(cast[0])); bun.classList.toggle("fr", !/panda|bunny/.test(cast[1]));
+    function preloadCast() { cast.forEach(function (c) { ["idle", "talk", "point", "cheer", "yay", "oh"].forEach(function (st) { var im = new Image(); im.src = IMG + art(c, st) + ".webp"; }); }); }
+    draw();
     function clip(im, n) { var src = IMG + n + ".webp"; if (im.getAttribute("src") !== src) im.setAttribute("src", src); }
-    function draw() { var pt = P.t && P.w === "P", bt = P.t && P.w === "B";
-      clip(pim, P.p === "cheer" ? "panda-cheer" : pt ? (P.p === "point" ? "panda-point" : "panda-talk") : P.p === "wave" ? "panda-cheer" : "panda-idle");
-      clip(bim, P.b || (P.p === "cheer" ? "bunny-yay" : P.p === "oops" ? "bunny-oh" : bt ? "bunny-talk" : "bunny-idle")); }
-    function speaker(w) { P.w = w === "B" ? "B" : "P"; who.textContent = P.w === "B" ? "Bunny" : "Panda"; who.classList.toggle("b", P.w === "B"); stage.classList.toggle("bsay", P.w === "B"); }
+    function draw() { var pt = P.t && P.w === "P", bt = P.t && P.w === "B", bs = /yay/.test(P.b) ? "yay" : /oh/.test(P.b) ? "oh" : "";
+      clip(pim, art(cast[0], P.p === "cheer" || P.p === "wave" ? "cheer" : pt ? (P.p === "point" ? "point" : "talk") : "idle"));
+      clip(bim, art(cast[1], bs || (P.p === "cheer" ? "yay" : P.p === "oops" ? "oh" : bt ? "talk" : "idle")));
+      bun.classList.toggle("talk", bt); }
+    function speaker(w) { P.w = w === "B" ? "B" : "P"; who.textContent = CH[cast[P.w === "B" ? 1 : 0]].n; who.classList.toggle("b", P.w === "B"); stage.classList.toggle("bsay", P.w === "B"); }
     function pose(p, bun) { stage.classList.toggle("think", p === "think"); P.p = p || ""; P.b = bun || ""; pip.className = "tv-pip " + (p || "") + (P.t ? " talk" : ""); draw(); }
     function talk(on) { P.t = !!on; pip.classList.toggle("talk", !!on); draw(); }
     function guard(fn) { var my = S.tok; return function () { if (my === S.tok) fn.apply(null, arguments); }; }
@@ -430,7 +450,7 @@
         a.onended = fin; a.onerror = guard(function () { AUD = null; delete VOICE[text]; speak(text, cb); }); timer = setTimeout(fin, 15000);
         var pr = a.play(); if (pr && pr.catch) pr.catch(guard(function () { tick(380); clearTimeout(timer); timer = setTimeout(fin, 900 + c.n * 380); })); return; }
       if (S.muted || !syn) { talk(false); tick(380); timer = setTimeout(fin, 900 + c.n * 380); return; }
-      try { syn.cancel(); X.pickVoices(); var u = new SpeechSynthesisUtterance(text), v = X.voice(); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "en-GB"; u.rate = P.w === "B" ? 1.02 : .95; u.pitch = P.w === "B" ? 1.55 : 1.05;
+      try { syn.cancel(); X.pickVoices(); var u = new SpeechSynthesisUtterance(text), v = X.voice(); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = "en-GB"; u.rate = P.w === "B" ? 1.02 : .96; u.pitch = CH[cast[P.w === "B" ? 1 : 0]].p;
         var gotB = false; u.onstart = guard(function () { talk(true); setTimeout(guard(function () { if (!gotB) tick(330); }), 700); });
         u.onboundary = guard(function (e) { if (e.name && e.name !== "word") return; gotB = true; c.byChar(e.charIndex); });
         u.onend = fin; u.onerror = fin; syn.speak(u); talk(true); timer = setTimeout(fin, 3500 + c.n * 650); } catch (e) { tick(380); timer = setTimeout(fin, 900 + c.n * 380); } }
@@ -457,7 +477,7 @@
         if (sk) sk.onclick = function () { if (!S.playing) setPlay(true); answered = true; S.wrong = true; after(sc.wait.skip || "No problem. Let's work it out together.", "point"); }; }
       [].forEach.call(board.querySelectorAll("[data-e]"), function (b) { b.onclick = function () { var e = b.dataset.e; stop(); if (e === "go") X.practise(t); else if (e === "all") X.all(); else { S.done = {}; S.wrong = false; [].forEach.call(root.querySelectorAll(".tv-meter i"), function (m) { m.classList.remove("on"); }); setPlay(true); show(0); } }; }); }
     function stop() { S.tok++; setPlay(false); try { syn && syn.cancel(); } catch (e) {} if (AUD) { try { AUD.pause(); } catch (e) {} } talk(false); }
-    function play() { preload(); var p = q(".tv-poster"); if (p) p.remove(); if (!S.started) { S.started = true; X.track("ttp_video_start", { topic: t.id }); try { if (syn) syn.cancel(); } catch (e) {} } setPlay(true); S.tok++; if (S.b >= scenes[S.i].beats.length) S.b = 0; setTimeout(guard(step), 150); }
+    function play() { preloadCast(); var p = q(".tv-poster"); if (p) p.remove(); if (!S.started) { S.started = true; X.track("ttp_video_start", { topic: t.id }); try { if (syn) syn.cancel(); } catch (e) {} } setPlay(true); S.tok++; if (S.b >= scenes[S.i].beats.length) S.b = 0; setTimeout(guard(step), 150); }
     q(".tv-poster").onclick = play;
     pp.onclick = function () { if (S.playing) stop(); else play(); };
     q(".tv-pv").onclick = function () { var was = S.playing || !S.started; if (!S.started) q(".tv-poster").remove(), S.started = true; setPlay(was); show(S.i - 1); };
