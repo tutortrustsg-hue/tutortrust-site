@@ -141,9 +141,15 @@ export function verifyStripe(raw, header, secret, toleranceSec = 600) {
   return sigs.some(s => s.length === want.length && crypto.timingSafeEqual(Buffer.from(s), Buffer.from(want)));
 }
 
+/* PACK_KEY is a 44-character base64 key; anything pasted around it (a label, quotes, spaces) is ignored */
+export function packKeyBytes() {
+  const m = /[A-Za-z0-9+/]{43}=/.exec(env("PACK_KEY") || "");
+  const key = m ? Buffer.from(m[0], "base64") : Buffer.alloc(0);
+  if (key.length !== 32) throw new Error(env("PACK_KEY") ? "PACK_KEY is not a 44-character key" : "PACK_KEY missing");
+  return key;
+}
 export function decryptPack(slug) {
-  const key = Buffer.from(env("PACK_KEY"), "base64");
-  if (key.length !== 32) throw new Error("PACK_KEY missing");
+  const key = packKeyBytes();
   const candidates = [path.join(process.cwd(), "netlify/packs", slug + ".enc"), path.join(path.dirname(new URL(import.meta.url).pathname), "../packs", slug + ".enc")];
   const file = candidates.find(f => fs.existsSync(f));
   if (!file) throw new Error("pack file missing: " + slug);
