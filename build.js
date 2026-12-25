@@ -296,9 +296,11 @@ function finish(html, depth, cmsEntry) {   // editor hooks + award badge in the 
     const extra = (href, key, en, zh, ms, ta) => `<li><a href="${pre}${href}" data-nav="${key}" ${T(en, zh, ms, ta)}</a></li>`;
     const vids = extra("learn/practice/#videos", "videos", "Video Lessons", "视频课程", "Video Pelajaran", "வீடியோ பாடங்கள்");
     const games = extra("learn/", "games", "P1 Learning Games", "小一学习游戏", "Permainan Pembelajaran P1", "P1 கற்றல் விளையாட்டுகள்");
+    let pack = extra("psle-maths-power-pack/", "powerpack", "PSLE Maths Power Pack", "PSLE数学强化练习包", "Pek Kuasa Matematik PSLE", "PSLE கணித பயிற்சித் தொகுப்பு");
     let fb = extra("reviews/", "feedback", "Parent Feedback", "家长反馈", "Maklum Balas Ibu Bapa", "பெற்றோர் கருத்துகள்");
     let games2 = games; const cu2 = (html.match(/<link rel="canonical" href="https:\/\/tutortrust\.sg(\/[^"]*)"/) || [])[1] || "";
     if (items.feedback && /class="active"/.test(items.feedback) || cu2 === "/reviews/") fb = fb.replace('data-nav="feedback"', 'data-nav="feedback" aria-current="page" class="active"');
+    if (cu2 === "/psle-maths-power-pack/") pack = pack.replace('data-nav="powerpack"', 'data-nav="powerpack" aria-current="page" class="active"');
     if (/^\/learn\/($|p[12]-)/.test(cu2)) { games2 = games.replace('data-nav="games"', 'data-nav="games" aria-current="page" class="active"'); if (items.learn) items.learn = items.learn.replace(' aria-current="page" class="active"', ""); }
     const caret = `<svg class="dd-c" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>`;
     const dd = (id, label, list) => { const inner = list.filter(Boolean).join("\n          "); const act = /class="active"/.test(inner);
@@ -306,7 +308,7 @@ function finish(html, depth, cmsEntry) {   // editor hooks + award badge in the 
     const out = [
       dd("tutor", T("Find a Tutor", "寻找老师", "Cari Tutor", "ஆசிரியரைத் தேடுங்கள்"), [items.subjects, items.tutors, items.locations]),
       items.rates,
-      dd("res", T("Free Resources", "免费资源", "Sumber Percuma", "இலவச வளங்கள்"), [items.resources, items.papers, items.learn, vids, games2, items.tools, items.blog]),
+      dd("res", T("Free Resources", "免费资源", "Sumber Percuma", "இலவச வளங்கள்"), [items.resources, items.papers, pack, items.learn, vids, games2, items.tools, items.blog]),
       fb, items.faq, items.contact].filter(Boolean);
     return a + "\n      " + out.join("\n      ") + z; });
   if (!html.includes("/*dd*/")) html = html.replace("</head>", `<style>/*dd*/.nav-links .dd{position:relative}.dd-t{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:4px;padding:8px 10px;border-radius:10px;font-weight:600;font-size:.92rem;color:#2c3550;cursor:pointer;white-space:nowrap}.dd-t:hover,.dd.open>.dd-t,.dd:focus-within>.dd-t{background:var(--blue-soft,#eaf0fb);color:var(--blue,#1f3c88)}.dd-on>.dd-t{color:var(--blue,#1f3c88);background:var(--blue-soft,#eaf0fb)}.dd-t:focus-visible{outline:3px solid #f2b705;outline-offset:2px}.dd-c{transition:transform .15s}.dd.open .dd-c{transform:rotate(180deg)}
@@ -327,9 +329,9 @@ document.addEventListener("click",function(e){if(!e.target.closest||!e.target.cl
   // Speed: below-the-fold logos load lazily
   html = html.replace(/<img (src="[^"]*images\/schools\/[^"]+")(?![^>]*loading=)/g, '<img loading="lazy" $1');
   // Top strip on every page: the two pages parents and AI answers should find first
-  html = html.replace('<div class="topbar">Pass with <span>flying colours</span></div>', `<div class="topbar"><a href="${up(depth)}get-a-tutor/" data-cta="topbar-get-a-tutor">Free tutor profiles in 24h · <span>$0 agency fee</span></a><a href="${up(depth)}tuition-rates/2027-report/" data-cta="topbar-report">New: <span>2027 tuition rates report</span></a><a class="tb-tools" href="${up(depth)}psle-score-calculator/" data-cta="topbar-tools">Free: <span>PSLE score calculator + school cut-offs</span></a><a class="tb-s1" href="${up(depth)}resources/preparing-for-secondary-1-after-posting-results/" data-cta="topbar-s1">S1 posting results out: <span>what to do next</span></a><a class="tb-papers" href="${up(depth)}resources/practice-papers/" data-cta="topbar-papers">Free: <span>secondary exam papers + answers: Maths, English, Science, 华文</span></a></div>`);
+  html = html.replace('<div class="topbar">Pass with <span>flying colours</span></div>', `<div class="topbar"><a href="${up(depth)}psle-maths-power-pack/" data-cta="topbar-powerpack">New: <span>PSLE Maths Power Pack · Fractions pack free</span></a><a href="${up(depth)}get-a-tutor/" data-cta="topbar-get-a-tutor">Free tutor profiles in 24h · <span>$0 agency fee</span></a><a href="${up(depth)}tuition-rates/2027-report/" data-cta="topbar-report">New: <span>2027 tuition rates report</span></a><a class="tb-tools" href="${up(depth)}psle-score-calculator/" data-cta="topbar-tools">Free: <span>PSLE score calculator + school cut-offs</span></a><a class="tb-s1" href="${up(depth)}resources/preparing-for-secondary-1-after-posting-results/" data-cta="topbar-s1">S1 posting results out: <span>what to do next</span></a><a class="tb-papers" href="${up(depth)}resources/practice-papers/" data-cta="topbar-papers">Free: <span>secondary exam papers + answers: Maths, English, Science, 华文</span></a></div>`);
   // Footer: Get a Tutor and the 2027 report beside the budget calculator
-  html = html.replace(/(<li><a href="([^"]*)tuition-budget-calculator\/">Budget Calculator<\/a><\/li>)/, `$1\n          <li><a href="$2tuition-rates/2027-report/">2027 Rates Report</a></li>\n          <li><a href="$2get-a-tutor/">Get a Tutor in 24h</a></li>\n          <li><a href="$2learn/practice/">Online Practice (P3 to P6)</a></li>\n          <li><a href="$2learn/">P1 Learning Games</a></li>\n          <li><a href="$2resources/practice-papers/">Free Exam Papers</a></li>\n          <li><a href="$2psle-score-calculator/">PSLE Score Calculator</a></li>\n          <li><a href="$2secondary-school-cut-off-points/">Sec School Cut-Off Points</a></li>`);
+  html = html.replace(/(<li><a href="([^"]*)tuition-budget-calculator\/">Budget Calculator<\/a><\/li>)/, `$1\n          <li><a href="$2tuition-rates/2027-report/">2027 Rates Report</a></li>\n          <li><a href="$2get-a-tutor/">Get a Tutor in 24h</a></li>\n          <li><a href="$2learn/practice/">Online Practice (P3 to P6)</a></li>\n          <li><a href="$2learn/">P1 Learning Games</a></li>\n          <li><a href="$2psle-maths-power-pack/">PSLE Maths Power Pack</a></li>\n          <li><a href="$2resources/practice-papers/">Free Exam Papers</a></li>\n          <li><a href="$2psle-score-calculator/">PSLE Score Calculator</a></li>\n          <li><a href="$2secondary-school-cut-off-points/">Sec School Cut-Off Points</a></li>`);
   // Footer: links grouped into Find a tutor / Free resources / Company (same URLs)
   let FOOT_CO = "";
   html = html.replace(/<div>\s*<h2 class="fh"[^>]*>Services<\/h2>\s*<ul>([\s\S]*?)<\/ul>\s*<\/div>/, (m, ul) => {
@@ -1983,6 +1985,7 @@ require("./tools/build-practice.js")({ ROOT, OUT, BASE, esc, up, page, writeOut,
 require("./tools/build-jae.js")({ ROOT, BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG });
 require("./tools/build-calendar.js")({ ROOT, BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG });
 const COP = require("./tools/build-cop.js")({ ROOT, BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG });
+require("./tools/build-shop.js")({ ROOT, OUT, BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG });
 const PAPERS = require("./tools/build-papers.js")({ ROOT, BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG, stuckBox });
 
 /* ------------------------------------------------------------------ 6. sitemap, redirects */
