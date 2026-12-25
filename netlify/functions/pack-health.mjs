@@ -11,5 +11,5 @@ export default async () => {
   catch (e) { packProblem = /PACK_KEY|file missing/.test(e.message) ? e.message.replace(/:.*$/, "") : "PACK_KEY does not unlock the packs (wrong key)"; }
   return json({ payments: provider() || "none", stripe: !!env("STRIPE_SECRET_KEY"), stripeWebhook: !!env("STRIPE_WEBHOOK_SECRET"),
     hitpay: !!env("HITPAY_API_KEY"), hitpayWebhook: !!env("HITPAY_WEBHOOK_SALT"), hitpaySandbox: env("HITPAY_SANDBOX") === "1",
-    email: !!env("RESEND_API_KEY"), packKey, ...(packProblem ? { packProblem, packKeyHint: hint(env("PACK_KEY")) } : {}) });
+    email: !!env("RESEND_API_KEY"), emailKeyLooksRight: /^re_[A-Za-z0-9_]{20,}$/.test(env("RESEND_API_KEY").trim()), packKey, ...(packProblem ? { packProblem, packKeyHint: hint(env("PACK_KEY")) } : {}) });
 };
