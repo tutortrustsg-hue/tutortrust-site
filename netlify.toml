@@ -51,3 +51,6 @@
 # PSLE Maths Power Pack: the paid PDFs ship inside the download function, encrypted (see netlify/lib/packs.mjs)
 [functions."pack-download"]
   included_files = ["netlify/packs/*.enc"]
+
+[functions."pack-health"]
+  included_files = ["netlify/packs/*.enc"]
