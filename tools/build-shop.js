@@ -12,7 +12,7 @@ module.exports = ({ ROOT, OUT, BASE, esc, page, writeOut, crumbs, crumbLD, waLin
   const PRICE = { 1: 7.9, 2: 14.9, 3: 17.9, 4: 24.9, 5: 29 };
   const FAQS = [
     ["How do I get the PDFs after paying?", "Right after payment you see download buttons on the thank-you page, and we email the same download links to the email address you used at checkout. The links keep working for 12 months."],
-    ["How can I pay?", "Checkout is run by Stripe. You can pay by card, and by PayNow, Apple Pay or Google Pay where available. Tutor Trust SG never sees your card details."],
+    ["How can I pay?", "Checkout runs on a secure, licensed payment gateway. You can pay by PayNow or card. Tutor Trust SG never sees your card details."],
     ["What is inside each pack?", "Each topic has 100 PSLE-style questions: 40 Foundation, 40 Standard and 20 Challenge. There are also key ideas with a worked example, a common mistakes page, tutor tips and a step-by-step solution for every question."],
     ["Does it follow the MOE syllabus?", "Yes. The questions follow the Singapore MOE Primary Mathematics syllabus for P5 and P6 and the style of PSLE Paper 2. The packs are created by Tutor Trust SG and checked by our ex-MOE tutors."],
     ["Can I print it?", "Yes. Each pack is an A4 PDF with space for working under every question, so you can print it or use it on a tablet. Please keep it for your own family's use."],
@@ -40,9 +40,13 @@ module.exports = ({ ROOT, OUT, BASE, esc, page, writeOut, crumbs, crumbLD, waLin
 .pp-sum .amt{font-size:2.4rem;font-weight:800;margin:4px 0}.pp-sum small{color:#c9d3f0}
 .pp-tiers{list-style:none;padding:0;margin:12px 0 16px;display:grid;gap:6px}.pp-tiers li{display:flex;justify-content:space-between;color:#dfe6fb;font-size:.95rem}.pp-tiers li.on{color:#ffd25a;font-weight:700}
 .pp-sum .pp-btn.buy{width:100%;justify-content:center}.pp-all{margin-top:10px;width:100%;background:transparent;color:#ffd25a;border:2px solid #ffd25a;border-radius:99px;padding:10px;font-weight:700;cursor:pointer}
+.pp-email{display:block;font-size:.9rem;color:#c9d3f0;margin:0 0 6px}.pp-email-in{width:100%;box-sizing:border-box;border:0;border-radius:12px;padding:12px 14px;font:inherit;margin-bottom:12px;color:#1d2b53}
 .pp-msg{margin-top:10px;font-size:.92rem;color:#ffd9cc;min-height:1.2em}
+.pp-soon{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.pp-soon-c{display:flex;flex-direction:column;gap:6px;background:#fff;border-radius:16px;padding:18px;box-shadow:0 0 0 1px #e6e2f5;color:inherit;text-decoration:none;transition:box-shadow .2s}
+.pp-soon-c:hover{box-shadow:0 0 0 2px #7c5cff,0 8px 22px rgba(46,36,110,.12)}.pp-soon-c b{font-size:1.1rem;color:#1d2b53}.pp-soon-c small{color:#5b6787;flex:1}.pp-soon-c span{font-weight:700;color:#1a8f4a;font-size:.9rem}
 .pp-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.pp-steps div{background:#fff;border-radius:14px;padding:16px;box-shadow:0 0 0 1px #e6e2f5}.pp-steps b{display:block;margin-bottom:4px;color:#1d2b53}
-@media(max-width:820px){.pp-hero .wrap,.pp-shop{grid-template-columns:1fr}.pp-grid,.pp-steps{grid-template-columns:1fr}.pp-sum{position:static}}
+@media(max-width:980px){.pp-soon{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.pp-hero .wrap,.pp-shop{grid-template-columns:1fr}.pp-grid,.pp-steps,.pp-soon{grid-template-columns:1fr}.pp-sum{position:static}}
 </style>`;
   const pick = T.map(([k, n, d]) => `<label class="pp-topic" data-k="${k}"><input type="checkbox" value="${k}" aria-label="${n}"><img src="../images/power-pack/cover-${k}.webp" alt="${n} pack cover" width="64" height="91" loading="lazy"><span><b>${n}</b><small>${esc(d)}</small></span></label>`).join("\n          ");
   const main = `${CSS}<section class="pp-hero"><div class="wrap">
@@ -73,20 +77,25 @@ module.exports = ({ ROOT, OUT, BASE, esc, page, writeOut, crumbs, crumbLD, waLin
       <aside class="pp-sum" aria-live="polite">
         <small>Your total</small><div class="amt" id="ppAmt">$0</div><small id="ppWhat">Tick a topic to start</small>
         <ul class="pp-tiers">${Object.entries(PRICE).map(([n, p]) => `<li data-n="${n}"><span>${n == 5 ? "All 6 topics (Fractions included)" : `${n} topic${n > 1 ? "s" : ""}`}</span><span>$${p.toFixed(2)}</span></li>`).join("")}</ul>
+        <label class="pp-email" for="ppEmail">Email for your PDFs</label><input class="pp-email-in" id="ppEmail" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>
         <button class="pp-btn buy" id="ppBuy" type="button" disabled>Buy and get the PDFs</button>
         <button class="pp-all" id="ppAll" type="button">Best value: all 6 topics for $29</button>
         <p class="pp-msg" id="ppMsg"></p>
-        <small>Secure checkout by Stripe. Card, PayNow, Apple Pay and Google Pay.</small>
+        <small>Secure checkout. Pay by PayNow or card.</small>
       </aside>
     </div>
   </div></section>
   <section class="section"><div class="wrap">
-    <div class="section-head"><span class="eyebrow">How it works</span><h2>From checkout to printing in 2 minutes</h2></div>
-    <div class="pp-steps"><div><b>1. Pick your topics</b>Tick the topics above, or take all 6 for $29.</div><div><b>2. Pay securely</b>Stripe runs the checkout. Pay by card or PayNow.</div><div><b>3. Download and print</b>Download straight away, and find the links in your email too.</div></div>
+    <div class="section-head"><span class="eyebrow">More Power Packs</span><h2>Coming soon: English, Science and Chinese</h2><p class="lead">We're writing Power Packs for the other PSLE subjects and for Secondary 1 (G1, G2 and G3). Each one gets a free topic too. Tap a subject and we'll WhatsApp you when it's ready.</p></div>
+    <div class="pp-soon">${[["PSLE English", "english", "Grammar, vocabulary, synthesis and transformation, editing and comprehension"], ["PSLE Science", "science", "Diversity, cycles, systems, energy and interactions, with open-ended answers"], ["PSLE Chinese 华文", "chinese", "词语、语文应用、阅读理解和作文好词好句"], ["Secondary 1", "sec1", "Maths, English, Chinese, Science, History and Social Studies for G1, G2 and G3"]].map(([n, k, d]) => `<a class="pp-soon-c" href="${waLink(`Hi Tutor Trust SG, please tell me when the ${n} Power Pack is ready.\nMy child's level: `)}" target="_blank" rel="noopener" data-cta="pp-soon-${k}"><b>${esc(n)}</b><small>${esc(d)}</small><span>Coming soon · tell me on WhatsApp</span></a>`).join("")}</div>
   </div></section>
-  <section class="section white"><div class="wrap narrow">
-    <div class="section-head"><h2>Questions parents ask</h2></div>
-    ${FAQS.map(([q, a]) => `<details class="faq-item"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("\n    ")}
+  <section class="section white"><div class="wrap">
+    <div class="section-head"><span class="eyebrow">How it works</span><h2>From checkout to printing in 2 minutes</h2></div>
+    <div class="pp-steps"><div><b>1. Pick your topics</b>Tick the topics above, or take all 6 for $29.</div><div><b>2. Pay securely</b>Pay by PayNow or card on a secure checkout page.</div><div><b>3. Download and print</b>Download straight away, and find the links in your email too.</div></div>
+  </div></section>
+  <section class="section"><div class="wrap narrow">
+    <div class="section-head"><span class="eyebrow">FAQ</span><h2>Questions parents ask</h2></div>
+    <div class="faq-list">${FAQS.map(([q, a]) => { const id = "q-" + q.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); return `<details class="faq-d" id="${id}"><summary><span>${esc(q)}</span><a class="faq-link" href="#${id}" aria-label="Link to this question">#</a></summary><div class="faq-a"><p>${esc(a)}</p></div></details>`; }).join("")}</div>
     <div class="callout" style="margin-top:26px"><div><h3>Want a tutor to go through it with your child?</h3><p>Tutor Trust SG matches you with a trusted PSLE Maths tutor, with $0 agency fee. Tell us your child's level and we'll send tutor profiles, usually within 24 hours.</p></div><a class="btn btn-wa" href="${waLink("Hi Tutor Trust SG, I'm looking at the PSLE Maths Power Pack and I'd like a PSLE Maths tutor.\nMy child's level: ")}" target="_blank" rel="noopener" data-cta="pp-wa">${WA_ICON}<span>WhatsApp us</span></a></div>
   </div></section>
 <script>
@@ -96,10 +105,13 @@ function upd(){var on=boxes.filter(function(b){return b.checked}),n=on.length;bo
  [].forEach.call(document.querySelectorAll('.pp-tiers li'),function(li){li.classList.toggle('on',+li.getAttribute('data-n')===n)});buy.disabled=!n;msg.textContent=''}
 boxes.forEach(function(b){b.addEventListener('change',upd)});
 document.getElementById('ppAll').addEventListener('click',function(){boxes.forEach(function(b){b.checked=true});upd();buy.focus()});
-buy.addEventListener('click',function(){var t=boxes.filter(function(b){return b.checked}).map(function(b){return b.value});buy.disabled=true;buy.textContent='Opening secure checkout…';
+buy.addEventListener('click',function(){var t=boxes.filter(function(b){return b.checked}).map(function(b){return b.value}),em=document.getElementById('ppEmail');
+ if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(em.value.trim())){msg.textContent='Please enter your email, so we can send you the PDFs.';em.focus();return}
+ buy.disabled=true;buy.textContent='Opening secure checkout…';
  try{window.gtag&&gtag('event','begin_checkout',{currency:'SGD',value:P[t.length],items:t.map(function(x){return{item_id:x}})})}catch(e){}
- fetch('/api/pack-checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({topics:t})}).then(function(r){return r.json().then(function(j){return{s:r.status,j:j}})}).then(function(x){
+ fetch('/api/pack-checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({topics:t,email:em.value.trim()})}).then(function(r){return r.json().then(function(j){return{s:r.status,j:j}})}).then(function(x){
   if(x.j.url){location.href=x.j.url;return}
+  if(x.s===400&&x.j.error){msg.textContent=x.j.error;buy.disabled=false;buy.textContent='Buy and get the PDFs';return}
   msg.innerHTML=x.s===503?'Online payment opens very soon. <a style="color:#ffd25a" href="${waLink("Hi Tutor Trust SG, I would like to buy the PSLE Maths Power Pack.")}" target="_blank" rel="noopener">WhatsApp us</a> to buy now and we will send the PDFs.':'Sorry, checkout did not open. Please try again or WhatsApp us.';buy.disabled=false;buy.textContent='Buy and get the PDFs'})
  .catch(function(){msg.textContent='Sorry, checkout did not open. Please check your connection and try again.';buy.disabled=false;buy.textContent='Buy and get the PDFs'})});
 upd()})();
@@ -122,11 +134,11 @@ upd()})();
       <div class="pp-cta" id="tyL" style="flex-direction:column;align-items:flex-start"></div>
       <p style="margin-top:18px">Need help? <a href="${waLink("Hi Tutor Trust SG, I bought the PSLE Maths Power Pack and need help with my download.")}" target="_blank" rel="noopener">WhatsApp us</a>.</p></div></div></section>
 <script>
-(function(){var s=new URLSearchParams(location.search).get('session_id'),H=document.getElementById('tyH'),P=document.getElementById('tyP'),L=document.getElementById('tyL'),n=0;
-function go(){fetch('/api/pack-order?s='+encodeURIComponent(s||'')).then(function(r){return r.json()}).then(function(j){
+(function(){var u=new URLSearchParams(location.search),s=u.get('session_id')||'',pp=u.get('pp')||'',H=document.getElementById('tyH'),P=document.getElementById('tyP'),L=document.getElementById('tyL'),n=0;
+function go(){fetch('/api/pack-order?'+(pp?'pp='+encodeURIComponent(pp):'s='+encodeURIComponent(s))).then(function(r){return r.json()}).then(function(j){
  if(j.paid){H.textContent='Thank you! Your packs are ready';P.textContent=j.emailed?'We have also emailed these links to '+j.email+'. They keep working for 12 months.':'Download them below. Save this page, as the links keep working for 12 months.';
   L.innerHTML=j.files.map(function(f){return '<a class="pp-btn buy" href="'+f.url+'">Download '+f.name+' (PDF)</a>'}).join('');
-  try{if(!sessionStorage.getItem('pp-'+s)){sessionStorage.setItem('pp-'+s,1);window.gtag&&gtag('event','purchase',{transaction_id:s,currency:'SGD'})}}catch(e){}return}
+  try{if(!sessionStorage.getItem('pp-'+(s||pp))){sessionStorage.setItem('pp-'+(s||pp),1);window.gtag&&gtag('event','purchase',{transaction_id:s||pp,currency:'SGD'})}}catch(e){}return}
  if(j.paid===false&&n++<20){P.textContent='Waiting for your payment to be confirmed…';setTimeout(go,3000);return}
  H.textContent='We could not find your order';P.textContent='If you have paid, please WhatsApp us and we will send your PDFs right away.'}).catch(function(){if(n++<5)setTimeout(go,3000)})}
 go()})();

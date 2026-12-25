@@ -50,6 +50,36 @@ assert.ok((await L.fulfil(store, o, "cs_test_paid")).sent);
 assert.ok((await L.fulfil(store, o, "cs_test_paid")).already);     // the webhook and the thank-you page don't send twice
 assert.equal(sent.length, 1); assert.deepEqual(sent[0].to, ["parent@example.com"]); assert.match(sent[0].html, /pack-download\?s=cs_test_paid&amp;t=ratio/);
 
+// HitPay: signed webhook, our own redirect token, and the amount must match the topics
+assert.ok(L.verifyHitpay('{"id":"x"}', crypto.createHmac("sha256", "salt1").update('{"id":"x"}').digest("hex"), "salt1"));
+assert.ok(!L.verifyHitpay('{"id":"y"}', crypto.createHmac("sha256", "salt1").update('{"id":"x"}').digest("hex"), "salt1"));
+assert.ok(!L.verifyHitpay('{"id":"x"}', "", "salt1"));
+assert.ok(L.validEmail("mum@example.com") && !L.validEmail("mum@") && !L.validEmail(""));
+const HP = {}; const prevFetch = globalThis.fetch;
+globalThis.fetch = async (u, o = {}) => {
+  u = String(u);
+  if (u === "https://api.hit-pay.com/v1/payment-requests") {
+    assert.equal(o.headers["X-BUSINESS-API-KEY"], "hp_key"); const f = new URLSearchParams(o.body);
+    assert.deepEqual(f.getAll("payment_methods[]"), ["paynow_online", "card"]);
+    const id = "9e9be41b-1111-2222-3333-444455556666"; HP[id] = { id, status: "pending", amount: f.get("amount"), email: f.get("email"), reference_number: f.get("reference_number"), created_at: new Date().toISOString(), _redirect: f.get("redirect_url") };
+    return new Response(JSON.stringify({ ...HP[id], url: "https://securecheckout.hit-pay.com/payment-request/@tutortrust/" + id }));
+  }
+  const m = /^https:\/\/api\.hit-pay\.com\/v1\/payment-requests\/(.+)$/.exec(u);
+  if (m) return HP[m[1]] ? new Response(JSON.stringify(HP[m[1]])) : new Response("{}", { status: 404 });
+  return prevFetch(u, o);
+};
+delete process.env.STRIPE_SECRET_KEY; process.env.HITPAY_API_KEY = "hp_key"; assert.equal(L.provider(), "hitpay");
+const hmem = new Map(), hstore = { get: async k => hmem.get(k) ?? null, setJSON: async (k, v) => { hmem.set(k, structuredClone(v)) } };
+const made = await L.createHitpay(L.order(["speed", "percentage", "ratio"]), " dad@example.com ", hstore);
+const rec = HP[made.id]; assert.equal(rec.amount, "17.90"); assert.equal(rec.email, "dad@example.com"); assert.match(rec.reference_number, /^PP-percentage\.ratio\.speed-[a-f0-9]{8}$/);
+const token = new URL(rec._redirect).searchParams.get("pp"); assert.equal(await L.hitpayIdFor(hstore, token), made.id); assert.equal(await L.hitpayIdFor(hstore, "bad"), null);
+assert.equal((await L.paidOrder("hp_" + made.id)).paid, false);           // still pending
+rec.status = "completed"; const ho = await L.paidOrder("hp_" + made.id); assert.ok(ho.paid); assert.deepEqual(ho.files, ["percentage", "ratio", "speed"]); assert.equal(ho.email, "dad@example.com");
+rec.amount = "7.90"; assert.equal((await L.paidOrder("hp_" + made.id)).paid, false); rec.amount = "17.90";   // underpaid
+const n0 = sent.length; assert.ok((await L.fulfil(hstore, ho, "hp_" + made.id)).sent); assert.ok((await L.fulfil(hstore, ho, "hp_" + made.id)).already); assert.equal(sent.length, n0 + 1);
+assert.match(sent.at(-1).html, /pack-download\?s=hp_9e9be41b/);
+globalThis.fetch = prevFetch; process.env.STRIPE_SECRET_KEY = "sk_test_x";
+
 // the download function only serves paid topics, and the file decrypts to the original PDF
 const key = crypto.randomBytes(32), pdf = Buffer.from("%PDF-1.7 test pack");
 const iv = crypto.randomBytes(12), c = crypto.createCipheriv("aes-256-gcm", key, iv), ct = Buffer.concat([c.update(pdf), c.final()]);

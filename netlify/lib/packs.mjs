@@ -8,6 +8,11 @@
 //   PACK_KEY               base64 key that decrypts the packs (given to the owner as a file, never in the repo)
 //   RESEND_API_KEY         re_... for sending the download email (domain tutortrust.sg verified in Resend)
 //   PACK_EMAIL_FROM        optional, default "Tutor Trust SG <packs@tutortrust.sg>"
+// Or, instead of Stripe, HitPay (Singapore gateway, PayNow and cards):
+//   HITPAY_API_KEY         from HitPay Settings > API Keys
+//   HITPAY_WEBHOOK_SALT    the salt of the webhook endpoint https://tutortrust.sg/api/hitpay-webhook (Developers > Webhook Endpoints)
+//   HITPAY_SANDBOX         "1" while testing against the HitPay sandbox
+// Stripe is used when STRIPE_SECRET_KEY is set, otherwise HitPay when HITPAY_API_KEY is set.
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -44,8 +49,45 @@ async function stripe(method, pathname, form) {
   return data;
 }
 
-export function createCheckout(o) {
+export const provider = () => env("STRIPE_SECRET_KEY") ? "stripe" : env("HITPAY_API_KEY") ? "hitpay" : "";
+export const validEmail = e => typeof e === "string" && e.length < 200 && /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e.trim());
+
+/* ---------- HitPay ---------- */
+const hpBase = () => env("HITPAY_SANDBOX") === "1" ? "https://api.sandbox.hit-pay.com/v1" : "https://api.hit-pay.com/v1";
+async function hitpay(method, pathname, form) {
+  const r = await fetch(hpBase() + pathname, {
+    method, headers: { "X-BUSINESS-API-KEY": env("HITPAY_API_KEY"), "X-Requested-With": "XMLHttpRequest", "content-type": "application/x-www-form-urlencoded" },
+    body: form ? new URLSearchParams(form).toString() : undefined,
+  });
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(`hitpay ${r.status}: ${JSON.stringify(data).slice(0, 200)}`);
+  return data;
+}
+const money2 = cents => (cents / 100).toFixed(2);
+/* token: our own random id in the redirect link, mapped to HitPay's payment request id in Blobs */
+export async function createHitpay(o, email, store) {
+  const token = crypto.randomBytes(12).toString("hex");
+  const pr = await hitpay("POST", "/payment-requests", [
+    ["amount", money2(o.amount)], ["currency", "SGD"], ["email", email.trim()], ["purpose", o.name],
+    ["reference_number", `PP-${o.files.join(".")}-${token.slice(0, 8)}`], ["redirect_url", `${SITE}/psle-maths-power-pack/thank-you/?pp=${token}`],
+    ["payment_methods[]", "paynow_online"], ["payment_methods[]", "card"], ["allow_repeated_payments", "false"]]);
+  await store.setJSON(`hp:${token}`, { id: pr.id, createdAt: new Date().toISOString() });
+  return { url: pr.url, id: pr.id };
+}
+export async function hitpayIdFor(store, token) {
+  if (!/^[a-f0-9]{24}$/.test(token || "")) return null;
+  return (await store.get(`hp:${token}`, { type: "json" }).catch(() => null))?.id || null;
+}
+export function verifyHitpay(raw, sig, salt) {
+  if (!sig || !salt) return false;
+  const want = crypto.createHmac("sha256", salt).update(raw).digest("hex");
+  return sig.length === want.length && crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(want));
+}
+
+/* ---------- Stripe ---------- */
+export function createCheckout(o, email) {
   return stripe("POST", "/checkout/sessions", {
+    ...(validEmail(email) ? { customer_email: email.trim() } : {}),
     mode: "payment",
     "line_items[0][quantity]": "1",
     "line_items[0][price_data][currency]": "sgd",
@@ -63,13 +105,27 @@ export function createCheckout(o) {
 
 export const getSession = id => stripe("GET", `/checkout/sessions/${encodeURIComponent(id)}`);
 
-/* A session id only ever comes back from Stripe, so it is safe to use as the buyer's download key. */
+/* An order key is a Stripe session id (cs_...) or "hp_" + a HitPay payment request id. Both only come back from
+   the payment provider after checkout, so they are safe to use as the buyer's download key. */
 export async function paidOrder(sessionId) {
+  if (/^hp_[a-f0-9-]{20,64}$/.test(sessionId || "")) return paidHitpay(sessionId);
   if (!/^cs_(live|test)_[A-Za-z0-9]+$/.test(sessionId || "")) return null;
   const s = await getSession(sessionId);
   if (s?.metadata?.kind !== "powerpack" || s.payment_status !== "paid") return { session: s, paid: false };
   const files = String(s.metadata.topics || "").split(",").filter(t => TOPICS[t]);
   return { session: s, paid: true, files, email: s.customer_details?.email || s.customer_email || "" };
+}
+
+async function paidHitpay(key) {
+  const pr = await hitpay("GET", `/payment-requests/${key.slice(3)}`);
+  const m = /^PP-([a-z.]+)-[a-f0-9]{8}$/.exec(pr?.reference_number || "");
+  const files = m ? m[1].split(".").filter(t => TOPICS[t]) : [];
+  const want = order(files.length === 6 ? PAID : files);
+  const paid = !!m && pr.status === "completed" && !!want && money2(want.amount) === Number(pr.amount).toFixed(2);
+  const created = Math.floor(new Date(pr.created_at || Date.now()).getTime() / 1000);
+  const email = pr.email || pr.payments?.[0]?.buyer_email || "";
+  const session = { id: key, created, amount_total: Math.round(Number(pr.amount) * 100), currency: "sgd" };
+  return paid ? { session, paid: true, files, email } : { session, paid: false };
 }
 
 export const downloadUrl = (sessionId, t) => `${SITE}/api/pack-download?s=${encodeURIComponent(sessionId)}&t=${t}`;
