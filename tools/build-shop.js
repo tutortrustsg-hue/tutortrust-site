@@ -100,7 +100,7 @@ buy.addEventListener('click',function(){var t=boxes.filter(function(b){return b.
  try{window.gtag&&gtag('event','begin_checkout',{currency:'SGD',value:P[t.length],items:t.map(function(x){return{item_id:x}})})}catch(e){}
  fetch('/api/pack-checkout',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({topics:t})}).then(function(r){return r.json().then(function(j){return{s:r.status,j:j}})}).then(function(x){
   if(x.j.url){location.href=x.j.url;return}
-  msg.innerHTML=x.s===503?'Online payment opens very soon. <a style="color:#ffd25a" href="${waLink("Hi Tutor Trust SG, I'd like to buy the PSLE Maths Power Pack.")}" target="_blank" rel="noopener">WhatsApp us</a> to buy now and we will send the PDFs.':'Sorry, checkout did not open. Please try again or WhatsApp us.';buy.disabled=false;buy.textContent='Buy and get the PDFs'})
+  msg.innerHTML=x.s===503?'Online payment opens very soon. <a style="color:#ffd25a" href="${waLink("Hi Tutor Trust SG, I would like to buy the PSLE Maths Power Pack.")}" target="_blank" rel="noopener">WhatsApp us</a> to buy now and we will send the PDFs.':'Sorry, checkout did not open. Please try again or WhatsApp us.';buy.disabled=false;buy.textContent='Buy and get the PDFs'})
  .catch(function(){msg.textContent='Sorry, checkout did not open. Please check your connection and try again.';buy.disabled=false;buy.textContent='Buy and get the PDFs'})});
 upd()})();
 </script>`;

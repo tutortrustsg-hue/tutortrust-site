@@ -61,4 +61,11 @@ r = await dl(new Request("https://tutortrust.sg/api/pack-download?s=cs_test_paid
 r = await dl(new Request("https://tutortrust.sg/api/pack-download?s=cs_test_unpaid&t=ratio")); assert.equal(r.status, 403);
 r = await dl(new Request("https://tutortrust.sg/api/pack-download?s=cs_test_paid&t=../../etc")); assert.equal(r.status, 404);
 process.chdir(cwd);
+// the shop and thank-you pages' scripts must parse (a stray $' or apostrophe once broke the picker)
+for (const f of ["dist/psle-maths-power-pack/index.html", "dist/psle-maths-power-pack/thank-you/index.html"]) {
+  const html = fs.readFileSync(f, "utf8");
+  const js = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).filter(x => /pp|pack-order/.test(x));
+  assert.ok(js.length, "no shop script in " + f);
+  for (const x of js) new Function(x);
+}
 console.log("power pack shop tests passed");
