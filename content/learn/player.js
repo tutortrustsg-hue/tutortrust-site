@@ -216,9 +216,9 @@
 `;
 
   /* ---------------- Panda (teacher) and Bunny (sidekick): soft 3D clips, the same characters as the YouTube story lessons ---------------- */
-  var IMG = window.TT_IMG || "/images/learn/stage/";
-  var PIP = '<img class="tvc" src="' + IMG + 'panda-idle.webp" alt="" width="241" height="280">';
-  var BUN = '<img class="tvc" src="' + IMG + 'bunny-idle.webp" alt="" width="241" height="280">';
+  var IMG = window.TT_IMG || "/images/learn/stage/", CIMG = IMG.replace(/stage\/$/, "cast/");
+  var PIP = '<img class="tvc" src="' + CIMG + 'panda-idle.webp" alt="" width="346" height="520">';
+  var BUN = '<img class="tvc" src="' + CIMG + 'bunny-idle.webp" alt="" width="399" height="520">';
   /* the cast: any two can share a lesson (teacher on the left, co-star on the right) */
   var CH = { panda: { n: "Panda", p: 1.05 }, bunny: { n: "Bunny", p: 1.55 }, fox: { n: "Fox", p: 1.25 }, koala: { n: "Koala", p: 1.2 }, kitten: { n: "Kitten", p: 1.5 }, puppy: { n: "Puppy", p: 1.35 },
     piglet: { n: "Piglet", p: 1.42 }, duckling: { n: "Duckling", p: 1.6 }, hedgehog: { n: "Hedgehog", p: 1.3 }, elephant: { n: "Elephant", p: .92 }, lion: { n: "Lion", p: .86 }, polarbear: { n: "Polar Bear", p: .98 } };
@@ -226,7 +226,7 @@
     if (ch === "panda") return { cheer: "panda-cheer", yay: "panda-cheer", talk: "panda-talk", point: "panda-point", idle: "panda-idle", oh: "panda-idle" }[st];
     if (ch === "bunny") return { cheer: "bunny-yay", yay: "bunny-yay", talk: "bunny-talk", point: "bunny-talk", idle: "bunny-idle", oh: "bunny-oh" }[st];
     return "f-" + ch; }
-  function preload() { ["panda-talk", "panda-point", "panda-cheer", "bunny-talk", "bunny-yay", "bunny-oh"].forEach(function (n) { var im = new Image(); im.src = IMG + n + ".webp"; }); }
+  function preload() { ["panda-talk", "panda-point", "panda-cheer", "bunny-talk", "bunny-yay", "bunny-oh"].forEach(function (n) { var im = new Image(); im.src = CIMG + n + ".webp"; }); }
   var BG = '<div class="tv-bg" aria-hidden="true"></div><div class="tv-glow" aria-hidden="true"></div>';
   var ICON = {
     play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg>',
@@ -425,9 +425,9 @@
     var pim = q(".tv-pip img"), bim = q(".tv-bun img"), bun = q(".tv-bun"), who = q(".tv-who"), P = { p: "", t: false, b: "", w: "P" };
     var cast = (STORY[t.id] && STORY[t.id].cast) || ["panda", "bunny"];
     pip.classList.toggle("fr", !/panda|bunny/.test(cast[0])); bun.classList.toggle("fr", !/panda|bunny/.test(cast[1]));
-    function preloadCast() { cast.forEach(function (c) { ["idle", "talk", "point", "cheer", "yay", "oh"].forEach(function (st) { var im = new Image(); im.src = IMG + art(c, st) + ".webp"; }); }); }
+    function preloadCast() { cast.forEach(function (c) { ["idle", "talk", "point", "cheer", "yay", "oh"].forEach(function (st) { var im = new Image(); im.src = CIMG + art(c, st) + ".webp"; }); }); }
     draw();
-    function clip(im, n) { var src = IMG + n + ".webp"; if (im.getAttribute("src") !== src) im.setAttribute("src", src); }
+    function clip(im, n) { var src = CIMG + n + ".webp"; if (im.getAttribute("src") !== src) im.setAttribute("src", src); }
     function draw() { var pt = P.t && P.w === "P", bt = P.t && P.w === "B", bs = /yay/.test(P.b) ? "yay" : /oh/.test(P.b) ? "oh" : "";
       clip(pim, art(cast[0], P.p === "cheer" || P.p === "wave" ? "cheer" : pt ? (P.p === "point" ? "point" : "talk") : "idle"));
       clip(bim, art(cast[1], bs || (P.p === "cheer" ? "yay" : P.p === "oops" ? "oh" : bt ? "talk" : "idle")));

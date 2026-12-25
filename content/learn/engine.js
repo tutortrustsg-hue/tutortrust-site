@@ -89,7 +89,7 @@ const tname=(h,m=0)=>m?`half past ${h}`:`${h} o'clock`;
 const stickLen=(n,clips,u)=>`<div class="len" style="--n:${n}${u?';--u:'+u:''}"><span class="lstick"></span>${clips?`<span class="lclips">${range(1,n).map(()=>OBJ('clip')).join('')}</span>`:''}</div>`;
 const ORD=['','1st','2nd','3rd','4th','5th','6th','7th','8th','9th','10th'],ORDW=['','first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth'];
 const CAST=['duckling','piglet','koala','fox','puppy','kitten','hedgehog','elephant','lion','polarbear'];
-const friend=n=>`<img class="fri" src="/images/learn/stage/f-${n}.webp" alt="${n}" draggable="false">`;
+const friend=n=>`<img class="fri" src="/images/learn/cast/f-${n}.webp" alt="${n}" draggable="false">`;
 const lineup=(k,mark)=>`<div class="lineup">${CAST.slice(0,k).map((n,i)=>`<span class="${i+1===mark?'mark':''}">${friend(n)}</span>`).join('')}</div>`;
 const tensOnes=(t,o)=>`<div class="tens">${range(1,t).map(()=>`<span class="tb">${OBJ('bundle')}</span>`).join('')}${range(1,o).map(()=>`<span class="to">${OBJ('stick')}</span>`).join('')}</div>`;
 
