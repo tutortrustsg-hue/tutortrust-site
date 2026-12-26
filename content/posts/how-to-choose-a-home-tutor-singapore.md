@@ -4,7 +4,7 @@ seo_title: "How to Choose a Home Tutor in Singapore: Checklist"
 description: "A checklist for Singapore parents: which tutor type fits your child's goal, what to ask before the first lesson, monthly budgets and when to start."
 date: 2026-12-02
 category: Choosing a tutor
-author: Tutor Trust SG
+author: Rachel
 draft: false
 ---
 Choosing a home tutor is one of the biggest decisions you'll make for your child's studies, and the most expensive tutor isn't always the right one. This checklist walks you through the questions our coordinators ask every family, so you can pick a tutor with confidence.

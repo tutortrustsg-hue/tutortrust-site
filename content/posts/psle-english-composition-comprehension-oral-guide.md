@@ -4,7 +4,7 @@ seo_title: "PSLE English Composition, Comprehension & Oral Guide (2027)"
 description: "A 2027 parent guide to Standard PSLE English (0001) for P5 and P6: 4-paper format, composition, comprehension, oral and a weekly home plan."
 date: 2026-12-22
 category: PSLE
-author: Tutor Trust SG
+author: Cassandra
 draft: false
 ---
 **In short:** Standard PSLE English Language (paper code **0001**) is **200 marks (100%)** across **4 papers**. Paper 1 Writing is 50 marks (25%), Paper 2 Language Use and Comprehension is 90 marks (45%), Paper 3 Listening Comprehension is 20 marks (10%), and Paper 4 Oral Communication is **40 marks (20%)**. Oral is a fifth of the whole English grade. For incoming P5 and P6 parents, Term 1 of the 2027 school year starts on **Monday, 4 January 2027**. Before WA1, the most useful home work is Situational Writing that fits purpose, audience and context, Continuous Writing planned from one of the three pictures, Booklet B cloze, synthesis and open-ended comprehension, and short daily Oral practice.

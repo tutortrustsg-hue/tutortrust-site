@@ -100,6 +100,10 @@ const TUTORS = fs.readdirSync(path.join(ROOT, "content/tutors")).filter(f => f.e
                locations: t.locations || [], lessons: t.lessons || [], record: t.record || [], proof: t.proof || [] }))
   .sort((a, b) => (a.order ?? 99) - (b.order ?? 99) || a.name.localeCompare(b.name));
 const TOTM = readJSON("content/settings/totm.json").entries || [];
+// Guide writers: each post's "author" names one of these. Each has a profile page at /authors/<id>/.
+const AUTHORS = readJSON("content/settings/authors.json");
+const authorOf = p => { const id = Object.keys(AUTHORS).find(k => AUTHORS[k].name === p.author); return id ? { id, ...AUTHORS[id] } : null; };
+const authorLD = a => ({ "@type": "Person", "@id": BASE + `/authors/${a.id}/#person`, name: a.name, jobTitle: a.role, description: a.bio, url: BASE + `/authors/${a.id}/`, knowsAbout: a.knowsAbout, worksFor: { "@id": BASE + "/#organization" } });
 const FAQ = readJSON("content/settings/faq.json").groups || [];
 const REDIRECTS = (readJSON("content/settings/redirects.json").redirects || []).filter(r => r.from && r.to);
 const NOTES = readJSON("templates/notes.json");
@@ -334,7 +338,7 @@ document.addEventListener("click",function(e){if(!e.target.closest||!e.target.cl
   html = html.replace(/(<li><a href="([^"]*)tuition-budget-calculator\/">Budget Calculator<\/a><\/li>)/, `$1\n          <li><a href="$2tuition-rates/2027-report/">2027 Rates Report</a></li>\n          <li><a href="$2get-a-tutor/">Get a Tutor in 24h</a></li>\n          <li><a href="$2learn/practice/">Online Practice (P3 to P6)</a></li>\n          <li><a href="$2learn/">P1 Learning Games</a></li>\n          <li><a href="$2power-packs/">PSLE Power Packs</a></li>\n          <li><a href="$2resources/practice-papers/">Free Exam Papers</a></li>\n          <li><a href="$2psle-score-calculator/">PSLE Score Calculator</a></li>\n          <li><a href="$2secondary-school-cut-off-points/">Sec School Cut-Off Points</a></li>`);
   // Footer: links grouped into Find a tutor / Free resources / Company (same URLs)
   let FOOT_CO = "";
-  html = html.replace(/<div>\s*<h2 class="fh"[^>]*>Services<\/h2>\s*<ul>([\s\S]*?)<\/ul>\s*<\/div>/, (m, ul) => {
+  html = html.replace(/<div>\s*<p class="fh"[^>]*>Services<\/p>\s*<ul>([\s\S]*?)<\/ul>\s*<\/div>/, (m, ul) => {
     const lis = ul.match(/<li>[\s\S]*?<\/li>/g) || []; const pre = ((ul.match(/href="([^"#]*)subjects\/"/) || [])[1]) || "";
     const grp = { t: [], r: [], c: [] };
     lis.forEach(li => { const h = (li.match(/href="([^"]*)"/) || [])[1] || "";
@@ -346,10 +350,10 @@ document.addEventListener("click",function(e){if(!e.target.closest||!e.target.cl
     const rk = li => { const k = RO.findIndex(x => li.includes(x)); return k < 0 ? 99 : k; }; grp.r.sort((x, y) => rk(x) - rk(y));
     const ri = k => grp.r.findIndex(li => li.includes(`${pre}${k}"`));
     const at = ri("learn/practice/"); if (at >= 0) grp.r.splice(at + 1, 0, `<li><a href="${pre}learn/practice/#videos">Video Lessons</a></li>`);
-    const col = (h, zh, ms, ta, l) => `<div>\n        <h2 class="fh" data-zh="${zh}" data-ms="${ms}" data-ta="${ta}">${h}</h2>\n        <ul>\n          ${l.join("\n          ")}\n        </ul>\n      </div>`;
-    FOOT_CO = `<h2 class="fh" style="margin-top:26px" data-zh="公司" data-ms="Syarikat" data-ta="நிறுவனம்">Company</h2>\n        <ul>\n          ${grp.c.join("\n          ")}\n        </ul>`;
+    const col = (h, zh, ms, ta, l) => `<div>\n        <p class="fh" data-zh="${zh}" data-ms="${ms}" data-ta="${ta}">${h}</p>\n        <ul>\n          ${l.join("\n          ")}\n        </ul>\n      </div>`;
+    FOOT_CO = `<p class="fh" style="margin-top:26px" data-zh="公司" data-ms="Syarikat" data-ta="நிறுவனம்">Company</p>\n        <ul>\n          ${grp.c.join("\n          ")}\n        </ul>`;
     return col("Find a Tutor", "寻找老师", "Cari Tutor", "ஆசிரியரைத் தேடுங்கள்", grp.t) + "\n      " + col("Free Resources", "免费资源", "Sumber Percuma", "இலவச வளங்கள்", grp.r); });
-  if (FOOT_CO) html = html.replace(/(<h2 class="fh"[^>]*>Contact<\/h2>\s*<ul>[\s\S]*?<\/ul>)/, `$1\n        ${FOOT_CO}`);
+  if (FOOT_CO) html = html.replace(/(<p class="fh"[^>]*>Contact<\/p>\s*<ul>[\s\S]*?<\/ul>)/, `$1\n        ${FOOT_CO}`);
   if (!html.includes("/*ft*/")) html = html.replace("</head>", `<style>/*ft*/.foot-grid{grid-template-columns:1.1fr .95fr .95fr .95fr 1.2fr!important;gap:32px!important}@media(max-width:1180px){.foot-grid{grid-template-columns:repeat(3,1fr)!important}}@media(max-width:640px){.foot-grid{grid-template-columns:1fr 1fr!important}.foot-grid>div:first-child,.foot-grid>div:last-child{grid-column:1/-1}}</style>\n</head>`);
   if (!html.includes("/*mob*/")) html = html.replace("</head>", `<style>/*mob*/input[type=checkbox],input[type=radio]{width:auto;padding:0;display:inline-block;vertical-align:middle;flex:none}body{overflow-x:clip}.topbar a[data-cta="topbar-report"]{display:none}
 @media(max-width:640px){.topbar{flex-wrap:nowrap;padding:6px 10px}.topbar>a{display:none!important}.topbar>a.tb-tools{display:block!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
@@ -1561,13 +1565,14 @@ for (const p of POSTS) {
     ${crumbs(d, [["Blog", "blog/"], [p.title]])}
     <span class="eyebrow">${esc(p.category || "Article")}</span>
     <h1>${esc(p.title)}</h1>
-    <p class="article-meta">By ${esc(p.author || "Tutor Trust SG")} · <time datetime="${p.date}">${fmtDate(p.date)}</time>${p.updated && p.updated !== p.date ? ` · Updated <time datetime="${p.updated}">${fmtDate(p.updated)}</time>` : ""}</p>
+    <p class="article-meta">By ${authorOf(p) ? `<a href="${up(d)}authors/${authorOf(p).id}/" rel="author">${esc(authorOf(p).name)}</a>, ${esc(authorOf(p).role)}` : esc(p.author || "Tutor Trust SG")} · <time datetime="${p.date}">${fmtDate(p.date)}</time>${p.updated && p.updated !== p.date ? ` · Updated <time datetime="${p.updated}">${fmtDate(p.updated)}</time>` : ""}</p>
   </div></section>
   <section class="section"><div class="wrap">
     <article class="article">
       ${p.cover ? `<img class="article-cover" src="${rel(p.cover, d)}"${dims(p.cover)} alt="${esc(p.cover_alt || p.title)}">` : ""}
       ${(p.answer || p.description) && !/^\s*\*\*In short/.test(p.body) ? `<aside class="quick-answer" aria-label="Quick answer" style="margin:0 0 26px;padding:16px 20px;border-radius:16px;background:#fff6d6;border-left:5px solid #f5b400"><span style="display:block;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#a36b00;margin-bottom:4px">Quick answer</span><p style="margin:0;font-weight:600;line-height:1.55">${esc(p.answer || p.description)}</p></aside>` : ""}
       <div class="article-body">${body}</div>
+      ${authorOf(p) ? `<aside class="author-box" style="display:flex;gap:16px;align-items:flex-start;margin:36px 0 0;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:#fff"><span aria-hidden="true" style="flex:none;width:48px;height:48px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.2rem">${esc(authorOf(p).name[0])}</span><div><p style="margin:0 0 2px;font-weight:800">Written by <a href="${up(d)}authors/${authorOf(p).id}/" rel="author">${esc(authorOf(p).name)}</a></p><p style="margin:0 0 6px;color:var(--muted);font-size:.92rem">${esc(authorOf(p).role)}</p><p style="margin:0;font-size:.95rem">${esc(authorOf(p).bio)}</p></div></aside>` : ""}
       <div class="callout" style="margin-top:40px"><div><h3>Need a home tutor?</h3><p>Tell us your child's level and subject, and we'll send a free shortlist of suitable tutors, usually within 24 hours.</p></div>
         <div class="btn-row"><a class="btn btn-gold" href="${up(d)}contact/" data-cta="article-form">Request a Tutor</a><a class="btn btn-wa" href="${waLink(`Hi Tutor Trust SG, I read "${p.title}" and I'd like to find a tutor for my child.`)}" target="_blank" rel="noopener" data-cta="article">${WA_ICON}WhatsApp us</a></div></div>
       ${newsletterBox(d, "post:" + p.slug)}
@@ -1580,9 +1585,25 @@ for (const p of POSTS) {
     extraHead: RSS_LINK + `\n<meta property="article:published_time" content="${p.date}">${p.updated ? `\n<meta property="article:modified_time" content="${p.updated}">` : ""}`,
     lds: [crumbLD([["Blog", "/blog/"], [p.title, url]]), ...postFaqLD(p.body), { "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title,
       description: p.description || "", datePublished: isoSG(p.date), dateModified: isoSG(p.updated || p.date), mainEntityOfPage: BASE + url,
-      image: p.cover ? abs(p.cover) : OG, author: p.author && p.author !== "Tutor Trust SG" ? { "@type": "Person", name: p.author } : ORG,
+      image: p.cover ? abs(p.cover) : OG, author: authorOf(p) ? authorLD(authorOf(p)) : p.author && p.author !== "Tutor Trust SG" ? { "@type": "Person", name: p.author } : ORG,
       publisher: { ...ORG, logo: { "@type": "ImageObject", url: LOGO } } }],
     main, cms: `collections/posts/entries/${p.slug}` }), [p._file], p.updated || p.date);
+}
+
+for (const [id, a0] of Object.entries(AUTHORS)) {
+  const a = { id, ...a0 }, d = 2, url = `/authors/${id}/`, mine = POSTS.filter(p => p.author === a.name);
+  if (!mine.length) continue;
+  const main = `<section class="page-hero"><div class="wrap">
+    ${crumbs(d, [["Blog", "blog/"], [a.name]])}
+    <span class="eyebrow">Guide writer</span>
+    <h1>${esc(a.name)}</h1>
+    <p class="lead">${esc(a.role)}</p>
+  </div></section>
+  <section class="section"><div class="wrap narrow"><p>${esc(a.bio)}</p></div></section>
+  <section class="section white"><div class="wrap"><div class="section-head"><h2>Guides by ${esc(a.name)}</h2></div><div class="post-grid">${mine.map(o => postCard(o, d)).join("")}</div></div></section>`;
+  writeOut(`authors/${id}/index.html`, page({ depth: d, nav: "blog", url, title: `${a.name}, ${a.role} | Tutor Trust SG`, desc: a.bio.slice(0, 155),
+    lds: [crumbLD([["Blog", "/blog/"], [a.name, url]]), { "@context": "https://schema.org", "@type": "ProfilePage", url: BASE + url, mainEntity: authorLD(a) }], main }),
+    ["content/settings/authors.json", ...mine.map(p => p._file)]);
 }
 
 // "## Frequently asked questions" + "### Question" blocks in an article become FAQPage schema

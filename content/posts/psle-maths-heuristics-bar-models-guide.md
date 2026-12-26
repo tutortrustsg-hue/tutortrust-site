@@ -4,7 +4,7 @@ seo_title: "PSLE Maths Heuristics: Bar Models & Problem-Solving Guide"
 description: "A parent's guide to the problem-solving heuristics used in Singapore primary Maths: bar models, units, before-and-after, guess and check, and working backwards, with worked examples."
 date: 2026-12-04
 category: PSLE
-author: Tutor Trust SG
+author: Cassandra
 draft: false
 ---
 Many parents are surprised when their child brings home a Primary 5 or 6 Maths problem they can't solve themselves. The method children are taught is different from how most of us learned. Singapore primary Maths uses **heuristics**: general strategies for working out *how* to solve a problem, not just *what* to calculate.

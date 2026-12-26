@@ -5,7 +5,7 @@ description: "2026 S1 posting results are out on Friday 18 December 2026 at 9am.
 date: 2026-12-03
 updated: 2026-12-18
 category: PSLE
-author: Tutor Trust SG
+author: Cassandra
 draft: false
 ---
 > **Results are out:** see [what to do after the 2026 S1 posting results](/resources/preparing-for-secondary-1-after-posting-results/), [how to appeal for a school transfer](/resources/how-to-appeal-secondary-school-posting/), [what G1, G2 and G3 mean](/resources/full-subject-based-banding-sec-guide/) and [when to start Sec 1 tuition](/resources/when-to-start-sec-1-tuition/).

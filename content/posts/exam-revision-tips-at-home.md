@@ -4,7 +4,7 @@ seo_title: "10 Exam Revision Tips to Help Your Child at Home"
 description: "Simple revision habits Singapore parents can set up at home before WA, SA, PSLE and SEC exams: a revision timetable, past papers, a mistake book and more."
 date: 2026-12-02
 category: Study tips
-author: Tutor Trust SG
+author: Kevin
 draft: false
 ---
 You don't need to be a subject expert to help your child prepare for exams. The habits below are what experienced tutors build with their students every week, and most of them work just as well at home.

@@ -4,7 +4,7 @@ seo_title: "10 Common A-Math Mistakes (Sec 3 and Sec 4) and Fixes"
 description: "The Additional Mathematics mistakes that cost the most marks: sign errors, logarithm rules, trigonometric identities, differentiation and accuracy, with a fix for each."
 date: 2026-12-23
 category: Secondary & SEC
-author: Tutor Trust SG
+author: Kevin
 draft: false
 ---
 A-Math rewards careful, step-by-step working. Most lost marks come from the same handful of errors. Here are ten common ones and how to fix them.

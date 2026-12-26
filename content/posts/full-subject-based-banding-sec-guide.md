@@ -5,7 +5,7 @@ description: "G1, G2 and G3 are the subject levels in secondary school under Ful
 date: 2026-12-02
 updated: 2026-12-18
 category: Secondary & SEC
-author: Tutor Trust SG
+author: Kevin
 draft: false
 ---
 **In short:** **G1, G2 and G3** are the three subject levels in Singapore secondary schools under Full Subject-Based Banding (Full SBB). The **G stands for General**, and **G3 is the most demanding level**, followed by G2 and then G1. They replace the old Express (G3), Normal (Academic) (G2) and Normal (Technical) (G1) streams. Your child's PSLE Score sets their Posting Group, which decides the level of **most** subjects at the start of Sec 1, but they can take some subjects at a higher level if they did well in them at PSLE.

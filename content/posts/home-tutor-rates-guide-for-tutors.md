@@ -4,7 +4,7 @@ seo_title: "How Much to Charge as a Home Tutor in Singapore (2027)"
 description: "A rates guide for tutors: typical hourly rates by level and tutor category in Singapore, what lets you charge more, and how to raise your rate fairly."
 date: 2026-12-23
 category: For tutors
-author: Tutor Trust SG
+author: Rachel
 draft: false
 ---
 Setting your rate is one of the hardest parts of starting out as a tutor. Charge too little and you undervalue your work; charge too much and you'll struggle to get your first students. This guide uses the rates parents see on our [tuition rates page](/tuition-rates/) to help you price fairly.

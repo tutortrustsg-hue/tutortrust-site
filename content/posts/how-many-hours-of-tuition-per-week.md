@@ -4,7 +4,7 @@ seo_title: "How Many Hours of Tuition a Week? (P1 to JC Guide)"
 description: "How much tuition is enough? A practical guide to weekly tuition hours for primary, secondary and JC students in Singapore, and the signs your child needs more or less."
 date: 2026-12-23
 category: Choosing a tutor
-author: Tutor Trust SG
+author: Rachel
 draft: false
 ---
 More tuition is not always better. Children also need time to do homework, practise on their own, rest and play. The aim is enough guided help to fix gaps and build good habits, without crowding out independent practice.

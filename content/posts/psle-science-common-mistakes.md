@@ -4,7 +4,7 @@ seo_title: "8 Common PSLE Science Mistakes in Open-Ended Answers"
 description: "Why children who know the science still lose marks: vague answers, missing links, ignoring the data and keyword-only answers. Eight common PSLE Science mistakes and fixes."
 date: 2026-12-23
 category: PSLE
-author: Tutor Trust SG
+author: Cassandra
 draft: false
 ---
 In PSLE Science, many children understand the concept but still lose marks in Booklet B because of how they write the answer. These are the eight answering mistakes we see most often, with a fix for each.

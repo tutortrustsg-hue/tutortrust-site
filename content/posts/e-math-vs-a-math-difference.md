@@ -4,7 +4,7 @@ seo_title: "E-Math vs A-Math: Differences & Should Your Child Take It?"
 description: "How E-Math and A-Math differ in content, difficulty and exam format, why A-Math matters for H2 Maths in JC, and how to decide if your child should take it."
 date: 2026-12-03
 category: Secondary & SEC
-author: Tutor Trust SG
+author: Kevin
 draft: false
 ---
 At the end of Secondary 2, many parents face the same question: **should my child take Additional Mathematics (A-Math)?** Here's a clear comparison of E-Math and A-Math, what each leads to, and how to decide.

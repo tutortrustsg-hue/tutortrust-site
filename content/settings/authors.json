@@ -1,0 +1,20 @@
+{
+  "cassandra": {
+    "name": "Cassandra",
+    "role": "Ex-MOE Head of Department, private tutor",
+    "bio": "Cassandra is a former MOE Head of Department who now tutors privately with Tutor Trust SG. She writes our PSLE guides, drawing on years of setting school papers and guiding teachers on the MOE syllabus.",
+    "knowsAbout": ["PSLE", "MOE syllabus", "Primary school exams", "Exam preparation"]
+  },
+  "kevin": {
+    "name": "Kevin",
+    "role": "Private home tutor for 12 years",
+    "bio": "Kevin has been a private home tutor in Singapore for 12 years, teaching Primary and Secondary students. He writes our Secondary and study-skills guides from what he sees in lessons every week.",
+    "knowsAbout": ["O-Level", "SEC", "Secondary school Maths", "Study skills"]
+  },
+  "rachel": {
+    "name": "Rachel",
+    "role": "Private tutor and founder of Tutor Trust SG",
+    "bio": "Rachel is a private tutor and the founder of Tutor Trust SG. She writes our guides on choosing a tutor, tuition rates and how home tuition works in Singapore.",
+    "knowsAbout": ["Home tuition in Singapore", "Choosing a tutor", "Tuition rates"]
+  }
+}

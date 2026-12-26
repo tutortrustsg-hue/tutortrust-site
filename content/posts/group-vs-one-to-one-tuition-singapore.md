@@ -4,7 +4,7 @@ seo_title: "Group Tuition vs 1-to-1 Tuition in Singapore"
 description: "Group classes or a private 1-to-1 tutor? Compare pace, cost, attention and results, and see which kind of student does best in each, with a simple checklist."
 date: 2026-12-23
 category: Choosing a tutor
-author: Tutor Trust SG
+author: Rachel
 draft: false
 ---
 Group tuition (a class at a tuition centre or with a few friends) and 1-to-1 tuition (a private tutor for one child) can both help. They suit different children and different goals. This guide sets out the differences so you can choose with confidence.

@@ -1634,8 +1634,9 @@ collections:
     required: false
   - label: Author
     name: author
-    widget: string
-    default: Tutor Trust SG
+    widget: select
+    options: [Cassandra, Kevin, Rachel, Tutor Trust SG]
+    default: Rachel
   - label: Draft (not visible on the website)
     name: draft
     widget: boolean

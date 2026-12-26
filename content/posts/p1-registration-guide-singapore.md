@@ -4,7 +4,7 @@ seo_title: "P1 Registration 2027: Phases, Phase 2C Changes, Balloting"
 description: "A parent's guide to the 2027 P1 Registration Exercise (for Primary 1 in 2028): each phase, the new 60 Phase 2C places, the Two-Track Scheme at 12 schools and balloting."
 date: 2026-12-23
 category: PSLE
-author: Tutor Trust SG
+author: Cassandra
 draft: false
 ---
 The Primary 1 (P1) Registration Exercise decides which primary school your child joins. The **2027 exercise** is for children starting Primary 1 in **2028**, and it brings two changes that MOE announced on 10 September 2026. This guide explains the phases, the changes and how balloting works.

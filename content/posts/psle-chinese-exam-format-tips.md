@@ -4,7 +4,7 @@ seo_title: "PSLE Chinese Exam Format & Tips to Score Higher"
 description: "The PSLE Standard Chinese format, with marks and weighting for composition, Paper 2, listening and oral, plus practical tips to help your child improve."
 date: 2026-12-03
 category: PSLE
-author: Tutor Trust SG
+author: Cassandra
 draft: false
 ---
 For many families, **Chinese** is the PSLE subject that causes the most worry, especially when Chinese isn't spoken much at home. The good news is that the exam follows a clear format, and each part can be improved with the right practice. Here's how PSLE Standard Chinese is assessed and how you can help your child.

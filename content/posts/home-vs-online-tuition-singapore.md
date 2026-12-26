@@ -4,7 +4,7 @@ seo_title: "Home Tuition vs Online Tuition in Singapore (2027 Guide)"
 description: "Home or online tuition? Compare cost, focus, travel time and which levels and subjects suit each format, with a simple way to decide for your child."
 date: 2026-12-23
 category: Choosing a tutor
-author: Tutor Trust SG
+author: Rachel
 draft: false
 ---
 Most Singapore families now have two real options for 1-to-1 tuition: a tutor who comes to your home, or a tutor who teaches your child over video. Both follow the same MOE syllabus and can use the same materials. The right choice depends on your child's age, how they focus, and how much travel and scheduling you can manage.

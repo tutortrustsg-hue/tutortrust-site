@@ -4,7 +4,7 @@ seo_title: "10 Common PSLE Maths Mistakes and How to Fix Them"
 description: "The PSLE Maths mistakes that cost the most marks: units, before-and-after ratio, fraction of a remainder, missing working and more, with a quick fix for each."
 date: 2026-12-23
 category: PSLE
-author: Tutor Trust SG
+author: Cassandra
 draft: false
 ---
 Most lost marks in PSLE Maths don't come from topics a child has never seen. They come from the same small mistakes, repeated. Here are the ten we see most often when marking practice papers, and how to fix each one.

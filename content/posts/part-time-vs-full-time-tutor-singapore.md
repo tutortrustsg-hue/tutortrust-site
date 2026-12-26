@@ -4,7 +4,7 @@ seo_title: "Part-Time vs Full-Time Tutor in Singapore (2026)"
 description: "Part-time tutors from $25/hr or full-time tutors from $50/hr? Compare cost, experience and teaching style to pick the right home tutor for your child."
 date: 2026-12-02
 category: Choosing a tutor
-author: Tutor Trust SG
+author: Rachel
 draft: false
 ---
 For most Singapore families, the choice comes down to two kinds of private tutor: **part-time tutors** and **full-time tutors**. Both give your child focused 1-to-1 attention at home or online, and both cost far less than a current or ex-MOE school teacher. So which should you choose?

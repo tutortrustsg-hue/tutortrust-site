@@ -4,7 +4,7 @@ seo_title: "8 Common PSLE English Mistakes and How to Fix Them"
 description: "The PSLE English mistakes that cost the most marks: synthesis slips, copying in comprehension, missing situational writing points and tense errors, with a fix for each."
 date: 2026-12-23
 category: PSLE
-author: Tutor Trust SG
+author: Cassandra
 draft: false
 ---
 PSLE English marks are often lost in small but costly ways: a tense slip in synthesis, a copied line in comprehension, a missed point in situational writing. Here are eight common mistakes and how to fix them.

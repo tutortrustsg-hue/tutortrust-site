@@ -5,7 +5,7 @@ description: "How DSA-Sec works for P6 students in 2027: talent areas, the May t
 date: 2026-12-23
 answer: "DSA-Sec lets Primary 6 students secure a secondary school place through a talent, such as a sport, the arts, leadership or STEM, before the PSLE results. Apply for free on the MOE portal for up to three school-and-talent choices, usually from May to early June. A confirmed offer becomes your child's secondary school."
 category: PSLE
-author: Tutor Trust SG
+author: Cassandra
 draft: false
 ---
 The Direct School Admission for secondary schools (DSA-Sec) lets Primary 6 students get a secondary school place based on a talent, such as a sport, the arts, leadership or STEM, before the PSLE results are out. This guide explains how it works and how to plan for the exercise that opens in 2027, for Secondary 1 in 2028.

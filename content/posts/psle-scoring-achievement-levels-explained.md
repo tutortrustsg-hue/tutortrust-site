@@ -4,7 +4,7 @@ seo_title: "PSLE Scoring Explained: AL1–AL8 & the PSLE Score"
 description: "How PSLE Achievement Levels work, the mark range for AL1 to AL8, how the PSLE Score from 4 to 32 is calculated, and what it means for Secondary 1 posting."
 date: 2026-12-02
 category: PSLE
-author: Tutor Trust SG
+author: Cassandra
 draft: false
 ---
 Since 2021, the PSLE has used **Achievement Levels (ALs)** instead of T-scores. Your child is graded on their own performance in each subject, not on how they compare with other students. Here's how it works and what it means for your child's revision.

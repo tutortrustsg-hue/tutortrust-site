@@ -4,7 +4,7 @@ seo_title: "2027 SEC Humanities Guide: G2 & G3 Social Studies, Geography & Histo
 description: "A 2027 parent guide to SEC G2 and G3 Humanities: Social Studies, Elective Geography, Elective History, and a Term 1 plan for Sec 3 and Sec 4."
 date: 2026-12-25
 category: Secondary & SEC
-author: Tutor Trust SG
+author: Kevin
 draft: false
 ---
 **In short:** Combined Humanities for G2 and G3 is **two equally weighted papers**. **Paper 1 is Social Studies (50 marks, 50%, 1 hour 45 minutes)**. **Paper 2 is the Elective**: Geography (50 marks, 50%, 1 hour 45 minutes, approved calculator allowed) or History (50 marks, 50%, 1 hour 50 minutes). 2027 is the first cohort sitting the **Singapore-Cambridge Secondary Education Certificate (SEC)**, which combines and replaces the GCE N(T), N(A) and O-Level examinations under Full Subject-Based Banding (G1, G2, G3). Secondary school Term 1 starts on **Monday, 4 January 2027** and runs to **Friday, 12 March 2027**. For schools used as venues for the SEC written examinations, the last day of Term 4 is **Friday, 29 October 2027**. This guide is for **Secondary 3 and Secondary 4 parents**.

@@ -4,7 +4,7 @@ seo_title: "How to Become a Home Tutor in Singapore (2027)"
 description: "What you need to start home tutoring in Singapore, how to set your rate, find your first students and keep them, for undergrads, full-time tutors and teachers."
 date: 2026-12-23
 category: For tutors
-author: Tutor Trust SG
+author: Rachel
 draft: false
 ---
 Home tutoring is one of the most flexible ways to earn in Singapore, whether you're an undergraduate, a full-time tutor or a current or former MOE teacher. This guide covers what you need, how to set your rate and how to build a steady base of students.

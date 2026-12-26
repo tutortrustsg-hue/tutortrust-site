@@ -117,7 +117,7 @@ module.exports = function buildLocations(h) {
     <div class="wrap loc-grid">
       <div>
         <span class="eyebrow">Tutors near you</span>
-        <h2>Home tutors in every part of Singapore</h2>
+        <h2>Can you find a home tutor near me?</h2>
         <p class="lead">Our 35,000+ tutors live across ${AREAS.length} towns. See how many are near you, the schools they know and the MRT stations they use.</p>
         <ul class="loc-near" style="margin:18px 0">${tutorRank.slice(0, 10).map(n => `<li><a href="${up(d)}tutors/locations/${n.slug}/">${esc(n.name)} <small>~${num(n.tutors)}</small></a></li>`).join("")}</ul>
         <a class="btn btn-blue" href="${up(d)}tutors/locations/">See all ${AREAS.length} towns on the map</a>
