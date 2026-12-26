@@ -1,7 +1,7 @@
 "use strict";
 /* High-intent subject and neighbourhood guides. Rates are filled from the live
    tuition-rates table at build time. Do not put prices in this file. */
-module.exports = {
+const data = {
   subjects: [
     {
       slug: "psle-english-tuition",
@@ -599,3 +599,18 @@ module.exports = {
     },
   ],
 };
+
+const batch = require("./intent-batch.js");
+for (const s of data.subjects) {
+  if (s.slug === "psle-english-tuition" || s.slug === "psle-science-tuition") s.highlight = true;
+}
+for (const e of data.estates) {
+  if (e.slug === "home-tuition-jurong") {
+    e.highlight = true;
+    e.place = "Jurong";
+    e.chip = "Jurong East and Jurong West";
+  }
+}
+data.subjects.push(...batch.subjects);
+data.estates.push(...batch.estates);
+module.exports = data;
