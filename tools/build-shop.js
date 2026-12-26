@@ -31,20 +31,20 @@ module.exports = ({ ROOT, OUT, BASE, esc, page, writeOut, crumbs, crumbLD, waLin
 .fd-shot img{width:100%;height:auto;border-radius:8px;display:block}
 .fd-ribbon{position:absolute;top:12px;left:16px;display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;color:var(--muted)}
 .fd-ribbon:before{content:"";width:8px;height:8px;border-radius:50%;background:#e3e8f2;box-shadow:14px 0 0 #e3e8f2,28px 0 0 #e3e8f2;margin-right:36px}
-.fd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:30px}
+.fd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:30px}
 .fd-card{display:flex;flex-direction:column;gap:12px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);transition:box-shadow .2s,transform .2s}
 .fd-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px)}
 .fd-card .fd-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .fd-card .fd-subj{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
 .fd-card h2{margin:0;font-size:1.2rem;color:var(--ink)}.fd-card small{color:var(--muted);font-size:.9rem;line-height:1.5}
-.fd-card .fd-q{background:#f6f8fc;border:1px solid var(--line);border-radius:12px;padding:10px;max-height:250px;overflow:hidden;position:relative}
+.fd-card .fd-q{background:#f6f8fc;border:1px solid var(--line);border-radius:12px;padding:10px;max-height:230px;overflow:hidden;position:relative}
 .fd-card .fd-q:after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(rgba(246,248,252,0),#f6f8fc)}
 .fd-card .fd-q img{display:block;width:100%;height:auto;border-radius:6px}
 .fd-card .fd-dl{margin-top:auto;width:100%}
 .fd-sample{display:grid;align-items:start;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .fd-sample figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:var(--shadow)}
 .fd-sample img{width:100%;height:auto;border-radius:8px;display:block}.fd-sample figcaption{font-weight:600;color:var(--ink);margin:10px 4px 2px;font-size:.93rem}
-.fd-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.fd-more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .fd-more a{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
 .fd-more a:hover{border-color:var(--blue-line);box-shadow:var(--shadow-lg)}
 .fd-more b{display:block;font-size:1.08rem}.fd-more span{display:block;color:var(--muted);margin:6px 0 14px;font-size:.93rem;flex:1}
@@ -66,17 +66,18 @@ module.exports = ({ ROOT, OUT, BASE, esc, page, writeOut, crumbs, crumbLD, waLin
 .pp-email{display:block;font-size:.88rem;color:#c9d3f0;margin:0 0 6px}.pp-email-in{width:100%;box-sizing:border-box;border:0;border-radius:10px;padding:12px 14px;font:inherit;margin-bottom:12px;color:var(--ink)}
 .pp-msg{margin-top:10px;font-size:.9rem;color:#ffd9cc;min-height:1.2em}
 .pp-secure{display:flex;align-items:center;gap:6px;justify-content:center;margin:12px 0 0;font-size:.8rem;color:#c9d3f0}.pp-secure svg{width:14px;height:14px}
-.pp-soon{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pp-soon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .pp-soon-c{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;color:inherit;text-decoration:none;transition:border-color .15s,box-shadow .15s}
 .pp-soon-c:hover{border-color:var(--blue-line);box-shadow:var(--shadow)}.pp-soon-c b{font-size:1.05rem;color:var(--ink)}.pp-soon-c small{color:var(--muted);flex:1}.pp-soon-c span{font-weight:700;color:var(--blue);font-size:.88rem}
 .pp-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.pp-steps div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}.pp-steps b{display:block;margin-bottom:4px;color:var(--ink)}
 @media(max-width:980px){.pp-soon{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:900px){.fd-grid,.fd-sample,.fd-more{grid-template-columns:1fr}}
+.fd-sample.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:900px){.fd-grid,.fd-sample,.fd-sample.two,.fd-more{grid-template-columns:1fr}}
 @media(max-width:820px){.pp-hero .wrap,.pp-shop{grid-template-columns:1fr}.pp-steps,.pp-soon{grid-template-columns:1fr}.pp-sum{position:static}.fd-shot{max-height:380px}}
 </style>`;
   const DL = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>`, CHK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`, LOCK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`;
   const TRUST = `<ul class="fd-trust">${["Follows the Singapore MOE syllabus", "Made by Tutor Trust SG (UEN 53472477M)", "Instant PDF download", "Pay by PayNow or card"].map(t => `<li>${CHK}${t}</li>`).join("")}</ul>`;
-  const SOON = [["PSLE Chinese 华文", "chinese", "词语、语文应用、阅读理解和作文好词好句"], ["Secondary 1", "sec1", "Maths, English, Chinese, Science, History and Social Studies for G1, G2 and G3"], ["JC (A-Level)", "jc", "H2 Maths, Economics, General Paper and the sciences"]];
+  const SOON = [["Secondary 1", "sec1", "Maths, English, Chinese, Science, History and Social Studies for G1, G2 and G3"], ["JC (A-Level)", "jc", "H2 Maths, Economics, General Paper and the sciences"]];
   const S = {
     maths: { img: "", pages: "26 to 33", cover: k => `cover-${k}`, all: "all-6-topics", inside: ["inside-mistakes", "inside-questions", "inside-solutions"], insideFrom: "Fractions",
       h1: "PSLE Maths Power Pack: 100 questions per topic",
@@ -105,8 +106,17 @@ module.exports = ({ ROOT, OUT, BASE, esc, page, writeOut, crumbs, crumbLD, waLin
       ld: "Seven printable PSLE English Paper 2 practice packs (Grammar, Vocabulary, Cloze Passages, Editing, Synthesis and Transformation, Visual Text Comprehension, Comprehension Open-Ended), each with 100 questions and full answers. Follows the Singapore MOE English Language syllabus.",
       syllabus: "Yes. The packs follow the Singapore MOE English Language syllabus and the format of PSLE English Paper 2 (Language Use and Comprehension), from Booklet A multiple-choice questions to synthesis and open-ended comprehension.",
       levels: "40 Foundation, 40 Standard and 20 Challenge", tutor: "PSLE English tutor" },
+    chinese: { pages: "12 to 35", cover: k => `chinese/cover-${k}`, all: "chinese/all-topics", inside: ["chinese/inside-mistakes", "chinese/inside-questions", "chinese/inside-solutions"], insideFrom: "词语与成语",
+      h1: "PSLE Chinese Power Pack 华文: 100 questions per topic",
+      lead: "Seven printable packs for PSLE Chinese Paper 2 (华文试卷二): 词语与成语, 语文应用, 短文填空, 完成对话, two reading comprehension packs and 作文好词好句, with an answer and a short explanation in Chinese for every question. Created by Tutor Trust SG, following the Singapore MOE syllabus.",
+      badges: ["100 questions per topic", "Every part of Paper 2", "Answers explained in Chinese"],
+      title: "PSLE Chinese Power Pack 华文: 100 Questions per Topic | Tutor Trust SG",
+      desc: "Printable PSLE Chinese Paper 2 packs: 词语与成语, 语文应用, 短文填空, 完成对话, reading comprehension and 作文好词好句, 100 questions each. 词语与成语 free.",
+      ld: "Seven printable PSLE Chinese Paper 2 practice packs (词语与成语 Vocabulary, 语文应用 Language Use, 短文填空 Passage Cloze, 完成对话 Dialogue, 阅读理解一 Reading MCQ, 阅读理解二 Reading Open-Ended, 作文好词好句 Composition), each with 100 questions and full answers. Follows the Singapore MOE syllabus.",
+      syllabus: "Yes. The packs follow the Singapore MOE Chinese Language (华文) syllabus and the format of PSLE Chinese Paper 2 (语文应用 and 阅读理解), plus a composition pack for Paper 1. Explanations are written in simple Chinese, with English tips on the key pages.",
+      levels: "40 Foundation, 40 Standard and 20 Challenge", tutor: "PSLE Chinese tutor" },
   };
-  const freePdf = k => `downloads/${CAT.series[k].path}-${CAT.series[k].topics.find(t => t[0] === CAT.series[k].free)[1].toLowerCase().replace(/[^a-z0-9]+/g, "-")}-free.pdf`;
+  const freePdf = k => `downloads/${CAT.series[k].path}-${CAT.series[k].topics.find(t => t[0] === CAT.series[k].free)[1].toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "")}-free.pdf`;
 
   for (const [key, se] of Object.entries(CAT.series)) {
     const X = S[key], url = `/${se.path}/`, free = se.topics.find(t => t[0] === se.free), paid = se.topics.filter(t => t[0] !== se.free);
@@ -163,7 +173,7 @@ module.exports = ({ ROOT, OUT, BASE, esc, page, writeOut, crumbs, crumbLD, waLin
     </div>
   </div></section>
   <section class="section"><div class="wrap">
-    <div class="section-head"><span class="eyebrow">More Power Packs</span><h2>Other PSLE subjects, and what's coming</h2><p class="lead">Every Power Pack has a free topic. Chinese, Secondary 1 and JC packs are being written: tap one and we'll WhatsApp you when it's ready.</p></div>
+    <div class="section-head"><span class="eyebrow">More Power Packs</span><h2>Other PSLE subjects, and what's coming</h2><p class="lead">Every Power Pack has a free topic. Secondary 1 and JC packs are being written: tap one and we'll WhatsApp you when it's ready.</p></div>
     <div class="pp-soon">${others.map(([n, k, d, href]) => `<a class="pp-soon-c" href="${href}" data-cta="pp-other-${k}"><b>${esc(n)} Power Pack</b><small>${esc(d)}</small><span>Download a topic for free</span></a>`).join("")}${SOON.map(([n, k, d]) => `<a class="pp-soon-c" href="${waLink(`Hi Tutor Trust SG, please tell me when the ${n} Power Pack is ready.\nMy child's level: `)}" target="_blank" rel="noopener" data-cta="pp-soon-${k}"><b>${esc(n)}</b><small>${esc(d)}</small><span>Coming soon · tell me on WhatsApp</span></a>`).join("")}</div>
   </div></section>
   <section class="section white"><div class="wrap">
@@ -231,9 +241,9 @@ go()})();
   const hubFaq = [["Are the free topics really free?", `Yes. The ${Object.values(CAT.series).map(v => `${fname(v)} (${v.subject})`).join(", ")} packs are complete: 100 questions each with full answers. They download straight away, with no sign-up.`],
     ["What is in a Power Pack?", "Each PSLE topic is a printable A4 PDF with 100 questions in three levels (Foundation, Standard and Challenge), key ideas with a worked example, a common mistakes page and full answers."],
     ["How much are the other topics?", `One topic is $${euro(C[1])}. The more topics you choose, the less each costs, and a whole subject is $${euro(C.all)}. The PDFs are emailed to you as soon as you pay.`],
-    ["Which subjects are coming next?", "PSLE Chinese, then Secondary 1 and JC packs. Tap one of the 'coming soon' cards and we'll WhatsApp you when it is ready."]];
+    ["Which subjects are coming next?", "Secondary 1 and JC packs. Tap one of the 'coming soon' cards and we'll WhatsApp you when it is ready."]];
   writeOut("power-packs/index.html", page({ depth: 1, nav: "resources", title: "Free PSLE Practice Packs: Download a Topic Free | Tutor Trust SG",
-    desc: "Download a free PSLE topic pack for Maths (Fractions), Science (Heat) and English (Grammar): 100 questions each with full answers, no sign-up. More topics from $7.90.", url: "/power-packs/",
+    desc: "Download a free PSLE topic pack for Maths (Fractions), Science (Heat), English (Grammar) and Chinese (词语与成语): 100 questions each with answers, no sign-up.", url: "/power-packs/",
     ogImage: BASE + "/images/power-pack/samples/maths-card.webp",
     main: `${CSS}<section class="fd-hero"><div class="wrap">
       ${crumbs(1, [["Free Resources", "resources/"], ["Power Packs"]])}
@@ -244,10 +254,10 @@ go()})();
       <div class="fd-grid">${fdCards}</div>
     </div></section>
     <section class="section white"><div class="wrap"><div class="section-head"><span class="eyebrow">See inside</span><h2>Every question comes with a full answer</h2><p class="lead">These are real answers from the free packs, so you can mark your child's work and see exactly where marks are won or lost.</p></div>
-      <div class="fd-sample">${samples}</div></div></section>
+      <div class="fd-sample two">${samples}</div></div></section>
     <section class="section"><div class="wrap"><div class="section-head"><span class="eyebrow">Liked the free topic?</span><h2>Get the other topics</h2><p class="lead">Each subject has six more topics. Choose only the ones your child needs.</p></div>
       <div class="fd-more">${more}</div></div></section>
-    <section class="section white"><div class="wrap"><div class="section-head"><span class="eyebrow">Coming soon</span><h2>Chinese, Secondary 1 and JC</h2></div><div class="pp-soon" style="grid-template-columns:repeat(3,minmax(0,1fr))">${SOON.map(([n, k, d]) => `<a class="pp-soon-c" href="${waLink(`Hi Tutor Trust SG, please tell me when the ${n} Power Pack is ready.\nMy child's level: `)}" target="_blank" rel="noopener" data-cta="pp-hub-soon-${k}"><b>${esc(n)}</b><small>${esc(d)}</small><span>Tell me on WhatsApp</span></a>`).join("")}</div></div></section>
+    <section class="section white"><div class="wrap"><div class="section-head"><span class="eyebrow">Coming soon</span><h2>Secondary 1 and JC</h2></div><div class="pp-soon" style="grid-template-columns:repeat(2,minmax(0,1fr))">${SOON.map(([n, k, d]) => `<a class="pp-soon-c" href="${waLink(`Hi Tutor Trust SG, please tell me when the ${n} Power Pack is ready.\nMy child's level: `)}" target="_blank" rel="noopener" data-cta="pp-hub-soon-${k}"><b>${esc(n)}</b><small>${esc(d)}</small><span>Tell me on WhatsApp</span></a>`).join("")}</div></div></section>
     <section class="section"><div class="wrap narrow"><div class="section-head"><span class="eyebrow">FAQ</span><h2>About the free packs</h2></div>
     <div class="faq-list">${hubFaq.map(([q, a]) => { const id = "q-" + q.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); return `<details class="faq-d" id="${id}"><summary><span>${esc(q)}</span><a class="faq-link" href="#${id}" aria-label="Link to this question">#</a></summary><div class="faq-a"><p>${esc(a)}</p></div></details>`; }).join("")}</div></div></section>`,
     lds: [crumbLD([["Free Resources", "/resources/"], ["Power Packs", "/power-packs/"]]),

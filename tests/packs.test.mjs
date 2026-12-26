@@ -17,8 +17,10 @@ assert.equal(L.order(["sci_heat"]), null); assert.equal(L.order(["eng_grammar"])
 assert.equal(L.order(["sci_light"]).amount, 790); assert.equal(L.order(["sci_light"]).series, "science");
 const sciAll = L.order(L.SERIES.science.paid); assert.equal(sciAll.amount, 2900); assert.equal(sciAll.files.length, 7); assert.ok(sciAll.files.includes("sci_heat"));
 assert.equal(L.order(L.SERIES.english.paid.slice(0, 5)).amount, 2790);
+assert.equal(L.order(["chi_lang", "chi_cloze"]).amount, 1490);
+assert.equal(L.order(L.SERIES.chinese.paid).amount, 2900);
 assert.deepEqual(L.order(["eng_vocab", "ratio"]).files, ["eng_vocab"]);   // one series per order: the first topic decides
-assert.equal(new Set(Object.keys(L.TOPICS)).size, 20);
+assert.equal(new Set(Object.keys(L.TOPICS)).size, 27);
 
 // Stripe webhook signatures
 const secret = "whsec_test123", body = JSON.stringify({ type: "checkout.session.completed" }), t = Math.floor(Date.now() / 1000);
@@ -30,7 +32,7 @@ assert.ok(!L.verifyStripe(body, "", secret));
 
 // every paid topic has an encrypted file; none of them is a readable PDF in the repo
 for (const k of Object.keys(L.TOPICS)) { const b = fs.readFileSync(fs.existsSync(`netlify/packs/${k}.enc`) ? `netlify/packs/${k}.enc` : `pk/${k}.enc`); assert.ok(b.length > 100000); assert.notEqual(b.subarray(28, 33).toString(), "%PDF-"); }
-for (const f of ["psle-maths-power-pack-fractions-free", "psle-science-power-pack-heat-free", "psle-english-power-pack-grammar-free"]) assert.ok(fs.readFileSync(`downloads/${f}.pdf`).subarray(0, 5).toString() === "%PDF-");
+for (const f of ["psle-maths-power-pack-fractions-free", "psle-science-power-pack-heat-free", "psle-english-power-pack-grammar-free", "psle-chinese-power-pack-vocabulary-free"]) assert.ok(fs.readFileSync(`downloads/${f}.pdf`).subarray(0, 5).toString() === "%PDF-");
 
 // paidOrder + download + fulfil against a fake Stripe and a fake email service
 const sessions = {
@@ -104,7 +106,7 @@ r = await dl(new Request("https://tutortrust.sg/api/pack-download?s=cs_test_unpa
 r = await dl(new Request("https://tutortrust.sg/api/pack-download?s=cs_test_paid&t=../../etc")); assert.equal(r.status, 404);
 process.chdir(cwd);
 // the shop and thank-you pages' scripts must parse (a stray $' or apostrophe once broke the picker)
-for (const f of ["maths", "science", "english"].flatMap(k => [`dist/psle-${k}-power-pack/index.html`, `dist/psle-${k}-power-pack/thank-you/index.html`])) {
+for (const f of ["maths", "science", "english", "chinese"].flatMap(k => [`dist/psle-${k}-power-pack/index.html`, `dist/psle-${k}-power-pack/thank-you/index.html`])) {
   const html = fs.readFileSync(f, "utf8");
   const js = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).filter(x => /pp|pack-order/.test(x));
   assert.ok(js.length, "no shop script in " + f);
