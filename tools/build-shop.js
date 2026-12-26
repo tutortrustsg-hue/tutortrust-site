@@ -7,54 +7,75 @@ module.exports = ({ ROOT, OUT, BASE, esc, page, writeOut, crumbs, crumbLD, waLin
   const CAT = JSON.parse(fs.readFileSync(path.join(ROOT, "content/power-packs.json"), "utf8"));
   const C = CAT.price, euro = c => (c / 100).toFixed(2);
   const CSS = `<style>
-.pp-hero{background:linear-gradient(160deg,#fff4ec 0%,#f1ecff 100%);padding:34px 0 30px}
-.pp-hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;align-items:center}
-.pp-hero h1{margin:6px 0 10px;font-size:clamp(30px,4.4vw,44px);line-height:1.1;color:#1d2b53}
-.pp-hero p.lead{font-size:1.1rem;color:#3d4766;max-width:56ch}
-.pp-hero img{width:100%;height:auto;border-radius:18px;box-shadow:0 16px 40px rgba(46,36,110,.18)}
-.pp-badges{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px;padding:0;list-style:none}.pp-badges li{background:#fff;border-radius:99px;padding:6px 14px;font-weight:600;font-size:.92rem;color:#1d2b53;box-shadow:0 0 0 1px #e6e2f5}
-.pp-cta{display:flex;flex-wrap:wrap;gap:12px}.pp-btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:99px;padding:14px 24px;font-weight:700;font-size:1.05rem;text-decoration:none;cursor:pointer}
-.pp-btn.buy{background:#ff6a3d;color:#fff;box-shadow:0 6px 0 #d9502c}.pp-btn.free{background:#fff;color:#1d2b53;box-shadow:0 0 0 2px #1d2b53 inset}
-.pp-btn.buy:disabled{opacity:.55;cursor:not-allowed}
-.pp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.pp-grid img{width:100%;height:auto;border-radius:12px;box-shadow:0 6px 20px rgba(46,36,110,.14)}
-.pp-grid figcaption{text-align:center;font-weight:600;margin-top:8px;color:#3d4766}
-.pp-shop{background:#fff;border-radius:22px;box-shadow:0 0 0 1px #e6e2f5,0 14px 40px rgba(46,36,110,.10);padding:22px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:24px}
-.pp-topic{display:grid;grid-template-columns:28px 64px minmax(0,1fr);gap:12px;align-items:center;padding:12px;border-radius:14px;cursor:pointer;border:2px solid transparent}
-.pp-topic:hover{background:#faf8ff}.pp-topic.on{border-color:#7c5cff;background:#f6f2ff}
-.pp-topic input{width:22px;height:22px;accent-color:#7c5cff}.pp-topic img{width:64px;height:auto;border-radius:6px}
-.pp-topic b{display:block;color:#1d2b53}.pp-topic small{color:#5b6787}
-.pp-free{display:grid;grid-template-columns:28px 64px minmax(0,1fr);gap:12px;align-items:center;padding:12px;border-radius:14px;background:#effbf4}
-.pp-free a{font-weight:700}.pp-free b,.pp-free small{display:block}.pp-free small{color:#3d4766}
-.pp-sum{position:sticky;top:90px;align-self:start;background:#1d2b53;color:#fff;border-radius:18px;padding:20px}
-.pp-sum .amt{font-size:2.4rem;font-weight:800;margin:4px 0}.pp-sum small{color:#c9d3f0}
-.pp-tiers{list-style:none;padding:0;margin:12px 0 16px;display:grid;gap:6px}.pp-tiers li{display:flex;justify-content:space-between;color:#dfe6fb;font-size:.95rem}.pp-tiers li.on{color:#ffd25a;font-weight:700}
-.pp-sum .pp-btn.buy{width:100%;justify-content:center}.pp-all{margin-top:10px;width:100%;background:transparent;color:#ffd25a;border:2px solid #ffd25a;border-radius:99px;padding:10px;font-weight:700;cursor:pointer}
-.pp-email{display:block;font-size:.9rem;color:#c9d3f0;margin:0 0 6px}.pp-email-in{width:100%;box-sizing:border-box;border:0;border-radius:12px;padding:12px 14px;font:inherit;margin-bottom:12px;color:#1d2b53}
-.pp-msg{margin-top:10px;font-size:.92rem;color:#ffd9cc;min-height:1.2em}
-.pp-soon{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.pp-soon-c{display:flex;flex-direction:column;gap:6px;background:#fff;border-radius:16px;padding:18px;box-shadow:0 0 0 1px #e6e2f5;color:inherit;text-decoration:none;transition:box-shadow .2s}
-.pp-soon-c:hover{box-shadow:0 0 0 2px #7c5cff,0 8px 22px rgba(46,36,110,.12)}.pp-soon-c b{font-size:1.1rem;color:#1d2b53}.pp-soon-c small{color:#5b6787;flex:1}.pp-soon-c span{font-weight:700;color:#1a8f4a;font-size:.9rem}
-.pp-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.pp-steps div{background:#fff;border-radius:14px;padding:16px;box-shadow:0 0 0 1px #e6e2f5}.pp-steps b{display:block;margin-bottom:4px;color:#1d2b53}
+.pp-hero,.fd-hero{background:linear-gradient(180deg,#eef3fc 0%,#f6f8fc 55%,#f6f8fc 100%);border-bottom:1px solid var(--line);padding:30px 0 40px}
+.pp-hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:44px;align-items:center}
+.pp-hero h1,.fd-hero h1{margin:10px 0 12px;font-size:clamp(30px,4.2vw,46px);line-height:1.1;color:var(--ink);letter-spacing:-.02em}
+.pp-hero p.lead,.fd-hero .lead{font-size:1.08rem;color:var(--muted);max-width:60ch}
+.fd-tag{display:inline-flex;align-items:center;gap:6px;background:#e8f5ee;color:#15803d;font-weight:700;font-size:.78rem;letter-spacing:.04em;padding:5px 10px;border-radius:999px}
+.fd-tag:before{content:"";width:6px;height:6px;border-radius:50%;background:#15803d}
+.fd-trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 0;padding:0;list-style:none;color:var(--muted);font-size:.92rem}
+.fd-trust li{display:flex;align-items:center;gap:7px}.fd-trust svg{flex:none;width:16px;height:16px;color:var(--blue)}
+.pp-badges{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px;padding:0;list-style:none}
+.pp-badges li{display:flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-weight:600;font-size:.88rem;color:var(--ink)}
+.pp-badges li:before{content:"";width:14px;height:14px;background:no-repeat center/14px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2315803d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E")}
+.fd-dl{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--gold);color:var(--ink);font-weight:700;font-size:.98rem;line-height:1.3;padding:14px 18px;border-radius:12px;text-decoration:none;text-align:center;box-shadow:0 1px 2px rgba(18,26,51,.12);transition:background .15s,box-shadow .15s,transform .15s}
+.fd-dl:hover{background:#ffc61a;box-shadow:0 8px 20px rgba(242,183,5,.28);transform:translateY(-1px)}.fd-dl svg{width:18px;height:18px;flex:none}
+.fd-sub{margin:10px 0 0;color:var(--muted);font-size:.92rem}
+.pp-cta{display:flex;flex-wrap:wrap;gap:12px}
+.pp-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:12px;padding:13px 22px;font-weight:700;font-size:1rem;text-decoration:none;cursor:pointer;font-family:inherit;transition:background .15s,border-color .15s}
+.pp-btn.buy{background:var(--gold);color:var(--ink)}.pp-btn.buy:hover{background:#ffc61a}
+.pp-btn.free{background:#fff;color:var(--blue);border-color:var(--blue-line)}.pp-btn.free:hover{border-color:var(--blue)}
+.pp-btn.buy:disabled{background:rgba(255,255,255,.14);color:#c9d3f0;cursor:not-allowed}
+.fd-shot{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;padding:44px 16px 0;box-shadow:var(--shadow-lg);max-height:500px;overflow:hidden}
+.fd-shot:after{content:"";position:absolute;left:0;right:0;bottom:0;height:70px;background:linear-gradient(rgba(255,255,255,0),#fff)}
+.fd-shot img{width:100%;height:auto;border-radius:8px;display:block}
+.fd-ribbon{position:absolute;top:12px;left:16px;display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;color:var(--muted)}
+.fd-ribbon:before{content:"";width:8px;height:8px;border-radius:50%;background:#e3e8f2;box-shadow:14px 0 0 #e3e8f2,28px 0 0 #e3e8f2;margin-right:36px}
+.fd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:30px}
+.fd-card{display:flex;flex-direction:column;gap:12px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);transition:box-shadow .2s,transform .2s}
+.fd-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px)}
+.fd-card .fd-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.fd-card .fd-subj{font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.fd-card h2{margin:0;font-size:1.2rem;color:var(--ink)}.fd-card small{color:var(--muted);font-size:.9rem;line-height:1.5}
+.fd-card .fd-q{background:#f6f8fc;border:1px solid var(--line);border-radius:12px;padding:10px;max-height:250px;overflow:hidden;position:relative}
+.fd-card .fd-q:after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(rgba(246,248,252,0),#f6f8fc)}
+.fd-card .fd-q img{display:block;width:100%;height:auto;border-radius:6px}
+.fd-card .fd-dl{margin-top:auto;width:100%}
+.fd-sample{display:grid;align-items:start;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.fd-sample figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;box-shadow:var(--shadow)}
+.fd-sample img{width:100%;height:auto;border-radius:8px;display:block}.fd-sample figcaption{font-weight:600;color:var(--ink);margin:10px 4px 2px;font-size:.93rem}
+.fd-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.fd-more a{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);transition:border-color .15s,box-shadow .15s}
+.fd-more a:hover{border-color:var(--blue-line);box-shadow:var(--shadow-lg)}
+.fd-more b{display:block;font-size:1.08rem}.fd-more span{display:block;color:var(--muted);margin:6px 0 14px;font-size:.93rem;flex:1}
+.fd-more em{font-style:normal;font-weight:700;color:var(--blue);font-size:.93rem}.fd-more em:after{content:" →"}
+.pp-shop{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:22px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:24px}
+.pp-topic{display:grid;grid-template-columns:24px 56px minmax(0,1fr);gap:14px;align-items:center;padding:12px;border-radius:12px;cursor:pointer;border:1px solid transparent;transition:background .15s,border-color .15s}
+.pp-topic:hover{background:#f8faff}.pp-topic.on{border-color:var(--blue);background:var(--blue-soft)}
+.pp-topic input{width:20px;height:20px;accent-color:var(--blue)}.pp-topic img{width:56px;height:auto;border-radius:6px;border:1px solid var(--line)}
+.pp-topic b{display:block;color:var(--ink)}.pp-topic small{color:var(--muted)}
+.pp-free{display:grid;grid-template-columns:24px 56px minmax(0,1fr);gap:14px;align-items:center;padding:12px;border-radius:12px;background:#f0f9f4;border:1px solid #cde9d8;margin-bottom:6px}
+.pp-free>span:first-child{color:#15803d;font-weight:800;text-align:center}.pp-free img{width:56px;border-radius:6px}
+.pp-free a{font-weight:700;color:#15803d}.pp-free b,.pp-free small{display:block}.pp-free small{color:var(--muted)}
+.pp-sum{position:sticky;top:90px;align-self:start;background:var(--blue-deep);color:#fff;border-radius:16px;padding:22px}
+.pp-sum .amt{font-size:2.3rem;font-weight:800;margin:4px 0;letter-spacing:-.02em}.pp-sum small{color:#c9d3f0}
+.pp-tiers{list-style:none;padding:0;margin:14px 0 16px;display:grid;gap:6px;border-top:1px solid rgba(255,255,255,.12);padding-top:12px}
+.pp-tiers li{display:flex;justify-content:space-between;color:#c9d3f0;font-size:.93rem}.pp-tiers li.on{color:#fff;font-weight:700}
+.pp-sum .pp-btn.buy{width:100%}
+.pp-all{margin-top:10px;width:100%;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:11px;font-weight:700;cursor:pointer;font-family:inherit}.pp-all:hover{border-color:#fff}
+.pp-email{display:block;font-size:.88rem;color:#c9d3f0;margin:0 0 6px}.pp-email-in{width:100%;box-sizing:border-box;border:0;border-radius:10px;padding:12px 14px;font:inherit;margin-bottom:12px;color:var(--ink)}
+.pp-msg{margin-top:10px;font-size:.9rem;color:#ffd9cc;min-height:1.2em}
+.pp-secure{display:flex;align-items:center;gap:6px;justify-content:center;margin:12px 0 0;font-size:.8rem;color:#c9d3f0}.pp-secure svg{width:14px;height:14px}
+.pp-soon{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.pp-soon-c{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;color:inherit;text-decoration:none;transition:border-color .15s,box-shadow .15s}
+.pp-soon-c:hover{border-color:var(--blue-line);box-shadow:var(--shadow)}.pp-soon-c b{font-size:1.05rem;color:var(--ink)}.pp-soon-c small{color:var(--muted);flex:1}.pp-soon-c span{font-weight:700;color:var(--blue);font-size:.88rem}
+.pp-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.pp-steps div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}.pp-steps b{display:block;margin-bottom:4px;color:var(--ink)}
 @media(max-width:980px){.pp-soon{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.fd-hero{background:radial-gradient(1200px 500px at 10% -10%,#ffe7a3 0%,rgba(255,231,163,0) 60%),linear-gradient(160deg,#fff4ec 0%,#efeaff 100%);padding:40px 0 44px}
-.fd-hero h1{font-size:clamp(32px,5vw,52px);line-height:1.06;margin:8px 0 12px;color:#1d2b53}.fd-hero .lead{font-size:1.15rem;max-width:62ch;color:#3d4766}
-.fd-tag{display:inline-block;background:#e8590c;color:#fff;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem;padding:6px 12px;border-radius:99px}
-.fd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
-.fd-card{display:flex;flex-direction:column;gap:10px;background:#fff;border-radius:22px;padding:20px;box-shadow:0 14px 36px rgba(46,36,110,.14);border:3px solid transparent}
-.fd-card:hover{border-color:#ffc83d}.fd-card h2{margin:0;font-size:1.25rem;color:#1d2b53}.fd-card small{color:#5a6479}
-.fd-card .fd-q{border-radius:14px;overflow:hidden;border:1px solid #eceff6;max-height:300px;position:relative}.fd-card .fd-q:after{content:"";position:absolute;left:0;right:0;bottom:0;height:60px;background:linear-gradient(rgba(255,255,255,0),#fff)}.fd-card .fd-q img{display:block;width:100%;height:auto}
-.fd-dl{display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(180deg,#ffb020,#ff8a00);color:#1d1300;font-weight:900;font-size:1.08rem;padding:16px 18px;border-radius:16px;text-decoration:none;box-shadow:0 8px 0 #c86a00,0 14px 24px rgba(255,138,0,.35);text-align:center}
-.fd-dl:hover{transform:translateY(-1px)}.fd-dl:active{transform:translateY(3px);box-shadow:0 4px 0 #c86a00}
-.fd-chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}.fd-chips li{background:#fff;border-radius:99px;padding:6px 14px;font-weight:700;color:#1d2b53;font-size:.92rem}
-.fd-sample{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.fd-sample figure{margin:0;background:#fff;border-radius:18px;padding:12px;box-shadow:0 8px 24px rgba(46,36,110,.1)}
-.fd-sample img{width:100%;height:auto;border-radius:10px;display:block}.fd-sample figcaption{font-weight:700;color:#1d2b53;margin-top:8px;font-size:.95rem}
-.fd-more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.fd-more a{display:block;background:#fff;border-radius:18px;padding:18px 20px;text-decoration:none;color:#1d2b53;box-shadow:0 8px 24px rgba(46,36,110,.1)}
-.fd-more b{display:block;font-size:1.1rem}.fd-more span{display:block;color:#5a6479;margin:4px 0 10px}.fd-more em{font-style:normal;font-weight:800;color:#e8590c}
-.pp-hero .fd-dl{font-size:1.15rem;padding:18px 24px}.pp-hero .fd-shot{background:#fff;border-radius:20px;padding:14px;box-shadow:0 16px 40px rgba(46,36,110,.18);position:relative;max-height:520px;overflow:hidden}
-.pp-hero .fd-shot img{box-shadow:none;border-radius:10px}.fd-ribbon{position:absolute;top:-12px;left:18px;background:#e8590c;color:#fff;font-weight:900;padding:6px 14px;border-radius:99px;font-size:.85rem;box-shadow:0 6px 14px rgba(232,89,12,.35)}
-.fd-quick{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 4px}.fd-quick a{background:#ff8a00;color:#1d1300;font-weight:900;text-decoration:none;padding:12px 16px;border-radius:12px;box-shadow:0 5px 0 #c86a00}
-@media(max-width:900px){.fd-grid,.fd-sample,.fd-more{grid-template-columns:1fr}.fd-quick a{flex:1 1 100%;text-align:center}}
-@media(max-width:820px){.pp-hero .wrap,.pp-shop{grid-template-columns:1fr}.pp-grid,.pp-steps,.pp-soon{grid-template-columns:1fr}.pp-sum{position:static}}
+@media(max-width:900px){.fd-grid,.fd-sample,.fd-more{grid-template-columns:1fr}}
+@media(max-width:820px){.pp-hero .wrap,.pp-shop{grid-template-columns:1fr}.pp-steps,.pp-soon{grid-template-columns:1fr}.pp-sum{position:static}.fd-shot{max-height:380px}}
 </style>`;
+  const DL = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>`, CHK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`, LOCK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`;
+  const TRUST = `<ul class="fd-trust">${["Follows the Singapore MOE syllabus", "Made by Tutor Trust SG (UEN 53472477M)", "Instant PDF download", "Pay by PayNow or card"].map(t => `<li>${CHK}${t}</li>`).join("")}</ul>`;
   const SOON = [["PSLE Chinese 华文", "chinese", "词语、语文应用、阅读理解和作文好词好句"], ["Secondary 1", "sec1", "Maths, English, Chinese, Science, History and Social Studies for G1, G2 and G3"], ["JC (A-Level)", "jc", "H2 Maths, Economics, General Paper and the sciences"]];
   const S = {
     maths: { img: "", pages: "26 to 33", cover: k => `cover-${k}`, all: "all-6-topics", inside: ["inside-mistakes", "inside-questions", "inside-solutions"], insideFrom: "Fractions",
@@ -108,11 +129,12 @@ module.exports = ({ ROOT, OUT, BASE, esc, page, writeOut, crumbs, crumbLD, waLin
       <h1>${esc(X.h1)}</h1>
       <p class="lead">${esc(X.lead)}</p>
       <ul class="pp-badges">${X.badges.map(b => `<li>${esc(b)}</li>`).join("")}</ul>
-      <a class="fd-dl" href="${fp}" download data-cta="pp-free-download">⬇ Download the ${esc(freeName)} topic for free</a>
-      <p style="margin:10px 0 0;color:#5a6479">The full ${esc(freeName)} pack: 100 questions with answers, no sign-up. Then pick more topics below.</p>
+      <a class="fd-dl" href="${fp}" download data-cta="pp-free-download">${DL}Download the ${esc(freeName)} topic for free</a>
+      <p class="fd-sub">The full ${esc(freeName)} pack: 100 questions with answers, no sign-up. Then pick more topics below.</p>
       <div class="pp-cta" style="margin-top:14px"><a class="pp-btn free" href="#buy" data-cta="pp-hero-buy">See all ${nAll} topics and prices</a></div>
+      ${TRUST}
     </div>
-    <div class="fd-shot"><span class="fd-ribbon">From the free ${esc(freeName)} pack</span><img src="../images/power-pack/samples/${key}-card.webp" alt="A question from the free ${esc(freeName)} topic of the ${esc(se.name)}" loading="eager"></div>
+    <div class="fd-shot"><span class="fd-ribbon">Sample page · free ${esc(freeName)} pack</span><img src="../images/power-pack/samples/${key}-card.webp" alt="A question from the free ${esc(freeName)} topic of the ${esc(se.name)}" loading="eager"></div>
   </div></section>
   <section class="section"><div class="wrap">
     <div class="section-head"><span class="eyebrow">Inside every pack</span><h2>Real questions from the ${esc(freeName)} pack</h2><p class="lead">Each topic is a ${X.pages} page A4 PDF: key ideas and a worked example, a common mistakes page, then 40 Foundation, 40 Standard and 20 Challenge questions, and ${key === "maths" ? "worked solutions" : "the answers"} at the back.</p></div>
@@ -136,7 +158,7 @@ module.exports = ({ ROOT, OUT, BASE, esc, page, writeOut, crumbs, crumbLD, waLin
         <button class="pp-btn buy" id="ppBuy" type="button" disabled>Buy and get the PDFs</button>
         <button class="pp-all" id="ppAll" type="button">Best value: all ${nAll} topics for $${euro(C.all).replace(/\.00$/, "")}</button>
         <p class="pp-msg" id="ppMsg"></p>
-        <small>Secure checkout. Pay by PayNow or card.</small>
+        <p class="pp-secure">${LOCK}Secure checkout by PayNow or card. We never see your card details.</p>
       </aside>
     </div>
   </div></section>
@@ -200,10 +222,10 @@ go()})();
 
   /* hub: free download first, real sample questions, then the paid topics */
   const fname = v => v.topics.find(t => t[0] === v.free)[1];
-  const fdCards = Object.entries(CAT.series).map(([k, v]) => `<div class="fd-card"><span class="fd-tag">Free · ${esc(v.subject)}</span>
-      <h2>${esc(fname(v))} topic: 100 questions</h2><small>${esc(v.topics.find(t => t[0] === v.free)[2])}</small>
+  const fdCards = Object.entries(CAT.series).map(([k, v]) => `<div class="fd-card"><div class="fd-top"><span class="fd-subj">${esc(v.subject)}</span><span class="fd-tag">Free</span></div>
+      <h2>${esc(fname(v))}: 100 questions with answers</h2><small>${esc(v.topics.find(t => t[0] === v.free)[2])}</small>
       <div class="fd-q"><img src="../images/power-pack/samples/${k}-card.webp" alt="A question from the free ${esc(fname(v))} topic (${esc(v.subject)})" loading="eager"></div>
-      <a class="fd-dl" href="../${freePdf(k)}" download data-cta="pp-hub-free-${k}">⬇ Download the ${esc(fname(v))} topic for free</a></div>`).join("");
+      <a class="fd-dl" href="../${freePdf(k)}" download data-cta="pp-hub-free-${k}">${DL}Download the ${esc(fname(v))} topic for free</a></div>`).join("");
   const samples = Object.entries(CAT.series).map(([k, v]) => `<figure><img src="../images/power-pack/samples/${k}-solution.webp" alt="${k === "maths" ? "Worked solution" : "Model answer"} from the free ${esc(fname(v))} topic" loading="lazy"><figcaption>${esc(v.subject)}: ${k === "maths" ? "a worked solution for every question" : "answers with the marking points"}</figcaption></figure>`).join("");
   const more = Object.entries(CAT.series).map(([k, v]) => `<a href="../${v.path}/" data-cta="pp-hub-more-${k}"><b>${esc(v.name)}</b><span>${v.topics.length - 1} more topics: ${esc(v.topics.filter(t => t[0] !== v.free).map(t => t[1]).join(", "))}.</span><em>$${euro(C[1])} a topic · all ${v.topics.length} for $${euro(C.all).replace(/\.00$/, "")}</em></a>`).join("");
   const hubFaq = [["Are the free topics really free?", `Yes. The ${Object.values(CAT.series).map(v => `${fname(v)} (${v.subject})`).join(", ")} packs are complete: 100 questions each with full answers. They download straight away, with no sign-up.`],
@@ -217,9 +239,8 @@ go()})();
       ${crumbs(1, [["Free Resources", "resources/"], ["Power Packs"]])}
       <span class="fd-tag">Free download · no sign-up</span>
       <h1>Download a free PSLE topic pack: 100 questions with answers</h1>
-      <p class="lead">Pick a subject and the full PDF downloads straight away. Print it, try it with your child tonight, and come back for the other topics when you're ready.</p>
-      <div class="fd-quick">${Object.entries(CAT.series).map(([k, v]) => `<a href="../${freePdf(k)}" download data-cta="pp-hub-quick-${k}">⬇ ${esc(v.subject.replace("PSLE ", ""))}: ${esc(fname(v))}</a>`).join("")}</div>
-      <ul class="fd-chips"><li>100 questions per topic</li><li>Foundation to AL1 Challenge</li><li>Full answers and worked solutions</li><li>Follows the MOE syllabus</li></ul>
+      <p class="lead">Pick a subject and the full PDF downloads straight away. Print it, try it with your child, and come back for the other topics when you're ready.</p>
+      ${TRUST}
       <div class="fd-grid">${fdCards}</div>
     </div></section>
     <section class="section white"><div class="wrap"><div class="section-head"><span class="eyebrow">See inside</span><h2>Every question comes with a full answer</h2><p class="lead">These are real answers from the free packs, so you can mark your child's work and see exactly where marks are won or lost.</p></div>
