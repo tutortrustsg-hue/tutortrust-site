@@ -715,15 +715,14 @@ function homeAnswers(h) {
 .ha tbody th{font-weight:700;min-width:130px}.ha td{white-space:nowrap}.ha caption{caption-side:bottom;text-align:left;font-size:.82rem;color:var(--muted);padding:8px 2px 0}
 .ha .ha-answer{background:var(--blue-soft);border-radius:12px;padding:12px 16px;margin:0 0 16px;font-size:.98rem;line-height:1.55}
 @media (max-width:640px){.ha table{font-size:.84rem}.ha th,.ha td{padding:9px 7px}.ha tbody th{min-width:96px}.ha .hr{display:none}}.ha .ha-tw{overflow-x:auto}.ha .ha-note{font-size:.85rem;color:var(--muted);margin:10px 0 0}
-.ha details{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 10px;background:#fbfcff}.ha summary{font-weight:700;cursor:pointer;list-style-position:outside}
-.ha details p{margin:10px 0 0;line-height:1.6}.ha .ha-promo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:26px 0 0}@media (max-width:1060px){.ha .ha-promo{grid-template-columns:repeat(2,minmax(0,1fr))}}.ha .ha-promo a{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:#fff;color:inherit;text-decoration:none;box-shadow:0 6px 18px rgba(15,40,90,.06)}.ha .ha-promo a:hover{border-color:var(--blue)}.ha .ha-promo b{font-size:1.12rem}.ha .ha-promo span:not(.eyebrow){color:var(--muted);font-size:.95rem;line-height:1.5}.ha .ha-promo em{font-style:normal;font-weight:700;color:var(--blue);margin-top:2px}@media (max-width:700px){.ha .ha-promo{grid-template-columns:minmax(0,1fr)}}@media (max-width:1060px){.ha .ha-grid{grid-template-columns:minmax(0,1fr)}}</style>`;
+.ha .faq-list{margin-bottom:14px}.ha .faq-d summary{padding:16px 18px;font-size:.98rem}.ha .faq-a{padding:0 18px 16px}.ha .faq-a p{line-height:1.6}.ha .ha-promo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:26px 0 0}@media (max-width:1060px){.ha .ha-promo{grid-template-columns:repeat(2,minmax(0,1fr))}}.ha .ha-promo a{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:#fff;color:inherit;text-decoration:none;box-shadow:0 6px 18px rgba(15,40,90,.06)}.ha .ha-promo a:hover{border-color:var(--blue)}.ha .ha-promo b{font-size:1.12rem}.ha .ha-promo span:not(.eyebrow){color:var(--muted);font-size:.95rem;line-height:1.5}.ha .ha-promo em{font-style:normal;font-weight:700;color:var(--blue);margin-top:2px}@media (max-width:700px){.ha .ha-promo{grid-template-columns:minmax(0,1fr)}}@media (max-width:1060px){.ha .ha-grid{grid-template-columns:minmax(0,1fr)}}</style>`;
   const block = `${css}<section class="ha" id="rates-summary" aria-labelledby="haH"><div class="wrap">
     <div class="section-head" style="text-align:left;margin:0 0 22px"><span class="eyebrow">2026/2027 rates</span><h2 id="haH">How Much Does Home Tuition Cost in Singapore in 2026/2027?</h2>
       <p class="lead">Hourly home tuition rates for the local syllabus, by level and tutor type. $0 agency fee for parents.</p></div>
     <div class="ha-grid">
       <div><p class="ha-answer"><b>In short:</b> ${haAnswer}</p><div class="ha-tw"><table><caption>Hourly home tuition rates in Singapore for the 2026/2027 school year, in SGD per hour. Last updated <time datetime="${RATES_UPDATED}">${new Date(RATES_UPDATED + "T00:00:00Z").toLocaleDateString("en-SG", { month: "long", year: "numeric", timeZone: "UTC" })}</time>. Source: Tutor Trust SG.</caption><thead><tr>${heads.map(x => `<th scope="col">${esc(x)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map(c => `<td>${esc(c).replace(/\/hr$/, '<span class="hr">/hr</span>')}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
         <p class="ha-note">IB, IGCSE and other rates: <a href="tuition-rates/">full tuition rates guide</a> · <a href="tuition-rates/2027-report/">2027 tuition rates report</a> · <a href="tuition-budget-calculator/">monthly budget calculator</a></p></div>
-      <div><h3 style="margin:0 0 12px;font-size:1.15rem">Quick answers</h3>${faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join("")}
+      <div><h3 style="margin:0 0 12px;font-size:1.15rem">Quick answers</h3><div class="faq-list">${faqs.map(([q, a]) => `<details class="faq-d"><summary><span>${esc(q)}</span></summary><div class="faq-a"><p>${a}</p></div></details>`).join("")}</div>
         <a class="btn btn-wa" href="${waLink("Hi Tutor Trust SG, I saw your tuition rates. I'd like tutor options for my child.\nLevel and subject: \nLocation: ")}" target="_blank" rel="noopener" data-cta="home-rates" style="margin-top:8px">${WA_ICON}<span>Get tutor options on WhatsApp</span></a></div>
     </div>
     <div class="ha-promo">
@@ -798,6 +797,7 @@ const tutorCard = (t, d) => `
             ${t.schools.length ? `<div>${badges(t, d)}</div>` : ""}</div>
         </a>`;
 writeOut("tutors/index.html", page({ depth: 1, nav: "tutors", url: "/tutors/",
+  extraHead: `\n<style>.page-hero p,.section-head .lead{max-width:none}</style>`,
   title: "Star Tutors: Home Tutors in Singapore | Tutor Trust SG",
   desc: "Meet our Star Tutors, a few of the 35,000+ home tutors in our database: MOE-trained teachers, full-time tutors and NUS/NTU/SMU grads for every level.",
   lds: [crumbLD([["Tutors", "/tutors/"]]), { "@context": "https://schema.org", "@type": "CollectionPage", url: BASE + "/tutors/", name: "Home Tutors in Singapore",
@@ -1288,12 +1288,34 @@ const notesList = NOTE_LIB.length ? `<div class="notes-lib">${NOTE_LIB.map(sub =
         </div>`).join("")}
       </div>` : "";
 const notes = `<div class="notes-grid">${NOTES.map(n => `<a href="../#resources/${n.id}"><span class="n-ico" style="background:${n.bg};color:${n.fg}">${esc(n.ico)}</span>${esc(n.name)} notes</a>`).join("")}</div>`;
+// Blog: topic buttons and a search box filter the article cards (every card stays in the HTML for search engines)
+const BLOG_TOPICS = [["PSLE", /psle|primary|\bp[1-6]\b|al1|achievement level/i], ["Maths", /math/i], ["English", /english|composition|comprehension|oral|synthesis/i], ["Science", /science/i],
+  ["Chinese", /chinese|华文/i], ["Sec 1 posting", /posting|secondary 1|sec 1|dsa/i], ["SEC & O-Level", /\bsec\b|o-level|subject-based banding|sbb|a-math|humanities/i],
+  ["Tuition rates", /rate|cost|charge|fee|price/i], ["Choosing a tutor", /choos|agency|tuition centre|part-time|full-time|online tuition|group tuition|hours of tuition|legitimate/i],
+  ["Study tips", /revise|revision|tips|mistake|study|heuristic/i], ["For tutors", /become a home tutor|as a home tutor|for tutors/i], ["P1 registration", /primary 1 registration|p1 registration/i]];
+const blogText = p => `${p.title} ${p.description || ""} ${p.category || ""}`;
+const blogChips = BLOG_TOPICS.map(([n, re]) => [n, POSTS.filter(p => re.test(blogText(p))).length]).filter(([, c]) => c);
+const BLOG_FAQ = [
+  ["Who writes the Tutor Trust SG guides?", "Our guides are written by Cassandra, an ex-MOE Head of Department and private tutor (PSLE guides); Kevin, a private home tutor for 12 years (Secondary and study tips); and Rachel, a private tutor and the founder of Tutor Trust SG (choosing a tutor and tuition rates)."],
+  ["How do I find the right article?", "Tap a topic button such as PSLE, Maths, Sec 1 posting or Tuition rates, or type a word in the search box. The list updates straight away."],
+  ["Are the exam guides up to date for 2027?", "Yes. Each guide shows the date it was published or last updated, and follows the current MOE and SEAB formats, including the new SEC from 2027."]];
 writeOut("blog/index.html", page({ depth: 1, nav: "blog", url: "/blog/",
   title: "Tuition Blog: Exam Guides & Study Tips | Tutor Trust SG",
   desc: "Exam guides, study tips and advice for Singapore parents, from PSLE and Secondary 1 posting to SEC, A-Levels and choosing a home tutor.",
-  lds: [crumbLD([["Blog", "/blog/"]]), { "@context": "https://schema.org", "@type": "Blog", url: BASE + "/blog/", name: "Tutor Trust SG Blog", publisher: ORG,
-    blogPost: POSTS.slice(0, 20).map(p => ({ "@type": "BlogPosting", headline: p.title, url: `${BASE}/resources/${p.slug}/`, datePublished: isoSG(p.date) })) }],
-  main: tpl("blog").replace("{{POSTS}}", POSTS.length ? `<div class="post-grid">${POSTS.map(p => postCard(p, 1)).join("")}</div>`
+  lds: [crumbLD([["Blog", "/blog/"]]), { "@context": "https://schema.org", "@type": "Blog", url: BASE + "/blog/", name: "Tutor Trust SG Blog", publisher: ORG, inLanguage: "en-SG",
+    about: ["PSLE", "Secondary 1 posting", "SEC", "O-Level", "Home tuition in Singapore"],
+    blogPost: POSTS.map(p => ({ "@type": "BlogPosting", headline: p.title, url: `${BASE}/resources/${p.slug}/`, datePublished: isoSG(p.date), ...(authorOf(p) ? { author: { "@id": BASE + `/authors/${authorOf(p).id}/#person`, name: authorOf(p).name } } : {}) })) },
+    { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: BLOG_FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }],
+  main: tpl("blog").replace("{{POSTS}}", POSTS.length ? `<style>.bf{display:flex;flex-direction:column;gap:14px;margin:0 0 26px}.bf-search{width:100%;max-width:520px;padding:13px 16px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}.bf-search:focus{outline:2px solid var(--blue-line);border-color:var(--blue)}
+.bf-chips{display:flex;flex-wrap:wrap;gap:8px}.bf-chips button{font:inherit;font-weight:600;font-size:.92rem;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}.bf-chips button:hover{border-color:var(--blue-line)}.bf-chips button[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}.bf-chips small{opacity:.7;margin-left:4px}.bf-count{color:var(--muted);font-size:.9rem;margin:0}.post-card[hidden]{display:none}</style>
+      <div class="bf"><input class="bf-search" id="bfQ" type="search" placeholder="Search guides, e.g. PSLE Science, A-Math, posting" aria-label="Search the guides">
+        <div class="bf-chips" role="group" aria-label="Filter by topic"><button type="button" aria-pressed="true" data-t="">All<small>${POSTS.length}</small></button>${blogChips.map(([n, c]) => `<button type="button" aria-pressed="false" data-t="${esc(n)}">${esc(n)}<small>${c}</small></button>`).join("")}</div>
+        <p class="bf-count" id="bfN" aria-live="polite">Showing all ${POSTS.length} guides</p></div>
+      <div class="post-grid" id="bfGrid">${POSTS.map(p => postCard(p, 1).replace('<a class="post-card"', `<a class="post-card" data-k="${esc(blogText(p).toLowerCase())}" data-t="${esc(BLOG_TOPICS.filter(([, re]) => re.test(blogText(p))).map(([n]) => n).join("|"))}"`)).join("")}</div>
+      <script>(function(){var q=document.getElementById('bfQ'),n=document.getElementById('bfN'),cards=[].slice.call(document.querySelectorAll('#bfGrid .post-card')),bs=[].slice.call(document.querySelectorAll('.bf-chips button')),t='';
+function run(){var s=q.value.trim().toLowerCase(),c=0;cards.forEach(function(a){var ok=(!t||('|'+a.dataset.t+'|').indexOf('|'+t+'|')>=0)&&(!s||s.split(/\s+/).every(function(w){return a.dataset.k.indexOf(w)>=0}));a.hidden=!ok;if(ok)c++});n.textContent=c?('Showing '+c+' guide'+(c>1?'s':'')+(t?' on '+t:'')):'No guides match. Try another word, or WhatsApp us your question.'}
+bs.forEach(function(b){b.addEventListener('click',function(){t=b.dataset.t;bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});run()})});q.addEventListener('input',run)})();</script>
+      <div class="faq-list" style="margin-top:34px"><h2 style="font-size:1.35rem;margin:0 0 4px">About these guides</h2>${BLOG_FAQ.map(([q, a]) => `<details class="faq-d"><summary><span>${esc(q)}</span></summary><div class="faq-a"><p>${esc(a)}</p></div></details>`).join("")}</div>`
     : `<div class="post-empty">New articles are on the way. In the meantime, browse our <a href="../resources/">free notes</a>.</div>`) + `<section class="section"><div class="wrap">${newsletterBox(1, "blog")}</div></section>` + `<section class="section white"><div class="wrap">${leadCTA(1, "Need a home tutor?", "Tell us your child's level and subject, and we'll send a free shortlist of suitable tutors, usually within 24 hours. $0 agency fees.", "Hi Tutor Trust SG, I read your blog and I'd like to find a tutor for my child.", "blog", 0)}</div></section>`,
   extraHead: RSS_LINK, cms: "collections/posts" }), ["templates/blog.html", ...POSTS.map(p => p._file)]);
 // Notes finder: level → year → subject filter on /resources/ (all cards stay in the HTML for search engines)

@@ -146,6 +146,7 @@ module.exports = ({ ROOT, BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA
 .pp-q i{font-family:Georgia,serif}.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1.15;font-size:.92em}.fr>span:first-child{border-bottom:1px solid currentColor;padding:0 .2em}.ov{border-top:1px solid currentColor}
 table.vt,table.plans{border-collapse:collapse;margin:8px 0}table.vt td,table.plans td,table.plans th{border:1px solid var(--line);padding:4px 10px;text-align:left}
 .pp-other{display:flex;flex-wrap:wrap;gap:10px}
+.ab-list{margin:0;padding-left:20px}.ab-list li{margin:5px 0;line-height:1.5}
 @media(max-width:760px){.pp-hero{grid-template-columns:1fr}.pp-hero>img{display:none}.pp-hero .pp-btns .btn{flex:1 1 100%;justify-content:center;text-align:center}.pp-hero .dl-d{display:none}.pp-hero .dl-m{display:inline}.pp-tbl{font-size:.88rem}.pp-tbl th,.pp-tbl td{padding:7px 8px}.pp-q{padding:14px 16px}.pp-sticky{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(0,0,0,.08);transform:translateY(110%);transition:transform .25s}.pp-sticky.on{transform:none}body.pp-st .wa-float{bottom:84px}.pp-sticky a{flex:1;justify-content:center;text-align:center;padding:10px 8px;font-size:.92rem}body{padding-bottom:0}}
 </style>
   <section class="page-hero"><div class="wrap pp-hero"><div>
@@ -155,7 +156,14 @@ table.vt,table.plans{border-collapse:collapse;margin:8px 0}table.vt td,table.pla
     <div class="pp-btns"><a class="btn btn-gold" href="../../../${p.pdf}" download data-cta="paper-${p.slug}-lp"><span>Download <span class="dl-d">${D.papers.length > 1 ? paperWord(p) : "the paper"}</span><span class="dl-m">paper</span> (PDF, ${size(p.pdf)})</span></a><a class="btn btn-outline" style="background:#fff" href="../../../${p.ak}" download data-cta="paper-${p.slug}-key-lp">Answer key (PDF, ${size(p.ak)})</a></div>
   </div><img src="../../../${p.cover}" width="420" height="594" alt="Cover of the Tutor Trust SG ${esc(p.name)} practice paper"></div></section>
   <section class="section"><div class="wrap narrow">
-    <div class="answer-box"><h2>About this ${esc(p.name)} paper</h2><p>${esc(ans)}</p></div>
+    <div class="answer-box"><h2>About this ${esc(p.name)} paper</h2><p style="margin:0 0 8px">Free exam-style paper written by Tutor Trust SG, with a full answer key.</p>
+      <ul class="ab-list">
+        ${p.who ? `<li><b>For:</b> ${esc(p.who.replace(/^For /, ""))}</li>` : ""}
+        <li><b>Follows:</b> ${esc(p.target || `MOE Secondary ${secOf(p)} ${p.syllabus || "Mathematics"} syllabus, ${p.g} (${p.was})`)}</li>
+        ${D.papers.map(x => `<li><b>${esc(x.name)}${x.title ? ` (${esc(x.title)})` : ""}:</b> ${x.qs.length} questions, ${x.marks} marks, ${esc(x.dur)}</li>`).join("")}
+        ${p.topics && p.topics.length ? `<li><b>Topics:</b> ${esc(p.topics.slice(0, 5).map(t => t.replace(/<[^>]+>/g, "")).join(", "))}${p.topics.length > 5 ? " and more" : ""}</li>` : ""}
+        <li><b>Answer key:</b> working and the mark scheme for every question</li>
+      </ul></div>
     <ul class="pp-facts" aria-label="Key facts">
       <li><b>Level</b>${esc(p.eduLevel || `Secondary ${secOf(p)} · ${p.g}`)}</li>
       <li><b>Papers</b>${D.papers.length} · ${D.papers.reduce((a, x) => a + x.marks, 0)} marks</li>

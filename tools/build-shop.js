@@ -232,32 +232,53 @@ go()})();
 
   /* hub: free download first, real sample questions, then the paid topics */
   const fname = v => v.topics.find(t => t[0] === v.free)[1];
-  const fdCards = Object.entries(CAT.series).map(([k, v]) => `<div class="fd-card"><div class="fd-top"><span class="fd-subj">${esc(v.subject)}</span><span class="fd-tag">Free</span></div>
-      <h2>${esc(fname(v))}: 100 questions with answers</h2><small>${esc(v.topics.find(t => t[0] === v.free)[2])}</small>
-      <div class="fd-q"><img src="../images/power-pack/samples/${k}-card.webp" alt="A question from the free ${esc(fname(v))} topic (${esc(v.subject)})" loading="eager"></div>
-      <a class="fd-dl" href="../${freePdf(k)}" download data-cta="pp-hub-free-${k}">${DL}Download the ${esc(fname(v))} topic for free</a></div>`).join("");
-  const samples = Object.entries(CAT.series).map(([k, v]) => `<figure><img src="../images/power-pack/samples/${k}-solution.webp" alt="${k === "maths" ? "Worked solution" : "Model answer"} from the free ${esc(fname(v))} topic" loading="lazy"><figcaption>${esc(v.subject)}: ${k === "maths" ? "a worked solution for every question" : "answers with the marking points"}</figcaption></figure>`).join("");
-  const more = Object.entries(CAT.series).map(([k, v]) => `<a href="../${v.path}/" data-cta="pp-hub-more-${k}"><b>${esc(v.name)}</b><span>${v.topics.length - 1} more topics: ${esc(v.topics.filter(t => t[0] !== v.free).map(t => t[1]).join(", "))}.</span><em>$${euro(C[1])} a topic · all ${v.topics.length} for $${euro(C.all).replace(/\.00$/, "")}</em></a>`).join("");
+  const SUBJ_ORDER = ["maths", "science", "english", "chinese"].filter(k => CAT.series[k]);
+  const hubCards = SUBJ_ORDER.map(k => { const v = CAT.series[k], fr = v.topics.find(t => t[0] === v.free);
+    return `<article class="hp-card"><a class="hp-cover" href="../${v.path}/" tabindex="-1" aria-hidden="true"><img src="../images/power-pack/${S[k].cover(v.free)}.webp" alt="" width="130" height="184" loading="eager"></a>
+      <div class="hp-body"><span class="hp-subj">${esc(v.subject)}</span><h2>${esc(fr[1])}</h2><p>100 questions · full answers · free</p>
+      <a class="fd-dl" href="../${freePdf(k)}" download data-cta="pp-hub-free-${k}">${DL}Download free</a>
+      <a class="hp-all" href="../${v.path}/" data-cta="pp-hub-more-${k}">All ${v.topics.length} topics from $${euro(C[1])} →</a></div></article>`; }).join("");
+  const peek = SUBJ_ORDER.map((k, i) => { const v = CAT.series[k];
+    return `<div class="hp-peek" id="peek-${k}" role="tabpanel" aria-label="${esc(v.subject)}"${i ? " hidden" : ""}>${["foundation", "challenge", "solution"].map((x, j) => `<figure><img src="../images/power-pack/samples/${k}-${x}.webp" alt="${esc(v.subject)} ${["Foundation question", "Challenge question", k === "maths" ? "worked solution" : "answer"][j]} from the free ${esc(fname(v))} pack" loading="lazy"><figcaption>${["Foundation", "Challenge (AL1)", "Full answer"][j]}</figcaption></figure>`).join("")}</div>`; }).join("");
+  const tiers = Object.entries(C).map(([n, c]) => `<li><span>${n === "all" ? "Whole subject" : `${n} topic${+n > 1 ? "s" : ""}`}</span><b>$${euro(c).replace(/\.00$/, "")}</b></li>`).join("");
   const hubFaq = [["Are the free topics really free?", `Yes. The ${Object.values(CAT.series).map(v => `${fname(v)} (${v.subject})`).join(", ")} packs are complete: 100 questions each with full answers. They download straight away, with no sign-up.`],
     ["What is in a Power Pack?", "Each PSLE topic is a printable A4 PDF with 100 questions in three levels (Foundation, Standard and Challenge), key ideas with a worked example, a common mistakes page and full answers."],
     ["How much are the other topics?", `One topic is $${euro(C[1])}. The more topics you choose, the less each costs, and a whole subject is $${euro(C.all)}. The PDFs are emailed to you as soon as you pay.`],
     ["Which subjects are coming next?", "Secondary 1 and JC packs. Tap one of the 'coming soon' cards and we'll WhatsApp you when it is ready."]];
-  writeOut("power-packs/index.html", page({ depth: 1, nav: "resources", title: "Free PSLE Practice Packs: Download a Topic Free | Tutor Trust SG",
+  writeOut("power-packs/index.html", page({ depth: 1, nav: "resources", title: "Free PSLE Practice Packs: Maths, Science, English & Chinese | Tutor Trust SG",
     desc: "Download a free PSLE topic pack for Maths (Fractions), Science (Heat), English (Grammar) and Chinese (词语与成语): 100 questions each with answers, no sign-up.", url: "/power-packs/",
     ogImage: BASE + "/images/power-pack/samples/maths-card.webp",
-    main: `${CSS}<section class="fd-hero"><div class="wrap">
+    main: `${CSS}<style>
+.hp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:28px}
+.hp-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);transition:box-shadow .2s,transform .2s}
+.hp-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px)}
+.hp-cover{display:flex;justify-content:center;background:#f1f4fb;padding:18px 0 0}.hp-cover img{width:130px;height:auto;border-radius:6px 6px 0 0;box-shadow:0 6px 18px rgba(18,26,51,.14)}
+.hp-body{display:flex;flex-direction:column;gap:8px;padding:16px 18px 18px;flex:1}.hp-subj{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--blue)}
+.hp-body h2{margin:0;font-size:1.15rem}.hp-body p{margin:0;color:var(--muted);font-size:.9rem}.hp-body .fd-dl{margin-top:auto;width:100%}
+.hp-all{font-weight:700;font-size:.9rem;color:var(--blue);text-decoration:none;text-align:center}.hp-all:hover{text-decoration:underline}
+.hp-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s;margin:0;padding:0;list-style:none}
+.hp-steps li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;counter-increment:s}.hp-steps li:before{content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;margin-bottom:10px}
+.hp-steps b{display:block;margin-bottom:4px}.hp-steps span{color:var(--muted);font-size:.95rem}
+.hp-tiers{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0;list-style:none}.hp-tiers li{display:flex;gap:10px;align-items:baseline;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px}.hp-tiers li:last-child{background:var(--blue);border-color:var(--blue);color:#fff}.hp-tiers span{font-size:.9rem}
+.hp-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.hp-tabs button{font:inherit;font-weight:600;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer}.hp-tabs button[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+.hp-peek{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}.hp-peek[hidden]{display:none}.hp-peek figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px}.hp-peek img{width:100%;height:auto;border-radius:6px}.hp-peek figcaption{font-weight:600;font-size:.9rem;margin:8px 2px 0}
+@media(max-width:1000px){.hp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.hp-grid,.hp-steps,.hp-peek{grid-template-columns:1fr}.hp-card{flex-direction:row}.hp-cover{padding:14px 0 14px 14px;background:none}.hp-cover img{width:84px;border-radius:6px}}
+</style><section class="fd-hero"><div class="wrap">
       ${crumbs(1, [["Free Resources", "resources/"], ["Power Packs"]])}
-      <span class="fd-tag">Free download · no sign-up</span>
-      <h1>Download a free PSLE topic pack: 100 questions with answers</h1>
-      <p class="lead">Pick a subject and the full PDF downloads straight away. Print it, try it with your child, and come back for the other topics when you're ready.</p>
+      <h1>Free PSLE practice packs</h1>
+      <p class="lead">Pick a subject. The first topic is free: 100 questions with full answers, no sign-up.</p>
       ${TRUST}
-      <div class="fd-grid">${fdCards}</div>
+      <div class="hp-grid">${hubCards}</div>
     </div></section>
-    <section class="section white"><div class="wrap"><div class="section-head"><span class="eyebrow">See inside</span><h2>Every question comes with a full answer</h2><p class="lead">These are real answers from the free packs, so you can mark your child's work and see exactly where marks are won or lost.</p></div>
-      <div class="fd-sample two">${samples}</div></div></section>
-    <section class="section"><div class="wrap"><div class="section-head"><span class="eyebrow">Liked the free topic?</span><h2>Get the other topics</h2><p class="lead">Each subject has six more topics. Choose only the ones your child needs.</p></div>
-      <div class="fd-more">${more}</div></div></section>
-    <section class="section white"><div class="wrap"><div class="section-head"><span class="eyebrow">Coming soon</span><h2>Secondary 1 and JC</h2></div><div class="pp-soon" style="grid-template-columns:repeat(2,minmax(0,1fr))">${SOON.map(([n, k, d]) => `<a class="pp-soon-c" href="${waLink(`Hi Tutor Trust SG, please tell me when the ${n} Power Pack is ready.\nMy child's level: `)}" target="_blank" rel="noopener" data-cta="pp-hub-soon-${k}"><b>${esc(n)}</b><small>${esc(d)}</small><span>Tell me on WhatsApp</span></a>`).join("")}</div></div></section>
+    <section class="section white"><div class="wrap"><div class="section-head"><span class="eyebrow">How it works</span><h2>Try one topic free, then buy only what you need</h2></div>
+      <ol class="hp-steps"><li><b>Download the free topic</b><span>The full PDF opens straight away.</span></li><li><b>Try it with your child</b><span>Mark it with the answers at the back.</span></li><li><b>Add the topics you need</b><span>Pay by PayNow or card, get the PDFs by email.</span></li></ol>
+      <ul class="hp-tiers" aria-label="Prices">${tiers}</ul></div></section>
+    <section class="section"><div class="wrap"><div class="section-head"><span class="eyebrow">See inside</span><h2>What the questions look like</h2></div>
+      <div class="hp-tabs" role="tablist">${SUBJ_ORDER.map((k, i) => `<button type="button" role="tab" aria-selected="${i ? "false" : "true"}" aria-controls="peek-${k}">${esc(CAT.series[k].subject.replace("PSLE ", ""))}</button>`).join("")}</div>
+      ${peek}
+      <script>(function(){var bs=[].slice.call(document.querySelectorAll('.hp-tabs button'));bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){var on=x===b;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on})})})})();</script></div></section>
+    <section class="section white"><div class="wrap"><div class="section-head"><span class="eyebrow">Coming soon</span><h2>Secondary 1 and JC packs</h2></div><div class="pp-soon" style="grid-template-columns:repeat(2,minmax(0,1fr))">${SOON.map(([n, k, d]) => `<a class="pp-soon-c" href="${waLink(`Hi Tutor Trust SG, please tell me when the ${n} Power Pack is ready.\nMy child's level: `)}" target="_blank" rel="noopener" data-cta="pp-hub-soon-${k}"><b>${esc(n)}</b><small>${esc(d)}</small><span>Tell me on WhatsApp</span></a>`).join("")}</div></div></section>
     <section class="section"><div class="wrap narrow"><div class="section-head"><span class="eyebrow">FAQ</span><h2>About the free packs</h2></div>
     <div class="faq-list">${hubFaq.map(([q, a]) => { const id = "q-" + q.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); return `<details class="faq-d" id="${id}"><summary><span>${esc(q)}</span><a class="faq-link" href="#${id}" aria-label="Link to this question">#</a></summary><div class="faq-a"><p>${esc(a)}</p></div></details>`; }).join("")}</div></div></section>`,
     lds: [crumbLD([["Free Resources", "/resources/"], ["Power Packs", "/power-packs/"]]),
