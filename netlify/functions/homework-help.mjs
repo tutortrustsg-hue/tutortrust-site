@@ -24,7 +24,7 @@ const sgDate = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10
 async function solve(image, mediaType, maxChars) {
   const r = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
-    headers: { "x-api-key": env("ANTHROPIC_API_KEY"), "anthropic-version": "2023-06-01", "content-type": "application/json" },
+    headers: { "x-api-key": env("ANTHROPIC_API_KEY").trim(), "anthropic-version": "2023-06-01", "content-type": "application/json" },
     body: JSON.stringify({ model: env("CLAUDE_MODEL") || "claude-sonnet-5-5", max_tokens: 1500, system: SYSTEM(maxChars),
       messages: [{ role: "user", content: [{ type: "image", source: { type: "base64", media_type: mediaType, data: image } }, { type: "text", text: "Please explain this question step by step." }] }] }),
   });
@@ -34,7 +34,7 @@ async function solve(image, mediaType, maxChars) {
 }
 
 async function speak(text) {
-  const key = env("ELEVENLABS_API_KEY"); if (!key || !text) return "";
+  const key = env("ELEVENLABS_API_KEY").trim(); if (!key || !text) return "";
   const voice = env("ELEVENLABS_VOICE_ID") || "21m00Tcm4TlvDq8ikWAM";
   const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voice}?output_format=mp3_44100_64`, {
     method: "POST", headers: { "xi-api-key": key, "content-type": "application/json", accept: "audio/mpeg" },
