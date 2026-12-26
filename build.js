@@ -2062,6 +2062,7 @@ require("./tools/build-jae.js")({ ROOT, BASE, esc, page, writeOut, crumbs, crumb
 require("./tools/build-calendar.js")({ ROOT, BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG });
 const COP = require("./tools/build-cop.js")({ ROOT, BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG });
 require("./tools/build-shop.js")({ ROOT, OUT, BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG });
+require("./tools/build-homework.js")({ OUT, BASE, esc, page, writeOut, crumbs, waLink, WA_ICON });
 const PAPERS = require("./tools/build-papers.js")({ ROOT, BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG, stuckBox });
 
 /* ------------------------------------------------------------------ 6. sitemap, redirects */
