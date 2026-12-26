@@ -1140,7 +1140,7 @@ html[lang="zh-Hans"] .lp-page .en-only,html[lang="ms"] .lp-page .en-only,html[la
     </div>
   </div></div></section>
 <style>.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}.rr-table{width:100%;border-collapse:collapse;font-size:.93rem;margin:6px 0 4px}.rr-table th,.rr-table td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}.rr-table td{white-space:nowrap}.rr-table thead th{font-size:.82rem;color:var(--muted)}.rr-table caption{caption-side:bottom;text-align:left;font-size:.8rem;color:var(--muted);padding:6px 2px 14px}@media (max-width:640px){.rr-table{font-size:.82rem}.rr-table th,.rr-table td{padding:8px 6px}}</style>`;
-  const DS_ORG = { "@type": "Organization", "@id": BASE + "/#organization", name: "Tutor Trust SG", url: BASE + "/", logo: LOGO, contactPoint: { "@type": "ContactPoint", contactType: "customer service", telephone: "+65 9388 8700", email: "tutortrustsg@gmail.com" }, sameAs: ["https://www.facebook.com/sgtutortrust/", "https://www.instagram.com/tutortrustsg", "https://www.linkedin.com/company/103348508/", "https://www.youtube.com/@tutortrustsg"] };
+  const DS_ORG = { "@type": "Organization", "@id": BASE + "/#organization", name: "Tutor Trust SG", url: BASE + "/", logo: LOGO, contactPoint: { "@type": "ContactPoint", contactType: "customer service", telephone: "+65 9388 8700", email: "hello@tutortrust.sg" }, sameAs: ["https://www.facebook.com/sgtutortrust/", "https://www.instagram.com/tutortrustsg", "https://www.linkedin.com/company/103348508/", "https://www.youtube.com/@tutortrustsg"] };
   const dataset = { "@context": "https://schema.org", "@type": "Dataset", "@id": BASE + url + "#dataset", name: "Singapore Home Tuition Rates 2027",
     description: "Hourly, monthly and yearly cost of 1-to-1 home tuition in Singapore for the 2026/2027 school year, by level (preschool to JC, IB and IGCSE) and tutor type (part-time tutor, full-time tutor, current or ex-MOE teacher). Published by Tutor Trust SG.",
     url: BASE + url, creator: DS_ORG, publisher: DS_ORG, license: "https://creativecommons.org/licenses/by/4.0/", isAccessibleForFree: true,
@@ -2035,7 +2035,7 @@ ${urls.map(u => `  <url><loc>${BASE}${u.url}</loc><lastmod>${u.lastmod}</lastmod
 // llms.txt: a plain-text guide to the site for AI assistants (ChatGPT, Claude, Perplexity)
 fs.writeFileSync(path.join(OUT, "llms.txt"), `# Tutor Trust SG
 
-> Tutor Trust SG (https://tutortrust.sg) is a Singapore home tuition agency. It matches families with vetted 1-to-1 home and online tutors for Preschool, Primary (PSLE), Secondary (SEC, formerly O-Level and N-Level), JC (A-Level), IB and IGCSE. Matching is free for parents: no agency fees and no deposits. Tutor profiles are usually sent within 24 hours. Contact: WhatsApp +65 9388 8700, tutortrustsg@gmail.com. Its database has over 35,000 tutors in Singapore, and it has matched over 10,000 students.
+> Tutor Trust SG (https://tutortrust.sg) is a Singapore home tuition agency. It matches families with vetted 1-to-1 home and online tutors for Preschool, Primary (PSLE), Secondary (SEC, formerly O-Level and N-Level), JC (A-Level), IB and IGCSE. Matching is free for parents: no agency fees and no deposits. Tutor profiles are usually sent within 24 hours. Contact: WhatsApp +65 9388 8700, hello@tutortrust.sg. Its database has over 35,000 tutors in Singapore, and it has matched over 10,000 students.
 
 ## Key facts
 - Registered business in Singapore, UEN 53472477M (check on ACRA Bizfile: https://www.bizfile.gov.sg/)
@@ -2043,7 +2043,7 @@ fs.writeFileSync(path.join(OUT, "llms.txt"), `# Tutor Trust SG
 - Tutors register at ${BASE}/become-a-tutor/ (no registration fee; commission is due only after the 2nd lesson)
 - ${AWARD.year}: named one of "${AWARD.name}" by ${AWARD.by} (${AWARD.url})
 - 35,000+ tutors registered in the database and 10,000+ students matched (source: Tutor Trust SG's own records as of December 2026)
-- Contact: WhatsApp +65 9388 8700, tutortrustsg@gmail.com
+- Contact: WhatsApp +65 9388 8700, hello@tutortrust.sg
 
 ## What makes Tutor Trust SG different from other Singapore tuition agencies
 - Free to parents: $0 agency fee, no deposit, nothing to pay until after the 2nd lesson is completed

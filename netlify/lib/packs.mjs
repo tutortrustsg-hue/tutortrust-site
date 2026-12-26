@@ -193,7 +193,7 @@ export async function sendEmail(to, { subject, html, text }) {
   if (!key) throw new Error("RESEND_API_KEY missing");
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST", headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
-    body: JSON.stringify({ from: env("PACK_EMAIL_FROM") || "Tutor Trust SG <packs@tutortrust.sg>", to: [to], reply_to: "tutortrustsg@gmail.com", subject, html, text }),
+    body: JSON.stringify({ from: env("PACK_EMAIL_FROM") || "Tutor Trust SG <packs@tutortrust.sg>", to: [to], reply_to: "hello@tutortrust.sg", subject, html, text }),
   });
   if (!r.ok) throw new Error(`resend ${r.status}: ${(await r.text()).slice(0, 200)}`);
   return r.json();
