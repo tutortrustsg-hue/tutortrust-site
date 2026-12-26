@@ -4,7 +4,7 @@ seo_title: "When to Start Sec 1 Tuition: A 2027 Guide for Parents"
 description: "Before Sec 1 starts, in January, or after the first tests? When to start Secondary 1 tuition, signs your child needs help, which subject to start with and 2027 costs."
 date: 2026-12-18
 category: Secondary & SEC
-author: Tutor Trust SG
+author: Kevin
 draft: false
 ---
 **In short:** Most children do not need tuition on the first day of Secondary 1. A good default is to let your child settle in for **4 to 6 weeks** after school starts on **4 January 2027**, then decide based on their first homework, quizzes and class tests. Start earlier, during the December holidays, only if your child carried clear gaps from primary school, such as fractions, ratio or problem sums in PSLE Maths. Maths is usually the first subject parents add support for, because algebra is the biggest jump from primary school.

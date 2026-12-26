@@ -4,7 +4,7 @@ seo_title: "PSLE Scoring Explained: AL1–AL8 & the PSLE Score"
 description: "How PSLE Achievement Levels work, the mark range for AL1 to AL8, how the PSLE Score from 4 to 32 is calculated, and what it means for Secondary 1 posting."
 date: 2026-12-02
 category: PSLE
-author: Tutor Trust SG
+author: Cassandra
 draft: false
 ---
 Since 2021, the PSLE has used **Achievement Levels (ALs)** instead of T-scores. Your child is graded on their own performance in each subject, not on how they compare with other students. Here's how it works and what it means for your child's revision.
@@ -30,7 +30,7 @@ For Foundation subjects, a Grade A counts as AL6, a Grade B as AL7 and a Grade C
 
 The **PSLE Score** is the sum of the ALs in four subjects: **English, Mathematics, Science and Mother Tongue Language**. It ranges from **4** (the best possible score, AL1 in every subject) to **32**.
 
-For example, AL3 in English, AL2 in Mother Tongue, AL1 in Maths and AL2 in Science gives a PSLE Score of 3 + 2 + 1 + 2 = **8**. MOE has an official [PSLE score calculator](https://www.moe.gov.sg/psle-fsbb/resources/score-calculator) you can try.
+For example, AL3 in English, AL2 in Mother Tongue, AL1 in Maths and AL2 in Science gives a PSLE Score of 3 + 2 + 1 + 2 = **8**. MOE has an official [PSLE score calculator](https://www.moe.gov.sg/psle-fsbb/resources/score-calculator) you can try. Our free [PSLE score calculator and cut-off finder](/psle-score-calculator/) also shows which secondary schools a score met in the latest posting.
 
 ## What the bands mean for revision
 

@@ -14,17 +14,17 @@ Primary 2 children identify and combine shapes, and read **picture graphs with s
 - **2D shapes:** triangle, square, rectangle, circle, semicircle, quarter circle.
 - **3D shapes:** cube, cuboid, cylinder, cone, sphere. Flat surfaces are called **faces**.
 - **Making figures:** two triangles can make a square; two semicircles make a circle.
-- **Picture graphs with a scale:** read the **key** first. If 🔵 = 5 children, then 🔵🔵🔵 = 15 children.
+- **Picture graphs with a scale:** read the **key** first. If ● = 5 children, then ●●● = 15 children.
 
 ### Worked example 1: picture graph with a scale
 
-*Books read in a week (each 📘 = 2 books):*
+*Books read in a week (each ■ = 2 books):*
 
 | Name | Books |
 | --- | --- |
-| Amy | 📘📘📘📘 |
-| Ben | 📘📘 |
-| Chen | 📘📘📘📘📘 |
+| Amy | ■■■■ |
+| Ben | ■■ |
+| Chen | ■■■■■ |
 
 1. How many books did Chen read? 5 × 2 = **10 books**.
 2. How many more books did Amy read than Ben? Amy 8, Ben 4 → **4 more**.
@@ -53,7 +53,7 @@ Primary 2 children identify and combine shapes, and read **picture graphs with s
 
 ## Practice
 
-*Fruits sold at a stall (each 🍊 = 10 fruits): Apples 🍊🍊🍊, Oranges 🍊🍊🍊🍊🍊, Pears 🍊🍊.*
+*Fruits sold at a stall (each ▲ = 10 fruits): Apples ▲▲▲, Oranges ▲▲▲▲▲, Pears ▲▲.*
 
 1. How many apples were sold?
 2. How many oranges were sold?
@@ -62,6 +62,6 @@ Primary 2 children identify and combine shapes, and read **picture graphs with s
 5. How many flat faces does a cube have?
 6. Which 3D shape has 1 flat face and 1 curved surface?
 7. How many quarter circles make a whole circle?
-8. **(Challenge)** If the stall sells 15 more pears, how many 🍊 pictures will the pears row have? (Each 🍊 = 10.)
+8. **(Challenge)** If the stall sells 15 more pears, how many ▲ pictures will the pears row have? (Each ▲ = 10.)
 
 <details class="note-ans"><summary>Show answers</summary><ol><li>30</li><li>50</li><li>50 − 20 = 30</li><li>30 + 50 + 20 = 100</li><li>6</li><li>Cone</li><li>4</li><li>20 + 15 = 35 pears = 3½ pictures (3 whole pictures and a half picture)</li></ol></details>

@@ -1,5 +1,5 @@
 {
-  "seo_title": "Home Tuition Singapore | Find a Home Tutor | Tutor Trust SG",
+  "seo_title": "Home Tuition Agency Singapore: Find a Home Tutor | Tutor Trust SG",
   "seo_description": "Find a trusted home tutor in Singapore. Tutor Trust SG matches you with MOE-trained teachers and NUS/NTU tutors for PSLE, O & A-Levels. $0 agency fee.",
   "span_001": {
     "en": "Pass with flying colours"
@@ -35,10 +35,10 @@
     "ta": "நாங்கள் கற்பிக்கும் பாடங்கள்"
   },
   "h2_001": {
-    "en": "1-to-1 tuition for every level",
-    "zh": "各个年级的一对一补习",
-    "ms": "Tuisyen 1-ke-1 untuk setiap peringkat",
-    "ta": "ஒவ்வொரு நிலைக்கும் ஒருவருக்கு ஒருவர் தனிப்பயிற்சி"
+    "en": "What levels and subjects do you cover?",
+    "zh": "你们提供哪些年级和科目的补习？",
+    "ms": "Peringkat dan subjek apakah yang anda liputi?",
+    "ta": "நீங்கள் எந்த நிலைகளையும் பாடங்களையும் கற்பிக்கிறீர்கள்?"
   },
   "p_002": {
     "en": "See how our tutors plan lessons for each subject.",
@@ -155,10 +155,10 @@
     "ta": "நட்சத்திர ஆசிரியர்கள்"
   },
   "h2_003": {
-    "en": "Meet our Star Tutors",
-    "zh": "认识我们的明星老师",
-    "ms": "Kenali Tutor Bintang kami",
-    "ta": "எங்கள் நட்சத்திர ஆசிரியர்களைச் சந்தியுங்கள்"
+    "en": "Who are our star tutors?",
+    "zh": "我们的明星老师是谁？",
+    "ms": "Siapakah tutor bintang kami?",
+    "ta": "எங்கள் நட்சத்திர ஆசிரியர்கள் யார்?"
   },
   "a_006": {
     "en": "Meet them →",
@@ -173,10 +173,10 @@
     "ta": "எங்களைப் பற்றி"
   },
   "h2_004": {
-    "en": "Empowering Student's Success",
-    "zh": "脱颖而出，取得优异的成绩",
-    "ms": "Memperkasakan Kejayaan Pelajar",
-    "ta": "மாணவர் வெற்றிக்கு வலுவூட்டுதல்"
+    "en": "Why do parents choose Tutor Trust SG?",
+    "zh": "为什么家长选择 Tutor Trust SG？",
+    "ms": "Mengapa ibu bapa memilih Tutor Trust SG?",
+    "ta": "பெற்றோர் ஏன் Tutor Trust SG-ஐத் தேர்வு செய்கிறார்கள்?"
   },
   "p_010": {
     "en": "Tutor Trust SG is a leading tuition agency in Singapore, matching students with top teachers from prestigious schools.",
@@ -200,28 +200,28 @@
     "ta": "மேலும் பெற்றோர் கருத்துகளைப் படியுங்கள் →"
   },
   "span_006": {
-    "en": "Home tuition in Singapore"
+    "en": "How matching works"
   },
   "h2_005": {
-    "en": "A home tuition agency that matches your child to the right tutor"
+    "en": "How does Tutor Trust SG match my child with the right tutor?"
   },
   "p_012": {
-    "en": "Tutor Trust SG matches families across Singapore with MOE-trained teachers, full-time tutors and NUS, NTU and SMU undergraduates for 1-to-1 home tuition and online lessons. With over 35,000 tutors in our database and more than 10,000 students matched, we can find a tutor for almost any subject and level."
+    "en": "Tutor Trust SG matches families across Singapore with MOE-trained teachers, full-time tutors and NUS, NTU and SMU undergraduates for 1-to-1 home tuition and online lessons. Tell us your child's level, subject and schedule, and we send suitable tutor profiles, usually within 24 hours."
   },
   "h3_008": {
-    "en": "Tuition for every level"
+    "en": "Which levels do your tutors teach?"
   },
   "p_013": {
     "en": "<a href=\"subjects/kindergarten/\">Kindergarten &amp; phonics tuition</a>, <a href=\"subjects/primary/\">Primary &amp; PSLE tuition</a>, <a href=\"subjects/secondary/\">Secondary &amp; O-Level tuition</a>, <a href=\"subjects/ip/\">Integrated Programme (IP) tuition</a>, <a href=\"subjects/jc/\">JC &amp; A-Level tuition</a> and <a href=\"subjects/ib-igcse/\">IB &amp; IGCSE tuition</a>."
   },
   "h3_009": {
-    "en": "Popular subjects"
+    "en": "Which subjects do parents ask for most?"
   },
   "p_014": {
     "en": "<a href=\"psle-english-tuition/\">PSLE English</a>, <a href=\"psle-science-tuition/\">PSLE Science</a>, <a href=\"primary-chinese-tuition/\">Primary Chinese</a>, <a href=\"sec-1-2-science-tuition/\">Lower Secondary Science</a>, <a href=\"secondary-humanities-tuition/\">Secondary Humanities</a>, <a href=\"jc-gp-tuition/\">JC General Paper</a>, <a href=\"subjects/primary/maths/\">PSLE Maths</a> and <a href=\"subjects/secondary/e-maths/\">E-Maths</a>."
   },
   "h3_010": {
-    "en": "Transparent pricing"
+    "en": "How much does it cost to use Tutor Trust SG?"
   },
   "p_015": {
     "en": "$0 agency fees for parents, no upfront deposit, and a tutor shortlist usually within 24 hours. Check our <a href=\"tuition-rates/\">2026/2027 home tuition rates</a>, use our <a href=\"tuition-budget-calculator/\">tuition budget calculator</a>, or read the <a href=\"faq/\">FAQ</a>."

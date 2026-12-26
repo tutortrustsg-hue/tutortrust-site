@@ -5,7 +5,7 @@
     "en": "Singapore Home Tuition Rates 2026/2027"
   },
   "p_001": {
-    "en": "At Tutor Trust SG, we believe in complete price transparency—with $0 agency fees for parents and no upfront deposits. Use our updated 2026/2027 rate tables below to budget accurately before requesting your tutor shortlist."
+    "en": "$0 agency fees, no deposit. Use the 2026/2027 hourly rates below to plan your budget."
   },
   "p_002": {
     "en": "<a href=\"#tutor-types\">Compare part-time, full-time &amp; MOE tutors ↓</a>"
@@ -26,7 +26,7 @@
     "en": "Part-Time or Full-Time Tutor? The Best Value for Most Families"
   },
   "p_003": {
-    "en": "For most subjects and levels, a part-time or full-time private tutor gives your child focused 1-to-1 attention at a sensible price. Current and ex-MOE teachers are there when you want a school teacher's exam insight in a major exam year."
+    "en": "Part-time and full-time tutors give the best value. Pick a current or ex-MOE teacher for a major exam year."
   },
   "span_002": {
     "en": "Best value"
@@ -46,14 +46,8 @@
   "h4_001": {
     "en": "Who they are"
   },
-  "p_007": {
-    "en": "Current NUS, NTU, SMU, and SUTD undergraduates or working professionals who scored top grades (A/A1) in the subjects they teach."
-  },
   "h4_002": {
     "en": "Best for"
-  },
-  "p_008": {
-    "en": "Building daily homework discipline, bridging foundational gaps, steady practice towards exams, and students who respond well to a younger mentor."
   },
   "span_003": {
     "en": "Best for steady grade jumps"
@@ -73,20 +67,11 @@
   "h4_003": {
     "en": "Who they are"
   },
-  "p_012": {
-    "en": "Career educators who teach full-time, maintain their own curated worksheets/notes, and stay closely updated on MOE syllabus changes."
-  },
   "h4_004": {
     "en": "Best for"
   },
-  "p_013": {
-    "en": "Steady grade jumps (e.g., AL6 to AL2 or C5 to A2), consistent weekly exam preparation, and flexible weekday afternoon time slots."
-  },
   "h3_003": {
     "en": "Current & Ex-MOE Teachers"
-  },
-  "p_014": {
-    "en": "NIE-trained school teachers, for critical national exam years (P6 PSLE, Sec 4 SEC, JC2 A-Levels) and answering-technique precision before Prelims."
   },
   "p_015": {
     "en": "<b>$65 – $100</b><small>/hr</small>"
@@ -95,7 +80,7 @@
     "en": "MOE syllabus"
   },
   "h2_002": {
-    "en": "Local Syllabus Tuition Rates (2026/2027)"
+    "en": "How Much Is Home Tuition per Hour? Local Syllabus Rates (2026/2027)"
   },
   "p_016": {
     "en": "Hourly rates for 1-to-1 home tuition in Singapore, by level and tutor type."
@@ -185,16 +170,16 @@
     "en": "<span>$85 – $100<small>/hr</small></span>"
   },
   "p_017": {
-    "en": "Note: With the Singapore-Cambridge Secondary Education Certificate (SEC) rolling out from 2027 across G1, G2, and G3 subject bands, Upper Secondary specialist subjects such as Additional Mathematics (A-Math) and Pure Sciences typically sit toward the upper half of each band."
+    "en": "From 2027, SEC replaces O-Levels with G1, G2 and G3 subject bands. Specialist subjects like Additional Maths and pure sciences sit at the top of each range."
   },
   "span_005": {
     "en": "International curricula"
   },
   "h2_003": {
-    "en": "IB, IGCSE & International School Tuition Rates (2026/2027)"
+    "en": "How Much Is IB and IGCSE Tuition? International School Rates (2026/2027)"
   },
   "p_018": {
-    "en": "Tutors experienced with international curricula command slightly higher rates due to specialised coursework (such as IB Internal Assessments and Extended Essays):"
+    "en": "IB and IGCSE tutors cost a little more because of coursework such as Internal Assessments and the Extended Essay:"
   },
   "th_011": {
     "en": "Programme / Level"
@@ -263,7 +248,7 @@
     "en": "How Much Does Home Tuition Cost Per Month?"
   },
   "p_019": {
-    "en": "Most families in Singapore book one 1.5-hour lesson per week per subject (4 lessons in a standard month). Key in your budget below to see which tutors it covers."
+    "en": "Most families book one 1.5-hour lesson a week per subject, which is 4 lessons a month. Enter your budget to see which tutors fit."
   },
   "span_007": {
     "en": "Budget calculator"
@@ -278,43 +263,43 @@
     "en": "Turn on JavaScript to use the budget calculator, or WhatsApp us your budget and we'll suggest tutors."
   },
   "p_022": {
-    "en": "If a month has 5 weeks, you simply pay for the 5 lessons conducted. Cancelled lessons due to illness or family travel are rescheduled—not charged."
+    "en": "5-week month? You pay for the 5 lessons held. Lessons cancelled for illness or travel are rescheduled, not charged."
   },
   "span_008": {
     "en": "Your quote"
   },
   "h2_005": {
-    "en": "5 Factors That Affect Your Final Tuition Quote"
+    "en": "What Affects the Price of Home Tuition? 5 Factors in Your Quote"
   },
   "h3_005": {
     "en": "<span class=\"f-num\">1.</span> Subject Scarcity"
   },
   "p_023": {
-    "en": "Niche or demanding subjects—such as H2 Further Math, H2 Computing, O/SEC Additional Math, and Higher Mother Tongue—command rates at the top of each bracket."
+    "en": "Demanding subjects such as H2 Further Maths, H2 Computing, A-Maths and Higher Mother Tongue sit at the top of each range."
   },
   "h3_006": {
     "en": "<span class=\"f-num\">2.</span> Exam Year Urgency"
   },
   "p_024": {
-    "en": "Requests made between May and September (ahead of Prelims, PSLE, and A-Levels) face higher demand for experienced tutors."
+    "en": "May to September (before Prelims, PSLE and A-Levels) is peak season for experienced tutors."
   },
   "h3_007": {
     "en": "<span class=\"f-num\">3.</span> Travel Distance"
   },
   "p_025": {
-    "en": "Tutors traveling to less accessible locations or requesting shorter 1-hour sessions may quote $5–$10/hr more to cover travel time."
+    "en": "Hard-to-reach locations or 1-hour lessons can add $5–$10/hr for travel time."
   },
   "h3_008": {
     "en": "<span class=\"f-num\">4.</span> Lesson Duration"
   },
   "p_026": {
-    "en": "Booking 2-hour sessions (common for Upper Secondary and JC) often secures slightly better hourly rates than 1-hour slots."
+    "en": "2-hour lessons, common for Upper Secondary and JC, often get a slightly better hourly rate."
   },
   "h3_009": {
     "en": "<span class=\"f-num\">5.</span> Online vs. In-Person"
   },
   "p_027": {
-    "en": "Online 1-to-1 lessons generally follow the same hourly rate bands, though they unlock a wider pool of top tutors across Singapore without location limits."
+    "en": "Online lessons use the same rates, and open up tutors from anywhere in Singapore."
   },
   "span_009": {
     "en": "FAQ"
@@ -356,7 +341,7 @@
     "en": "Get Your Free Custom Tutor Shortlist Today"
   },
   "p_032": {
-    "en": "Tell us your child's level, subject, and preferred schedule—we’ll match you with verified Singapore tutors at transparent market rates."
+    "en": "Tell us your child's level, subject and schedule. We'll send verified tutors at clear market rates."
   },
   "a_001": {
     "en": "Request a Tutor Now →"

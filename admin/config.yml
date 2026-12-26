@@ -11,7 +11,7 @@ backend:
     deleteMedia: Delete “{{path}}”
 site_url: https://tutortrust.sg
 display_url: https://tutortrust.sg
-logo_url: https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,fit=crop/mxBrowOye3c8Qw2V/blue-minimalist-building-logo-AMqnB4lvWQh2KGGb.png
+logo_url: https://tutortrust.sg/z/cdn-cgi/image/format=auto,w=375,fit=crop/mxBrowOye3c8Qw2V/blue-minimalist-building-logo-AMqnB4lvWQh2KGGb.png
 media_folder: images/uploads
 public_folder: /images/uploads
 collections:
@@ -1634,8 +1634,9 @@ collections:
     required: false
   - label: Author
     name: author
-    widget: string
-    default: Tutor Trust SG
+    widget: select
+    options: [Cassandra, Kevin, Rachel, Tutor Trust SG]
+    default: Rachel
   - label: Draft (not visible on the website)
     name: draft
     widget: boolean
@@ -3488,7 +3489,7 @@ collections:
       - label: English
         name: en
         widget: text
-    - label: LI · Start with a first lesson You only pay after the first lesson. If the …
+    - label: LI · Start with a first lesson You only pay after the 2nd lesson. If the t…
       name: li_003
       widget: object
       collapsed: true
@@ -4533,7 +4534,7 @@ collections:
       - label: English
         name: en
         widget: string
-    - label: P · You pay only after your first lesson is completed—never upfront. For o…
+    - label: P · You pay only after the 2nd lesson is completed—never upfront. For other…
       name: p_029
       widget: object
       collapsed: true

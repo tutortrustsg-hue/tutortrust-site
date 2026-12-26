@@ -1,0 +1,96 @@
+# Sec 2 G3 English: original passages and tasks by Tutor Trust SG
+import figs as F
+V = F.poster(620, 420, '#ecfdf5', [
+    '<rect x="2" y="2" width="616" height="92" rx="14" fill="#0f766e"/>',
+    F.tx(310, 48, 'SWAP, DON’T SHOP', 36, '#fff', weight=800),
+    F.tx(310, 78, 'Greenfield Secondary Eco-Week Clothes Swap', 17, '#d1fae5', weight=600),
+    '<circle cx="110" cy="190" r="62" fill="#fde68a" stroke="#111" stroke-width="1.5"/>',
+    F.tx(110, 178, '1 T-shirt =', 15, weight=700), F.tx(110, 200, '2,700 litres', 17, '#b91c1c', weight=800), F.tx(110, 220, 'of water*', 13),
+    F.tx(200, 140, 'Bring clothes you no longer wear (clean, good condition).', 15, anchor='start'),
+    F.tx(200, 166, 'Get one token for each item.', 15, anchor='start'),
+    F.tx(200, 192, 'Use your tokens to “shop” for something new-to-you!', 15, anchor='start'),
+    F.tx(200, 228, 'Wed 22 April · 2 pm to 5 pm · School Hall', 17, anchor='start', weight=800),
+    F.tx(200, 252, 'Open to students, staff and parents', 14, '#333', anchor='start'),
+    '<rect x="60" y="286" width="500" height="74" rx="10" fill="#fff" stroke="#0f766e" stroke-width="1.5"/>',
+    F.tx(310, 314, '“Last year we kept 340 kg of clothes out of the bin.', 15, style='font-style="italic"'),
+    F.tx(310, 338, 'This year, let’s double it!” — Eco Club President', 15, style='font-style="italic"'),
+    F.tx(310, 388, 'Leftover clothes will be donated to a local charity.', 14, '#0f766e', weight=700),
+    F.tx(310, 410, '*Estimated water used to grow the cotton for one T-shirt', 11.5, '#555'),
+], 150)
+
+EN = dict(sec=2, word='Two',
+editing=dict(lines=[
+ 'Last term, our class started a project to reduce waste in our school canteen.',
+ 'We noticed that many students throws away half of their food every day.',
+ 'To find out why, we interviewed fifty students and some of the canteen vendor.',
+ 'Most of them said that the portions were too large for they to finish.',
+ 'Others admitted that they had bought more food then they actually needed.',
+ 'Based on these findings, we suggest that vendors offered smaller portions.',
+ 'We also design posters reminding students to take only what they can eat.',
+ 'At first, few people paid attention, and our progress were slow.',
+ 'However, after our teacher mentioned the project during assembly, things began to changed.',
+ 'Within a month, the amount of food waste had fallen by almost a third.',
+ 'The vendors were pleased because they were throwing away less ingredient.',
+ 'We learnt that small actions, repeated by many people, can make a real difference.'],
+ errors={2: ('throws', 'throw'), 3: ('vendor', 'vendors'), 4: ('they', 'them'), 5: ('then', 'than'), 6: ('offered', 'offer'), 7: ('design', 'designed'), 8: ('were', 'was'), 9: ('changed', 'change'), 10: None, 11: ('ingredient', 'ingredients')}),
+sw=dict(
+ task='<p>Your class has been given $400 from the school’s Environment Fund to carry out <b>one</b> project during Eco-Week. Your form teacher, Mr Rahman, has asked students to send him proposals. Look at the two ideas below.</p><p>Write an email to Mr Rahman. In your email, you should:</p><ul><li>state which project you recommend,</li><li>explain why it is more suitable than the other project, using the information given, and</li><li>suggest how the class can make sure the project is a success.</li></ul>',
+ stimulus='<h4>Idea A: Clothes swap</h4><ul><li>Collect pre-loved clothes from students and parents; swap using tokens</li><li>Cost: about $150 for racks, tokens and posters</li><li>Needs volunteers to sort and display clothes</li></ul><h4>Idea B: Plant a vertical garden</h4><ul><li>Build a herb garden on the wall outside the classroom</li><li>Cost: about $380 for frames, soil, pots and seeds</li><li>Needs daily watering, including during the June holidays</li></ul>',
+ guide='<b>Task fulfilment (10 marks):</b> email format and a respectful tone to a teacher; clear recommendation; comparison using the information (cost within budget, upkeep over holidays, number of people reached, volunteers needed); practical success plan (publicity, roster, collection points, sorting, donating leftovers). <b>Language (20 marks):</b> organised paragraphs, persuasive but polite language, accurate grammar.',
+ model='<p><b>Subject:</b> Proposal for our Eco-Week project: Clothes Swap</p><p>Dear Mr Rahman,</p><p>Thank you for giving our class the chance to plan an Eco-Week project. After comparing the two ideas, I recommend that we organise a clothes swap.</p><p>Firstly, the clothes swap costs about $150, which leaves more than half of our $400 budget for publicity and for buying clothes racks we can reuse next year. The vertical garden would use almost all of the money. Secondly, the garden needs daily watering, even during the June holidays, when few of us are in school. If the plants die, the money will be wasted. A clothes swap, however, is a one-day event that the whole school, including parents, can join, so it will reach far more people.</p><p>To make the swap a success, we could set up collection boxes in the canteen a week before, with a volunteer roster to sort the clothes each afternoon. We could also put up posters that show how much water is used to make one T-shirt. Any clothes left over could be donated to a charity, so nothing goes to waste.</p><p>I hope you will consider this proposal. I would be glad to help coordinate the volunteers.</p><p>Yours sincerely,<br>Darren Koh (2B)</p>'),
+cw=dict(topics=[
+ 'Write about an occasion when you had to keep a promise even though it was difficult.',
+ 'Describe a place in your neighbourhood that has changed over the years. How do you feel about the changes?',
+ '“Young people today spend too much time online.” Do you agree?',
+ 'Write a story in which a misunderstanding causes a problem between two friends.'],
+ guide=[
+ 'Personal recount. Make the promise and the difficulty clear early; show the inner struggle; end with the result and a reflection on why promises matter.',
+ 'Descriptive/reflective. Contrast “then” and “now” with specific sensory details; express mixed feelings (loss and acceptance); use a clear structure (past, present, reflection).',
+ 'Argumentative. Take a clear stand or a balanced view. Points: learning and connection online versus sleep, health and attention. Use examples and a strong conclusion.',
+ 'Narrative. Build characters quickly; show how the misunderstanding happens (a message read wrongly, an overheard remark); rising tension; resolution through honest talk.']),
+visual=dict(intro='Study the poster below and answer Questions 1 to 4.', svg=V, qs=[
+ dict(t='What does the poster want readers to do?', m=1, l=2, a='Bring unwanted clothes to the swap and exchange them for other clothes instead of buying new ones.'),
+ dict(t='Explain how the token system in the clothes swap works.', m=1, l=3, a='Each item brought gives one token, which can then be used to take another item.'),
+ dict(t='Why do you think the poster includes the figure of “2,700 litres”?', m=1, l=2, a='To shock readers / show how much water making clothes uses, so they want to reuse clothes.'),
+ dict(t='How does the quotation from the Eco Club President try to persuade people to take part? Give <b>two</b> ways.', m=2, l=3, a='It shows past success (340 kg saved), which proves the event works (1); it sets a challenge (“let’s double it”) and uses “let’s” to include the reader (1).')]),
+narr=dict(title='Mdm Wong’s Stall', paras=[
+ 'Every Saturday, Mei walked past Mdm Wong’s fruit stall at the market on her way to tuition. It was the smallest stall in the row, squeezed between a fishmonger and a shop that sold plastic buckets, and it was always quiet. Mdm Wong would sit on a low stool, carefully wiping each apple until it shone, as if she were polishing jewels.',
+ 'One morning, the stall was not there. In its place was a hand-written sign: <i>Closed for one week. Sorry.</i> Mei felt a strange disappointment, though she had never once bought anything. When the stall reappeared the following Saturday, Mdm Wong had a bandage on her wrist and moved more slowly than before. A large basket of mangoes sat beside her, untouched, already beginning to soften in the heat.',
+ '“Want to buy, girl?” Mdm Wong asked, without much hope. Mei hesitated. She had only her tuition fee and a little pocket money. She bought two mangoes, and the old woman thanked her so many times that Mei felt embarrassed.',
+ 'That evening, Mei could not stop thinking about the basket. She mentioned it to her brother, Jun, who ran a small online shop selling stickers. “You know what people love?” he said, scrolling on his phone. “A good story.” Together, they took photographs of the stall the next morning: Mdm Wong’s wrinkled hands arranging the fruit, the neat hand-written prices, the shining apples. Jun posted them with a short message about the stall and the friendly owner who had kept it going for forty years.',
+ 'By Wednesday, the post had been shared hundreds of times. On Saturday, Mei arrived at the market to find a queue, an actual queue, stretching past the bucket shop. Mdm Wong was standing now, flustered and laughing, trying to serve everyone at once. When she saw Mei, she pressed a bag of lychees into her hands and refused to take any money.',
+ '“Your brother came to tell me,” she said, her eyes bright. “I didn’t know strangers could be so kind.”',
+ 'Mei shook her head. She wanted to say that it was not kindness at all, that she had only noticed what had always been there. But the queue was moving, and Mdm Wong was already turning to the next customer, holding up a mango as proudly as if it were a prize.'],
+ qs=[
+ dict(t='From paragraph 1, what impression do you get of Mdm Wong’s stall? Give <b>two</b> details to support your answer.', m=2, l=3, a='Small and not busy / overlooked (1): it was the smallest stall, squeezed between others, and always quiet (1 for any detail).'),
+ dict(t='Explain the comparison “as if she were polishing jewels” (paragraph 1). What does it suggest about Mdm Wong?', m=2, l=3, a='She treated the apples as precious / with great care (1), suggesting she took pride in her work / loved her stall (1).'),
+ dict(t='Why did Mei feel “a strange disappointment” when the stall was closed (paragraph 2)?', m=1, l=2, a='She had grown used to seeing the stall / cared about it even though she had never bought anything.'),
+ dict(t='What do the bandage and the untouched mangoes in paragraph 2 suggest about Mdm Wong’s situation?', m=2, l=3, a='She had been injured (1) and was struggling to sell her fruit / might lose money as the fruit spoilt (1).'),
+ dict(t='Why did Mei feel embarrassed in paragraph 3?', m=1, l=2, a='Mdm Wong thanked her too many times for buying only two mangoes.'),
+ dict(t='What did Jun mean when he said people love “a good story” (paragraph 4)? How did they use this idea?', m=2, l=3, a='People are more interested in buying when they feel connected to the person behind a product (1); they photographed Mdm Wong and wrote about her forty years at the stall (1).'),
+ dict(t='Which word in paragraph 5 shows that Mdm Wong was confused and nervous by the crowd?', m=1, l=1, a='flustered'),
+ dict(t='Give <b>one</b> word from the passage (paragraphs 1 to 7) which means the same as the following.', m=4, l=0, kind='vocab', items=[('squeezed', 'pressed into a small space (paragraph 1)'), ('hesitated', 'paused because she was unsure (paragraph 3)'), ('refused', 'would not accept (paragraph 5)'), ('proudly', 'with a feeling of satisfaction (paragraph 7)')], a='(a) squeezed (b) hesitated (c) refused (d) proudly (1 each)'),
+ dict(t='In paragraph 7, Mei thinks “it was not kindness at all”. Explain what she means, in your own words.', m=2, l=3, a='She does not see herself as kind / she does not deserve praise (1); she simply paid attention to something good that others had ignored (1).'),
+ dict(t='Do you think the title “Mdm Wong’s Stall” suits the story? Give a reason using the passage.', m=3, l=4, a='Yes: the stall is the centre of the story / its change from quiet to busy shows the story’s message (2 for a developed reason with evidence, 1 for reason only). Accept “No” if a better focus (e.g. Mei noticing others) is argued with evidence. (3 marks total: stance 1, reason 1, evidence 1)')]),
+nonn=dict(title='The Real Cost of a Cheap T-shirt', paras=[
+ 'A T-shirt can cost less than a bowl of noodles today. Online shops release thousands of new designs every week, and it has never been easier to buy clothes on a whim. This “fast fashion” model has made style affordable, but its true cost is paid elsewhere.',
+ 'The first cost is water. Cotton is a thirsty crop, and growing enough of it for a single T-shirt can use around 2,700 litres of water, roughly what one person drinks in two and a half years. Dyeing fabric uses still more, and in some regions, untreated dye water flows straight into rivers.',
+ 'The second cost is waste. Because cheap clothes are designed to be replaced, many are worn only a handful of times. Around the world, the equivalent of a rubbish truck full of textiles is burned or sent to a landfill every second. Synthetic fabrics such as polyester, made from oil, can take hundreds of years to break down, shedding tiny plastic fibres along the way.',
+ 'The third cost is human. To keep prices low, some factories pay workers very little and ask them to work long hours in unsafe conditions. Most shoppers never see these workers, which makes it easy to forget them.',
+ 'None of this means that we must stop buying clothes. However, we can buy fewer and choose better. Before buying something, ask whether you will wear it at least thirty times. Look after what you already own: wash clothes in cold water, mend small tears and fold rather than overstuff your cupboard. Swap clothes with friends, or buy second-hand, which keeps garments in use for longer. When you are finally done with an item, donate or recycle it instead of throwing it away.',
+ 'Fashion can be fun and creative. The point is not to feel guilty about every purchase, but to remember that each item has a story that began long before it reached the shop, and that we decide how that story ends.'],
+ qs=[
+ dict(t='Why does the writer compare the price of a T-shirt to “a bowl of noodles” in paragraph 1?', m=1, l=2, a='To show how cheap clothes have become.'),
+ dict(t='Explain, in your own words, what “buy clothes on a whim” means (paragraph 1).', m=1, l=2, a='To buy clothes suddenly, without planning or real need.'),
+ dict(t='Which phrase in paragraph 2 suggests that cotton needs a lot of water?', m=1, l=1, a='“a thirsty crop”'),
+ dict(t='Paragraph 3 says the rate of waste is “a rubbish truck full of textiles … every second”. What effect does this image have on the reader?', m=2, l=3, a='It makes the scale of the waste easy to picture (1) and shocks / alarms the reader (1).'),
+ dict(t='Why, according to paragraph 4, is it “easy to forget” factory workers?', m=1, l=2, a='Shoppers never see them.'),
+ dict(t='Explain the writer’s attitude towards buying clothes in the final paragraph. Support your answer.', m=2, l=3, a='Balanced / not extreme: fashion can be fun and we need not feel guilty (1), but we should think about the impact of what we buy (1).'),
+ dict(t='Give <b>two</b> ways the writer makes the passage persuasive.', m=2, l=3, a='Statistics / facts (2,700 litres; a truck every second) (1); structure of “first, second, third cost” (1); addressing the reader with practical advice / imperatives (“ask whether…”) (1). Any two.')],
+ summary=dict(task='Using your own words as far as possible, summarise the ways in which people can reduce the harm caused by fast fashion, as described in paragraph 5.', start='To reduce the harm of fast fashion, people can',
+  points=['buy fewer clothes', 'choose better quality / more carefully', 'buy only what they will wear at least thirty times', 'look after what they own', 'wash in cold water', 'repair small tears', 'store clothes neatly / do not overstuff cupboards', 'swap clothes with friends', 'buy second-hand', 'donate or recycle instead of throwing away'],
+  model='To reduce the harm of fast fashion, people can buy fewer, better-chosen clothes, purchasing an item only if they will wear it at least thirty times. They should care for their clothes by washing them in cold water, repairing small tears and storing them neatly. Exchanging clothes with friends or buying used items keeps garments in use longer. Unwanted clothes should be given away or recycled rather than thrown out. (about 70 words)')),
+)
+# line 10 has no error in this passage; move one error so there are exactly ten
+EN['editing']['lines'][9] = 'Within a month, the amount of food waste have fallen by almost a third.'
+EN['editing']['errors'][10] = ('have', 'had')

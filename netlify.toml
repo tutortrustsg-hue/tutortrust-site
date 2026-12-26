@@ -16,6 +16,11 @@
   [headers.values]
     Access-Control-Allow-Origin = "*"
 
+[[headers]]
+  for = "/images/videos/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+
 # upgrade-insecure-requests does not set script-src, connect-src or img-src, so it already allows the
 # OpenAI Ads pixel: script-src https://bzrcdn.openai.com, connect-src https://bzr.openai.com and
 # https://bzrcdn.openai.com, img-src https://bzr.openai.com. Keep those hosts if this policy ever lists sources.
@@ -42,3 +47,29 @@
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
+
+# PSLE Maths Power Pack: the paid PDFs ship inside the download function, encrypted (see netlify/lib/packs.mjs)
+[functions."pack-download"]
+  included_files = ["netlify/packs/*.enc"]
+
+[functions."pack-health"]
+  included_files = ["netlify/packs/*.enc"]
+
+# Newer Power Packs are published encrypted (they only open with PACK_KEY inside the download function)
+[[headers]]
+  for = "/pk/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "public, max-age=3600"
+
+# Images first uploaded to the old site builder's CDN are served from our own domain (one host, https only)
+[[redirects]]
+  from = "/z/*"
+  to = "https://assets.zyrosite.com/:splat"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/z/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"

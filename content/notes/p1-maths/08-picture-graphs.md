@@ -19,14 +19,14 @@ A **picture graph** uses pictures to show information. In Primary 1, each pictur
 
 ### Worked example
 
-*Favourite fruits of Class 1A (each 🍎 stands for 1 child):*
+*Favourite fruits of Class 1A (each ● stands for 1 child):*
 
 | Fruit | Children |
 | --- | --- |
-| Apple | 🍎🍎🍎🍎🍎🍎 |
-| Banana | 🍎🍎🍎🍎 |
-| Mango | 🍎🍎🍎🍎🍎🍎🍎🍎 |
-| Durian | 🍎🍎 |
+| Apple | ●●●●●● |
+| Banana | ●●●● |
+| Mango | ●●●●●●●● |
+| Durian | ●● |
 
 1. Which fruit is the most popular? **Mango** (8 children).
 2. How many more children like apples than durians? 6 − 2 = **4**.
@@ -50,7 +50,7 @@ A **picture graph** uses pictures to show information. In Primary 1, each pictur
 
 ## Practice
 
-*Pets owned by children in a class (each 🐾 = 1 child): Cat 🐾🐾🐾🐾🐾, Dog 🐾🐾🐾🐾🐾🐾🐾, Fish 🐾🐾🐾, Rabbit 🐾.*
+*Pets owned by children in a class (each ■ = 1 child): Cat ■■■■■, Dog ■■■■■■■, Fish ■■■, Rabbit ■.*
 
 1. How many children own a cat?
 2. Which pet is the most common?

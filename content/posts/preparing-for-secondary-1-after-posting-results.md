@@ -5,7 +5,7 @@ description: "2026 S1 posting results are out. What to do next: Parents Gateway,
 date: 2026-12-12
 updated: 2026-12-18
 category: Secondary & SEC
-author: Tutor Trust SG
+author: Kevin
 draft: false
 ---
 **In short:** MOE released the 2026 Secondary 1 (S1) Posting results on **Friday, 18 December 2026, at 9am**, and the 2027 school year starts on **Monday, 4 January 2027**. That gives your child a little over two weeks to get ready. Use the time to handle the school's admin, close any gaps carried over from primary school, get a gentle preview of Sec 1 Maths and Science, and build routines for a longer, busier school day. Your child doesn't need to finish the Sec 1 syllabus before school starts. They just need a confident, organised start.

@@ -1,0 +1,708 @@
+{
+ "h2-maths": {
+  "papers": [
+   {
+    "name": "Paper 1",
+    "title": "Pure Mathematics",
+    "dur": "3 hours",
+    "marks": 100,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 5,
+      "topic": "Inequalities (rational, modulus)",
+      "slug": "jc1-maths:equations-inequalities"
+     },
+     {
+      "n": 2,
+      "marks": 6,
+      "topic": "Arithmetic and geometric progressions",
+      "slug": "jc1-maths:sequences-series"
+     },
+     {
+      "n": 3,
+      "marks": 7,
+      "topic": "Functions: inverse and composite",
+      "slug": "jc1-maths:functions"
+     },
+     {
+      "n": 4,
+      "marks": 8,
+      "topic": "Graph transformations (ln)",
+      "slug": "jc1-maths:graphs-transformations"
+     },
+     {
+      "n": 5,
+      "marks": 9,
+      "topic": "Complex numbers: polar form and roots",
+      "slug": "jc2-maths:complex-numbers"
+     },
+     {
+      "n": 6,
+      "marks": 10,
+      "topic": "Vectors: lines and planes",
+      "slug": "jc1-maths:vectors"
+     },
+     {
+      "n": 7,
+      "marks": 8,
+      "topic": "Parametric differentiation",
+      "slug": "jc1-maths:differentiation"
+     },
+     {
+      "n": 8,
+      "marks": 8,
+      "topic": "Maclaurin series",
+      "slug": "jc2-maths:maclaurin-series"
+     },
+     {
+      "n": 9,
+      "marks": 9,
+      "topic": "Integration by parts, volume of revolution",
+      "slug": "jc1-maths:integration"
+     },
+     {
+      "n": 10,
+      "marks": 9,
+      "topic": "Differential equations",
+      "slug": "jc2-maths:differential-equations"
+     },
+     {
+      "n": 11,
+      "marks": 7,
+      "topic": "Method of differences",
+      "slug": "jc1-maths:sequences-series"
+     },
+     {
+      "n": 12,
+      "marks": 14,
+      "topic": "Real-world: rates of change and a differential equation",
+      "slug": "jc2-maths:differential-equations"
+     }
+    ]
+   },
+   {
+    "name": "Paper 2",
+    "title": "Pure Mathematics and Probability & Statistics",
+    "dur": "3 hours",
+    "marks": 100,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 10,
+      "topic": "Vectors: scalar product, ratio, area",
+      "slug": "jc1-maths:vectors"
+     },
+     {
+      "n": 2,
+      "marks": 10,
+      "topic": "Complex numbers: roots and loci",
+      "slug": "jc2-maths:complex-numbers"
+     },
+     {
+      "n": 3,
+      "marks": 10,
+      "topic": "Stationary points, integration, normals",
+      "slug": "jc1-maths:differentiation"
+     },
+     {
+      "n": 4,
+      "marks": 10,
+      "topic": "Modulus graphs and inequalities",
+      "slug": "jc1-maths:equations-inequalities"
+     },
+     {
+      "n": 5,
+      "marks": 6,
+      "topic": "Permutations and combinations",
+      "slug": "jc2-maths:probability"
+     },
+     {
+      "n": 6,
+      "marks": 7,
+      "topic": "Probability and conditional probability",
+      "slug": "jc2-maths:probability"
+     },
+     {
+      "n": 7,
+      "marks": 8,
+      "topic": "Discrete random variables",
+      "slug": "jc2-maths:probability"
+     },
+     {
+      "n": 8,
+      "marks": 8,
+      "topic": "Binomial distribution",
+      "slug": "jc2-maths:binomial-distribution"
+     },
+     {
+      "n": 9,
+      "marks": 9,
+      "topic": "Normal distribution",
+      "slug": "jc2-maths:normal-distribution"
+     },
+     {
+      "n": 10,
+      "marks": 10,
+      "topic": "Hypothesis testing (large sample)",
+      "slug": "jc2-maths:hypothesis-testing"
+     },
+     {
+      "n": 11,
+      "marks": 12,
+      "topic": "Real-world: correlation and linear regression",
+      "slug": "jc2-maths:correlation-regression"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Paper 1",
+    "n": 6,
+    "text": "The line <i>l</i> has equation <b>r</b> = <span style=\"display:inline-table;vertical-align:middle;border-left:1.3px solid #111;border-right:1.3px solid #111;border-radius:7px;padding:0 5px;line-height:1.15;text-align:center\"><span style=\"display:table-row\"><span style=\"display:table-cell\">1</span></span><span style=\"display:table-row\"><span style=\"display:table-cell\">2</span></span><span style=\"display:table-row\"><span style=\"display:table-cell\">−1</span></span></span> + λ<span style=\"display:inline-table;vertical-align:middle;border-left:1.3px solid #111;border-right:1.3px solid #111;border-radius:7px;padding:0 5px;line-height:1.15;text-align:center\"><span style=\"display:table-row\"><span style=\"display:table-cell\">2</span></span><span style=\"display:table-row\"><span style=\"display:table-cell\">−1</span></span><span style=\"display:table-row\"><span style=\"display:table-cell\">3</span></span></span> and the plane <i>p</i> has equation <b>r</b> · <span style=\"display:inline-table;vertical-align:middle;border-left:1.3px solid #111;border-right:1.3px solid #111;border-radius:7px;padding:0 5px;line-height:1.15;text-align:center\"><span style=\"display:table-row\"><span style=\"display:table-cell\">1</span></span><span style=\"display:table-row\"><span style=\"display:table-cell\">1</span></span><span style=\"display:table-row\"><span style=\"display:table-cell\">−1</span></span></span> = 4.",
+    "fig": "",
+    "topic": "Vectors: lines and planes",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Find the coordinates of the point where <i>l</i> meets <i>p</i>.",
+      "marks": 3,
+      "ans": "(1, 2, −1)",
+      "work": "Substitute: 4 − 2λ = 4 [M1], λ = 0 [A1]"
+     },
+     {
+      "label": "(b)",
+      "text": "Find the acute angle between <i>l</i> and <i>p</i>.",
+      "marks": 3,
+      "ans": "18.0°",
+      "work": "sin θ = |2 − 1 − 3| / (√14 √3) [M1] = 2/√42 [A1]"
+     },
+     {
+      "label": "(c)",
+      "text": "The point <i>A</i> has coordinates (3, 4, 0). Find the coordinates of the foot of the perpendicular from <i>A</i> to <i>p</i>, and the exact distance from <i>A</i> to <i>p</i>.",
+      "marks": 4,
+      "ans": "Foot (2, 3, 1); distance √3",
+      "work": "<b>r</b> = (3, 4, 0) + μ(1, 1, −1) [M1]; 7 + 3μ = 4, μ = −1 [M1]; foot [A1]; distance |μ|√3 [A1]"
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": 10,
+    "text": "A company claims that the mean volume of juice in its bottles is 500 ml. A random sample of 50 bottles gives Σ<i>x</i> = 24 850 and Σ<i>x</i><sup>2</sup> = 12 352 214, where <i>x</i> ml is the volume.",
+    "fig": "",
+    "topic": "Hypothesis testing (large sample)",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Find unbiased estimates of the population mean and variance.",
+      "marks": 2,
+      "ans": "497; 36",
+      "work": ""
+     },
+     {
+      "label": "(b)",
+      "text": "Test, at the 5% level of significance, whether the mean volume is less than 500 ml.",
+      "marks": 4,
+      "ans": "<i>z</i> = −3.54, <i>p</i> = 0.000203 &lt; 0.05: reject H<sub>0</sub>; sufficient evidence that the mean is less than 500 ml.",
+      "work": "Hypotheses [B1]; test statistic [M1]; <i>p</i>-value [A1]; conclusion in context [A1]"
+     },
+     {
+      "label": "(c)",
+      "text": "Explain whether you needed to assume anything about the distribution of the volumes.",
+      "marks": 2,
+      "ans": "No. The sample is large, so by the Central Limit Theorem the sample mean is approximately normal.",
+      "work": ""
+     },
+     {
+      "label": "(d)",
+      "text": "For the same sample, find the set of values of μ<sub>0</sub> for which a test of H<sub>0</sub>: μ = μ<sub>0</sub> against H<sub>1</sub>: μ &lt; μ<sub>0</sub> at the 5% level would not reject H<sub>0</sub>.",
+      "marks": 2,
+      "ans": "μ<sub>0</sub> ≤ 498.39",
+      "work": "(497 − μ<sub>0</sub>)/(6/√50) &gt; −1.645"
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": 11,
+    "text": "<b>[Real-world application]</b> A café records the daytime temperature, <i>x</i> °C, and the number of iced drinks sold, <i>y</i>, on 8 days.<div style=\"overflow-x:auto\"><table style=\"border-collapse:collapse;margin:2mm 0;font-size:10pt\"><tr><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\"><i>x</i></th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">24</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">26</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">27</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">28</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">29</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">30</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">32</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">33</th></tr><tr><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\"><i>y</i></td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">112</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">128</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">135</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">140</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">150</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">158</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">170</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">182</td></tr></table></div>",
+    "fig": "",
+    "topic": "Real-world: correlation and linear regression",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Draw a scatter diagram for the data.",
+      "marks": 2,
+      "ans": "Points plotted with labelled axes; strong positive linear trend.",
+      "work": "[B1][B1]"
+     },
+     {
+      "label": "(b)",
+      "text": "Find the product moment correlation coefficient, and the equation of the regression line of <i>y</i> on <i>x</i>.",
+      "marks": 3,
+      "ans": "<i>r</i> = 0.998; <i>y</i> = 7.56<i>x</i> − 69.4",
+      "work": "[B1][B1][B1]"
+     },
+     {
+      "label": "(c)",
+      "text": "Use your line to estimate the number of drinks sold when the temperature is 31 °C, and comment on the reliability of your estimate.",
+      "marks": 2,
+      "ans": "165; reliable, since 31 is within the data range and |<i>r</i>| is close to 1",
+      "work": ""
+     },
+     {
+      "label": "(d)",
+      "text": "The manager suggests the model <i>y</i> = <i>a</i> + <i>b</i><i>x</i><sup>2</sup>. Find the correlation coefficient between <i>y</i> and <i>x</i><sup>2</sup>, and state, with a reason, which model is better.",
+      "marks": 3,
+      "ans": "0.997; the linear model <i>y</i> = <i>a</i> + <i>b</i><i>x</i>, since its |<i>r</i>| is closer to 1",
+      "work": ""
+     },
+     {
+      "label": "(e)",
+      "text": "Interpret the gradient of the regression line of <i>y</i> on <i>x</i> in context.",
+      "marks": 2,
+      "ans": "For each 1 °C rise in temperature, about 7.6 more iced drinks are sold on average.",
+      "work": ""
+     }
+    ]
+   }
+  ]
+ },
+ "gp": {
+  "papers": [
+   {
+    "name": "Paper 1",
+    "title": "Essay",
+    "dur": "1 hour 30 minutes",
+    "marks": 50,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 50,
+      "topic": "Essay: Young people today care more about how things look than about what they mean. Discuss.",
+      "slug": "general-paper:media-and-social-media"
+     },
+     {
+      "n": 2,
+      "marks": 50,
+      "topic": "Essay: How far should governments limit the use of private vehicles?",
+      "slug": "general-paper:singapore-society"
+     },
+     {
+      "n": 3,
+      "marks": 50,
+      "topic": "Essay: Is it ever right to break the law?",
+      "slug": "general-paper:crime-and-justice"
+     },
+     {
+      "n": 4,
+      "marks": 50,
+      "topic": "Essay: Science has made us more comfortable but not wiser. What is your view?",
+      "slug": "general-paper:science-and-technology"
+     },
+     {
+      "n": 5,
+      "marks": 50,
+      "topic": "Essay: To what extent is the arts a luxury in your society?",
+      "slug": "general-paper:arts-and-culture"
+     },
+     {
+      "n": 6,
+      "marks": 50,
+      "topic": "Essay: Should success in sport depend on technology?",
+      "slug": "general-paper:sports"
+     },
+     {
+      "n": 7,
+      "marks": 50,
+      "topic": "Essay: Online communities can never replace real ones. Discuss.",
+      "slug": "general-paper:media-and-social-media"
+     },
+     {
+      "n": 8,
+      "marks": 50,
+      "topic": "Essay: How important is it to preserve languages that are spoken by few people?",
+      "slug": "general-paper:globalisation"
+     }
+    ]
+   },
+   {
+    "name": "Paper 2",
+    "title": "Comprehension",
+    "dur": "1 hour 30 minutes",
+    "marks": 50,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 2,
+      "topic": "Passage 1: short answer",
+      "slug": "general-paper:paper-2-comprehension-skills"
+     },
+     {
+      "n": 2,
+      "marks": 2,
+      "topic": "Passage 1: short answer",
+      "slug": "general-paper:paper-2-comprehension-skills"
+     },
+     {
+      "n": 3,
+      "marks": 2,
+      "topic": "Passage 1: short answer",
+      "slug": "general-paper:paper-2-comprehension-skills"
+     },
+     {
+      "n": 4,
+      "marks": 2,
+      "topic": "Passage 1: short answer",
+      "slug": "general-paper:paper-2-comprehension-skills"
+     },
+     {
+      "n": 5,
+      "marks": 2,
+      "topic": "Passage 1: short answer",
+      "slug": "general-paper:paper-2-comprehension-skills"
+     },
+     {
+      "n": 6,
+      "marks": 8,
+      "topic": "Passage 2: summary (120 words)",
+      "slug": "general-paper:paper-2-comprehension-skills"
+     },
+     {
+      "n": 7,
+      "marks": 3,
+      "topic": "Passages 1 and 3: comparing passages",
+      "slug": "general-paper:paper-2-comprehension-skills"
+     },
+     {
+      "n": 8,
+      "marks": 2,
+      "topic": "Passages 2 and 3: comparing passages",
+      "slug": "general-paper:paper-2-comprehension-skills"
+     },
+     {
+      "n": 9,
+      "marks": 12,
+      "topic": "Application question: application to your society",
+      "slug": "general-paper:paper-2-comprehension-skills"
+     },
+     {
+      "n": "L",
+      "marks": 15,
+      "topic": "Language (summary and application question)",
+      "slug": "general-paper:paper-2-comprehension-skills"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Paper 1",
+    "n": "1–8",
+    "topic": "Essay questions",
+    "fig": "",
+    "block": true,
+    "text": "Choose one question and write an essay of 500 to 800 words.",
+    "parts": [
+     {
+      "label": "(1)",
+      "text": "“Young people today care more about how things look than about what they mean.” Discuss.",
+      "marks": 50,
+      "ans": "See the planning notes.",
+      "work": "Define “care about”; examples: social media aesthetics vs youth activism, volunteering, climate action; consider what drives appearance-focused behaviour (platform design, peer pressure); balanced conclusion on whether this is new or simply more visible."
+     },
+     {
+      "label": "(2)",
+      "text": "How far should governments limit the use of private vehicles?",
+      "marks": 50,
+      "ans": "See the planning notes.",
+      "work": "Arguments for limits: congestion, emissions, land use (e.g. Singapore’s COE and ERP). Against: personal freedom, needs of families, elderly and disabled, poor public transport elsewhere. Evaluate by context: dense cities vs rural areas."
+     },
+     {
+      "label": "(3)",
+      "text": "Is it ever right to break the law?",
+      "marks": 50,
+      "ans": "See the planning notes.",
+      "work": "Distinguish unjust laws (civil disobedience, historical examples) from self-interest. Consider consequences, rule of law, democratic alternatives. A strong answer sets criteria for when it may be justified."
+     },
+     {
+      "label": "(4)",
+      "text": "“Science has made us more comfortable but not wiser.” What is your view?",
+      "marks": 50,
+      "ans": "See the planning notes.",
+      "work": "Comfort: medicine, technology, convenience. Wisdom: ethical judgement, climate decisions, misinformation. Counter: science informs wiser decisions (public health, evidence-based policy)."
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": "1–5",
+    "topic": "Passage 1 questions",
+    "fig": "",
+    "block": true,
+    "text": "<b>Passage 1: The Quiet Revolution</b><br>Few revolutions arrive as quietly as this one. Over the past decade, the time it takes to get almost anything has shrunk from days to hours, and from hours to minutes. Groceries appear at the door before the kettle boils; a ride, a meal or a doctor’s consultation is a few taps away. We rarely stop to notice how strange this would have seemed to our grandparents, perhaps because convenience, once enjoyed, so quickly feels like a right.<br><br>The most obvious gift of convenience is time. A working parent who once spent Saturday morning queuing at three different shops can now spend it at the playground. Hours that used to disappear into errands are returned to the people who need them most: carers, shift workers and those juggling two jobs. To dismiss this as laziness is to forget how much of ordinary life was once spent simply waiting.<br><br>Convenience has also widened who gets to take part. An elderly man with weak knees can order his medicines without climbing three flights of stairs; a wheelchair user can book a taxi that will actually fit her chair. For them, an app is not a luxury but a ramp into the world. Critics who romanticise the effort of the past often had the strength, money and mobility to make that effort.<br><br>Small businesses have gained as well. A hawker whose stall once depended on the people who happened to walk past can now reach customers across the island, and a home baker can turn a weekend hobby into a living without paying shop rent. Convenience platforms, for all their faults, have lowered the cost of starting something new. Many of the shops that survived the long months of the pandemic did so because customers could still find them with a phone when they could not visit in person. It is easy to forget that for every customer who clicks, there is often a small business owner on the other side for whom that click is a lifeline.<br><br>None of this means that convenience is free. Someone still packs the box, rides the motorcycle in the rain and answers the complaint at midnight. But the right response to these costs is to share them more fairly, not to wish away the benefits. We do not abolish electricity because power stations pollute; we build cleaner ones.<br><br>The real danger is not convenience itself but complacency: the habit of assuming that whatever is easiest must also be best. A society that remembers to ask what its comforts cost, and who pays for them, can enjoy the quiet revolution with a clear conscience.",
+    "parts": [
+     {
+      "label": "(1)",
+      "text": "From paragraph 1, explain why the writer describes the change as a “quiet” revolution.",
+      "marks": 2,
+      "ans": "It happened gradually / without people noticing (1), because convenience quickly comes to feel normal or like a right, so we no longer see how unusual it is (1).",
+      "work": ""
+     },
+     {
+      "label": "(2)",
+      "text": "In paragraph 2, what does the writer suggest about people who call convenience “laziness”? Use your own words.",
+      "marks": 2,
+      "ans": "They do not appreciate / have forgotten (1) how much time daily tasks used to take, especially for busy groups such as carers and shift workers (1).",
+      "work": ""
+     },
+     {
+      "label": "(3)",
+      "text": "Explain the writer’s use of the image “a ramp into the world” in paragraph 3.",
+      "marks": 2,
+      "ans": "A ramp allows people with mobility difficulties to enter places (1); in the same way, apps allow the elderly or disabled to take part in everyday life that would otherwise be hard to reach (1).",
+      "work": ""
+     },
+     {
+      "label": "(4)",
+      "text": "Why does the writer mention electricity and power stations in paragraph 5?",
+      "marks": 2,
+      "ans": "As an analogy (1): we deal with the harmful side effects of a useful thing by improving it, not by giving it up, so we should fix the costs of convenience rather than reject it (1).",
+      "work": ""
+     },
+     {
+      "label": "(5)",
+      "text": "According to paragraph 6, what is “the real danger”? Use your own words as far as possible.",
+      "marks": 2,
+      "ans": "Becoming too comfortable / not questioning (1) and assuming that the easiest option is automatically the best one (1).",
+      "work": ""
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": "6",
+    "topic": "Summary",
+    "fig": "",
+    "block": true,
+    "text": "<b>Passage 2: The Hidden Bill</b><br>Every convenience comes with a bill, but it is rarely sent to the person who enjoys it. The first part is paid by the environment. A single takeaway lunch can arrive in four layers of plastic, each used for twenty minutes and kept for centuries. Next-day delivery means half-empty vans criss-crossing the city, and the “free” returns that make online shopping so easy send millions of parcels on a second, pointless journey.<br><br>The second part is paid by workers. The riders and drivers who make instant service possible are often classed as self-employed, which can leave them without sick leave, retirement savings or a guaranteed income. Their working day is shaped by an algorithm that rewards speed and punishes delay, so the pressure to be quick is passed, quite literally, onto the road.<br><br>A third, subtler cost falls on ourselves. When every want can be met at once, patience starts to feel like a burden rather than a skill. Children who never wait for anything may find it harder to persevere with a difficult book or a slow-growing friendship. And as more of life is handled by screens, the small encounters that once tied a neighbourhood together, the chat with the shopkeeper or the nod to the regular at the coffee shop, quietly disappear.<br><br>There is also a cost to our wallets that is easy to miss. When buying takes a single tap, we buy more, and more often. Delivery fees, service charges and small “priority” upgrades are each too minor to notice, yet together they add up to a sizeable sum by the end of the month. Saved card details and one-click checkouts remove the moment of hesitation that once made us ask whether we really needed something, and the shopping basket fills with things we would never have queued for.<br><br>Finally, convenience can make us dependent. Skills that every household once had, such as cooking a simple meal or mending a shirt, are fading because there is always someone else to do it. Few people notice what they have lost until the service is suddenly unavailable.",
+    "parts": [
+     {
+      "label": "",
+      "text": "Using material from Passage 2, summarise the costs of convenience described by the writer.<br><br>Write your summary in <b>no more than 120 words</b>, not counting the opening words below. Use your own words as far as possible.<br><i>The writer argues that the costs of convenience include …</i>",
+      "marks": 8,
+      "ans": "Up to 8 content points.",
+      "work": "<ol><li>environmental damage from excessive / single-use packaging (plastic)</li><li>pollution or waste from inefficient / frequent deliveries (half-empty vans)</li><li>wasted resources from free returns of online purchases</li><li>workers lack protection or benefits (no sick leave, savings, guaranteed income) because they are classed as self-employed</li><li>workers are pressured by algorithms to work fast, putting them at risk on the roads</li><li>people lose patience / ability to wait and persevere</li><li>loss of everyday social contact and neighbourhood ties</li><li>dependence on services / loss of basic household skills such as cooking and mending</li></ol><b>Model summary:</b> The writer argues that the costs of convenience include harm to the environment, since food and parcels come wrapped in throwaway plastic, deliveries are made in partly empty vehicles and free returns double the journeys. Workers also pay: classed as self-employed, delivery riders often lack sick leave, savings and a steady income, while algorithms push them to rush on dangerous roads. We ourselves grow impatient and less able to persist with slow, demanding tasks, and the casual neighbourhood contact that once bound communities fades. Finally, we become reliant on services as basic skills such as cooking and mending disappear. (98 words)"
+     }
+    ]
+   }
+  ]
+ },
+ "h2-economics": {
+  "papers": [
+   {
+    "name": "Paper 1",
+    "title": "Case Studies",
+    "dur": "2 hours 30 minutes",
+    "marks": 60,
+    "qs": [
+     {
+      "n": "CS1 (a)(i)",
+      "marks": 2,
+      "topic": "Data response: comparing price data",
+      "slug": "jc1-economics:demand-supply"
+     },
+     {
+      "n": "CS1 (a)(ii)",
+      "marks": 1,
+      "topic": "Data response: cost structure",
+      "slug": "jc1-economics:demand-supply"
+     },
+     {
+      "n": "CS1 (b)",
+      "marks": 3,
+      "topic": "Demand and supply diagram",
+      "slug": "jc1-economics:demand-supply"
+     },
+     {
+      "n": "CS1 (c)",
+      "marks": 4,
+      "topic": "Price elasticity of demand",
+      "slug": "jc1-economics:elasticities"
+     },
+     {
+      "n": "CS1 (d)",
+      "marks": 4,
+      "topic": "Monopolistic competition",
+      "slug": "jc1-economics:firms-market-structures"
+     },
+     {
+      "n": "CS1 (e)",
+      "marks": 6,
+      "topic": "Cross elasticity: substitutes and complements",
+      "slug": "jc1-economics:elasticities"
+     },
+     {
+      "n": "CS1 (f)",
+      "marks": 10,
+      "topic": "Discuss: price ceilings vs targeted help",
+      "slug": "jc1-economics:market-failure"
+     },
+     {
+      "n": "CS2 (a)",
+      "marks": 2,
+      "topic": "Data response: inflation trend",
+      "slug": "jc2-economics:macroeconomic-goals"
+     },
+     {
+      "n": "CS2 (b)",
+      "marks": 3,
+      "topic": "Cost-push inflation",
+      "slug": "jc2-economics:macroeconomic-goals"
+     },
+     {
+      "n": "CS2 (c)",
+      "marks": 4,
+      "topic": "Exchange-rate-centred monetary policy",
+      "slug": "jc2-economics:fiscal-monetary-exchange-rate"
+     },
+     {
+      "n": "CS2 (d)",
+      "marks": 5,
+      "topic": "AD/AS: fall in external demand",
+      "slug": "jc2-economics:national-income-ad-as"
+     },
+     {
+      "n": "CS2 (e)",
+      "marks": 6,
+      "topic": "Trade tensions and the balance of trade",
+      "slug": "jc2-economics:international-trade"
+     },
+     {
+      "n": "CS2 (f)",
+      "marks": 10,
+      "topic": "Discuss: should the currency weaken?",
+      "slug": "jc2-economics:fiscal-monetary-exchange-rate"
+     }
+    ]
+   },
+   {
+    "name": "Paper 2",
+    "title": "Essays (answer 3 of 6)",
+    "dur": "2 hours 30 minutes",
+    "marks": 75,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 25,
+      "topic": "Micro: Explain how the price elasticities of demand and supply affect the incidence of an indirect tax.",
+      "slug": "jc1-economics:elasticities"
+     },
+     {
+      "n": 2,
+      "marks": 25,
+      "topic": "Micro: Explain why firms in an oligopoly may use non-price competition rather than price competition.",
+      "slug": "jc1-economics:firms-market-structures"
+     },
+     {
+      "n": 3,
+      "marks": 25,
+      "topic": "Micro: Explain, using examples, why the free market fails to provide public goods.",
+      "slug": "jc1-economics:market-failure"
+     },
+     {
+      "n": 4,
+      "marks": 25,
+      "topic": "Macro: Explain the causes of demand-deficient and structural unemployment.",
+      "slug": "jc2-economics:supply-side-policies"
+     },
+     {
+      "n": 5,
+      "marks": 25,
+      "topic": "Macro: Explain how countries can gain from specialisation and trade.",
+      "slug": "jc2-economics:international-trade"
+     },
+     {
+      "n": 6,
+      "marks": 25,
+      "topic": "Macro: Explain the limitations of using real GDP per capita to compare standards of living between countries.",
+      "slug": "jc2-economics:macroeconomic-goals"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Paper 1",
+    "n": "CS1",
+    "topic": "Case study: the rising cost of coffee",
+    "fig": "",
+    "block": true,
+    "text": "<p style=\"font-size:8.6pt;color:#555;margin:1mm 0 2mm\"><i>All data and extracts in this case study are illustrative and were written for this practice paper.</i></p><div style=\"overflow-x:auto\"><table class=\"dt\" style=\"border-collapse:collapse;margin:2mm 0;font-size:9.8pt\"><caption style=\"text-align:left;font-weight:700;padding-bottom:1mm\">Table 1: World arabica coffee bean price index (2022 = 100)</caption><tr><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">Year</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">2022</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">2023</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">2024</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">2025</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">2026</th></tr><tr><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">Index</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">100</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">104</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">138</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">171</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">158</td></tr></table></div><div style=\"overflow-x:auto\"><table class=\"dt\" style=\"border-collapse:collapse;margin:2mm 0;font-size:9.8pt\"><caption style=\"text-align:left;font-weight:700;padding-bottom:1mm\">Table 2: Average price of a cup of kopi at hawker centres in Country S ($)</caption><tr><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">Year</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">2022</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">2023</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">2024</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">2025</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">2026</th></tr><tr><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">Price</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">1.30</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">1.40</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">1.50</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">1.70</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">1.80</td></tr></table></div><p><b>Extract 1: A coffee crunch</b><br>Severe droughts in major growing regions cut arabica harvests in 2024 and 2025, and a fungal disease damaged plantations in several countries. At the same time, demand kept growing as more middle-class households in Asia took up coffee drinking. Global stocks fell to their lowest level in years, and bean prices at their peak were more than 70% above their 2022 level. Prices eased in 2026 as better weather improved the new harvest, but traders expect them to stay high for some time, because new coffee trees take three to four years to produce beans.</p>",
+    "parts": [
+     {
+      "label": "(a)(i)",
+      "text": "Compare the change in the coffee bean price index with the change in the price of kopi between 2022 and 2026.",
+      "marks": 2,
+      "ans": "Both rose overall (1). The bean index rose by 58% while kopi rose by about 38%, a smaller percentage; and the bean index fell in 2026 while kopi kept rising (1 for any valid comparison with data).",
+      "work": ""
+     },
+     {
+      "label": "(a)(ii)",
+      "text": "Suggest one reason why the price of kopi rose by a smaller percentage than the price of coffee beans.",
+      "marks": 1,
+      "ans": "Beans are only one part of the cost of a cup of kopi (rent, labour, milk and sugar make up the rest), so a large rise in bean prices causes a smaller rise in total cost.",
+      "work": ""
+     },
+     {
+      "label": "(b)",
+      "text": "Using a demand and supply diagram, explain how the events in Extract 1 affected the world market for coffee beans.",
+      "marks": 3,
+      "ans": "Droughts and disease reduce supply: S shifts left (1). Rising Asian demand shifts D right (1). Both raise the equilibrium price; diagram correctly labelled with higher P (1). (Effect on quantity indeterminate.)",
+      "work": ""
+     },
+     {
+      "label": "(c)",
+      "text": "Extract 2 suggests that hawkers raised kopi prices without losing many customers. Using the concept of price elasticity of demand, explain why.",
+      "marks": 4,
+      "ans": "Demand for kopi is price-inelastic (PED &lt; 1) (1) because it is habitual / a daily routine (1) and takes a very small proportion of income (1); so a rise in price causes a less than proportionate fall in quantity demanded and total revenue rises (1).",
+      "work": ""
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": "1–6",
+    "topic": "Essay questions",
+    "fig": "",
+    "block": true,
+    "text": "Answer three questions, at least one from each section. Each carries 25 marks.",
+    "parts": [
+     {
+      "label": "(1)",
+      "text": "(a) Explain how the price elasticities of demand and supply affect the incidence of an indirect tax. [10]<br>(b) Discuss whether a tax on sugary drinks is the best policy to reduce their consumption. [15]",
+      "marks": 25,
+      "ans": "See the outline.",
+      "work": "(a) Tax shifts supply up by the tax; when demand is more inelastic than supply, consumers bear more of the tax, and vice versa; diagrams for both cases. (b) Tax raises price; effect depends on PED (habitual drinks may be inelastic); revenue can fund health campaigns; alternatives: labelling (e.g. nutrition grades), advertising bans, education, reformulation rules; evaluate effectiveness, equity (regressive) and information failure; judgement."
+     },
+     {
+      "label": "(2)",
+      "text": "(a) Explain why firms in an oligopoly may use non-price competition rather than price competition. [10]<br>(b) Discuss whether large firms are always more efficient than small firms. [15]",
+      "marks": 25,
+      "ans": "See the outline.",
+      "work": "(a) Interdependence; kinked demand curve and fear of price wars; price rigidity; non-price competition through branding, loyalty programmes, product features builds market share without retaliation. (b) Economies of scale, R&amp;D, dynamic efficiency vs diseconomies of scale, X-inefficiency, allocative inefficiency from market power; small firms can be flexible, niche, closer to customers; judgement depends on industry, contestability and regulation."
+     },
+     {
+      "label": "(3)",
+      "text": "(a) Explain, using examples, why the free market fails to provide public goods. [10]<br>(b) Discuss whether government provision is the best way to correct market failure in healthcare. [15]",
+      "marks": 25,
+      "ans": "See the outline.",
+      "work": "(a) Non-rivalry and non-excludability, free-rider problem, no effective demand signalled, e.g. street lighting, national defence. (b) Healthcare: positive externalities, information failure, merit good; government provision ensures access but may cause overconsumption, long waits, high fiscal cost; alternatives: subsidies, compulsory savings and insurance, regulation; mixed systems; judgement on efficiency and equity."
+     }
+    ]
+   }
+  ]
+ }
+}

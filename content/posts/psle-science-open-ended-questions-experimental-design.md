@@ -4,7 +4,7 @@ seo_title: "PSLE Science Open-Ended Questions & Experimental Design Guide (2027)
 description: "A 2027 parent guide to PSLE Science Booklet B and experimental design for P5 and P6: revised 0009 format, CER answers, fair tests and a weekly home plan."
 date: 2026-12-19
 category: PSLE
-author: Tutor Trust SG
+author: Cassandra
 draft: false
 ---
 **In short:** Standard PSLE Science (paper code **0009**) is one written paper of **1 hour 45 minutes** and **100 marks**. Booklet A has **30 multiple-choice questions worth 60 marks**. Booklet B has **10–11 structured (open-ended) questions worth 40 marks**. For PSLE 2027, Booklet B marks go to answers that use the right science keywords, quote the given diagram or data, and complete the cause-and-effect chain. Experimental-design questions also need a **fair test** (change only one variable) and, when asked, **reliability** (repeat the experiment). Term 1 of the 2027 school year starts on **Monday, 4 January 2027**, so December and January are a good time for incoming P5 and P6 parents to build these answering habits before WA1.

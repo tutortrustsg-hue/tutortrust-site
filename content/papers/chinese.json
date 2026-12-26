@@ -1,0 +1,1118 @@
+{
+ "sec-1-g3-chinese": {
+  "papers": [
+   {
+    "name": "Paper 1",
+    "title": "写作 Writing",
+    "dur": "2 hours",
+    "marks": 60,
+    "qs": [
+     {
+      "n": "一",
+      "marks": 20,
+      "topic": "实用文 Email writing (choose 1 of 2, 150+ characters)",
+      "slug": "sec-chinese:email-practical-writing"
+     },
+     {
+      "n": "二",
+      "marks": 40,
+      "topic": "作文 Composition (choose 1 of 3, 300+ characters)",
+      "slug": "sec-chinese:composition-narrative-argumentative"
+     }
+    ]
+   },
+   {
+    "name": "Paper 2",
+    "title": "语文应用与阅读理解 Language Use and Comprehension",
+    "dur": "1 hour 30 minutes",
+    "marks": 70,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 1,
+      "topic": "综合填空 Cloze: choosing the right word",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 2,
+      "marks": 1,
+      "topic": "综合填空 Cloze: choosing the right word",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 3,
+      "marks": 1,
+      "topic": "综合填空 Cloze: choosing the right word",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 4,
+      "marks": 1,
+      "topic": "综合填空 Cloze: choosing the right word",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 5,
+      "marks": 1,
+      "topic": "综合填空 Cloze: choosing the right word",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 6,
+      "marks": 2,
+      "topic": "词语替换 Word replacement (synonyms)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 7,
+      "marks": 2,
+      "topic": "词语替换 Word replacement (synonyms)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 8,
+      "marks": 2,
+      "topic": "词语替换 Word replacement (synonyms)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 9,
+      "marks": 2,
+      "topic": "词语替换 Word replacement (synonyms)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 10,
+      "marks": 2,
+      "topic": "词语替换 Word replacement (synonyms)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 11,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ, practical text A)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 12,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ, practical text A)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 13,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ, practical text A)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 14,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ, practical text B)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 15,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ, practical text B)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 16,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ, practical text B)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 17,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ, practical text C)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 18,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ, practical text C)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 19,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ, practical text C)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 20,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ, practical text C)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 21,
+      "marks": 3,
+      "topic": "阅读理解二 Comprehension 2: 外婆的鸡汤",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 22,
+      "marks": 3,
+      "topic": "阅读理解二 Comprehension 2: 外婆的鸡汤",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 23,
+      "marks": 4,
+      "topic": "阅读理解二 Comprehension 2: 外婆的鸡汤",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 24,
+      "marks": 3,
+      "topic": "阅读理解二 Comprehension 2: 外婆的鸡汤",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 25,
+      "marks": 4,
+      "topic": "阅读理解二 Comprehension 2: 外婆的鸡汤",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 26,
+      "marks": 3,
+      "topic": "阅读理解二 Comprehension 2: 少用一个塑料袋",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 27,
+      "marks": 4,
+      "topic": "阅读理解二 Comprehension 2: 少用一个塑料袋",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 28,
+      "marks": 3,
+      "topic": "阅读理解二 Comprehension 2: 少用一个塑料袋",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 29,
+      "marks": 4,
+      "topic": "阅读理解二 Comprehension 2: 少用一个塑料袋",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 30,
+      "marks": 4,
+      "topic": "阅读理解二 Comprehension 2: 少用一个塑料袋",
+      "slug": "sec-chinese:comprehension-techniques"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Paper 2",
+    "n": "1–5",
+    "topic": "综合填空 Cloze",
+    "fig": "",
+    "block": true,
+    "text": "<p>升上中学的第一天，我的心里既兴奋又（ 1 ）。走进陌生的校园，我（ 2 ）四周，一个熟悉的面孔也没有。这时，一位高个子的同学（ 3 ）走过来，笑着问我是不是迷路了。他耐心地带我找到课室，还（ 4 ）我介绍学校的各种设施。那一刻，我心里的紧张（ 5 ）就消失了。</p><p><b>1</b>　A. 骄傲　B. 平静　C. 紧张　D. 失望<br><b>2</b>　A. 回顾　B. 环顾　C. 顾虑　D. 照顾<br><b>3</b>　A. 激动　B. 被动　C. 移动　D. 主动<br><b>4</b>　A. 给　B. 把　C. 被　D. 向<br><b>5</b>　A. 一下子　B. 一阵阵　C. 一辈子　D. 一路上</p>",
+    "parts": [
+     {
+      "label": "",
+      "text": "选出括号中最适当的词语。",
+      "marks": 5,
+      "ans": "1. C 紧张　2. B 环顾　3. D 主动　4. D 向　5. A 一下子",
+      "work": ""
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": "11–13",
+    "topic": "阅读理解一 Comprehension 1",
+    "fig": "",
+    "block": true,
+    "text": "<div class=\"prac\" style=\"border:1px solid #ccc;border-radius:8px;padding:8px 12px\"><h4>宏茂桥社区图书馆 · 亲子故事会</h4>时间：每个星期六　上午 10:00 – 11:00<br>地点：二楼儿童阅读区<br>对象：4 至 8 岁儿童及家长<br>活动：讲故事、做手工、猜谜语<br>费用：免费（须在网上报名，每场限 20 个家庭）<br>备注：请在活动开始前 10 分钟到场。</div>",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "谁最适合参加这个活动？<br>A. 八岁的妹妹和妈妈　B. 十二岁的哥哥　C. 只有家长　D. 一群中学生",
+      "marks": 2,
+      "ans": "A",
+      "work": ""
+     },
+     {
+      "label": "(b)",
+      "text": "关于报名，下面哪一项是正确的？<br>A. 在网上报名，名额有限　B. 不必报名　C. 报名费二十元　D. 当天在现场报名",
+      "marks": 2,
+      "ans": "A",
+      "work": ""
+     },
+     {
+      "label": "(c)",
+      "text": "参加者最好在几点到达？<br>A. 上午 9:50　B. 上午 10:00　C. 上午 10:10　D. 上午 11:00",
+      "marks": 2,
+      "ans": "A",
+      "work": ""
+     }
+    ]
+   },
+   {
+    "paper": "Paper 1",
+    "n": "1",
+    "topic": "实用文 Email writing",
+    "fig": "",
+    "block": true,
+    "text": "根据以下电子邮件的内容，写一个电邮回复对方。<div class=\"mail\"><div class=\"hd\">发件人：王明　　收件人：李志伟<br>主题：好久不见！</div>志伟：<br>　　你好！升上中学已经两个月了，你适应得怎么样？我参加了华乐团，每天练习到很晚，有时觉得功课做不完，心里很烦恼。你参加了什么课外活动？你是怎么安排时间的？<br>　　下个月学校放假，我们约几个小学同学出来聚一聚，好吗？你有什么好建议？<br>　　　　　　　　　　　　　　　　明　3月12日</div>在电邮中，你必须：<ul><li>说说你参加的课外活动和你的感受；</li><li>分享你安排时间的方法；</li><li>对聚会提出建议（时间、地点或活动）。</li></ul>",
+    "parts": [
+     {
+      "label": "",
+      "text": "字数在 150 以上。",
+      "marks": 20,
+      "ans": "见评分指引与参考范文。",
+      "work": "明：<br>　　你好！收到你的电邮，我真高兴。我也很想念小学的同学们！<br>　　我参加了学校的羽毛球队，每个星期练习两次。刚开始的时候，我常常接不到球，觉得很丢脸。可是教练很有耐心，现在我已经进步了不少，还交到了几个好朋友。<br>　　功课多的时候，我会先列一张时间表，把要做的事按照先后次序写下来。我也会利用课间休息和等巴士的时间温习生字，这样晚上就不必熬夜了。你也可以试一试。<br>　　至于聚会，我建议我们在假期的第一个星期六下午见面，地点就选在宏茂桥的社区图书馆附近，大家可以先一起吃午饭，然后到公园散步、聊天。你觉得怎么样？如果你同意，我就在小学同学的群组里通知大家。<br>　　祝<br>练习顺利！<br>　　　　　　　　　　　　志伟<br>　　　　　　　　　　　　3月13日<br>"
+     }
+    ]
+   }
+  ]
+ },
+ "sec-2-g3-chinese": {
+  "papers": [
+   {
+    "name": "Paper 1",
+    "title": "写作 Writing",
+    "dur": "2 hours",
+    "marks": 60,
+    "qs": [
+     {
+      "n": "一",
+      "marks": 20,
+      "topic": "实用文 Email writing (choose 1 of 2, 150+ characters)",
+      "slug": "sec-chinese:email-practical-writing"
+     },
+     {
+      "n": "二",
+      "marks": 40,
+      "topic": "作文 Composition (choose 1 of 3, 300+ characters)",
+      "slug": "sec-chinese:composition-narrative-argumentative"
+     }
+    ]
+   },
+   {
+    "name": "Paper 2",
+    "title": "语文应用与阅读理解 Language Use and Comprehension",
+    "dur": "1 hour 30 minutes",
+    "marks": 70,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 1,
+      "topic": "综合填空 Cloze: choosing the right word",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 2,
+      "marks": 1,
+      "topic": "综合填空 Cloze: choosing the right word",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 3,
+      "marks": 1,
+      "topic": "综合填空 Cloze: choosing the right word",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 4,
+      "marks": 1,
+      "topic": "综合填空 Cloze: choosing the right word",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 5,
+      "marks": 1,
+      "topic": "综合填空 Cloze: choosing the right word",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 6,
+      "marks": 2,
+      "topic": "词语替换 Word replacement (synonyms)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 7,
+      "marks": 2,
+      "topic": "词语替换 Word replacement (synonyms)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 8,
+      "marks": 2,
+      "topic": "词语替换 Word replacement (synonyms)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 9,
+      "marks": 2,
+      "topic": "词语替换 Word replacement (synonyms)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 10,
+      "marks": 2,
+      "topic": "词语替换 Word replacement (synonyms)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 11,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ, practical text A)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 12,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ, practical text A)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 13,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ, practical text A)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 14,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ, practical text B)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 15,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ, practical text B)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 16,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ, practical text B)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 17,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ, practical text C)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 18,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ, practical text C)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 19,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ, practical text C)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 20,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ, practical text C)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 21,
+      "marks": 3,
+      "topic": "阅读理解二 Comprehension 2: 爸爸的旧脚车",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 22,
+      "marks": 3,
+      "topic": "阅读理解二 Comprehension 2: 爸爸的旧脚车",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 23,
+      "marks": 4,
+      "topic": "阅读理解二 Comprehension 2: 爸爸的旧脚车",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 24,
+      "marks": 3,
+      "topic": "阅读理解二 Comprehension 2: 爸爸的旧脚车",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 25,
+      "marks": 4,
+      "topic": "阅读理解二 Comprehension 2: 爸爸的旧脚车",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 26,
+      "marks": 3,
+      "topic": "阅读理解二 Comprehension 2: 睡眠不足的中学生",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 27,
+      "marks": 4,
+      "topic": "阅读理解二 Comprehension 2: 睡眠不足的中学生",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 28,
+      "marks": 4,
+      "topic": "阅读理解二 Comprehension 2: 睡眠不足的中学生",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 29,
+      "marks": 3,
+      "topic": "阅读理解二 Comprehension 2: 睡眠不足的中学生",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 30,
+      "marks": 4,
+      "topic": "阅读理解二 Comprehension 2: 睡眠不足的中学生",
+      "slug": "sec-chinese:comprehension-techniques"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Paper 2",
+    "n": "1–5",
+    "topic": "综合填空 Cloze",
+    "fig": "",
+    "block": true,
+    "text": "<p>新加坡的小贩中心是大家（ 1 ）的好地方。无论是早上还是深夜，那里总是（ 2 ）。2020 年，新加坡的小贩文化被列入联合国教科文组织人类非物质文化遗产代表作名录，这让许多小贩感到十分（ 3 ）。然而，（ 4 ）当小贩的年轻人却越来越少，因为工作辛苦，收入也不稳定。我们应该多光顾小贩中心，（ 5 ）这份珍贵的文化传承下去。</p><p><b>1</b>　A. 用途　B. 用餐　C. 用功　D. 用心<br><b>2</b>　A. 热闹非凡　B. 空无一人　C. 冷冷清清　D. 安安静静<br><b>3</b>　A. 自私　B. 自卑　C. 自满　D. 自豪<br><b>4</b>　A. 满意　B. 注意　C. 愿意　D. 同意<br><b>5</b>　A. 让　B. 对　C. 被　D. 从</p>",
+    "parts": [
+     {
+      "label": "",
+      "text": "选出括号中最适当的词语。",
+      "marks": 5,
+      "ans": "1. B 用餐　2. A 热闹非凡　3. D 自豪　4. C 愿意　5. A 让",
+      "work": ""
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": "11–13",
+    "topic": "阅读理解一 Comprehension 1",
+    "fig": "",
+    "block": true,
+    "text": "<div class=\"prac\" style=\"border:1px solid #ccc;border-radius:8px;padding:8px 12px\"><h4>暑假游泳训练班</h4>地点：裕廊东游泳中心<br>日期：6 月 3 日至 6 月 21 日（星期一至星期五）<br>时间：上午 9 时至 11 时<br>对象：7 至 16 岁<br>费用：120 元（6 月 1 日前报名，可享八五折优惠）<br>报名：请到游泳中心柜台报名<br>注意：学员须自备泳衣和泳帽。</div>",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "这个训练班一共上几个星期？<br>A. 四个　B. 两个　C. 一个　D. 三个",
+      "marks": 2,
+      "ans": "D",
+      "work": ""
+     },
+     {
+      "label": "(b)",
+      "text": "小华在 5 月 25 日报名，他要付多少钱？<br>A. 85 元　B. 102 元　C. 120 元　D. 18 元",
+      "marks": 2,
+      "ans": "B",
+      "work": "120 × 0.85 = 102"
+     },
+     {
+      "label": "(c)",
+      "text": "根据海报，下面哪一项是正确的？<br>A. 星期六也要上课　B. 学员要自备泳衣和泳帽　C. 可以在网上报名　D. 只有中学生可以参加",
+      "marks": 2,
+      "ans": "B",
+      "work": ""
+     }
+    ]
+   },
+   {
+    "paper": "Paper 1",
+    "n": "1",
+    "topic": "实用文 Email writing",
+    "fig": "",
+    "block": true,
+    "text": "根据以下电子邮件的内容，写一个电邮回复对方。<div class=\"mail\"><div class=\"hd\">发件人：陈美玲　　收件人：林慧心<br>主题：年底要去新加坡玩啦！</div>慧心：<br>　　你好！告诉你一个好消息：年底学校放假，我和爸爸妈妈要到新加坡玩五天！这是我第一次去新加坡，不知道应该去哪里玩，也很想尝尝地道的新加坡美食。你可以给我一些建议吗？另外，我们需要注意些什么呢？<br>　　　　　　　　　　　　　　　　表姐　美玲　11月2日</div>在电邮中，你必须：<ul><li>推荐两个值得去的地方，并说明原因；</li><li>推荐一两样小贩中心的美食；</li><li>提醒表姐一家需要注意的事项。</li></ul>",
+    "parts": [
+     {
+      "label": "",
+      "text": "字数在 150 以上。",
+      "marks": 20,
+      "ans": "见评分指引与参考范文。",
+      "work": "美玲表姐：<br>　　你好！知道你们要来新加坡，我真是高兴极了！<br>　　我推荐你们去滨海湾花园。那里的“超级树”晚上会亮灯，还有灯光音乐表演，非常漂亮，而且户外花园是免费的。另外，你们也可以去牛车水走走，那里有很多老店屋和传统小吃，可以了解早期华人在新加坡的生活。<br>　　说到美食，你一定要尝尝海南鸡饭和叻沙。鸡肉又嫩又滑，叻沙的汤又香又辣。小贩中心的价钱不贵，一盘只要几块钱。<br>　　新加坡的天气又热又潮湿，年底常常下雨，记得带雨伞、多喝水。搭地铁很方便，但是在车厢里不可以吃东西或喝饮料，不然会被罚款哦！<br>　　到时候我请你们去吃我家附近的炒粿条！<br>　　祝<br>旅途愉快！<br>　　　　　　　　　　　　表妹　慧心<br>　　　　　　　　　　　　11月3日<br>"
+     }
+    ]
+   }
+  ]
+ },
+ "sec-3-g3-chinese": {
+  "papers": [
+   {
+    "name": "Paper 1",
+    "title": "写作 Writing",
+    "dur": "2 hours",
+    "marks": 60,
+    "qs": [
+     {
+      "n": "一",
+      "marks": 20,
+      "topic": "实用文 Email writing (choose 1 of 2, 150+ characters)",
+      "slug": "sec-chinese:email-practical-writing"
+     },
+     {
+      "n": "二",
+      "marks": 40,
+      "topic": "作文 Composition (choose 1 of 3, 300+ characters)",
+      "slug": "sec-chinese:composition-narrative-argumentative"
+     }
+    ]
+   },
+   {
+    "name": "Paper 2",
+    "title": "语文应用与阅读理解 Language Use and Comprehension",
+    "dur": "1 hour 30 minutes",
+    "marks": 70,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 1,
+      "topic": "综合填空 Cloze: choosing the right word",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 2,
+      "marks": 1,
+      "topic": "综合填空 Cloze: choosing the right word",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 3,
+      "marks": 1,
+      "topic": "综合填空 Cloze: choosing the right word",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 4,
+      "marks": 1,
+      "topic": "综合填空 Cloze: choosing the right word",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 5,
+      "marks": 1,
+      "topic": "综合填空 Cloze: choosing the right word",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 6,
+      "marks": 2,
+      "topic": "词语替换 Word replacement (synonyms)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 7,
+      "marks": 2,
+      "topic": "词语替换 Word replacement (synonyms)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 8,
+      "marks": 2,
+      "topic": "词语替换 Word replacement (synonyms)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 9,
+      "marks": 2,
+      "topic": "词语替换 Word replacement (synonyms)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 10,
+      "marks": 2,
+      "topic": "词语替换 Word replacement (synonyms)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 11,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ, practical text A)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 12,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ, practical text A)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 13,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ, practical text A)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 14,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ, practical text B)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 15,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ, practical text B)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 16,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ, practical text B)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 17,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ, practical text C)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 18,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ, practical text C)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 19,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ, practical text C)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 20,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ, practical text C)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 21,
+      "marks": 3,
+      "topic": "阅读理解二 Comprehension 2: 最后十秒",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 22,
+      "marks": 3,
+      "topic": "阅读理解二 Comprehension 2: 最后十秒",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 23,
+      "marks": 3,
+      "topic": "阅读理解二 Comprehension 2: 最后十秒",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 24,
+      "marks": 4,
+      "topic": "阅读理解二 Comprehension 2: 最后十秒",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 25,
+      "marks": 4,
+      "topic": "阅读理解二 Comprehension 2: 最后十秒",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 26,
+      "marks": 3,
+      "topic": "阅读理解二 Comprehension 2: 朋友圈里的“完美人生”",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 27,
+      "marks": 4,
+      "topic": "阅读理解二 Comprehension 2: 朋友圈里的“完美人生”",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 28,
+      "marks": 4,
+      "topic": "阅读理解二 Comprehension 2: 朋友圈里的“完美人生”",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 29,
+      "marks": 3,
+      "topic": "阅读理解二 Comprehension 2: 朋友圈里的“完美人生”",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 30,
+      "marks": 4,
+      "topic": "阅读理解二 Comprehension 2: 朋友圈里的“完美人生”",
+      "slug": "sec-chinese:comprehension-techniques"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Paper 2",
+    "n": "1–5",
+    "topic": "综合填空 Cloze",
+    "fig": "",
+    "block": true,
+    "text": "<p>随着科技的发展，人工智能已经（ 1 ）进入了我们的生活。许多学生利用人工智能工具查找资料，（ 2 ）提高了学习效率。不过，（ 3 ）过分依赖这些工具，学生可能会失去独立思考的能力。因此，我们在使用人工智能时，应该（ 4 ）判断信息的真假，这样（ 5 ）让科技成为学习的好帮手，而不是代替我们思考。</p><p><b>1</b>　A. 安然　B. 坦然　C. 悄然　D. 茫然<br><b>2</b>　A. 小小　B. 大大　C. 多多　D. 好好<br><b>3</b>　A. 虽然　B. 因为　C. 如果　D. 不但<br><b>4</b>　A. 学期　B. 学府　C. 学问　D. 学会<br><b>5</b>　A. 才子　B. 刚才　C. 才华　D. 才能</p>",
+    "parts": [
+     {
+      "label": "",
+      "text": "选出括号中最适当的词语。",
+      "marks": 5,
+      "ans": "1. C 悄然　2. B 大大　3. C 如果　4. D 学会　5. D 才能",
+      "work": ""
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": "11–13",
+    "topic": "阅读理解一 Comprehension 1",
+    "fig": "",
+    "block": true,
+    "text": "<div class=\"prac\" style=\"border:1px solid #ccc;border-radius:8px;padding:8px 12px\"><h4>护眼讲座：学生如何保护眼睛</h4>主讲：眼科医生陈医生<br>日期：8 月 5 日（星期六）　下午 2:00 – 3:30<br>地点：社区俱乐部多用途礼堂<br>费用：免费（须预先报名，名额 120 个）<br>特别安排：首 50 名报名者可获免费视力检查</div>",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "这个讲座的主要目的是什么？<br>A. 推销眼镜　B. 教学生保护眼睛　C. 介绍社区俱乐部　D. 招聘眼科医生",
+      "marks": 2,
+      "ans": "B",
+      "work": ""
+     },
+     {
+      "label": "(b)",
+      "text": "讲座一共进行多长时间？<br>A. 一个半小时　B. 三个半小时　C. 两个小时　D. 一个小时",
+      "marks": 2,
+      "ans": "A",
+      "work": ""
+     },
+     {
+      "label": "(c)",
+      "text": "谁可以获得免费视力检查？<br>A. 首 50 名报名者　B. 最后 50 名到场者　C. 戴眼镜的学生　D. 所有参加者",
+      "marks": 2,
+      "ans": "A",
+      "work": ""
+     }
+    ]
+   },
+   {
+    "paper": "Paper 1",
+    "n": "1",
+    "topic": "实用文 Email writing",
+    "fig": "",
+    "block": true,
+    "text": "根据以下电子邮件的内容，写一个电邮回复对方。<div class=\"mail\"><div class=\"hd\">发件人：黄家豪　　收件人：张俊杰<br>主题：在珀斯的日子</div>俊杰：<br>　　好久没联系了！搬到澳大利亚珀斯已经半年了，这里的天气、食物和学校都和新加坡很不一样。上课时，同学们说话很快，我常常听不懂，到现在还没交到好朋友。我很想念新加坡，想念我们一起踢球的日子。你最近好吗？<br>　　　　　　　　　　　　　　　　家豪　8月20日</div>在电邮中，你必须：<ul><li>安慰家豪，并给他两个适应新环境的建议；</li><li>告诉他你最近发生的一件事；</li><li>表达你希望和他保持联系的心意，并提出一个办法。</li></ul>",
+    "parts": [
+     {
+      "label": "",
+      "text": "字数在 150 以上。",
+      "marks": 20,
+      "ans": "见评分指引与参考范文。",
+      "work": "家豪：<br>　　你好！收到你的电邮，我很高兴，也很明白你的感受。刚到一个新地方，什么都不习惯，觉得孤单是很正常的，你千万别灰心。<br>　　我有两个建议。第一，你踢球踢得那么好，可以参加学校的足球队。在球场上，大家一起流汗、一起拼搏，很容易就能交到朋友。第二，上课时如果听不懂，不要怕难为情，可以主动请同学或老师说慢一点。多听、多说，你的英语一定会越来越流利。<br>　　告诉你，我们班上个月参加了全校足球比赛，拿到了亚军！比赛那天，我一直想，要是你也在场上就好了。<br>　　虽然我们相隔很远，但友谊不会改变。我们每个星期六晚上视频通话，好吗？等你回新加坡，我们再一起去踢球！<br>　　祝<br>一切顺利！<br>　　　　　　　　　　　　俊杰<br>　　　　　　　　　　　　8月21日<br>"
+     }
+    ]
+   }
+  ]
+ },
+ "sec-4-g3-chinese": {
+  "papers": [
+   {
+    "name": "Paper 1",
+    "title": "写作 Writing",
+    "dur": "2 hours",
+    "marks": 60,
+    "qs": [
+     {
+      "n": "一",
+      "marks": 20,
+      "topic": "实用文 Email writing (choose 1 of 2, 150+ characters)",
+      "slug": "sec-chinese:email-practical-writing"
+     },
+     {
+      "n": "二",
+      "marks": 40,
+      "topic": "作文 Composition (choose 1 of 3, 300+ characters)",
+      "slug": "sec-chinese:composition-narrative-argumentative"
+     }
+    ]
+   },
+   {
+    "name": "Paper 2",
+    "title": "语文应用与阅读理解 Language Use and Comprehension",
+    "dur": "1 hour 30 minutes",
+    "marks": 70,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 1,
+      "topic": "综合填空 Cloze: choosing the right word",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 2,
+      "marks": 1,
+      "topic": "综合填空 Cloze: choosing the right word",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 3,
+      "marks": 1,
+      "topic": "综合填空 Cloze: choosing the right word",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 4,
+      "marks": 1,
+      "topic": "综合填空 Cloze: choosing the right word",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 5,
+      "marks": 1,
+      "topic": "综合填空 Cloze: choosing the right word",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 6,
+      "marks": 2,
+      "topic": "词语替换 Word replacement (synonyms)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 7,
+      "marks": 2,
+      "topic": "词语替换 Word replacement (synonyms)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 8,
+      "marks": 2,
+      "topic": "词语替换 Word replacement (synonyms)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 9,
+      "marks": 2,
+      "topic": "词语替换 Word replacement (synonyms)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 10,
+      "marks": 2,
+      "topic": "词语替换 Word replacement (synonyms)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 11,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ, practical text A)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 12,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ, practical text A)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 13,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ, practical text A)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 14,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ, practical text B)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 15,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ, practical text B)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 16,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ, practical text B)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 17,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ, practical text C)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 18,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ, practical text C)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 19,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ, practical text C)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 20,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ, practical text C)",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 21,
+      "marks": 3,
+      "topic": "阅读理解二 Comprehension 2: 面伯",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 22,
+      "marks": 3,
+      "topic": "阅读理解二 Comprehension 2: 面伯",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 23,
+      "marks": 4,
+      "topic": "阅读理解二 Comprehension 2: 面伯",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 24,
+      "marks": 3,
+      "topic": "阅读理解二 Comprehension 2: 面伯",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 25,
+      "marks": 4,
+      "topic": "阅读理解二 Comprehension 2: 面伯",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 26,
+      "marks": 3,
+      "topic": "阅读理解二 Comprehension 2: 失败是成长的必修课",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 27,
+      "marks": 4,
+      "topic": "阅读理解二 Comprehension 2: 失败是成长的必修课",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 28,
+      "marks": 3,
+      "topic": "阅读理解二 Comprehension 2: 失败是成长的必修课",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 29,
+      "marks": 4,
+      "topic": "阅读理解二 Comprehension 2: 失败是成长的必修课",
+      "slug": "sec-chinese:comprehension-techniques"
+     },
+     {
+      "n": 30,
+      "marks": 4,
+      "topic": "阅读理解二 Comprehension 2: 失败是成长的必修课",
+      "slug": "sec-chinese:comprehension-techniques"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Paper 2",
+    "n": "1–5",
+    "topic": "综合填空 Cloze",
+    "fig": "",
+    "block": true,
+    "text": "<p>新加坡是一个小岛国，天然水资源（ 1 ）有限。为了解决用水问题，政府多年来（ 2 ）于发展新生水和海水淡化技术。如今，新生水已经能满足国家相当一部分的用水需求。然而，水资源的问题并没有因此而（ 3 ）解决，每个人仍然要（ 4 ）节约用水的好习惯，（ 5 ）是水龙头没关紧这样的小事，也不能忽视。</p><p><b>1</b>　A. 十分　B. 十全　C. 十足　D. 十成<br><b>2</b>　A. 致力　B. 导致　C. 致使　D. 致富<br><b>3</b>　A. 底细　B. 底下　C. 到底　D. 彻底<br><b>4</b>　A. 养育　B. 养活　C. 养成　D. 保养<br><b>5</b>　A. 立即　B. 即将　C. 随即　D. 即使</p>",
+    "parts": [
+     {
+      "label": "",
+      "text": "选出括号中最适当的词语。",
+      "marks": 5,
+      "ans": "1. A 十分　2. A 致力　3. D 彻底　4. C 养成　5. D 即使",
+      "work": ""
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": "11–13",
+    "topic": "阅读理解一 Comprehension 1",
+    "fig": "",
+    "block": true,
+    "text": "<div class=\"prac\" style=\"border:1px solid #ccc;border-radius:8px;padding:8px 12px\"><h4>中学生每天使用手机的时间（某中学学生理事会调查，500 名学生参加）</h4><table class=\"dt\" style=\"margin:2mm auto\"><tr><th>每天使用手机（学习以外）的时间</th><th>学生百分比</th></tr><tr><td>少于 2 小时</td><td>15%</td></tr><tr><td>2 至 4 小时</td><td>40%</td></tr><tr><td>4 至 6 小时</td><td>30%</td></tr><tr><td>6 小时以上</td><td>15%</td></tr></table></div>",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "每天使用手机超过 4 小时的学生占多少？<br>A. 15%　B. 30%　C. 45%　D. 85%",
+      "marks": 2,
+      "ans": "C",
+      "work": "30% + 15% = 45%"
+     },
+     {
+      "label": "(b)",
+      "text": "哪一组的学生人数最多？<br>A. 4 至 6 小时　B. 6 小时以上　C. 2 至 4 小时　D. 少于 2 小时",
+      "marks": 2,
+      "ans": "C",
+      "work": ""
+     },
+     {
+      "label": "(c)",
+      "text": "每天使用手机少于 2 小时的学生有多少人？<br>A. 15 人　B. 75 人　C. 150 人　D. 200 人",
+      "marks": 2,
+      "ans": "B",
+      "work": "500 × 15% = 75"
+     }
+    ]
+   },
+   {
+    "paper": "Paper 1",
+    "n": "1",
+    "topic": "实用文 Email writing",
+    "fig": "",
+    "block": true,
+    "text": "根据以下电子邮件的内容，写一个电邮回复对方。<div class=\"mail\"><div class=\"hd\">发件人：刘晓阳　　收件人：陈思敏<br>主题：想多了解新加坡</div>思敏：<br>　　你好！我们通过学校的笔友计划认识已经半年了。我在书上读到，新加坡是一个多元种族的国家，不同种族的人和睦相处，这让我很好奇。你能跟我说说新加坡多元文化的特色吗？你平时会参加其他种族的节日活动吗？明年暑假，我有机会去新加坡，你有什么建议？<br>　　　　　　　　　　　　　　　　晓阳　9月8日</div>在电邮中，你必须：<ul><li>介绍新加坡多元种族社会的两个特色；</li><li>描述一次你参加其他种族节日活动的经历和感受；</li><li>欢迎晓阳到新加坡，并给他一些建议。</li></ul>",
+    "parts": [
+     {
+      "label": "",
+      "text": "字数在 150 以上。",
+      "marks": 20,
+      "ans": "见评分指引与参考范文。",
+      "work": "晓阳：<br>　　你好！很高兴你对新加坡这么感兴趣。<br>　　新加坡的多元文化有两个很明显的特色。第一，这里有华族、马来族、印度族和欧亚裔等不同种族，大家使用不同的语言，却能和睦相处。在学校里，同学们用英语交流，也学习自己的母语。第二，各族的宗教场所常常相邻而立，例如在滑铁卢街，观音堂佛祖庙和印度庙就在隔壁。<br>　　去年开斋节，我和几个同学到马来同学阿兹兰家拜访。他的妈妈准备了很多传统美食，有黄姜饭、仁当牛肉和各种糕点。阿兹兰一家人热情地招呼我们，还教我们说节日的祝福语。那一天，我深深感受到不同种族之间的友谊。<br>　　欢迎你明年来新加坡！我建议你去牛车水、甘榜格南和小印度走一走，感受不同种族的文化，也别忘了到小贩中心品尝各族美食。到时候，我带你去！<br>　　祝<br>学习进步！<br>　　　　　　　　　　　　思敏<br>　　　　　　　　　　　　9月10日<br>"
+     }
+    ]
+   }
+  ]
+ }
+}

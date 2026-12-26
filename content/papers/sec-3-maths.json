@@ -1,0 +1,1162 @@
+{
+ "sec-3-g3-maths": {
+  "papers": [
+   {
+    "name": "Paper 1",
+    "dur": "2 hours 15 minutes",
+    "marks": 90,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 2,
+      "topic": "Standard form",
+      "slug": "indices-standard-form"
+     },
+     {
+      "n": 2,
+      "marks": 3,
+      "topic": "Laws of indices",
+      "slug": "indices-standard-form"
+     },
+     {
+      "n": 3,
+      "marks": 3,
+      "topic": "Exponential equations",
+      "slug": "indices-standard-form"
+     },
+     {
+      "n": 4,
+      "marks": 3,
+      "topic": "Standard form in context",
+      "slug": "indices-standard-form"
+     },
+     {
+      "n": 5,
+      "marks": 3,
+      "topic": "Quadratic formula",
+      "slug": "quadratic-equations"
+     },
+     {
+      "n": 6,
+      "marks": 3,
+      "topic": "Completing the square",
+      "slug": "quadratic-equations"
+     },
+     {
+      "n": 7,
+      "marks": 3,
+      "topic": "Simultaneous linear inequalities",
+      "slug": "sec-2-e-maths:linear-inequalities"
+     },
+     {
+      "n": 8,
+      "marks": 4,
+      "topic": "Length, gradient and equation of a line",
+      "slug": "coordinate-geometry"
+     },
+     {
+      "n": 9,
+      "marks": 3,
+      "topic": "Parallel lines",
+      "slug": "coordinate-geometry"
+     },
+     {
+      "n": 10,
+      "marks": 4,
+      "topic": "Cosine rule and area of a triangle",
+      "slug": "further-trigonometry"
+     },
+     {
+      "n": 11,
+      "marks": 3,
+      "topic": "Sine rule",
+      "slug": "further-trigonometry"
+     },
+     {
+      "n": 12,
+      "marks": 2,
+      "topic": "Trigonometric ratios of obtuse angles",
+      "slug": "further-trigonometry"
+     },
+     {
+      "n": 13,
+      "marks": 4,
+      "topic": "Arc length, sector area and radians",
+      "slug": "arc-length-sector-radians"
+     },
+     {
+      "n": 14,
+      "marks": 4,
+      "topic": "Angle in a semicircle",
+      "slug": "circle-properties"
+     },
+     {
+      "n": 15,
+      "marks": 4,
+      "topic": "Tangent and radius",
+      "slug": "circle-properties"
+     },
+     {
+      "n": 16,
+      "marks": 4,
+      "topic": "Similar solids: area and volume",
+      "slug": "similarity-area-volume"
+     },
+     {
+      "n": 17,
+      "marks": 3,
+      "topic": "Sets and Venn notation",
+      "slug": "sets-venn-diagrams"
+     },
+     {
+      "n": 18,
+      "marks": 2,
+      "topic": "Reciprocal graphs",
+      "slug": "graphs-of-functions"
+     },
+     {
+      "n": 19,
+      "marks": 3,
+      "topic": "Bearings",
+      "slug": "bearings-3d"
+     },
+     {
+      "n": 20,
+      "marks": 3,
+      "topic": "Compound interest",
+      "slug": null
+     },
+     {
+      "n": 21,
+      "marks": 3,
+      "topic": "Mean from grouped data",
+      "slug": "sec-2-e-maths:statistics-averages"
+     },
+     {
+      "n": 22,
+      "marks": 5,
+      "topic": "Fractional equations and algebraic fractions",
+      "slug": "quadratic-equations"
+     },
+     {
+      "n": 23,
+      "marks": 4,
+      "topic": "Proportion and formulae",
+      "slug": "sec-2-e-maths:direct-inverse-proportion"
+     },
+     {
+      "n": 24,
+      "marks": 5,
+      "topic": "Quadratic graphs: roots and turning point",
+      "slug": "quadratic-equations"
+     },
+     {
+      "n": 25,
+      "marks": 5,
+      "topic": "Tangents from an external point",
+      "slug": "circle-properties"
+     },
+     {
+      "n": 26,
+      "marks": 5,
+      "topic": "Melting a sphere into cones",
+      "slug": "sec-2-e-maths:pyramids-cones-spheres"
+     }
+    ]
+   },
+   {
+    "name": "Paper 2",
+    "dur": "2 hours 15 minutes",
+    "marks": 90,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 8,
+      "topic": "Quadratic equations in context",
+      "slug": "quadratic-equations"
+     },
+     {
+      "n": 2,
+      "marks": 9,
+      "topic": "Coordinate geometry",
+      "slug": "coordinate-geometry"
+     },
+     {
+      "n": 3,
+      "marks": 10,
+      "topic": "Bearings and trigonometry",
+      "slug": "bearings-3d"
+     },
+     {
+      "n": 4,
+      "marks": 9,
+      "topic": "Chords, arcs and segments",
+      "slug": "arc-length-sector-radians"
+     },
+     {
+      "n": 5,
+      "marks": 9,
+      "topic": "Graph of a cubic function",
+      "slug": "graphs-of-functions"
+     },
+     {
+      "n": 6,
+      "marks": 8,
+      "topic": "Similar figures: area and volume",
+      "slug": "similarity-area-volume"
+     },
+     {
+      "n": 7,
+      "marks": 10,
+      "topic": "Real-life problem: saving vs instalments",
+      "slug": null
+     },
+     {
+      "n": 8,
+      "marks": 9,
+      "topic": "Indices, standard form and proportion",
+      "slug": "indices-standard-form"
+     },
+     {
+      "n": 9,
+      "marks": 9,
+      "topic": "3D problems and Venn diagrams",
+      "slug": "bearings-3d"
+     },
+     {
+      "n": 10,
+      "marks": 9,
+      "topic": "Grouped data statistics",
+      "slug": "sec-2-e-maths:statistics-averages"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Paper 1",
+    "n": 10,
+    "text": "In triangle <i>ABC</i>, <i>AB</i> = 8 cm, <i>AC</i> = 11 cm and ∠<i>BAC</i> = 64°.",
+    "fig": "<svg class=\"fig\" viewBox=\"0 0 330 216\" width=\"78mm\" height=\"51.1mm\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\" font-size=\"13\" stroke-linecap=\"round\"><polygon points=\"60.0,170.0 270.0,170.0 120.0,30.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><text x=\"47.6\" y=\"180.4\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-style=\"italic\" font-family=\"DejaVu Serif, serif\">A</text><text x=\"283.0\" y=\"179.1\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-style=\"italic\" font-family=\"DejaVu Serif, serif\">B</text><text x=\"115.7\" y=\"20.7\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-style=\"italic\" font-family=\"DejaVu Serif, serif\">C</text><text x=\"72.0\" y=\"100.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#111\">11 cm</text><text x=\"165.0\" y=\"188.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#111\">8 cm</text><text x=\"90.0\" y=\"162.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#111\">64°</text><!--NTS--><text x=\"326\" y=\"211\" text-anchor=\"end\" font-size=\"10\" fill=\"#555\">Diagram not drawn to scale</text></svg>",
+    "topic": "Cosine rule and area of a triangle",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Find <i>BC</i>.",
+      "marks": 2,
+      "ans": "10.4 cm",
+      "work": "<i>BC</i><sup>2</sup> = 8<sup>2</sup> + 11<sup>2</sup> − 2(8)(11) cos 64° [M1] = 107.85"
+     },
+     {
+      "label": "(b)",
+      "text": "Find the area of triangle <i>ABC</i>.",
+      "marks": 2,
+      "ans": "39.5 cm<sup>2</sup>",
+      "work": "½(8)(11) sin 64° [M1]"
+     }
+    ]
+   },
+   {
+    "paper": "Paper 1",
+    "n": 13,
+    "text": "The diagram shows a sector <i>OAB</i> of a circle with centre <i>O</i> and radius 9 cm. ∠<i>AOB</i> = 1.2 radians.",
+    "fig": "<svg class=\"fig\" viewBox=\"0 0 230 211\" width=\"60mm\" height=\"55.0mm\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\" font-size=\"13\" stroke-linecap=\"round\"><line x1=\"40.0\" y1=\"170.0\" x2=\"200.0\" y2=\"170.0\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"40.0\" y1=\"170.0\" x2=\"94.7\" y2=\"19.6\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M200.0,170.0 A160,160 0 0 0 94.7,19.6\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\"/><path d=\"M66.0,170.0 A26,26 0 0 0 48.9,145.6\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"74.0\" y=\"158.0\" text-anchor=\"start\" font-size=\"12\" fill=\"#111\">1.2 rad</text><text x=\"120.0\" y=\"186.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#111\">9 cm</text><text x=\"32.0\" y=\"174.0\" text-anchor=\"end\" font-size=\"13\" fill=\"#111\" font-style=\"italic\" font-family=\"DejaVu Serif, serif\">O</text><text x=\"206.0\" y=\"174.0\" text-anchor=\"start\" font-size=\"13\" fill=\"#111\" font-style=\"italic\" font-family=\"DejaVu Serif, serif\">A</text><text x=\"98.7\" y=\"13.6\" text-anchor=\"start\" font-size=\"13\" fill=\"#111\" font-style=\"italic\" font-family=\"DejaVu Serif, serif\">B</text><!--NTS--><text x=\"226\" y=\"206\" text-anchor=\"end\" font-size=\"10\" fill=\"#555\">Diagram not drawn to scale</text></svg>",
+    "topic": "Arc length, sector area and radians",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Find the length of the arc <i>AB</i>.",
+      "marks": 1,
+      "ans": "10.8 cm",
+      "work": "9 × 1.2"
+     },
+     {
+      "label": "(b)",
+      "text": "Find the area of the sector.",
+      "marks": 1,
+      "ans": "48.6 cm<sup>2</sup>",
+      "work": "½ × 9<sup>2</sup> × 1.2"
+     },
+     {
+      "label": "(c)",
+      "text": "Find the perimeter of the sector.",
+      "marks": 1,
+      "ans": "28.8 cm",
+      "work": "10.8 + 9 + 9"
+     },
+     {
+      "label": "(d)",
+      "text": "Convert 1.2 radians to degrees.",
+      "marks": 1,
+      "ans": "68.8°",
+      "work": "1.2 × <span class=\"fr\"><span>180</span><span>π</span></span>"
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": 7,
+    "text": "Meera wants to buy a laptop that costs $1680 (including GST). She has $1500 now. She considers three options.<table class=\"plans\"><tr><th>Option 1</th><td>Save the $1500 in an account paying 2.4% per year, compounded monthly, and buy the laptop in 2 years.</td></tr><tr><th>Option 2</th><td>Buy the laptop now on an instalment plan: 20% down payment, then 12 monthly payments of $120.</td></tr><tr><th>Option 3</th><td>The shop expects the price of this laptop to fall by 8% each year.</td></tr></table>",
+    "fig": "",
+    "topic": "Real-life problem: saving vs instalments",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Find the amount in Meera’s account after 2 years under Option 1.",
+      "marks": 2,
+      "ans": "$1573.68",
+      "work": "1500 (1 + <span class=\"fr\"><span>2.4</span><span>1200</span></span>)<sup>24</sup> [M1]"
+     },
+     {
+      "label": "(b)",
+      "text": "Find the total amount paid under Option 2, and express the extra amount as a percentage of the cash price.",
+      "marks": 4,
+      "ans": "$1776, 5.71%",
+      "work": "0.2 × 1680 = 336 [M1]; 336 + 12 × 120 = 1776 [A1]; <span class=\"fr\"><span>96</span><span>1680</span></span> × 100% [M1 A1]"
+     },
+     {
+      "label": "(c)",
+      "text": "Using Option 3, find the expected price of the laptop in 2 years.",
+      "marks": 2,
+      "ans": "$1421.95",
+      "work": "1680 × 0.92<sup>2</sup> [M1]"
+     },
+     {
+      "label": "(d)",
+      "text": "Meera does not need the laptop urgently. Which option would you recommend? Justify your answer using your results.",
+      "marks": 2,
+      "ans": "Wait and save (Option 1)",
+      "work": "After 2 years she has $1573.68, more than the expected price of $1421.95, and she avoids paying $96 extra [B2 with comparison]"
+     }
+    ]
+   }
+  ]
+ },
+ "sec-3-g2-maths": {
+  "papers": [
+   {
+    "name": "Paper 1",
+    "dur": "2 hours",
+    "marks": 70,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 2,
+      "topic": "Laws of indices",
+      "slug": "indices-standard-form"
+     },
+     {
+      "n": 2,
+      "marks": 2,
+      "topic": "Zero and negative indices",
+      "slug": "indices-standard-form"
+     },
+     {
+      "n": 3,
+      "marks": 2,
+      "topic": "Standard form",
+      "slug": "indices-standard-form"
+     },
+     {
+      "n": 4,
+      "marks": 3,
+      "topic": "Expansion",
+      "slug": "sec-2-e-maths:expansion-factorisation"
+     },
+     {
+      "n": 5,
+      "marks": 3,
+      "topic": "Factorisation",
+      "slug": "sec-2-e-maths:expansion-factorisation"
+     },
+     {
+      "n": 6,
+      "marks": 2,
+      "topic": "Quadratic equations by factorisation",
+      "slug": "quadratic-equations"
+     },
+     {
+      "n": 7,
+      "marks": 3,
+      "topic": "Quadratic formula",
+      "slug": "quadratic-equations"
+     },
+     {
+      "n": 8,
+      "marks": 2,
+      "topic": "Algebraic fractions",
+      "slug": "sec-2-e-maths:algebraic-fractions-formulae"
+     },
+     {
+      "n": 9,
+      "marks": 2,
+      "topic": "Changing the subject",
+      "slug": "sec-2-e-maths:algebraic-fractions-formulae"
+     },
+     {
+      "n": 10,
+      "marks": 2,
+      "topic": "Equations with fractions",
+      "slug": "sec-1-e-maths:linear-equations"
+     },
+     {
+      "n": 11,
+      "marks": 3,
+      "topic": "Length and gradient",
+      "slug": "coordinate-geometry"
+     },
+     {
+      "n": 12,
+      "marks": 3,
+      "topic": "Equation of a straight line",
+      "slug": "coordinate-geometry"
+     },
+     {
+      "n": 13,
+      "marks": 3,
+      "topic": "Graphs of quadratic functions",
+      "slug": "quadratic-equations"
+     },
+     {
+      "n": 14,
+      "marks": 2,
+      "topic": "Trigonometric ratios",
+      "slug": "sec-2-e-maths:trigonometric-ratios"
+     },
+     {
+      "n": 15,
+      "marks": 2,
+      "topic": "Finding an angle",
+      "slug": "sec-2-e-maths:trigonometric-ratios"
+     },
+     {
+      "n": 16,
+      "marks": 5,
+      "topic": "Cosine rule and area of a triangle",
+      "slug": "further-trigonometry"
+     },
+     {
+      "n": 17,
+      "marks": 2,
+      "topic": "Obtuse angles",
+      "slug": "further-trigonometry"
+     },
+     {
+      "n": 18,
+      "marks": 2,
+      "topic": "Similar triangles",
+      "slug": "sec-2-e-maths:congruence-similarity"
+     },
+     {
+      "n": 19,
+      "marks": 2,
+      "topic": "Direct proportion",
+      "slug": "sec-2-e-maths:direct-inverse-proportion"
+     },
+     {
+      "n": 20,
+      "marks": 2,
+      "topic": "Compound interest",
+      "slug": null
+     },
+     {
+      "n": 21,
+      "marks": 3,
+      "topic": "Probability",
+      "slug": "sec-2-e-maths:probability"
+     },
+     {
+      "n": 22,
+      "marks": 2,
+      "topic": "Mean",
+      "slug": "sec-2-e-maths:statistics-averages"
+     },
+     {
+      "n": 23,
+      "marks": 3,
+      "topic": "Simultaneous equations",
+      "slug": "sec-2-e-maths:simultaneous-equations"
+     },
+     {
+      "n": 24,
+      "marks": 3,
+      "topic": "Linear inequalities",
+      "slug": "sec-2-e-maths:linear-inequalities"
+     },
+     {
+      "n": 25,
+      "marks": 4,
+      "topic": "Cylinders",
+      "slug": "sec-1-e-maths:mensuration"
+     },
+     {
+      "n": 26,
+      "marks": 3,
+      "topic": "Map scales and area",
+      "slug": "sec-2-e-maths:congruence-similarity"
+     },
+     {
+      "n": 27,
+      "marks": 3,
+      "topic": "Angles in regular polygons",
+      "slug": "sec-1-e-maths:angles-triangles-polygons"
+     }
+    ]
+   },
+   {
+    "name": "Paper 2",
+    "dur": "2 hours",
+    "marks": 70,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 6,
+      "topic": "Quadratic equations",
+      "slug": "quadratic-equations"
+     },
+     {
+      "n": 2,
+      "marks": 6,
+      "topic": "Algebraic fractions and formulae",
+      "slug": "sec-2-e-maths:algebraic-fractions-formulae"
+     },
+     {
+      "n": 3,
+      "marks": 7,
+      "topic": "Graph of a quadratic function",
+      "slug": "quadratic-equations"
+     },
+     {
+      "n": 4,
+      "marks": 7,
+      "topic": "Coordinate geometry",
+      "slug": "coordinate-geometry"
+     },
+     {
+      "n": 5,
+      "marks": 7,
+      "topic": "Pythagoras' theorem and trigonometry",
+      "slug": "sec-2-e-maths:trigonometric-ratios"
+     },
+     {
+      "n": 6,
+      "marks": 7,
+      "topic": "Cosine rule, sine rule and area",
+      "slug": "further-trigonometry"
+     },
+     {
+      "n": 7,
+      "marks": 7,
+      "topic": "Similar triangles",
+      "slug": "sec-2-e-maths:congruence-similarity"
+     },
+     {
+      "n": 8,
+      "marks": 7,
+      "topic": "Hemisphere and cylinder",
+      "slug": "sec-2-e-maths:pyramids-cones-spheres"
+     },
+     {
+      "n": 9,
+      "marks": 8,
+      "topic": "Real-life problem: tiling a kitchen",
+      "slug": null
+     },
+     {
+      "n": 10,
+      "marks": 8,
+      "topic": "Statistics and probability",
+      "slug": "sec-2-e-maths:statistics-averages"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Paper 1",
+    "n": 16,
+    "text": "In triangle <i>ABC</i>, <i>AB</i> = 6 cm, <i>AC</i> = 9 cm and ∠<i>BAC</i> = 70°.",
+    "fig": "",
+    "topic": "Cosine rule and area of a triangle",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Find <i>BC</i>.",
+      "marks": 3,
+      "ans": "8.95 cm",
+      "work": "36 + 81 − 108 cos 70° [M2]"
+     },
+     {
+      "label": "(b)",
+      "text": "Find the area of triangle <i>ABC</i>.",
+      "marks": 2,
+      "ans": "25.4 cm<sup>2</sup>",
+      "work": "½ × 6 × 9 × sin 70° [M1]"
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": 4,
+    "text": "<i>A</i> is (−1, 4) and <i>B</i> is (5, −2).",
+    "fig": "",
+    "topic": "Coordinate geometry",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Find the gradient of <i>AB</i>.",
+      "marks": 1,
+      "ans": "−1",
+      "work": ""
+     },
+     {
+      "label": "(b)",
+      "text": "Find the equation of the line <i>AB</i>.",
+      "marks": 2,
+      "ans": "<i>y</i> = −<i>x</i> + 3",
+      "work": "<i>y</i> − 4 = −1(<i>x</i> + 1) [M1]"
+     },
+     {
+      "label": "(c)",
+      "text": "Find the length of <i>AB</i>.",
+      "marks": 2,
+      "ans": "8.49 units",
+      "work": "√<span class=\"ov\">72</span> [M1]"
+     },
+     {
+      "label": "(d)",
+      "text": "The line meets the <i>y</i>-axis at <i>C</i>. Write down the coordinates of <i>C</i>.",
+      "marks": 1,
+      "ans": "(0, 3)",
+      "work": ""
+     },
+     {
+      "label": "(e)",
+      "text": "The point <i>D</i>(<i>k</i>, 8) lies on the line. Find <i>k</i>.",
+      "marks": 1,
+      "ans": "<i>k</i> = −5",
+      "work": ""
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": 9,
+    "text": "Mrs Ng wants to tile her kitchen floor, a rectangle measuring 4.2 m by 3.6 m, with square tiles of side 60 cm.<table class=\"plans\"><tr><th>Tiles</th><td>$8.50 each, or $32 for a box of 4</td></tr><tr><th>Labour</th><td>$28 per m<sup>2</sup> of floor</td></tr><tr><th>GST</th><td>9% on the total of tiles and labour</td></tr></table>",
+    "fig": "",
+    "topic": "Real-life problem: tiling a kitchen",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Find the area of the floor.",
+      "marks": 1,
+      "ans": "15.12 m<sup>2</sup>",
+      "work": ""
+     },
+     {
+      "label": "(b)",
+      "text": "How many tiles are needed to cover the floor exactly?",
+      "marks": 2,
+      "ans": "42",
+      "work": "420 ÷ 60 = 7, 360 ÷ 60 = 6 [M1]"
+     },
+     {
+      "label": "(c)",
+      "text": "She buys 10% more tiles than needed, rounded up to a whole tile. Find the cheapest cost of buying these tiles.",
+      "marks": 3,
+      "ans": "$377.50",
+      "work": "46.2 → 47 tiles [B1]; 11 boxes + 3 single tiles = 352 + 25.50 [M1 A1]"
+     },
+     {
+      "label": "(d)",
+      "text": "Find the total cost including labour and GST.",
+      "marks": 2,
+      "ans": "$872.94",
+      "work": "(377.50 + 423.36) × 1.09 [M1]"
+     }
+    ]
+   }
+  ]
+ },
+ "sec-3-g1-maths": {
+  "papers": [
+   {
+    "name": "Paper 1",
+    "dur": "1 hour 15 minutes",
+    "marks": 50,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 2,
+      "topic": "Exchange rates",
+      "slug": null
+     },
+     {
+      "n": 2,
+      "marks": 2,
+      "topic": "Simple interest",
+      "slug": "sec-1-e-maths:percentage"
+     },
+     {
+      "n": 3,
+      "marks": 2,
+      "topic": "Hire purchase",
+      "slug": "sec-1-e-maths:percentage"
+     },
+     {
+      "n": 4,
+      "marks": 2,
+      "topic": "Utilities bills",
+      "slug": null
+     },
+     {
+      "n": 5,
+      "marks": 2,
+      "topic": "Map scales",
+      "slug": "sec-2-e-maths:congruence-similarity"
+     },
+     {
+      "n": 6,
+      "marks": 2,
+      "topic": "Average speed",
+      "slug": "sec-1-e-maths:ratio-rate-speed"
+     },
+     {
+      "n": 7,
+      "marks": 2,
+      "topic": "Percentage increase",
+      "slug": "sec-1-e-maths:percentage"
+     },
+     {
+      "n": 8,
+      "marks": 2,
+      "topic": "Expanding and simplifying",
+      "slug": "sec-2-e-maths:expansion-factorisation"
+     },
+     {
+      "n": 9,
+      "marks": 2,
+      "topic": "Factorisation",
+      "slug": "sec-2-e-maths:expansion-factorisation"
+     },
+     {
+      "n": 10,
+      "marks": 2,
+      "topic": "Linear equations",
+      "slug": "sec-1-e-maths:linear-equations"
+     },
+     {
+      "n": 11,
+      "marks": 3,
+      "topic": "Equations with fractions",
+      "slug": "sec-1-e-maths:linear-equations"
+     },
+     {
+      "n": 12,
+      "marks": 2,
+      "topic": "Formulae",
+      "slug": "sec-2-e-maths:algebraic-fractions-formulae"
+     },
+     {
+      "n": 13,
+      "marks": 2,
+      "topic": "Pythagoras' theorem",
+      "slug": "sec-2-e-maths:pythagoras-theorem"
+     },
+     {
+      "n": 14,
+      "marks": 2,
+      "topic": "Pythagoras' theorem",
+      "slug": "sec-2-e-maths:pythagoras-theorem"
+     },
+     {
+      "n": 15,
+      "marks": 2,
+      "topic": "Trigonometric ratios",
+      "slug": "sec-2-e-maths:trigonometric-ratios"
+     },
+     {
+      "n": 16,
+      "marks": 2,
+      "topic": "Finding an angle",
+      "slug": "sec-2-e-maths:trigonometric-ratios"
+     },
+     {
+      "n": 17,
+      "marks": 2,
+      "topic": "Angles in polygons",
+      "slug": "sec-1-e-maths:angles-triangles-polygons"
+     },
+     {
+      "n": 18,
+      "marks": 3,
+      "topic": "Volume of a cone",
+      "slug": "sec-2-e-maths:pyramids-cones-spheres"
+     },
+     {
+      "n": 19,
+      "marks": 2,
+      "topic": "Surface area of a cuboid",
+      "slug": "sec-1-e-maths:mensuration"
+     },
+     {
+      "n": 20,
+      "marks": 2,
+      "topic": "Volume of a sphere",
+      "slug": "sec-2-e-maths:pyramids-cones-spheres"
+     },
+     {
+      "n": 21,
+      "marks": 3,
+      "topic": "Mean, median and range",
+      "slug": "sec-2-e-maths:statistics-averages"
+     },
+     {
+      "n": 22,
+      "marks": 2,
+      "topic": "Probability",
+      "slug": "sec-2-e-maths:probability"
+     },
+     {
+      "n": 23,
+      "marks": 3,
+      "topic": "Straight-line graphs",
+      "slug": "sec-1-e-maths:linear-graphs-gradient"
+     }
+    ]
+   },
+   {
+    "name": "Paper 2",
+    "dur": "1 hour 15 minutes",
+    "marks": 50,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 3,
+      "topic": "Mobile phone bills",
+      "slug": null
+     },
+     {
+      "n": 2,
+      "marks": 4,
+      "topic": "Exchange rates for travel",
+      "slug": null
+     },
+     {
+      "n": 3,
+      "marks": 4,
+      "topic": "Simple interest",
+      "slug": "sec-1-e-maths:percentage"
+     },
+     {
+      "n": 4,
+      "marks": 4,
+      "topic": "Algebra: perimeter",
+      "slug": "sec-1-e-maths:linear-equations"
+     },
+     {
+      "n": 5,
+      "marks": 5,
+      "topic": "Travel graphs",
+      "slug": null
+     },
+     {
+      "n": 6,
+      "marks": 4,
+      "topic": "Trigonometry: ladder",
+      "slug": "sec-2-e-maths:trigonometric-ratios"
+     },
+     {
+      "n": 7,
+      "marks": 4,
+      "topic": "Angles of elevation",
+      "slug": "sec-2-e-maths:trigonometric-ratios"
+     },
+     {
+      "n": 8,
+      "marks": 7,
+      "topic": "Swimming pool: volume and area",
+      "slug": "sec-1-e-maths:mensuration"
+     },
+     {
+      "n": 9,
+      "marks": 5,
+      "topic": "Stem-and-leaf and averages",
+      "slug": "sec-2-e-maths:statistics-averages"
+     },
+     {
+      "n": 10,
+      "marks": 4,
+      "topic": "Probability",
+      "slug": "sec-2-e-maths:probability"
+     },
+     {
+      "n": 11,
+      "marks": 6,
+      "topic": "Real-life problem: comparing electricity retailers",
+      "slug": null
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Paper 1",
+    "n": 3,
+    "text": "A television costs $1200 in cash. On hire purchase, the buyer pays 20% down and then 12 monthly instalments of $88.",
+    "fig": "",
+    "topic": "Hire purchase",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Find the total hire purchase price.",
+      "marks": 1,
+      "ans": "$1296",
+      "work": "240 + 12 × 88"
+     },
+     {
+      "label": "(b)",
+      "text": "How much more is this than the cash price?",
+      "marks": 1,
+      "ans": "$96",
+      "work": ""
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": 7,
+    "text": "From a point 40 m from the foot of a tree, the angle of elevation of the top of the tree is 25°.",
+    "fig": "",
+    "topic": "Angles of elevation",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Find the height of the tree.",
+      "marks": 2,
+      "ans": "18.7 m",
+      "work": "40 tan 25° [M1]"
+     },
+     {
+      "label": "(b)",
+      "text": "Find the angle of elevation from a point 10 m closer to the tree.",
+      "marks": 2,
+      "ans": "31.9°",
+      "work": "tan<sup>−1</sup>(<span class=\"fr\"><span>18.65</span><span>30</span></span>) [M1]"
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": 11,
+    "text": "A household uses 380 kWh of electricity a month. It compares two electricity retailers.<table class=\"plans\"><tr><th>Retailer A</th><td>29.5 cents per kWh</td></tr><tr><th>Retailer B</th><td>$12 a month, plus 25 cents per kWh</td></tr></table>",
+    "fig": "",
+    "topic": "Real-life problem: comparing electricity retailers",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Find the monthly cost with Retailer A.",
+      "marks": 1,
+      "ans": "$112.10",
+      "work": "380 × 0.295"
+     },
+     {
+      "label": "(b)",
+      "text": "Find the monthly cost with Retailer B.",
+      "marks": 1,
+      "ans": "$107",
+      "work": "12 + 380 × 0.25"
+     },
+     {
+      "label": "(c)",
+      "text": "How much would the household save in a year by choosing the cheaper retailer?",
+      "marks": 2,
+      "ans": "$61.20",
+      "work": "12 × 5.10 [M1]"
+     },
+     {
+      "label": "(d)",
+      "text": "Show that Retailer A is cheaper for a household that uses only 200 kWh a month.",
+      "marks": 2,
+      "ans": "A: $59; B: $62",
+      "work": "A: 200 × 0.295 = $59 [M1]; B: 12 + 50 = $62 [A1]"
+     }
+    ]
+   }
+  ]
+ },
+ "sec-3-g3-a-maths": {
+  "papers": [
+   {
+    "name": "Paper 1",
+    "dur": "2 hours",
+    "marks": 100,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 7,
+      "topic": "Completing the square",
+      "slug": "a-maths:quadratic-functions"
+     },
+     {
+      "n": 2,
+      "marks": 6,
+      "topic": "Discriminant: line and curve",
+      "slug": "a-maths:quadratic-functions"
+     },
+     {
+      "n": 3,
+      "marks": 7,
+      "topic": "Simultaneous equations and quadratic inequalities",
+      "slug": "a-maths:equations-inequalities"
+     },
+     {
+      "n": 4,
+      "marks": 8,
+      "topic": "Surds",
+      "slug": "a-maths:surds"
+     },
+     {
+      "n": 5,
+      "marks": 8,
+      "topic": "Remainder and factor theorems",
+      "slug": "a-maths:polynomials-partial-fractions"
+     },
+     {
+      "n": 6,
+      "marks": 7,
+      "topic": "Partial fractions",
+      "slug": "a-maths:polynomials-partial-fractions"
+     },
+     {
+      "n": 7,
+      "marks": 8,
+      "topic": "Coordinate geometry: perpendicular bisector and area",
+      "slug": "a-maths:coordinate-geometry-circles-linear-law"
+     },
+     {
+      "n": 8,
+      "marks": 8,
+      "topic": "Equation of a circle and tangent",
+      "slug": "a-maths:coordinate-geometry-circles-linear-law"
+     },
+     {
+      "n": 9,
+      "marks": 8,
+      "topic": "Graphs of trigonometric functions",
+      "slug": "a-maths:trigonometric-functions"
+     },
+     {
+      "n": 10,
+      "marks": 8,
+      "topic": "Trigonometric identities",
+      "slug": "a-maths:trigonometric-identities-equations"
+     },
+     {
+      "n": 11,
+      "marks": 8,
+      "topic": "Trigonometric equations",
+      "slug": "a-maths:trigonometric-identities-equations"
+     },
+     {
+      "n": 12,
+      "marks": 8,
+      "topic": "Nature of roots and inequalities",
+      "slug": "a-maths:equations-inequalities"
+     },
+     {
+      "n": 13,
+      "marks": 9,
+      "topic": "Real-life problem: projectile",
+      "slug": "a-maths:quadratic-functions"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Paper 1",
+    "n": 2,
+    "text": "Find the range of values of <i>m</i> for which the line <i>y</i> = <i>m</i><i>x</i> + 1 does not meet the curve <i>y</i> = <i>x</i><sup>2</sup> + 2<i>x</i> + 5. Hence state the values of <i>m</i> for which the line is a tangent to the curve.",
+    "fig": "",
+    "topic": "Discriminant: line and curve",
+    "parts": [
+     {
+      "label": "",
+      "text": "",
+      "marks": 6,
+      "ans": "−2 &lt; <i>m</i> &lt; 6; <i>m</i> = −2 or 6",
+      "work": "<i>x</i><sup>2</sup> + (2 − <i>m</i>)<i>x</i> + 4 = 0 [M1]; (2 − <i>m</i>)<sup>2</sup> − 16 &lt; 0 [M1]; (<i>m</i> − 6)(<i>m</i> + 2) &lt; 0 [M1]; −2 &lt; <i>m</i> &lt; 6 [A1]; tangent: <i>m</i> = −2, 6 [B2]"
+     }
+    ]
+   },
+   {
+    "paper": "Paper 1",
+    "n": 5,
+    "text": "f(<i>x</i>) = 2<i>x</i><sup>3</sup> + <i>a</i><i>x</i><sup>2</sup> − 11<i>x</i> + <i>b</i>. Given that <i>x</i> − 2 is a factor of f(<i>x</i>) and that the remainder when f(<i>x</i>) is divided by <i>x</i> + 1 is 6,",
+    "fig": "",
+    "topic": "Remainder and factor theorems",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "find the values of <i>a</i> and <i>b</i>,",
+      "marks": 4,
+      "ans": "<i>a</i> = 3, <i>b</i> = −6",
+      "work": "f(2) = 0: 4<i>a</i> + <i>b</i> = 6 [M1]; f(−1) = 6: <i>a</i> + <i>b</i> = −3 [M1]; solve [A2]"
+     },
+     {
+      "label": "(b)",
+      "text": "factorise f(<i>x</i>) completely,",
+      "marks": 2,
+      "ans": "(<i>x</i> − 2)(2<i>x</i> + 1)(<i>x</i> + 3)",
+      "work": "Long division or comparing coefficients [M1]"
+     },
+     {
+      "label": "(c)",
+      "text": "solve f(<i>x</i>) = 0.",
+      "marks": 2,
+      "ans": "<i>x</i> = 2, −<span class=\"fr\"><span>1</span><span>2</span></span>, −3",
+      "work": ""
+     }
+    ]
+   },
+   {
+    "paper": "Paper 1",
+    "n": 13,
+    "text": "A ball is thrown upwards. Its height, <i>h</i> metres, after <i>t</i> seconds is given by &nbsp;<i>h</i> = 1.5 + 14<i>t</i> − 5<i>t</i><sup>2</sup>.",
+    "fig": "",
+    "topic": "Real-life problem: projectile",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Express <i>h</i> in the form <i>a</i> − 5(<i>t</i> − <i>b</i>)<sup>2</sup>.",
+      "marks": 3,
+      "ans": "<i>h</i> = 11.3 − 5(<i>t</i> − 1.4)<sup>2</sup>",
+      "work": "−5(<i>t</i><sup>2</sup> − 2.8<i>t</i>) + 1.5 [M1]; −5[(<i>t</i> − 1.4)<sup>2</sup> − 1.96] + 1.5 [M1]"
+     },
+     {
+      "label": "(b)",
+      "text": "State the maximum height and the time at which it occurs.",
+      "marks": 2,
+      "ans": "11.3 m at 1.4 s",
+      "work": ""
+     },
+     {
+      "label": "(c)",
+      "text": "Find the length of time for which the ball is more than 8 m above the ground.",
+      "marks": 3,
+      "ans": "1.62 s",
+      "work": "5<i>t</i><sup>2</sup> − 14<i>t</i> + 6.5 &lt; 0 [M1]; roots 0.588 and 2.212 [M1]"
+     },
+     {
+      "label": "(d)",
+      "text": "Find the time at which the ball hits the ground.",
+      "marks": 1,
+      "ans": "2.90 s",
+      "work": "5<i>t</i><sup>2</sup> − 14<i>t</i> − 1.5 = 0, positive root"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -4,7 +4,7 @@ seo_title: "Tuition Agency vs Tuition Centre vs Private Tutor (Singapore)"
 description: "Compare home tuition agencies, tuition centres and hiring a tutor yourself in Singapore: cost, attention, flexibility, tutor checks and when each one fits."
 date: 2026-12-07
 category: Choosing a tutor
-author: Tutor Trust SG
+author: Rachel
 draft: false
 ---
 **In short:** choose a **tuition centre** if your child does well in a small class with a fixed timetable; choose a **home tuition agency** if you want 1-to-1 lessons at home with a tutor who is checked and replaced for free if the fit is wrong; and **find a tutor yourself** only if you have time to check qualifications and references on your own.

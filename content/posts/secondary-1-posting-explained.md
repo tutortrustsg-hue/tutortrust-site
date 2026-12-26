@@ -5,7 +5,7 @@ description: "2026 S1 posting results are out on Friday 18 December 2026 at 9am.
 date: 2026-12-03
 updated: 2026-12-18
 category: PSLE
-author: Tutor Trust SG
+author: Cassandra
 draft: false
 ---
 > **Results are out:** see [what to do after the 2026 S1 posting results](/resources/preparing-for-secondary-1-after-posting-results/), [how to appeal for a school transfer](/resources/how-to-appeal-secondary-school-posting/), [what G1, G2 and G3 mean](/resources/full-subject-based-banding-sec-guide/) and [when to start Sec 1 tuition](/resources/when-to-start-sec-1-tuition/).
@@ -59,7 +59,7 @@ A school's **cut-off point (COP)** is the PSLE Score of the last student posted 
 - **Meeting the COP doesn't guarantee a place**, because tie-breakers may apply to the last few places.
 - **If your child only just meets a school's COP**, most of their classmates will have stronger PSLE Scores, so plan for extra support early in Secondary 1.
 
-You can compare schools and their past PSLE Score ranges on MOE's SchoolFinder.
+You can compare schools and their past PSLE Score ranges on MOE's SchoolFinder. We've also put every school's latest cut-off point in [one searchable table](/secondary-school-cut-off-points/), and our [PSLE score calculator](/psle-score-calculator/) lists the schools your child's score met.
 
 ## The tie-breakers, in order
 

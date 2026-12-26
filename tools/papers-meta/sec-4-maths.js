@@ -1,0 +1,58 @@
+/* Sec 4 Maths + A-Maths practice papers (prelim style): page texts. T(slug, label) links a Sec 4 E-Maths notes topic. */
+const AM = (slug, label) => `<a href="../a-maths/${slug}/">${label}</a>`;
+const S3 = (slug, label) => `<a href="../sec-3-e-maths/${slug}/">${label}</a>`;
+const S2 = (slug, label) => `<a href="../sec-2-e-maths/${slug}/">${label}</a>`;
+const S1 = (slug, label) => `<a href="../sec-1-e-maths/${slug}/">${label}</a>`;
+module.exports = T => ({
+  id: "sec-4-maths", sec: 4, subject: "Maths", notes: "sec-4-e-maths",
+  title: "Free Sec 4 Maths & A-Maths Prelim Practice Papers (2027 SEC) | Tutor Trust SG",
+  desc: "Free Sec 4 prelim-style Maths papers for G1, G2 and G3, plus G3 A-Maths, with full answer keys and mark schemes, for the 2027 SEC exams. Printable PDFs.",
+  h1: "Free Sec 4 Maths & A-Maths Prelim Practice Papers with Answers",
+  heroP: "Full-length preliminary-exam style papers for Secondary 4 Mathematics at G1, G2 and G3, plus G3 Additional Mathematics, to prepare for the 2027 SEC exams. Free, no sign-up.",
+  answer: "Free Sec 4 prelim-style Maths practice papers with answers, for G1, G2 and G3, plus G3 A-Maths. The G3 Maths and A-Maths sets each have two papers of 90 marks (2 h 15 min each), G2 has two papers of 70 marks (2 h each) and G1 has two papers of 50 marks (1 h 15 min each). The papers cover the whole secondary syllabus, follow the format of school preliminary exams, and come with separate answer keys showing working and the mark scheme.",
+  fmtLead: "The G3 Maths and G3 A-Maths papers follow the length of the national G3 exam: two papers of 90 marks, 2 hours 15 minutes each. The G2 and G1 papers follow common school prelim formats.",
+  fmtCols: ["G3 Maths", "G2 Maths", "G1 Maths", "G3 A-Maths"],
+  fmtRows: [["Papers", "2", "2", "2", "2"], ["Marks", "90 + 90", "70 + 70", "50 + 50", "90 + 90"], ["Time", "2 h 15 min each", "2 h each", "1 h 15 min each", "2 h 15 min each"], ["Calculator", "Allowed", "Allowed", "Allowed", "Allowed"]],
+  hubBlurb: "Prelim-style G1, G2, G3 Maths and G3 A-Maths · for the 2027 SEC",
+  examA: "A preliminary-exam (prelim)", paperNoun: "Prelim Practice Paper", examShort: "prelim", formatOf: "school preliminary exams", updated: "2026-12-20",
+  levels: [
+    { g: "G3", name: "Sec 4 G3 Maths", was: "formerly O-Level E-Maths", color: "#1f3c88",
+      who: "For Sec 4 students sitting G3 Mathematics in the SEC exam, which is pegged to the old O-Level E-Maths standard.",
+      topics: [T("vectors", "Vectors"), T("probability-combined-events", "Probability of combined events"), T("cumulative-frequency-box-plots", "Quartiles and box plots"), T("mean-standard-deviation", "Mean and standard deviation"), T("kinematics-graphs", "Speed–time and travel graphs"), T("practical-maths-money", "Financial maths"), S3("circle-properties", "Circle properties"), S3("further-trigonometry", "Trigonometry and bearings"), S3("arc-length-sector-radians", "Arcs, sectors and radians"), S3("graphs-of-functions", "Graphs of functions"), S3("similarity-area-volume", "Similar figures and frustums"), S3("coordinate-geometry", "Coordinate geometry")],
+      style: "27 questions in Paper 1 and 10 structured questions in Paper 2, including an exponential graph, vectors and a real-life question on choosing a car." },
+    { g: "G2", name: "Sec 4 G2 Maths", was: "formerly N(A)-Level Maths", color: "#0f766e",
+      who: "For Sec 4 students sitting G2 Mathematics. Two papers of 70 marks each.",
+      topics: [S3("indices-standard-form", "Indices and standard form"), S3("quadratic-equations", "Quadratic equations and graphs"), S2("simultaneous-equations", "Simultaneous equations"), S3("coordinate-geometry", "Coordinate geometry"), S3("further-trigonometry", "Trigonometry and bearings"), S3("arc-length-sector-radians", "Arcs and sectors"), S2("pyramids-cones-spheres", "Mensuration"), T("practical-maths-money", "Financial maths"), T("kinematics-graphs", "Travel graphs"), S2("statistics-averages", "Statistics and probability")],
+      style: "25 questions in Paper 1 and 10 structured questions in Paper 2, ending with a real-life question on phone plans." },
+    { g: "G1", name: "Sec 4 G1 Maths", was: "formerly N(T)-Level Maths", color: "#b45309",
+      who: "For Sec 4 students sitting G1 Mathematics. Questions use real-life money, travel, home and school contexts.",
+      topics: [T("practical-maths-money", "Money: bills, loans, GST and exchange rates"), S1("ratio-rate-speed", "Ratio, rate and speed"), S1("percentage", "Percentage"), S1("linear-equations", "Algebra and equations"), S2("pythagoras-theorem", "Pythagoras' theorem"), S2("trigonometric-ratios", "Trigonometry"), S1("mensuration", "Area and volume"), T("kinematics-graphs", "Travel graphs"), S2("statistics-averages", "Statistics"), S2("probability", "Probability")],
+      style: "23 short questions in Paper 1 and 11 questions in Paper 2, with real-life questions on a water bill, a rain barrel and planning a class party." },
+    { key: "a-maths", g: "G3", short: "G3", subj: "A-Maths", slug: "sec-4-g3-a-maths", syllabus: "Additional Mathematics", name: "Sec 4 G3 A-Maths", was: "formerly O-Level A-Maths", color: "#7c3aed",
+      who: "For Sec 4 students sitting G3 Additional Mathematics. Two full papers of 90 marks covering the whole Sec 3 and 4 syllabus.",
+      topics: [AM("binomial-theorem", "Binomial theorem"), AM("exponentials-logarithms", "Exponentials and logarithms"), AM("coordinate-geometry-circles-linear-law", "Linear law, coordinate geometry and circles"), AM("differentiation", "Differentiation and its applications"), AM("integration", "Integration and areas"), AM("proofs-plane-geometry", "Proofs in plane geometry"), AM("trigonometric-identities-equations", "Trigonometric identities, equations and R-formula"), AM("polynomials-partial-fractions", "Polynomials and partial fractions"), AM("equations-inequalities", "Equations and inequalities")],
+      style: "13 questions in Paper 1 and 10 in Paper 2, including linear law graphs, a maximum-volume problem and a cooling-coffee model." },
+  ],
+  faqs: [
+    ["Are these real prelim papers?", "No. Every question was written by Tutor Trust SG. The papers follow the MOE syllabus and the length and style of school preliminary exams and the national G3 exams, so they make realistic final practice without copying any school's paper."],
+    ["Are these papers suitable for the 2027 SEC?", "Yes. The SEC replaces the O- and N-Level exams from 2027. G3 Mathematics and G3 Additional Mathematics are pegged to the old O-Level standard, and G2 and G1 to the old N(A) and N(T) levels, so these papers cover the content your child needs."],
+    ["Which paper should my child do?", "Use the level your child will sit for each subject in the SEC. Students taking both Maths and A-Maths at G3 should do both sets."],
+    ["Are the answers included?", "Yes. Each set has a separate answer key with final answers, working and the mark scheme (method and accuracy marks), plus model answers for graph questions."],
+    ["When should my child do these papers?", "They are designed for the months before the prelims and the national exam. Sit each paper in one go, strictly timed, then spend as long reviewing mistakes as doing the paper."],
+    ["Are the papers free?", "Yes. All the PDFs are free to download and print for personal practice, with no sign-up. Please don't resell them or share them as your own."],
+  ],
+  levelFaq: {
+    G3: [["What is in the G3 Mathematics SEC exam?", "Two papers of 90 marks, 2 hours 15 minutes each, with calculators allowed. Questions cover the whole secondary syllabus: number and algebra, geometry and measurement, and statistics and probability, with a real-life application question."],
+         ["Is G3 Maths the same as O-Level E-Maths?", "It is pegged to the same standard. The SEC replaced the O-Level from 2027, but G3 Mathematics content and paper format remain very similar to the old O-Level Mathematics."],
+         ["How should my child use prelim papers?", "Do full papers under exam conditions, mark them strictly, and keep a list of mistakes by topic. Redo the wrong questions a week later. This is more useful than doing many papers without review."]],
+    G2: [["What is in the G2 Mathematics exam?", "G2 Mathematics is the SEC level that replaces N(A)-Level Maths. It covers number, algebra, geometry, mensuration, trigonometry, statistics and probability, with longer real-life questions."],
+         ["Can a G2 student aim for G3?", "Students can sit some subjects at a higher level if their school approves. If your child is scoring well on G2 papers, try the G3 paper to see the gap."],
+         ["How many marks are the G2 papers?", "This practice set has two papers of 70 marks, 2 hours each, a common school prelim format. Check your school's format, as it can differ."]],
+    G1: [["What is in the G1 Mathematics exam?", "G1 Mathematics replaces N(T)-Level Maths. It focuses on practical Maths: money, rates, measurement, simple algebra, trigonometry, statistics and probability, in everyday contexts."],
+         ["How can my child score better in G1 Maths?", "Read each question twice, write every step, include units, and practise money and time questions often. Many marks are lost through rushing rather than not knowing the topic."],
+         ["Are calculators allowed?", "Yes, in both papers."]],
+    "a-maths": [["What is in the G3 Additional Mathematics SEC exam?", "Two papers of 90 marks each. SEAB's 2027 syllabus states that Paper 1 lasts 2 hours 15 minutes with 12 to 14 questions of varying lengths, all compulsory, and calculators are allowed in both papers."],
+                ["Which A-Maths topics come up most?", "Differentiation and integration, trigonometry (identities, equations and R-formula), logarithms and exponentials, and quadratics appear in almost every paper. Linear law and plane geometry proofs are also common."],
+                ["My child is weak in A-Maths. Is it too late?", "Not if they start now. A-Maths rewards practice on standard question types. Focus first on calculus and trigonometry, which carry many marks, then work through full papers. A tutor can help pinpoint gaps quickly."]],
+  },
+});

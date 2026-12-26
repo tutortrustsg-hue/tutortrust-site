@@ -2,7 +2,7 @@
 
 Ready-to-send sequence for parents who submit the checklist form on Tutor Trust SG. One sequence covers all three guides. Swap the guide name and link from the form's `guide` field.
 
-Send from Tutor Trust SG, reply-to `tutortrustsg@gmail.com`. The form on each guide page is the Netlify Form named `parent-guide` (parent name, email, child's level, and which guide). It uses a honeypot field named `bot-field`. Turn on **Forms > Enable form detection** in the Netlify project, then redeploy, or new submissions will not be stored.
+Send from Tutor Trust SG, reply-to `hello@tutortrust.sg`. The form on each guide page is the Netlify Form named `parent-guide` (parent name, email, child's level, and which guide). It uses a honeypot field named `bot-field`. Turn on **Forms > Enable form detection** in the Netlify project, then redeploy, or new submissions will not be stored.
 
 Keep every email to the checklist, the fees, and the shortlist. Do not offer another tutor at no charge. Do not tell a parent that a grade will go up.
 

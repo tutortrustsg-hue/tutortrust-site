@@ -4,7 +4,7 @@ seo_title: "How to Check a Tuition Agency in Singapore: ACRA & Red Flags"
 description: "Check a tuition agency's UEN on ACRA Bizfile, ask about fees, deposits and tutor vetting, and spot the red flags before you pay. A 5-minute checklist for parents."
 date: 2026-12-07
 category: Choosing a tutor
-author: Tutor Trust SG
+author: Rachel
 draft: false
 ---
 **In short:** before you pay any tuition agency in Singapore, (1) look up its UEN on ACRA's Bizfile to confirm it is a registered, live business, (2) ask exactly what you will pay and when, and (3) ask how tutors are checked before they are sent to you. A legitimate agency will answer all three in writing. If an agency has no UEN, asks for a deposit before you have met the tutor, or will not share the tutor's qualifications, walk away.
@@ -68,7 +68,7 @@ The agency is only as good as the tutors it sends. Ask:
 
 Even a great tutor may not suit every child. Ask what happens if the first lesson doesn't work out. Good agencies replace the tutor without charging another fee.
 
-*At Tutor Trust SG, if the teaching style isn't the right fit after the first lesson, you pay only after the 2nd lesson and we arrange a replacement tutor at no extra cost.*
+*At Tutor Trust SG, you pay only after the 2nd lesson, never upfront. If the teaching style isn't the right fit, we arrange a replacement tutor at no extra cost.*
 
 ## Red flags: when to walk away
 

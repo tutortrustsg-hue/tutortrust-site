@@ -1,0 +1,3879 @@
+{
+ "p5-maths": {
+  "papers": [
+   {
+    "name": "Paper 1",
+    "title": "Booklets A and B",
+    "dur": "1 hour 10 minutes",
+    "marks": 50,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 1,
+      "topic": "Whole numbers: place value",
+      "slug": "p5-maths:whole-numbers-order-of-operations"
+     },
+     {
+      "n": 2,
+      "marks": 1,
+      "topic": "Whole numbers: rounding",
+      "slug": "p5-maths:whole-numbers-order-of-operations"
+     },
+     {
+      "n": 3,
+      "marks": 1,
+      "topic": "Order of operations",
+      "slug": "p5-maths:whole-numbers-order-of-operations"
+     },
+     {
+      "n": 4,
+      "marks": 1,
+      "topic": "Fractions",
+      "slug": "p5-maths:fractions-multiply-divide"
+     },
+     {
+      "n": 5,
+      "marks": 1,
+      "topic": "Fractions and decimals",
+      "slug": "p5-maths:decimals"
+     },
+     {
+      "n": 6,
+      "marks": 1,
+      "topic": "Decimals",
+      "slug": "p5-maths:decimals"
+     },
+     {
+      "n": 7,
+      "marks": 1,
+      "topic": "Measurement",
+      "slug": "p5-maths:decimals"
+     },
+     {
+      "n": 8,
+      "marks": 1,
+      "topic": "Percentage",
+      "slug": "p5-maths:percentage"
+     },
+     {
+      "n": 9,
+      "marks": 1,
+      "topic": "Ratio",
+      "slug": "p5-maths:ratio"
+     },
+     {
+      "n": 10,
+      "marks": 1,
+      "topic": "Angles in a triangle",
+      "slug": "p5-maths:angles-triangles-quadrilaterals"
+     },
+     {
+      "n": 11,
+      "marks": 2,
+      "topic": "Average",
+      "slug": "p5-maths:average"
+     },
+     {
+      "n": 12,
+      "marks": 2,
+      "topic": "Area of triangle",
+      "slug": "p5-maths:area-of-triangle"
+     },
+     {
+      "n": 13,
+      "marks": 2,
+      "topic": "Volume of cuboid",
+      "slug": "p5-maths:volume-cube-cuboid"
+     },
+     {
+      "n": 14,
+      "marks": 2,
+      "topic": "Rate",
+      "slug": "p5-maths:rate"
+     },
+     {
+      "n": 15,
+      "marks": 2,
+      "topic": "Percentage: discount",
+      "slug": "p5-maths:percentage"
+     },
+     {
+      "n": 16,
+      "marks": 2,
+      "topic": "Fractions",
+      "slug": "p5-maths:fractions-multiply-divide"
+     },
+     {
+      "n": 17,
+      "marks": 2,
+      "topic": "Angles in quadrilaterals",
+      "slug": "p5-maths:angles-triangles-quadrilaterals"
+     },
+     {
+      "n": 18,
+      "marks": 2,
+      "topic": "Whole numbers: word problem",
+      "slug": "p5-maths:whole-numbers-order-of-operations"
+     },
+     {
+      "n": 19,
+      "marks": 2,
+      "topic": "Fractions",
+      "slug": "p5-maths:fractions-multiply-divide"
+     },
+     {
+      "n": 20,
+      "marks": 2,
+      "topic": "Fractions and decimals",
+      "slug": "p5-maths:decimals"
+     },
+     {
+      "n": 21,
+      "marks": 2,
+      "topic": "Decimals",
+      "slug": "p5-maths:decimals"
+     },
+     {
+      "n": 22,
+      "marks": 2,
+      "topic": "Fractions",
+      "slug": "p5-maths:fractions-multiply-divide"
+     },
+     {
+      "n": 23,
+      "marks": 2,
+      "topic": "Order of operations",
+      "slug": "p5-maths:whole-numbers-order-of-operations"
+     },
+     {
+      "n": 24,
+      "marks": 2,
+      "topic": "Measurement",
+      "slug": "p5-maths:decimals"
+     },
+     {
+      "n": 25,
+      "marks": 2,
+      "topic": "Ratio",
+      "slug": "p5-maths:ratio"
+     },
+     {
+      "n": 26,
+      "marks": 2,
+      "topic": "Percentage",
+      "slug": "p5-maths:percentage"
+     },
+     {
+      "n": 27,
+      "marks": 2,
+      "topic": "Area of triangle",
+      "slug": "p5-maths:area-of-triangle"
+     },
+     {
+      "n": 28,
+      "marks": 2,
+      "topic": "Volume of cube",
+      "slug": "p5-maths:volume-cube-cuboid"
+     },
+     {
+      "n": 29,
+      "marks": 2,
+      "topic": "Average",
+      "slug": "p5-maths:average"
+     },
+     {
+      "n": 30,
+      "marks": 2,
+      "topic": "Rate",
+      "slug": "p5-maths:rate"
+     }
+    ]
+   },
+   {
+    "name": "Paper 2",
+    "title": "Short-answer and Structured Questions",
+    "dur": "1 hour 20 minutes",
+    "marks": 50,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 2,
+      "topic": "Decimals: money",
+      "slug": "p5-maths:decimals"
+     },
+     {
+      "n": 2,
+      "marks": 2,
+      "topic": "Fractions",
+      "slug": "p5-maths:fractions-multiply-divide"
+     },
+     {
+      "n": 3,
+      "marks": 2,
+      "topic": "Whole numbers: models",
+      "slug": "p5-maths:whole-numbers-order-of-operations"
+     },
+     {
+      "n": 4,
+      "marks": 2,
+      "topic": "Percentage: GST",
+      "slug": "p5-maths:percentage"
+     },
+     {
+      "n": 5,
+      "marks": 2,
+      "topic": "Area of rectangle",
+      "slug": "p5-maths:area-of-triangle"
+     },
+     {
+      "n": 6,
+      "marks": 3,
+      "topic": "Fractions: remainder",
+      "slug": "p5-maths:fractions-multiply-divide"
+     },
+     {
+      "n": 7,
+      "marks": 3,
+      "topic": "Rate",
+      "slug": "p5-maths:rate"
+     },
+     {
+      "n": 8,
+      "marks": 3,
+      "topic": "Volume",
+      "slug": "p5-maths:volume-cube-cuboid"
+     },
+     {
+      "n": 9,
+      "marks": 4,
+      "topic": "Percentage",
+      "slug": "p5-maths:percentage"
+     },
+     {
+      "n": 10,
+      "marks": 4,
+      "topic": "Angles in a trapezium",
+      "slug": "p5-maths:angles-triangles-quadrilaterals"
+     },
+     {
+      "n": 11,
+      "marks": 4,
+      "topic": "Ratio: before and after",
+      "slug": "p5-maths:ratio"
+     },
+     {
+      "n": 12,
+      "marks": 4,
+      "topic": "Average",
+      "slug": "p5-maths:average"
+     },
+     {
+      "n": 13,
+      "marks": 5,
+      "topic": "Area of triangle",
+      "slug": "p5-maths:area-of-triangle"
+     },
+     {
+      "n": 14,
+      "marks": 5,
+      "topic": "Fractions: word problem",
+      "slug": "p5-maths:fractions-multiply-divide"
+     },
+     {
+      "n": 15,
+      "marks": 5,
+      "topic": "Rate and percentage",
+      "slug": "p5-maths:rate"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Paper 1",
+    "n": 16,
+    "topic": "Fractions",
+    "fig": "",
+    "block": true,
+    "text": "<p>What is <span class=\"fr\"><span>2</span><span>3</span></span> of <span class=\"fr\"><span>3</span><span>4</span></span> of 48?</p><p><b>(1)</b>&nbsp; 12<br><b>(2)</b>&nbsp; 24<br><b>(3)</b>&nbsp; 32<br><b>(4)</b>&nbsp; 36</p>",
+    "parts": [
+     {
+      "label": "",
+      "text": "Choose (1), (2), (3) or (4).",
+      "marks": 2,
+      "ans": "(2) 24",
+      "work": "<span class=\"fr\"><span>3</span><span>4</span></span> of 48 = 36; <span class=\"fr\"><span>2</span><span>3</span></span> of 36 = 24"
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": 13,
+    "topic": "Area of triangle",
+    "fig": "<svg class=\"fig\" viewBox=\"0 0 420 260\" width=\"85mm\" height=\"52.6mm\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\" font-size=\"13\" stroke-linecap=\"round\"><polygon points=\"40,30 360,130 240,230\" fill=\"#c7d7f5\" stroke=\"#111\" stroke-width=\"1.6\"/><polygon points=\"40.0,30.0 360.0,30.0 360.0,230.0 40.0,230.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><text x=\"26.0\" y=\"26.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-weight=\"700\">A</text><text x=\"368.0\" y=\"26.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-weight=\"700\">B</text><text x=\"368.0\" y=\"244.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-weight=\"700\">C</text><text x=\"26.0\" y=\"244.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-weight=\"700\">D</text><text x=\"370.0\" y=\"135.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-weight=\"700\">E</text><text x=\"240.0\" y=\"250.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-weight=\"700\">F</text><text x=\"200.0\" y=\"18.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\">16 cm</text><text x=\"395.0\" y=\"135.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\">10 cm</text><text x=\"300.0\" y=\"250.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\">6 cm</text></svg>",
+    "block": true,
+    "text": "<i>ABCD</i> is a rectangle. <i>E</i> is the midpoint of <i>BC</i>, and <i>F</i> is a point on <i>CD</i> such that <i>CF</i> = 6 cm. (The figure is not drawn to scale.)",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Find the area of triangle <i>ABE</i>.",
+      "marks": 1,
+      "ans": "40 cm²",
+      "work": "½ × 16 × 5"
+     },
+     {
+      "label": "(b)",
+      "text": "Find the area of the shaded triangle <i>AEF</i>.",
+      "marks": 4,
+      "ans": "55 cm²",
+      "work": "Rectangle 160 cm² [M1]; triangle ECF = ½ × 5 × 6 = 15 cm² [M1]; triangle ADF = ½ × 10 × 10 = 50 cm² [M1]; 160 − 40 − 15 − 50 [M1]"
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": 14,
+    "topic": "Fractions: word problem",
+    "fig": "",
+    "block": true,
+    "text": "A baker made some cupcakes. <span class=\"fr\"><span>3</span><span>5</span></span> of them were chocolate and the rest were vanilla. She sold <span class=\"fr\"><span>2</span><span>3</span></span> of the chocolate cupcakes and <span class=\"fr\"><span>1</span><span>4</span></span> of the vanilla cupcakes. She had 140 cupcakes left.",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "What fraction of all the cupcakes was left?",
+      "marks": 2,
+      "ans": "<span class=\"fr\"><span>1</span><span>2</span></span>",
+      "work": "Chocolate left <span class=\"fr\"><span>1</span><span>5</span></span>, vanilla left <span class=\"fr\"><span>3</span><span>10</span></span> [M1]"
+     },
+     {
+      "label": "(b)",
+      "text": "How many cupcakes did she make?",
+      "marks": 3,
+      "ans": "280",
+      "work": "<span class=\"fr\"><span>1</span><span>2</span></span> of the total = 140 [M1][M1]"
+     }
+    ]
+   }
+  ]
+ },
+ "p5-science": {
+  "papers": [
+   {
+    "name": "Booklets A and B",
+    "title": "Multiple-choice and Structured Questions",
+    "dur": "1 hour 45 minutes",
+    "marks": 100,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 2,
+      "topic": "Cells",
+      "slug": "p5-science:cells"
+     },
+     {
+      "n": 2,
+      "marks": 2,
+      "topic": "Cells",
+      "slug": "p5-science:cells"
+     },
+     {
+      "n": 3,
+      "marks": 2,
+      "topic": "Cells",
+      "slug": "p5-science:cells"
+     },
+     {
+      "n": 4,
+      "marks": 2,
+      "topic": "Cells",
+      "slug": "p5-science:cells"
+     },
+     {
+      "n": 5,
+      "marks": 2,
+      "topic": "Plant reproduction",
+      "slug": "p5-science:plant-reproduction"
+     },
+     {
+      "n": 6,
+      "marks": 2,
+      "topic": "Plant reproduction",
+      "slug": "p5-science:plant-reproduction"
+     },
+     {
+      "n": 7,
+      "marks": 2,
+      "topic": "Plant reproduction",
+      "slug": "p5-science:plant-reproduction"
+     },
+     {
+      "n": 8,
+      "marks": 2,
+      "topic": "Seed dispersal",
+      "slug": "p5-science:plant-reproduction"
+     },
+     {
+      "n": 9,
+      "marks": 2,
+      "topic": "Spores",
+      "slug": "p5-science:plant-reproduction"
+     },
+     {
+      "n": 10,
+      "marks": 2,
+      "topic": "Human reproduction",
+      "slug": "p5-science:human-reproduction"
+     },
+     {
+      "n": 11,
+      "marks": 2,
+      "topic": "Human reproduction",
+      "slug": "p5-science:human-reproduction"
+     },
+     {
+      "n": 12,
+      "marks": 2,
+      "topic": "Human reproduction",
+      "slug": "p5-science:human-reproduction"
+     },
+     {
+      "n": 13,
+      "marks": 2,
+      "topic": "Water cycle",
+      "slug": "p5-science:water-cycle"
+     },
+     {
+      "n": 14,
+      "marks": 2,
+      "topic": "Water cycle",
+      "slug": "p5-science:water-cycle"
+     },
+     {
+      "n": 15,
+      "marks": 2,
+      "topic": "Water cycle",
+      "slug": "p5-science:water-cycle"
+     },
+     {
+      "n": 16,
+      "marks": 2,
+      "topic": "Evaporation",
+      "slug": "p5-science:water-cycle"
+     },
+     {
+      "n": 17,
+      "marks": 2,
+      "topic": "Water conservation",
+      "slug": "p5-science:water-cycle"
+     },
+     {
+      "n": 18,
+      "marks": 2,
+      "topic": "Plant transport",
+      "slug": "p5-science:plant-transport-respiration"
+     },
+     {
+      "n": 19,
+      "marks": 2,
+      "topic": "Plant transport",
+      "slug": "p5-science:plant-transport-respiration"
+     },
+     {
+      "n": 20,
+      "marks": 2,
+      "topic": "Plant transport",
+      "slug": "p5-science:plant-transport-respiration"
+     },
+     {
+      "n": 21,
+      "marks": 2,
+      "topic": "Respiration",
+      "slug": "p5-science:plant-transport-respiration"
+     },
+     {
+      "n": 22,
+      "marks": 2,
+      "topic": "Respiratory system",
+      "slug": "p5-science:human-respiratory-circulatory"
+     },
+     {
+      "n": 23,
+      "marks": 2,
+      "topic": "Respiratory system",
+      "slug": "p5-science:human-respiratory-circulatory"
+     },
+     {
+      "n": 24,
+      "marks": 2,
+      "topic": "Respiratory system",
+      "slug": "p5-science:human-respiratory-circulatory"
+     },
+     {
+      "n": 25,
+      "marks": 2,
+      "topic": "Circulatory system",
+      "slug": "p5-science:human-respiratory-circulatory"
+     },
+     {
+      "n": 26,
+      "marks": 2,
+      "topic": "Respiratory system",
+      "slug": "p5-science:human-respiratory-circulatory"
+     },
+     {
+      "n": 27,
+      "marks": 2,
+      "topic": "Electrical circuits",
+      "slug": "p5-science:electrical-systems"
+     },
+     {
+      "n": 28,
+      "marks": 2,
+      "topic": "Conductors",
+      "slug": "p5-science:electrical-systems"
+     },
+     {
+      "n": 29,
+      "marks": 2,
+      "topic": "Electrical circuits",
+      "slug": "p5-science:electrical-systems"
+     },
+     {
+      "n": 30,
+      "marks": 2,
+      "topic": "Experiment skills",
+      "slug": "p5-science:experiment-skills"
+     },
+     {
+      "n": 31,
+      "marks": 4,
+      "topic": "Cells",
+      "slug": "p5-science:cells"
+     },
+     {
+      "n": 32,
+      "marks": 4,
+      "topic": "Plant reproduction",
+      "slug": "p5-science:plant-reproduction"
+     },
+     {
+      "n": 33,
+      "marks": 4,
+      "topic": "Seed dispersal",
+      "slug": "p5-science:plant-reproduction"
+     },
+     {
+      "n": 34,
+      "marks": 4,
+      "topic": "Water cycle",
+      "slug": "p5-science:water-cycle"
+     },
+     {
+      "n": 35,
+      "marks": 4,
+      "topic": "Plant transport",
+      "slug": "p5-science:plant-transport-respiration"
+     },
+     {
+      "n": 36,
+      "marks": 4,
+      "topic": "Respiratory system",
+      "slug": "p5-science:human-respiratory-circulatory"
+     },
+     {
+      "n": 37,
+      "marks": 4,
+      "topic": "Circulatory system",
+      "slug": "p5-science:human-respiratory-circulatory"
+     },
+     {
+      "n": 38,
+      "marks": 5,
+      "topic": "Electrical circuits",
+      "slug": "p5-science:electrical-systems"
+     },
+     {
+      "n": 39,
+      "marks": 5,
+      "topic": "Experiment skills",
+      "slug": "p5-science:experiment-skills"
+     },
+     {
+      "n": 40,
+      "marks": 2,
+      "topic": "Human reproduction",
+      "slug": "p5-science:human-reproduction"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Booklets A and B",
+    "n": 27,
+    "topic": "Electrical circuits",
+    "fig": "<svg class=\"fig\" viewBox=\"0 0 370 220\" width=\"78mm\" height=\"46.4mm\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\" font-size=\"13\" stroke-linecap=\"round\"><polygon points=\"40.0,40.0 320.0,40.0 320.0,200.0 40.0,200.0\" fill=\"none\" stroke=\"#111\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><line x1=\"220.0\" y1=\"40.0\" x2=\"220.0\" y2=\"200.0\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"20\" y=\"109\" width=\"40\" height=\"22\" fill=\"#fff\"/><line x1=\"25.0\" y1=\"111.0\" x2=\"55.0\" y2=\"111.0\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"33.0\" y1=\"127.0\" x2=\"47.0\" y2=\"127.0\" stroke=\"#111\" stroke-width=\"4\"/><rect x=\"100\" y=\"37\" width=\"40\" height=\"6\" fill=\"#fff\"/><circle cx=\"100\" cy=\"40\" r=\"3\" fill=\"#111\"/><circle cx=\"140\" cy=\"40\" r=\"3\" fill=\"#111\"/><line x1=\"100.0\" y1=\"40.0\" x2=\"136.0\" y2=\"27.0\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"120.0\" y=\"22.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-weight=\"700\">S3</text><circle cx=\"220\" cy=\"95\" r=\"13\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"211.0\" y1=\"86.0\" x2=\"229.0\" y2=\"104.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"211.0\" y1=\"104.0\" x2=\"229.0\" y2=\"86.0\" stroke=\"#111\" stroke-width=\"1.3\"/><text x=\"242.0\" y=\"100.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-weight=\"700\">A</text><circle cx=\"320\" cy=\"95\" r=\"13\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"311.0\" y1=\"86.0\" x2=\"329.0\" y2=\"104.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"311.0\" y1=\"104.0\" x2=\"329.0\" y2=\"86.0\" stroke=\"#111\" stroke-width=\"1.3\"/><text x=\"342.0\" y=\"100.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-weight=\"700\">B</text><rect x=\"217\" y=\"135\" width=\"6\" height=\"30\" fill=\"#fff\"/><circle cx=\"220\" cy=\"135\" r=\"3\" fill=\"#111\"/><circle cx=\"220\" cy=\"165\" r=\"3\" fill=\"#111\"/><line x1=\"220.0\" y1=\"165.0\" x2=\"233.0\" y2=\"139.0\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"198.0\" y=\"155.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-weight=\"700\">S1</text><rect x=\"317\" y=\"135\" width=\"6\" height=\"30\" fill=\"#fff\"/><circle cx=\"320\" cy=\"135\" r=\"3\" fill=\"#111\"/><circle cx=\"320\" cy=\"165\" r=\"3\" fill=\"#111\"/><line x1=\"320.0\" y1=\"165.0\" x2=\"333.0\" y2=\"139.0\" stroke=\"#111\" stroke-width=\"1.6\"/><text x=\"298.0\" y=\"155.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-weight=\"700\">S2</text></svg>",
+    "block": true,
+    "text": "<p>The diagram shows a circuit with two bulbs, A and B, and three switches. Which switches must be closed so that only bulb B lights up?</p><p><b>(1)</b>&nbsp; S1 only<br><b>(2)</b>&nbsp; S2 only<br><b>(3)</b>&nbsp; S2 and S3 only<br><b>(4)</b>&nbsp; S1, S2 and S3</p>",
+    "parts": [
+     {
+      "label": "",
+      "text": "Choose (1), (2), (3) or (4).",
+      "marks": 2,
+      "ans": "(3) S2 and S3 only",
+      "work": "S3 completes the main circuit and S2 completes the path through bulb B; S1 stays open so A stays off."
+     }
+    ]
+   },
+   {
+    "paper": "Booklets A and B",
+    "n": 38,
+    "topic": "Electrical circuits",
+    "fig": "<svg class=\"fig\" viewBox=\"0 0 450 215\" width=\"95mm\" height=\"45.4mm\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\" font-size=\"13\" stroke-linecap=\"round\"><line x1=\"20.0\" y1=\"40.0\" x2=\"20.0\" y2=\"170.0\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"0\" y=\"94\" width=\"40\" height=\"22\" fill=\"#fff\"/><line x1=\"5.0\" y1=\"96.0\" x2=\"35.0\" y2=\"96.0\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"13.0\" y1=\"112.0\" x2=\"27.0\" y2=\"112.0\" stroke=\"#111\" stroke-width=\"4\"/><line x1=\"20.0\" y1=\"170.0\" x2=\"200.0\" y2=\"170.0\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"20.0\" y1=\"40.0\" x2=\"200.0\" y2=\"40.0\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"200.0\" y1=\"40.0\" x2=\"200.0\" y2=\"170.0\" stroke=\"#111\" stroke-width=\"1.6\"/><circle cx=\"90\" cy=\"40\" r=\"13\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"81.0\" y1=\"31.0\" x2=\"99.0\" y2=\"49.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"81.0\" y1=\"49.0\" x2=\"99.0\" y2=\"31.0\" stroke=\"#111\" stroke-width=\"1.3\"/><text x=\"90.0\" y=\"20.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-weight=\"700\">P</text><circle cx=\"150\" cy=\"40\" r=\"13\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"141.0\" y1=\"31.0\" x2=\"159.0\" y2=\"49.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"141.0\" y1=\"49.0\" x2=\"159.0\" y2=\"31.0\" stroke=\"#111\" stroke-width=\"1.3\"/><text x=\"150.0\" y=\"20.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-weight=\"700\">Q</text><text x=\"110.0\" y=\"205.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-weight=\"700\">Set-up 1</text><line x1=\"250.0\" y1=\"40.0\" x2=\"250.0\" y2=\"170.0\" stroke=\"#111\" stroke-width=\"1.6\"/><rect x=\"230\" y=\"94\" width=\"40\" height=\"22\" fill=\"#fff\"/><line x1=\"235.0\" y1=\"96.0\" x2=\"265.0\" y2=\"96.0\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"243.0\" y1=\"112.0\" x2=\"257.0\" y2=\"112.0\" stroke=\"#111\" stroke-width=\"4\"/><line x1=\"250.0\" y1=\"170.0\" x2=\"430.0\" y2=\"170.0\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"250.0\" y1=\"40.0\" x2=\"430.0\" y2=\"40.0\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"350.0\" y1=\"40.0\" x2=\"350.0\" y2=\"170.0\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"430.0\" y1=\"40.0\" x2=\"430.0\" y2=\"170.0\" stroke=\"#111\" stroke-width=\"1.6\"/><circle cx=\"350\" cy=\"105\" r=\"13\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"341.0\" y1=\"96.0\" x2=\"359.0\" y2=\"114.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"341.0\" y1=\"114.0\" x2=\"359.0\" y2=\"96.0\" stroke=\"#111\" stroke-width=\"1.3\"/><text x=\"372.0\" y=\"110.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-weight=\"700\">P</text><circle cx=\"430\" cy=\"105\" r=\"13\" fill=\"#fff\" stroke=\"#111\" stroke-width=\"1.6\"/><line x1=\"421.0\" y1=\"96.0\" x2=\"439.0\" y2=\"114.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"421.0\" y1=\"114.0\" x2=\"439.0\" y2=\"96.0\" stroke=\"#111\" stroke-width=\"1.3\"/><text x=\"452.0\" y=\"110.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-weight=\"700\">Q</text><text x=\"340.0\" y=\"205.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-weight=\"700\">Set-up 2</text></svg>",
+    "block": true,
+    "text": "Lina connected two identical bulbs, P and Q, to identical batteries in two different ways.",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "In which set-up do the bulbs light up more brightly?",
+      "marks": 1,
+      "ans": "Set-up 2.",
+      "work": ""
+     },
+     {
+      "label": "(b)",
+      "text": "In Set-up 1, bulb P fused. What happened to bulb Q? Explain why.",
+      "marks": 2,
+      "ans": "Bulb Q went out; the circuit was broken (open), so no electric current could flow through it.",
+      "work": ""
+     },
+     {
+      "label": "(c)",
+      "text": "Explain why the lights in a house are connected like the bulbs in Set-up 2.",
+      "marks": 1,
+      "ans": "Each light can be switched on and off on its own / if one light fuses, the others still work.",
+      "work": ""
+     },
+     {
+      "label": "(d)",
+      "text": "Suggest one way to save electricity at home.",
+      "marks": 1,
+      "ans": "Switch off lights and fans when leaving the room / use energy-saving bulbs.",
+      "work": "Any sensible answer"
+     }
+    ]
+   },
+   {
+    "paper": "Booklets A and B",
+    "n": 39,
+    "topic": "Experiment skills",
+    "fig": "",
+    "block": true,
+    "text": "Amir poured 100 ml of water into each of three open containers of different widths. He left them side by side in the same place for 2 days, then measured the water left.<table class=\"dt\" style=\"border-collapse:collapse;margin:2mm 0;font-size:10pt\"><tr><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">container</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">width (cm)</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">water left after 2 days (ml)</th></tr><tr><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">A</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">10</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">80</td></tr><tr><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">B</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">20</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">60</td></tr><tr><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">C</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">30</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">40</td></tr></table>",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "What variable did Amir change?",
+      "marks": 1,
+      "ans": "The width of the container (exposed surface area of the water).",
+      "work": ""
+     },
+     {
+      "label": "(b)",
+      "text": "State one variable he kept the same.",
+      "marks": 1,
+      "ans": "The amount of water at the start / the place / the time left.",
+      "work": "Any one"
+     },
+     {
+      "label": "(c)",
+      "text": "What conclusion can he draw from his results?",
+      "marks": 2,
+      "ans": "The larger the exposed surface area of the water; the faster the water evaporates (the more water evaporates).",
+      "work": ""
+     },
+     {
+      "label": "(d)",
+      "text": "Predict the amount of water left after 2 days in a container 40 cm wide.",
+      "marks": 1,
+      "ans": "Less than 40 ml (accept about 20 ml).",
+      "work": ""
+     }
+    ]
+   }
+  ]
+ },
+ "p5-english": {
+  "papers": [
+   {
+    "name": "Paper 1",
+    "title": "Writing",
+    "dur": "1 hour 10 minutes",
+    "marks": 50,
+    "qs": [
+     {
+      "n": "SW",
+      "marks": 14,
+      "topic": "Situational writing: email to your form teacher about a Recycling Challenge (one point needs your own idea)",
+      "slug": "p5-english:situational-writing"
+     },
+     {
+      "n": "CW",
+      "marks": 36,
+      "topic": "Continuous writing: “a kind act”, with three pictures (at least 150 words)",
+      "slug": "p5-english:composition-show-dont-tell"
+     }
+    ]
+   },
+   {
+    "name": "Paper 2",
+    "title": "Language Use and Comprehension",
+    "dur": "1 hour 50 minutes",
+    "marks": 90,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 1,
+      "topic": "Grammar: subject–verb agreement",
+      "slug": "p5-english:grammar-tricky-rules"
+     },
+     {
+      "n": 2,
+      "marks": 1,
+      "topic": "Grammar: question tags",
+      "slug": "p5-english:grammar-tricky-rules"
+     },
+     {
+      "n": 3,
+      "marks": 1,
+      "topic": "Grammar: past continuous tense",
+      "slug": "p5-english:grammar-tricky-rules"
+     },
+     {
+      "n": 4,
+      "marks": 1,
+      "topic": "Grammar: relative pronouns",
+      "slug": "p5-english:grammar-tricky-rules"
+     },
+     {
+      "n": 5,
+      "marks": 1,
+      "topic": "Grammar: quantifiers",
+      "slug": "p5-english:grammar-tricky-rules"
+     },
+     {
+      "n": 6,
+      "marks": 1,
+      "topic": "Grammar: subject–verb agreement",
+      "slug": "p5-english:grammar-tricky-rules"
+     },
+     {
+      "n": 7,
+      "marks": 1,
+      "topic": "Grammar: prepositions",
+      "slug": "p5-english:grammar-tricky-rules"
+     },
+     {
+      "n": 8,
+      "marks": 1,
+      "topic": "Grammar: connectors",
+      "slug": "p5-english:grammar-tricky-rules"
+     },
+     {
+      "n": 9,
+      "marks": 1,
+      "topic": "Grammar: passive voice",
+      "slug": "p5-english:grammar-tricky-rules"
+     },
+     {
+      "n": 10,
+      "marks": 1,
+      "topic": "Grammar: reported speech",
+      "slug": "p5-english:grammar-tricky-rules"
+     },
+     {
+      "n": 11,
+      "marks": 1,
+      "topic": "Vocabulary",
+      "slug": "p5-english:comprehension-inference"
+     },
+     {
+      "n": 12,
+      "marks": 1,
+      "topic": "Vocabulary",
+      "slug": "p5-english:comprehension-inference"
+     },
+     {
+      "n": 13,
+      "marks": 1,
+      "topic": "Vocabulary",
+      "slug": "p5-english:comprehension-inference"
+     },
+     {
+      "n": 14,
+      "marks": 1,
+      "topic": "Vocabulary",
+      "slug": "p5-english:comprehension-inference"
+     },
+     {
+      "n": 15,
+      "marks": 1,
+      "topic": "Vocabulary",
+      "slug": "p5-english:comprehension-inference"
+     },
+     {
+      "n": 16,
+      "marks": 1,
+      "topic": "Vocabulary cloze",
+      "slug": "p5-english:cloze-passages"
+     },
+     {
+      "n": 17,
+      "marks": 1,
+      "topic": "Vocabulary cloze",
+      "slug": "p5-english:cloze-passages"
+     },
+     {
+      "n": 18,
+      "marks": 1,
+      "topic": "Vocabulary cloze",
+      "slug": "p5-english:cloze-passages"
+     },
+     {
+      "n": 19,
+      "marks": 1,
+      "topic": "Vocabulary cloze",
+      "slug": "p5-english:cloze-passages"
+     },
+     {
+      "n": 20,
+      "marks": 1,
+      "topic": "Vocabulary cloze",
+      "slug": "p5-english:cloze-passages"
+     },
+     {
+      "n": 21,
+      "marks": 1,
+      "topic": "Visual text: purpose",
+      "slug": "p5-english:comprehension-inference"
+     },
+     {
+      "n": 22,
+      "marks": 1,
+      "topic": "Visual text: using both texts",
+      "slug": "p5-english:comprehension-inference"
+     },
+     {
+      "n": 23,
+      "marks": 1,
+      "topic": "Visual text: using both texts",
+      "slug": "p5-english:comprehension-inference"
+     },
+     {
+      "n": 24,
+      "marks": 1,
+      "topic": "Visual text: using both texts",
+      "slug": "p5-english:comprehension-inference"
+     },
+     {
+      "n": 25,
+      "marks": 1,
+      "topic": "Visual text: using both texts",
+      "slug": "p5-english:comprehension-inference"
+     },
+     {
+      "n": 26,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p5-english:grammar-tricky-rules"
+     },
+     {
+      "n": 27,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p5-english:grammar-tricky-rules"
+     },
+     {
+      "n": 28,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p5-english:grammar-tricky-rules"
+     },
+     {
+      "n": 29,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p5-english:grammar-tricky-rules"
+     },
+     {
+      "n": 30,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p5-english:grammar-tricky-rules"
+     },
+     {
+      "n": 31,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p5-english:grammar-tricky-rules"
+     },
+     {
+      "n": 32,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p5-english:grammar-tricky-rules"
+     },
+     {
+      "n": 33,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p5-english:grammar-tricky-rules"
+     },
+     {
+      "n": 34,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p5-english:grammar-tricky-rules"
+     },
+     {
+      "n": 35,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p5-english:grammar-tricky-rules"
+     },
+     {
+      "n": 36,
+      "marks": 1,
+      "topic": "Editing: spelling",
+      "slug": "p5-english:grammar-tricky-rules"
+     },
+     {
+      "n": 37,
+      "marks": 1,
+      "topic": "Editing: grammar",
+      "slug": "p5-english:grammar-tricky-rules"
+     },
+     {
+      "n": 38,
+      "marks": 1,
+      "topic": "Editing: grammar",
+      "slug": "p5-english:grammar-tricky-rules"
+     },
+     {
+      "n": 39,
+      "marks": 1,
+      "topic": "Editing: spelling",
+      "slug": "p5-english:grammar-tricky-rules"
+     },
+     {
+      "n": 40,
+      "marks": 1,
+      "topic": "Editing: grammar",
+      "slug": "p5-english:grammar-tricky-rules"
+     },
+     {
+      "n": 41,
+      "marks": 1,
+      "topic": "Editing: spelling",
+      "slug": "p5-english:grammar-tricky-rules"
+     },
+     {
+      "n": 42,
+      "marks": 1,
+      "topic": "Editing: grammar",
+      "slug": "p5-english:grammar-tricky-rules"
+     },
+     {
+      "n": 43,
+      "marks": 1,
+      "topic": "Editing: spelling",
+      "slug": "p5-english:grammar-tricky-rules"
+     },
+     {
+      "n": 44,
+      "marks": 1,
+      "topic": "Editing: grammar",
+      "slug": "p5-english:grammar-tricky-rules"
+     },
+     {
+      "n": 45,
+      "marks": 1,
+      "topic": "Editing: spelling",
+      "slug": "p5-english:grammar-tricky-rules"
+     },
+     {
+      "n": 46,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p5-english:cloze-passages"
+     },
+     {
+      "n": 47,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p5-english:cloze-passages"
+     },
+     {
+      "n": 48,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p5-english:cloze-passages"
+     },
+     {
+      "n": 49,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p5-english:cloze-passages"
+     },
+     {
+      "n": 50,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p5-english:cloze-passages"
+     },
+     {
+      "n": 51,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p5-english:cloze-passages"
+     },
+     {
+      "n": 52,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p5-english:cloze-passages"
+     },
+     {
+      "n": 53,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p5-english:cloze-passages"
+     },
+     {
+      "n": 54,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p5-english:cloze-passages"
+     },
+     {
+      "n": 55,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p5-english:cloze-passages"
+     },
+     {
+      "n": 56,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p5-english:cloze-passages"
+     },
+     {
+      "n": 57,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p5-english:cloze-passages"
+     },
+     {
+      "n": 58,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p5-english:cloze-passages"
+     },
+     {
+      "n": 59,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p5-english:cloze-passages"
+     },
+     {
+      "n": 60,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p5-english:cloze-passages"
+     },
+     {
+      "n": 61,
+      "marks": 2,
+      "topic": "Synthesis and transformation",
+      "slug": "p5-english:synthesis-transformation"
+     },
+     {
+      "n": 62,
+      "marks": 2,
+      "topic": "Synthesis and transformation",
+      "slug": "p5-english:synthesis-transformation"
+     },
+     {
+      "n": 63,
+      "marks": 2,
+      "topic": "Synthesis and transformation",
+      "slug": "p5-english:synthesis-transformation"
+     },
+     {
+      "n": 64,
+      "marks": 2,
+      "topic": "Synthesis and transformation",
+      "slug": "p5-english:synthesis-transformation"
+     },
+     {
+      "n": 65,
+      "marks": 2,
+      "topic": "Synthesis and transformation",
+      "slug": "p5-english:synthesis-transformation"
+     },
+     {
+      "n": 66,
+      "marks": 2,
+      "topic": "Comprehension: literal",
+      "slug": "p5-english:comprehension-inference"
+     },
+     {
+      "n": 67,
+      "marks": 2,
+      "topic": "Comprehension: literal",
+      "slug": "p5-english:comprehension-inference"
+     },
+     {
+      "n": 68,
+      "marks": 1,
+      "topic": "Comprehension: inference",
+      "slug": "p5-english:comprehension-inference"
+     },
+     {
+      "n": 69,
+      "marks": 2,
+      "topic": "Comprehension: inference",
+      "slug": "p5-english:comprehension-inference"
+     },
+     {
+      "n": 70,
+      "marks": 2,
+      "topic": "Comprehension: inference",
+      "slug": "p5-english:comprehension-inference"
+     },
+     {
+      "n": 71,
+      "marks": 1,
+      "topic": "Comprehension: vocabulary in context",
+      "slug": "p5-english:comprehension-inference"
+     },
+     {
+      "n": 72,
+      "marks": 3,
+      "topic": "Comprehension: feelings and evidence",
+      "slug": "p5-english:comprehension-inference"
+     },
+     {
+      "n": 73,
+      "marks": 2,
+      "topic": "Comprehension: true or false with reasons",
+      "slug": "p5-english:comprehension-inference"
+     },
+     {
+      "n": 74,
+      "marks": 2,
+      "topic": "Comprehension: inference",
+      "slug": "p5-english:comprehension-inference"
+     },
+     {
+      "n": 75,
+      "marks": 3,
+      "topic": "Comprehension: inference",
+      "slug": "p5-english:comprehension-inference"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Paper 2",
+    "n": "21–25",
+    "topic": "Visual text comprehension (two texts)",
+    "block": true,
+    "fig": "<svg class=\"fig\" viewBox=\"0 0 640 450\" width=\"150mm\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><rect x=\"2\" y=\"2\" width=\"636\" height=\"446\" rx=\"14\" fill=\"#eef6ff\" stroke=\"#111\" stroke-width=\"2\"/><text x=\"320\" y=\"46\" text-anchor=\"middle\" font-size=\"32\" fill=\"#1d4ed8\" font-weight=\"800\" >LAKESIDE KAYAK FUN DAY</text><text x=\"320\" y=\"74\" text-anchor=\"middle\" font-size=\"16\" fill=\"#111\" font-weight=\"700\" >Saturday, 14 June · 8 am to 12 noon · Lakeside Water Sports Centre</text><rect x=\"30\" y=\"92\" width=\"580\" height=\"210\" rx=\"10\" fill=\"#fff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><text x=\"50\" y=\"120\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"800\" >Activity</text><text x=\"255\" y=\"120\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"800\" >Ages</text><text x=\"345\" y=\"120\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"800\" >Time</text><text x=\"510\" y=\"120\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"800\" >Price</text><line x1=\"40\" y1=\"130\" x2=\"600\" y2=\"130\" stroke=\"#1d4ed8\"/><text x=\"50\" y=\"160\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >Kayak Taster (30 min)</text><text x=\"255\" y=\"160\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >8 and up</text><text x=\"345\" y=\"160\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >8 am, 9 am or 10 am</text><text x=\"510\" y=\"160\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >$10</text><text x=\"50\" y=\"200\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >Paddle Race</text><text x=\"255\" y=\"200\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >10 to 14</text><text x=\"345\" y=\"200\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >11 am</text><text x=\"510\" y=\"200\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >$5</text><text x=\"50\" y=\"240\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >Raft Building</text><text x=\"255\" y=\"240\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >6 and up</text><text x=\"345\" y=\"240\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >all morning</text><text x=\"510\" y=\"240\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"700\" >FREE</text><text x=\"50\" y=\"280\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >Water Safety Talk</text><text x=\"255\" y=\"280\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >all</text><text x=\"345\" y=\"280\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >8.30 am</text><text x=\"510\" y=\"280\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"700\" >FREE</text><text x=\"320\" y=\"336\" text-anchor=\"middle\" font-size=\"16\" fill=\"#b45309\" font-weight=\"800\" >Kayak Taster: $2 off with a student card!</text><text x=\"320\" y=\"366\" text-anchor=\"middle\" font-size=\"14.5\" fill=\"#111\" font-weight=\"700\" >Children under 12 must have an adult with them on the water.</text><text x=\"320\" y=\"392\" text-anchor=\"middle\" font-size=\"14.5\" fill=\"#111\" font-weight=\"400\" >If there is lightning, all water activities will stop.</text><text x=\"320\" y=\"428\" text-anchor=\"middle\" font-size=\"17\" fill=\"#1d4ed8\" font-weight=\"700\" font-style=\"italic\">Make a splash with the whole family this June!</text></svg>",
+    "text": "Study Text 1 (the poster) and Text 2 (the email), then answer the questions.<div class=\"stim\" style=\"font-size:10.4pt\"><h4>Text 2</h4>\n<p style=\"margin:0 0 2mm\"><b>From:</b> Farid &nbsp;&nbsp;<b>To:</b> Hana</p>\n<p style=\"margin:0 0 2mm\">Hi Hana! My mum says she can take us to the Kayak Fun Day. She will join us on the water too, so you don’t have to worry about the age rule. 😊</p>\n<p style=\"margin:0 0 2mm\">The bad news is that we must leave by 10.15 am because of Grandma’s birthday lunch. I’ll bring my student card, but you left yours in school, right? Mum says she will pay for both of us.</p>\n<p style=\"margin:0\">Farid (12, the better paddler 😜)</p></div>",
+    "parts": [
+     {
+      "label": "(21)",
+      "text": "What is the main purpose of Text 1?<br>(1) to explain how to build a raft &nbsp; (2) to report on a race that has ended &nbsp; (3) to encourage families to take part in the event &nbsp; (4) to warn people about lightning",
+      "marks": 1,
+      "ans": "(3) to encourage families to take part in the event",
+      "work": "It gives the date, activities and prices, and ends with “Make a splash with the whole family”."
+     },
+     {
+      "label": "(22)",
+      "text": "Which activity will Farid and Hana NOT be able to join?<br>(1) Paddle Race &nbsp; (2) Raft Building &nbsp; (3) Kayak Taster &nbsp; (4) Water Safety Talk",
+      "marks": 1,
+      "ans": "(1) Paddle Race",
+      "work": "They must leave by 10.15 am, and the Paddle Race starts at 11 am."
+     },
+     {
+      "label": "(23)",
+      "text": "What is the latest Kayak Taster session they can join?<br>(1) 8 am &nbsp; (2) 10 am &nbsp; (3) 8.30 am &nbsp; (4) 9 am",
+      "marks": 1,
+      "ans": "(4) 9 am",
+      "work": "The 10 am session ends at 10.30 am, after they must leave. The 9 am session ends at 9.30 am."
+     },
+     {
+      "label": "(24)",
+      "text": "How much will Farid’s mother pay for both children’s Kayak Taster places?<br>(1) $20 &nbsp; (2) $18 &nbsp; (3) $16 &nbsp; (4) $10",
+      "marks": 1,
+      "ans": "(2) $18",
+      "work": "Farid has his student card ($8); Hana does not ($10): $8 + $10 = $18."
+     },
+     {
+      "label": "(25)",
+      "text": "Why is it important that Farid’s mother goes on the water with them?<br>(1) Farid cannot swim. &nbsp; (2) Hana is under 12. &nbsp; (3) The kayaks are for adults only. &nbsp; (4) It might rain.",
+      "marks": 1,
+      "ans": "(2) Hana is under 12.",
+      "work": "Farid tells Hana she does not have to worry about the age rule because his mum will be on the water, so Hana must be under 12. Text 1 says children under 12 must have an adult with them on the water."
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": "61–65",
+    "topic": "Synthesis and transformation",
+    "block": true,
+    "fig": "",
+    "text": "Rewrite the given sentence(s) using the word(s) provided. Your answer must be one sentence and the meaning must stay the same.",
+    "parts": [
+     {
+      "label": "(61)",
+      "text": "Mary was ill. She still went to school.<br><i>Although … </i>",
+      "marks": 2,
+      "ans": "Although Mary was ill, she still went to school.",
+      "work": ""
+     },
+     {
+      "label": "(62)",
+      "text": "The box was very heavy. Tom could not lift it.<br><i>The box was too … </i>",
+      "marks": 2,
+      "ans": "The box was too heavy for Tom to lift.",
+      "work": ""
+     },
+     {
+      "label": "(63)",
+      "text": "“I will help you with your project,” Ali said to me.<br><i>Ali told me that … </i>",
+      "marks": 2,
+      "ans": "Ali told me that he would help me with my project.",
+      "work": ""
+     },
+     {
+      "label": "(64)",
+      "text": "The cat is sleeping on the sofa. It is black.<br><i>The cat which … is black.</i>",
+      "marks": 2,
+      "ans": "The cat which is sleeping on the sofa is black.",
+      "work": ""
+     },
+     {
+      "label": "(65)",
+      "text": "Jane did not study hard. She failed the test.<br><i>If Jane had … </i>",
+      "marks": 2,
+      "ans": "If Jane had studied hard, she would not have failed the test. <i>(Accept: … she would have passed the test.)</i>",
+      "work": ""
+     }
+    ]
+   },
+   {
+    "paper": "Paper 1",
+    "n": "SW",
+    "topic": "Situational writing",
+    "block": true,
+    "fig": "<svg class=\"fig\" viewBox=\"0 0 620 330\" width=\"150mm\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><rect x=\"2\" y=\"2\" width=\"616\" height=\"326\" rx=\"14\" fill=\"#eef9f3\" stroke=\"#111\" stroke-width=\"2\"/><text x=\"310\" y=\"48\" text-anchor=\"middle\" font-size=\"30\" fill=\"#15803d\" font-weight=\"800\" >GREEN WEEK RECYCLING CHALLENGE</text><text x=\"310\" y=\"80\" text-anchor=\"middle\" font-size=\"18\" fill=\"#111\" font-weight=\"600\" font-style=\"italic\">Which class can collect the most?</text><text x=\"310\" y=\"114\" text-anchor=\"middle\" font-size=\"17\" fill=\"#111\" font-weight=\"700\" >Monday 3 to Friday 7 November · Collection point: the canteen</text><rect x=\"50\" y=\"134\" width=\"520\" height=\"124\" rx=\"10\" fill=\"#fff\" stroke=\"#15803d\" stroke-width=\"1.5\"/><text x=\"70\" y=\"162\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >1.  Bring clean paper, plastic bottles and drink cans.</text><text x=\"70\" y=\"190\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >2.  Each class’s items are weighed at 2 pm every day.</text><text x=\"70\" y=\"218\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >3.  The class that collects the most wins a class party!</text><text x=\"70\" y=\"246\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >4.  All items go to Bright Recycling Pte Ltd on Friday.</text><text x=\"310\" y=\"292\" text-anchor=\"middle\" font-size=\"13.5\" fill=\"#333\" font-weight=\"400\" >Organised by the Environment Club · Questions? See Mr Ho (Science Room 2)</text></svg>",
+    "text": "<p>Your school held a Green Week Recycling Challenge. Your form teacher, Mrs Rahman, was away on a course that week and has asked the class how it went. You are the class monitor.</p>\n<p>Write an email to Mrs Rahman. Use the poster and your notes above. In your email, you should:</p>\n<ul><li>tell her when the challenge was held and what pupils could bring,</li>\n<li>tell her how your class did,</li>\n<li>describe one problem and how it was solved,</li>\n<li>tell her what happened to all the items collected, and</li>\n<li><b>suggest one way the school could get more pupils to recycle</b> (this is your own idea and is not in the poster or notes).</li></ul>\n<p>You are to write in complete sentences. Your answer will be marked for task fulfilment, and for language and organisation.</p>",
+    "parts": [
+     {
+      "label": "",
+      "text": "Write the email.",
+      "marks": 14,
+      "ans": "See the marking guide and model answer.",
+      "work": "<b>Task fulfilment:</b> all five points covered: (1) Monday 3 to Friday 7 November; clean paper, plastic bottles and drink cans; (2) 86 kg, second place (5 Courage won with 92 kg); (3) problem: bottles with drinks left in them made the floor sticky; solution: “Rinse first!” sign and a basin of water; (4) 640 kg collected and sent to Bright Recycling Pte Ltd on Friday; (5) a sensible idea of the pupil’s own. <b>Language and organisation:</b> polite, respectful tone for a teacher; clear paragraphs; correct past tense; a suitable subject line, greeting and closing.<br><br><b>Model answer:</b><br><b>Subject:</b> How our class did in the Green Week Recycling Challenge<br><br>Dear Mrs Rahman,<br><br>\nI hope your course went well. I am writing to tell you about the Green Week Recycling Challenge, which was held from Monday, 3 November, to Friday, 7 November. Pupils could bring clean paper, plastic bottles and drink cans to the collection point in the canteen.<br><br>\nOur class did very well. We collected 86 kg of items and came in second. 5 Courage won the class party with 92 kg.<br><br>\nThere was one problem. Some pupils brought bottles that still had drinks in them, so the canteen floor became sticky. We solved this by putting up a “Rinse first!” sign and placing a basin of water at the collection point.<br><br>\nAltogether, the school collected 640 kg of items. On Friday, everything was sent to Bright Recycling Pte Ltd.<br><br>\nI think the school could get more pupils to recycle by putting recycling bins in every classroom all year round, not just during Green Week.<br><br>\nThank you, and we look forward to seeing you back in class.<br><br>Yours sincerely,<br>Daniel<br>Class monitor, 5 Kindness<br><br>"
+     }
+    ]
+   }
+  ]
+ },
+ "p4-maths": {
+  "papers": [
+   {
+    "name": "Paper 1",
+    "title": "Booklets A and B",
+    "dur": "1 hour",
+    "marks": 50,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 1,
+      "topic": "Whole numbers: place value",
+      "slug": "p4-maths:whole-numbers"
+     },
+     {
+      "n": 2,
+      "marks": 1,
+      "topic": "Whole numbers: rounding",
+      "slug": "p4-maths:whole-numbers"
+     },
+     {
+      "n": 3,
+      "marks": 1,
+      "topic": "Factors",
+      "slug": "p4-maths:factors-multiples"
+     },
+     {
+      "n": 4,
+      "marks": 1,
+      "topic": "Multiples",
+      "slug": "p4-maths:factors-multiples"
+     },
+     {
+      "n": 5,
+      "marks": 1,
+      "topic": "Fractions",
+      "slug": "p4-maths:fractions"
+     },
+     {
+      "n": 6,
+      "marks": 1,
+      "topic": "Decimals",
+      "slug": "p4-maths:decimals"
+     },
+     {
+      "n": 7,
+      "marks": 1,
+      "topic": "Decimals: place value",
+      "slug": "p4-maths:decimals"
+     },
+     {
+      "n": 8,
+      "marks": 1,
+      "topic": "Angles",
+      "slug": "p4-maths:angles"
+     },
+     {
+      "n": 9,
+      "marks": 1,
+      "topic": "Symmetry",
+      "slug": "p4-maths:symmetry"
+     },
+     {
+      "n": 10,
+      "marks": 1,
+      "topic": "Whole numbers",
+      "slug": "p4-maths:whole-numbers"
+     },
+     {
+      "n": 11,
+      "marks": 2,
+      "topic": "Fractions",
+      "slug": "p4-maths:fractions"
+     },
+     {
+      "n": 12,
+      "marks": 2,
+      "topic": "Fraction of a set",
+      "slug": "p4-maths:fractions"
+     },
+     {
+      "n": 13,
+      "marks": 2,
+      "topic": "Area and perimeter",
+      "slug": "p4-maths:area-perimeter"
+     },
+     {
+      "n": 14,
+      "marks": 2,
+      "topic": "Decimals",
+      "slug": "p4-maths:decimals"
+     },
+     {
+      "n": 15,
+      "marks": 2,
+      "topic": "Decimals",
+      "slug": "p4-maths:decimals"
+     },
+     {
+      "n": 16,
+      "marks": 2,
+      "topic": "Angles: turns",
+      "slug": "p4-maths:angles"
+     },
+     {
+      "n": 17,
+      "marks": 2,
+      "topic": "Multiplication",
+      "slug": "p4-maths:whole-numbers"
+     },
+     {
+      "n": 18,
+      "marks": 2,
+      "topic": "Division",
+      "slug": "p4-maths:whole-numbers"
+     },
+     {
+      "n": 19,
+      "marks": 2,
+      "topic": "Multiplication",
+      "slug": "p4-maths:whole-numbers"
+     },
+     {
+      "n": 20,
+      "marks": 2,
+      "topic": "Subtraction",
+      "slug": "p4-maths:whole-numbers"
+     },
+     {
+      "n": 21,
+      "marks": 2,
+      "topic": "Factors",
+      "slug": "p4-maths:factors-multiples"
+     },
+     {
+      "n": 22,
+      "marks": 2,
+      "topic": "Fractions",
+      "slug": "p4-maths:fractions"
+     },
+     {
+      "n": 23,
+      "marks": 2,
+      "topic": "Fractions",
+      "slug": "p4-maths:fractions"
+     },
+     {
+      "n": 24,
+      "marks": 2,
+      "topic": "Decimals and fractions",
+      "slug": "p4-maths:decimals"
+     },
+     {
+      "n": 25,
+      "marks": 2,
+      "topic": "Decimals: rounding",
+      "slug": "p4-maths:decimals"
+     },
+     {
+      "n": 26,
+      "marks": 2,
+      "topic": "Fraction of a set",
+      "slug": "p4-maths:fractions"
+     },
+     {
+      "n": 27,
+      "marks": 2,
+      "topic": "Squares",
+      "slug": "p4-maths:rectangles-squares"
+     },
+     {
+      "n": 28,
+      "marks": 2,
+      "topic": "Decimals: measurement",
+      "slug": "p4-maths:decimals"
+     },
+     {
+      "n": 29,
+      "marks": 2,
+      "topic": "Multiples",
+      "slug": "p4-maths:factors-multiples"
+     },
+     {
+      "n": 30,
+      "marks": 2,
+      "topic": "Angles: 8-point compass",
+      "slug": "p4-maths:angles"
+     }
+    ]
+   },
+   {
+    "name": "Paper 2",
+    "title": "Short-answer and Structured Questions",
+    "dur": "1 hour 15 minutes",
+    "marks": 50,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 2,
+      "topic": "Whole numbers",
+      "slug": "p4-maths:whole-numbers"
+     },
+     {
+      "n": 2,
+      "marks": 2,
+      "topic": "Decimals",
+      "slug": "p4-maths:decimals"
+     },
+     {
+      "n": 3,
+      "marks": 2,
+      "topic": "Fraction of a set",
+      "slug": "p4-maths:fractions"
+     },
+     {
+      "n": 4,
+      "marks": 2,
+      "topic": "Money",
+      "slug": "p4-maths:decimals"
+     },
+     {
+      "n": 5,
+      "marks": 2,
+      "topic": "Area",
+      "slug": "p4-maths:area-perimeter"
+     },
+     {
+      "n": 6,
+      "marks": 4,
+      "topic": "Word problems: models",
+      "slug": "p4-maths:word-problems-models"
+     },
+     {
+      "n": 7,
+      "marks": 3,
+      "topic": "Fractions: word problem",
+      "slug": "p4-maths:fractions"
+     },
+     {
+      "n": 8,
+      "marks": 4,
+      "topic": "Tables",
+      "slug": "p4-maths:tables-line-graphs"
+     },
+     {
+      "n": 9,
+      "marks": 4,
+      "topic": "Decimals",
+      "slug": "p4-maths:decimals"
+     },
+     {
+      "n": 10,
+      "marks": 4,
+      "topic": "Area and perimeter",
+      "slug": "p4-maths:area-perimeter"
+     },
+     {
+      "n": 11,
+      "marks": 4,
+      "topic": "Multiples",
+      "slug": "p4-maths:factors-multiples"
+     },
+     {
+      "n": 12,
+      "marks": 4,
+      "topic": "Word problems: models",
+      "slug": "p4-maths:word-problems-models"
+     },
+     {
+      "n": 13,
+      "marks": 4,
+      "topic": "Angles: 8-point compass",
+      "slug": "p4-maths:angles"
+     },
+     {
+      "n": 14,
+      "marks": 5,
+      "topic": "Fractions: word problem",
+      "slug": "p4-maths:fractions"
+     },
+     {
+      "n": 15,
+      "marks": 4,
+      "topic": "Division with remainder",
+      "slug": "p4-maths:whole-numbers"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Paper 1",
+    "n": 13,
+    "topic": "Area and perimeter",
+    "fig": "",
+    "block": true,
+    "text": "<p>A rectangle has a perimeter of 30 cm. Its length is 9 cm. What is its area?</p><p><b>(1)</b>&nbsp; 54 cm²<br><b>(2)</b>&nbsp; 81 cm²<br><b>(3)</b>&nbsp; 270 cm²<br><b>(4)</b>&nbsp; 21 cm²</p>",
+    "parts": [
+     {
+      "label": "",
+      "text": "Choose (1), (2), (3) or (4).",
+      "marks": 2,
+      "ans": "(1) 54 cm²",
+      "work": "Length + breadth = 15 cm, so breadth = 6 cm; 9 × 6 = 54 cm²"
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": 10,
+    "topic": "Area and perimeter",
+    "fig": "<svg class=\"fig\" viewBox=\"0 0 380 260\" width=\"72mm\" height=\"49.3mm\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\" font-size=\"13\" stroke-linecap=\"round\"><polygon points=\"40.0,30.0 200.0,30.0 200.0,110.0 320.0,110.0 320.0,230.0 40.0,230.0\" fill=\"#e8effc\" stroke=\"#111\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><text x=\"120.0\" y=\"22.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\">8 cm</text><text x=\"180.0\" y=\"250.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\">14 cm</text><text x=\"14.0\" y=\"135.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\">10 cm</text><text x=\"346.0\" y=\"175.0\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\">6 cm</text></svg>",
+    "block": true,
+    "text": "The figure is made up of two rectangles. All the corners are right angles. (The figure is not drawn to scale.)",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Find the perimeter of the figure.",
+      "marks": 2,
+      "ans": "48 cm",
+      "work": "Missing sides: 14 − 8 = 6 cm and 10 − 6 = 4 cm [M1]; 8 + 4 + 6 + 6 + 14 + 10"
+     },
+     {
+      "label": "(b)",
+      "text": "Find the area of the figure.",
+      "marks": 2,
+      "ans": "116 cm²",
+      "work": "14 × 10 = 140 [M1]; 140 − 6 × 4"
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": 14,
+    "topic": "Fractions: word problem",
+    "fig": "",
+    "block": true,
+    "text": "A tank was <span class=\"fr\"><span>3</span><span>4</span></span> full of water. After 18 ℓ of water was used, the tank was <span class=\"fr\"><span>1</span><span>2</span></span> full.",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "What fraction of the tank was used?",
+      "marks": 1,
+      "ans": "<span class=\"fr\"><span>1</span><span>4</span></span>",
+      "work": "<span class=\"fr\"><span>3</span><span>4</span></span> − <span class=\"fr\"><span>1</span><span>2</span></span>"
+     },
+     {
+      "label": "(b)",
+      "text": "How much water can the tank hold when it is full?",
+      "marks": 2,
+      "ans": "72 ℓ",
+      "work": "<span class=\"fr\"><span>1</span><span>4</span></span> of the tank = 18 ℓ [M1]; 18 × 4"
+     },
+     {
+      "label": "(c)",
+      "text": "How much more water is needed to fill the tank now?",
+      "marks": 2,
+      "ans": "36 ℓ",
+      "work": "<span class=\"fr\"><span>1</span><span>2</span></span> of 72 ℓ [M1]"
+     }
+    ]
+   }
+  ]
+ },
+ "p4-science": {
+  "papers": [
+   {
+    "name": "Booklets A and B",
+    "title": "Multiple-choice and Structured Questions",
+    "dur": "1 hour 45 minutes",
+    "marks": 100,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 2,
+      "topic": "Matter",
+      "slug": "p4-science:matter"
+     },
+     {
+      "n": 2,
+      "marks": 2,
+      "topic": "States of matter",
+      "slug": "p4-science:matter"
+     },
+     {
+      "n": 3,
+      "marks": 2,
+      "topic": "Matter",
+      "slug": "p4-science:matter"
+     },
+     {
+      "n": 4,
+      "marks": 2,
+      "topic": "States of matter",
+      "slug": "p4-science:matter"
+     },
+     {
+      "n": 5,
+      "marks": 2,
+      "topic": "Matter",
+      "slug": "p4-science:matter"
+     },
+     {
+      "n": 6,
+      "marks": 2,
+      "topic": "Heat and temperature",
+      "slug": "p4-science:heat-temperature"
+     },
+     {
+      "n": 7,
+      "marks": 2,
+      "topic": "Heat flow",
+      "slug": "p4-science:heat-temperature"
+     },
+     {
+      "n": 8,
+      "marks": 2,
+      "topic": "Conductors of heat",
+      "slug": "p4-science:heat-temperature"
+     },
+     {
+      "n": 9,
+      "marks": 2,
+      "topic": "Conductors of heat",
+      "slug": "p4-science:heat-temperature"
+     },
+     {
+      "n": 10,
+      "marks": 2,
+      "topic": "Expansion",
+      "slug": "p4-science:heat-temperature"
+     },
+     {
+      "n": 11,
+      "marks": 2,
+      "topic": "Expansion",
+      "slug": "p4-science:heat-temperature"
+     },
+     {
+      "n": 12,
+      "marks": 2,
+      "topic": "Light",
+      "slug": "p4-science:light-shadows"
+     },
+     {
+      "n": 13,
+      "marks": 2,
+      "topic": "Shadows",
+      "slug": "p4-science:light-shadows"
+     },
+     {
+      "n": 14,
+      "marks": 2,
+      "topic": "Light",
+      "slug": "p4-science:light-shadows"
+     },
+     {
+      "n": 15,
+      "marks": 2,
+      "topic": "Shadows",
+      "slug": "p4-science:light-shadows"
+     },
+     {
+      "n": 16,
+      "marks": 2,
+      "topic": "Plant parts",
+      "slug": "p4-science:plant-parts-functions"
+     },
+     {
+      "n": 17,
+      "marks": 2,
+      "topic": "Plant parts",
+      "slug": "p4-science:plant-parts-functions"
+     },
+     {
+      "n": 18,
+      "marks": 2,
+      "topic": "Plant parts",
+      "slug": "p4-science:plant-parts-functions"
+     },
+     {
+      "n": 19,
+      "marks": 2,
+      "topic": "Plant parts",
+      "slug": "p4-science:plant-parts-functions"
+     },
+     {
+      "n": 20,
+      "marks": 2,
+      "topic": "Digestive system",
+      "slug": "p4-science:digestive-system"
+     },
+     {
+      "n": 21,
+      "marks": 2,
+      "topic": "Digestive system",
+      "slug": "p4-science:digestive-system"
+     },
+     {
+      "n": 22,
+      "marks": 2,
+      "topic": "Digestive system",
+      "slug": "p4-science:digestive-system"
+     },
+     {
+      "n": 23,
+      "marks": 2,
+      "topic": "Digestive system",
+      "slug": "p4-science:digestive-system"
+     },
+     {
+      "n": 24,
+      "marks": 2,
+      "topic": "Digestive system",
+      "slug": "p4-science:digestive-system"
+     },
+     {
+      "n": 25,
+      "marks": 2,
+      "topic": "Life cycles",
+      "slug": "p4-science:life-cycles"
+     },
+     {
+      "n": 26,
+      "marks": 2,
+      "topic": "Life cycles",
+      "slug": "p4-science:life-cycles"
+     },
+     {
+      "n": 27,
+      "marks": 2,
+      "topic": "Life cycles",
+      "slug": "p4-science:life-cycles"
+     },
+     {
+      "n": 28,
+      "marks": 2,
+      "topic": "Germination",
+      "slug": "p4-science:life-cycles"
+     },
+     {
+      "n": 29,
+      "marks": 2,
+      "topic": "Fair tests",
+      "slug": "p4-science:experiments-answering"
+     },
+     {
+      "n": 30,
+      "marks": 2,
+      "topic": "Shadows: data",
+      "slug": "p4-science:experiments-answering"
+     },
+     {
+      "n": 31,
+      "marks": 4,
+      "topic": "States of matter",
+      "slug": "p4-science:matter"
+     },
+     {
+      "n": 32,
+      "marks": 4,
+      "topic": "Heat: conductors",
+      "slug": "p4-science:heat-temperature"
+     },
+     {
+      "n": 33,
+      "marks": 4,
+      "topic": "Heat: expansion",
+      "slug": "p4-science:heat-temperature"
+     },
+     {
+      "n": 34,
+      "marks": 4,
+      "topic": "Light and shadows",
+      "slug": "p4-science:light-shadows"
+     },
+     {
+      "n": 35,
+      "marks": 4,
+      "topic": "Plant parts",
+      "slug": "p4-science:plant-parts-functions"
+     },
+     {
+      "n": 36,
+      "marks": 4,
+      "topic": "Digestive system",
+      "slug": "p4-science:digestive-system"
+     },
+     {
+      "n": 37,
+      "marks": 4,
+      "topic": "Life cycles",
+      "slug": "p4-science:life-cycles"
+     },
+     {
+      "n": 38,
+      "marks": 4,
+      "topic": "Germination",
+      "slug": "p4-science:life-cycles"
+     },
+     {
+      "n": 39,
+      "marks": 4,
+      "topic": "Heat: conductors",
+      "slug": "p4-science:heat-temperature"
+     },
+     {
+      "n": 40,
+      "marks": 4,
+      "topic": "Shadows and the sun",
+      "slug": "p4-science:light-shadows"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Booklets A and B",
+    "n": 30,
+    "topic": "Shadows: data",
+    "fig": "",
+    "block": true,
+    "text": "<p>Jia Hui changed the distance between a torch and a toy and measured the height of the shadow.<table class=\"dt\" style=\"border-collapse:collapse;margin:2mm 0;font-size:10pt\"><tr><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">distance of torch from toy (cm)</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">10</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">20</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">30</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">40</th></tr><tr><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">height of shadow (cm)</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">24</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">16</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">12</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">10</td></tr></table>What do the results show?</p><p><b>(1)</b>&nbsp; The shadow gets taller as the torch moves away.<br><b>(2)</b>&nbsp; The distance does not affect the shadow.<br><b>(3)</b>&nbsp; The shadow gets shorter as the torch moves away.<br><b>(4)</b>&nbsp; The shadow is always 10 cm tall.</p>",
+    "parts": [
+     {
+      "label": "",
+      "text": "Choose (1), (2), (3) or (4).",
+      "marks": 2,
+      "ans": "(3) The shadow gets shorter as the torch moves away.",
+      "work": "As the distance increases from 10 cm to 40 cm, the shadow decreases from 24 cm to 10 cm."
+     }
+    ]
+   },
+   {
+    "paper": "Booklets A and B",
+    "n": 33,
+    "topic": "Heat: expansion",
+    "fig": "",
+    "block": true,
+    "text": "A balloon was stretched over the mouth of an empty glass bottle. The bottle was placed in a basin of hot water and the balloon became bigger.",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Explain why the balloon became bigger.",
+      "marks": 2,
+      "ans": "The air in the bottle gained heat from the hot water; it expanded and moved into the balloon.",
+      "work": ""
+     },
+     {
+      "label": "(b)",
+      "text": "The bottle was then moved into a basin of ice water. What would happen to the balloon? Explain why.",
+      "marks": 2,
+      "ans": "The balloon would become smaller; the air lost heat and contracted.",
+      "work": ""
+     }
+    ]
+   },
+   {
+    "paper": "Booklets A and B",
+    "n": 39,
+    "topic": "Heat: conductors",
+    "fig": "",
+    "block": true,
+    "text": "Rods of copper, steel and glass of the same length and thickness were placed in hot water. A pin was stuck to the top of each rod with wax. The time taken for each pin to drop was recorded.<table class=\"dt\" style=\"border-collapse:collapse;margin:2mm 0;font-size:10pt\"><tr><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">rod</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">time for pin to drop (min)</th></tr><tr><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">copper</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">2</td></tr><tr><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">steel</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">5</td></tr><tr><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">glass</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">did not drop after 15 min</td></tr></table>",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Which material is the best conductor of heat?",
+      "marks": 1,
+      "ans": "Copper.",
+      "work": ""
+     },
+     {
+      "label": "(b)",
+      "text": "Explain how the results show this.",
+      "marks": 1,
+      "ans": "The pin on the copper rod dropped first, because the wax melted fastest.",
+      "work": ""
+     },
+     {
+      "label": "(c)",
+      "text": "Which material would be best for the base of a cooking pot? Give a reason.",
+      "marks": 1,
+      "ans": "Copper; it conducts heat quickly to the food.",
+      "work": "Both needed"
+     },
+     {
+      "label": "(d)",
+      "text": "Why did the pin on the glass rod not drop?",
+      "marks": 1,
+      "ans": "Glass is a poor conductor of heat, so not enough heat reached the wax to melt it.",
+      "work": ""
+     }
+    ]
+   }
+  ]
+ },
+ "p4-english": {
+  "papers": [
+   {
+    "name": "Paper 1",
+    "title": "Writing",
+    "dur": "1 hour 10 minutes",
+    "marks": 50,
+    "qs": [
+     {
+      "n": "SW",
+      "marks": 14,
+      "topic": "Situational writing: email to a classmate about the class Reading Corner (one point needs your own idea)",
+      "slug": "p4-english:composition-planning"
+     },
+     {
+      "n": "CW",
+      "marks": 36,
+      "topic": "Continuous writing: “something that was lost”, with three pictures (at least 150 words)",
+      "slug": "p4-english:composition-planning"
+     }
+    ]
+   },
+   {
+    "name": "Paper 2",
+    "title": "Language Use and Comprehension",
+    "dur": "1 hour 50 minutes",
+    "marks": 90,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 1,
+      "topic": "Grammar: subject–verb agreement",
+      "slug": "p4-english:grammar-tenses-agreement"
+     },
+     {
+      "n": 2,
+      "marks": 1,
+      "topic": "Grammar: articles",
+      "slug": "p4-english:grammar-tenses-agreement"
+     },
+     {
+      "n": 3,
+      "marks": 1,
+      "topic": "Grammar: simple present tense",
+      "slug": "p4-english:grammar-tenses-agreement"
+     },
+     {
+      "n": 4,
+      "marks": 1,
+      "topic": "Grammar: quantifiers",
+      "slug": "p4-english:grammar-tenses-agreement"
+     },
+     {
+      "n": 5,
+      "marks": 1,
+      "topic": "Grammar: comparatives",
+      "slug": "p4-english:grammar-tenses-agreement"
+     },
+     {
+      "n": 6,
+      "marks": 1,
+      "topic": "Grammar: subject–verb agreement",
+      "slug": "p4-english:grammar-tenses-agreement"
+     },
+     {
+      "n": 7,
+      "marks": 1,
+      "topic": "Grammar: prepositions",
+      "slug": "p4-english:grammar-tenses-agreement"
+     },
+     {
+      "n": 8,
+      "marks": 1,
+      "topic": "Grammar: connectors",
+      "slug": "p4-english:grammar-tenses-agreement"
+     },
+     {
+      "n": 9,
+      "marks": 1,
+      "topic": "Grammar: simple past tense",
+      "slug": "p4-english:grammar-tenses-agreement"
+     },
+     {
+      "n": 10,
+      "marks": 1,
+      "topic": "Grammar: pronouns",
+      "slug": "p4-english:grammar-tenses-agreement"
+     },
+     {
+      "n": 11,
+      "marks": 1,
+      "topic": "Vocabulary",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 12,
+      "marks": 1,
+      "topic": "Vocabulary",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 13,
+      "marks": 1,
+      "topic": "Vocabulary",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 14,
+      "marks": 1,
+      "topic": "Vocabulary",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 15,
+      "marks": 1,
+      "topic": "Vocabulary",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 16,
+      "marks": 1,
+      "topic": "Vocabulary cloze",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 17,
+      "marks": 1,
+      "topic": "Vocabulary cloze",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 18,
+      "marks": 1,
+      "topic": "Vocabulary cloze",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 19,
+      "marks": 1,
+      "topic": "Vocabulary cloze",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 20,
+      "marks": 1,
+      "topic": "Vocabulary cloze",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 21,
+      "marks": 1,
+      "topic": "Visual text: purpose",
+      "slug": "p4-english:comprehension-open-ended"
+     },
+     {
+      "n": 22,
+      "marks": 1,
+      "topic": "Visual text: using both texts",
+      "slug": "p4-english:comprehension-open-ended"
+     },
+     {
+      "n": 23,
+      "marks": 1,
+      "topic": "Visual text: using both texts",
+      "slug": "p4-english:comprehension-open-ended"
+     },
+     {
+      "n": 24,
+      "marks": 1,
+      "topic": "Visual text: using both texts",
+      "slug": "p4-english:comprehension-open-ended"
+     },
+     {
+      "n": 25,
+      "marks": 1,
+      "topic": "Visual text: using both texts",
+      "slug": "p4-english:comprehension-open-ended"
+     },
+     {
+      "n": 26,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p4-english:editing-spelling-grammar"
+     },
+     {
+      "n": 27,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p4-english:editing-spelling-grammar"
+     },
+     {
+      "n": 28,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p4-english:editing-spelling-grammar"
+     },
+     {
+      "n": 29,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p4-english:editing-spelling-grammar"
+     },
+     {
+      "n": 30,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p4-english:editing-spelling-grammar"
+     },
+     {
+      "n": 31,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p4-english:editing-spelling-grammar"
+     },
+     {
+      "n": 32,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p4-english:editing-spelling-grammar"
+     },
+     {
+      "n": 33,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p4-english:editing-spelling-grammar"
+     },
+     {
+      "n": 34,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p4-english:editing-spelling-grammar"
+     },
+     {
+      "n": 35,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p4-english:editing-spelling-grammar"
+     },
+     {
+      "n": 36,
+      "marks": 1,
+      "topic": "Editing: spelling",
+      "slug": "p4-english:editing-spelling-grammar"
+     },
+     {
+      "n": 37,
+      "marks": 1,
+      "topic": "Editing: grammar",
+      "slug": "p4-english:editing-spelling-grammar"
+     },
+     {
+      "n": 38,
+      "marks": 1,
+      "topic": "Editing: grammar",
+      "slug": "p4-english:editing-spelling-grammar"
+     },
+     {
+      "n": 39,
+      "marks": 1,
+      "topic": "Editing: spelling",
+      "slug": "p4-english:editing-spelling-grammar"
+     },
+     {
+      "n": 40,
+      "marks": 1,
+      "topic": "Editing: grammar",
+      "slug": "p4-english:editing-spelling-grammar"
+     },
+     {
+      "n": 41,
+      "marks": 1,
+      "topic": "Editing: grammar",
+      "slug": "p4-english:editing-spelling-grammar"
+     },
+     {
+      "n": 42,
+      "marks": 1,
+      "topic": "Editing: spelling",
+      "slug": "p4-english:editing-spelling-grammar"
+     },
+     {
+      "n": 43,
+      "marks": 1,
+      "topic": "Editing: grammar",
+      "slug": "p4-english:editing-spelling-grammar"
+     },
+     {
+      "n": 44,
+      "marks": 1,
+      "topic": "Editing: spelling",
+      "slug": "p4-english:editing-spelling-grammar"
+     },
+     {
+      "n": 45,
+      "marks": 1,
+      "topic": "Editing: spelling",
+      "slug": "p4-english:editing-spelling-grammar"
+     },
+     {
+      "n": 46,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 47,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 48,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 49,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 50,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 51,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 52,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 53,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 54,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 55,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 56,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 57,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 58,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 59,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 60,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p4-english:vocabulary-word-forms"
+     },
+     {
+      "n": 61,
+      "marks": 2,
+      "topic": "Synthesis and transformation",
+      "slug": "p4-english:grammar-tenses-agreement"
+     },
+     {
+      "n": 62,
+      "marks": 2,
+      "topic": "Synthesis and transformation",
+      "slug": "p4-english:grammar-tenses-agreement"
+     },
+     {
+      "n": 63,
+      "marks": 2,
+      "topic": "Synthesis and transformation",
+      "slug": "p4-english:grammar-tenses-agreement"
+     },
+     {
+      "n": 64,
+      "marks": 2,
+      "topic": "Synthesis and transformation",
+      "slug": "p4-english:grammar-tenses-agreement"
+     },
+     {
+      "n": 65,
+      "marks": 2,
+      "topic": "Synthesis and transformation",
+      "slug": "p4-english:grammar-tenses-agreement"
+     },
+     {
+      "n": 66,
+      "marks": 2,
+      "topic": "Comprehension: literal",
+      "slug": [
+       "Arif had been looking forward to the kite-flying festival for weeks. He and his grandfather had spent three Saturdays building a kite shaped like an eagle. It had brown paper wings, a long tail made of ribbons and two big yellow eyes that Arif had painted himself.",
+       "On the morning of the festival, the sky was clear and a strong breeze was blowing. “Perfect kite-flying weather,” Grandpa said with a smile.",
+       "When they reached the field, it was already crowded with families. Colourful kites of all shapes and sizes filled the sky. Arif quickly unrolled the string and ran across the grass. The eagle rose higher and higher until it was soaring above the other kites. Arif laughed with delight.",
+       "Suddenly, a gust of wind pulled the kite sideways. Its string got tangled with the string of a red dragon kite flown by a girl nearby. Both kites spun wildly and crashed onto the grass. When Arif reached his eagle, he saw that one of its wings was torn.",
+       "The girl, whose name was Lina, picked up her dragon. It was not damaged at all. “I’m so sorry,” she said. “I should have stood further away from you.”",
+       "Arif’s eyes filled with tears. He wanted to blame her, but he knew that it was just an accident. He kept quiet and stared at the torn wing.",
+       "Grandpa knelt beside him and examined the kite. Then he took a roll of tape and a pair of scissors out of his bag. “Every good kite-flyer is prepared,” he said with a wink. Lina offered to help. She held the wing steady while Grandpa taped it carefully.",
+       "Twenty minutes later, the eagle was flying again. It wobbled a little, but it stayed up in the air. This time, Arif and Lina flew their kites side by side, keeping a safe distance apart.",
+       "When it was time to go home, Lina waved goodbye. “See you at next year’s festival!” she called. Arif waved back. He realised that he had not only fixed his kite that day, but had also made a new friend."
+      ]
+     },
+     {
+      "n": 67,
+      "marks": 1,
+      "topic": "Comprehension: literal",
+      "slug": [
+       "Arif had been looking forward to the kite-flying festival for weeks. He and his grandfather had spent three Saturdays building a kite shaped like an eagle. It had brown paper wings, a long tail made of ribbons and two big yellow eyes that Arif had painted himself.",
+       "On the morning of the festival, the sky was clear and a strong breeze was blowing. “Perfect kite-flying weather,” Grandpa said with a smile.",
+       "When they reached the field, it was already crowded with families. Colourful kites of all shapes and sizes filled the sky. Arif quickly unrolled the string and ran across the grass. The eagle rose higher and higher until it was soaring above the other kites. Arif laughed with delight.",
+       "Suddenly, a gust of wind pulled the kite sideways. Its string got tangled with the string of a red dragon kite flown by a girl nearby. Both kites spun wildly and crashed onto the grass. When Arif reached his eagle, he saw that one of its wings was torn.",
+       "The girl, whose name was Lina, picked up her dragon. It was not damaged at all. “I’m so sorry,” she said. “I should have stood further away from you.”",
+       "Arif’s eyes filled with tears. He wanted to blame her, but he knew that it was just an accident. He kept quiet and stared at the torn wing.",
+       "Grandpa knelt beside him and examined the kite. Then he took a roll of tape and a pair of scissors out of his bag. “Every good kite-flyer is prepared,” he said with a wink. Lina offered to help. She held the wing steady while Grandpa taped it carefully.",
+       "Twenty minutes later, the eagle was flying again. It wobbled a little, but it stayed up in the air. This time, Arif and Lina flew their kites side by side, keeping a safe distance apart.",
+       "When it was time to go home, Lina waved goodbye. “See you at next year’s festival!” she called. Arif waved back. He realised that he had not only fixed his kite that day, but had also made a new friend."
+      ]
+     },
+     {
+      "n": 68,
+      "marks": 1,
+      "topic": "Comprehension: vocabulary in context",
+      "slug": [
+       "Arif had been looking forward to the kite-flying festival for weeks. He and his grandfather had spent three Saturdays building a kite shaped like an eagle. It had brown paper wings, a long tail made of ribbons and two big yellow eyes that Arif had painted himself.",
+       "On the morning of the festival, the sky was clear and a strong breeze was blowing. “Perfect kite-flying weather,” Grandpa said with a smile.",
+       "When they reached the field, it was already crowded with families. Colourful kites of all shapes and sizes filled the sky. Arif quickly unrolled the string and ran across the grass. The eagle rose higher and higher until it was soaring above the other kites. Arif laughed with delight.",
+       "Suddenly, a gust of wind pulled the kite sideways. Its string got tangled with the string of a red dragon kite flown by a girl nearby. Both kites spun wildly and crashed onto the grass. When Arif reached his eagle, he saw that one of its wings was torn.",
+       "The girl, whose name was Lina, picked up her dragon. It was not damaged at all. “I’m so sorry,” she said. “I should have stood further away from you.”",
+       "Arif’s eyes filled with tears. He wanted to blame her, but he knew that it was just an accident. He kept quiet and stared at the torn wing.",
+       "Grandpa knelt beside him and examined the kite. Then he took a roll of tape and a pair of scissors out of his bag. “Every good kite-flyer is prepared,” he said with a wink. Lina offered to help. She held the wing steady while Grandpa taped it carefully.",
+       "Twenty minutes later, the eagle was flying again. It wobbled a little, but it stayed up in the air. This time, Arif and Lina flew their kites side by side, keeping a safe distance apart.",
+       "When it was time to go home, Lina waved goodbye. “See you at next year’s festival!” she called. Arif waved back. He realised that he had not only fixed his kite that day, but had also made a new friend."
+      ]
+     },
+     {
+      "n": 69,
+      "marks": 2,
+      "topic": "Comprehension: cause and effect",
+      "slug": [
+       "Arif had been looking forward to the kite-flying festival for weeks. He and his grandfather had spent three Saturdays building a kite shaped like an eagle. It had brown paper wings, a long tail made of ribbons and two big yellow eyes that Arif had painted himself.",
+       "On the morning of the festival, the sky was clear and a strong breeze was blowing. “Perfect kite-flying weather,” Grandpa said with a smile.",
+       "When they reached the field, it was already crowded with families. Colourful kites of all shapes and sizes filled the sky. Arif quickly unrolled the string and ran across the grass. The eagle rose higher and higher until it was soaring above the other kites. Arif laughed with delight.",
+       "Suddenly, a gust of wind pulled the kite sideways. Its string got tangled with the string of a red dragon kite flown by a girl nearby. Both kites spun wildly and crashed onto the grass. When Arif reached his eagle, he saw that one of its wings was torn.",
+       "The girl, whose name was Lina, picked up her dragon. It was not damaged at all. “I’m so sorry,” she said. “I should have stood further away from you.”",
+       "Arif’s eyes filled with tears. He wanted to blame her, but he knew that it was just an accident. He kept quiet and stared at the torn wing.",
+       "Grandpa knelt beside him and examined the kite. Then he took a roll of tape and a pair of scissors out of his bag. “Every good kite-flyer is prepared,” he said with a wink. Lina offered to help. She held the wing steady while Grandpa taped it carefully.",
+       "Twenty minutes later, the eagle was flying again. It wobbled a little, but it stayed up in the air. This time, Arif and Lina flew their kites side by side, keeping a safe distance apart.",
+       "When it was time to go home, Lina waved goodbye. “See you at next year’s festival!” she called. Arif waved back. He realised that he had not only fixed his kite that day, but had also made a new friend."
+      ]
+     },
+     {
+      "n": 70,
+      "marks": 2,
+      "topic": "Comprehension: inference",
+      "slug": [
+       "Arif had been looking forward to the kite-flying festival for weeks. He and his grandfather had spent three Saturdays building a kite shaped like an eagle. It had brown paper wings, a long tail made of ribbons and two big yellow eyes that Arif had painted himself.",
+       "On the morning of the festival, the sky was clear and a strong breeze was blowing. “Perfect kite-flying weather,” Grandpa said with a smile.",
+       "When they reached the field, it was already crowded with families. Colourful kites of all shapes and sizes filled the sky. Arif quickly unrolled the string and ran across the grass. The eagle rose higher and higher until it was soaring above the other kites. Arif laughed with delight.",
+       "Suddenly, a gust of wind pulled the kite sideways. Its string got tangled with the string of a red dragon kite flown by a girl nearby. Both kites spun wildly and crashed onto the grass. When Arif reached his eagle, he saw that one of its wings was torn.",
+       "The girl, whose name was Lina, picked up her dragon. It was not damaged at all. “I’m so sorry,” she said. “I should have stood further away from you.”",
+       "Arif’s eyes filled with tears. He wanted to blame her, but he knew that it was just an accident. He kept quiet and stared at the torn wing.",
+       "Grandpa knelt beside him and examined the kite. Then he took a roll of tape and a pair of scissors out of his bag. “Every good kite-flyer is prepared,” he said with a wink. Lina offered to help. She held the wing steady while Grandpa taped it carefully.",
+       "Twenty minutes later, the eagle was flying again. It wobbled a little, but it stayed up in the air. This time, Arif and Lina flew their kites side by side, keeping a safe distance apart.",
+       "When it was time to go home, Lina waved goodbye. “See you at next year’s festival!” she called. Arif waved back. He realised that he had not only fixed his kite that day, but had also made a new friend."
+      ]
+     },
+     {
+      "n": 71,
+      "marks": 2,
+      "topic": "Comprehension: inference",
+      "slug": [
+       "Arif had been looking forward to the kite-flying festival for weeks. He and his grandfather had spent three Saturdays building a kite shaped like an eagle. It had brown paper wings, a long tail made of ribbons and two big yellow eyes that Arif had painted himself.",
+       "On the morning of the festival, the sky was clear and a strong breeze was blowing. “Perfect kite-flying weather,” Grandpa said with a smile.",
+       "When they reached the field, it was already crowded with families. Colourful kites of all shapes and sizes filled the sky. Arif quickly unrolled the string and ran across the grass. The eagle rose higher and higher until it was soaring above the other kites. Arif laughed with delight.",
+       "Suddenly, a gust of wind pulled the kite sideways. Its string got tangled with the string of a red dragon kite flown by a girl nearby. Both kites spun wildly and crashed onto the grass. When Arif reached his eagle, he saw that one of its wings was torn.",
+       "The girl, whose name was Lina, picked up her dragon. It was not damaged at all. “I’m so sorry,” she said. “I should have stood further away from you.”",
+       "Arif’s eyes filled with tears. He wanted to blame her, but he knew that it was just an accident. He kept quiet and stared at the torn wing.",
+       "Grandpa knelt beside him and examined the kite. Then he took a roll of tape and a pair of scissors out of his bag. “Every good kite-flyer is prepared,” he said with a wink. Lina offered to help. She held the wing steady while Grandpa taped it carefully.",
+       "Twenty minutes later, the eagle was flying again. It wobbled a little, but it stayed up in the air. This time, Arif and Lina flew their kites side by side, keeping a safe distance apart.",
+       "When it was time to go home, Lina waved goodbye. “See you at next year’s festival!” she called. Arif waved back. He realised that he had not only fixed his kite that day, but had also made a new friend."
+      ]
+     },
+     {
+      "n": 72,
+      "marks": 2,
+      "topic": "Comprehension: inference",
+      "slug": [
+       "Arif had been looking forward to the kite-flying festival for weeks. He and his grandfather had spent three Saturdays building a kite shaped like an eagle. It had brown paper wings, a long tail made of ribbons and two big yellow eyes that Arif had painted himself.",
+       "On the morning of the festival, the sky was clear and a strong breeze was blowing. “Perfect kite-flying weather,” Grandpa said with a smile.",
+       "When they reached the field, it was already crowded with families. Colourful kites of all shapes and sizes filled the sky. Arif quickly unrolled the string and ran across the grass. The eagle rose higher and higher until it was soaring above the other kites. Arif laughed with delight.",
+       "Suddenly, a gust of wind pulled the kite sideways. Its string got tangled with the string of a red dragon kite flown by a girl nearby. Both kites spun wildly and crashed onto the grass. When Arif reached his eagle, he saw that one of its wings was torn.",
+       "The girl, whose name was Lina, picked up her dragon. It was not damaged at all. “I’m so sorry,” she said. “I should have stood further away from you.”",
+       "Arif’s eyes filled with tears. He wanted to blame her, but he knew that it was just an accident. He kept quiet and stared at the torn wing.",
+       "Grandpa knelt beside him and examined the kite. Then he took a roll of tape and a pair of scissors out of his bag. “Every good kite-flyer is prepared,” he said with a wink. Lina offered to help. She held the wing steady while Grandpa taped it carefully.",
+       "Twenty minutes later, the eagle was flying again. It wobbled a little, but it stayed up in the air. This time, Arif and Lina flew their kites side by side, keeping a safe distance apart.",
+       "When it was time to go home, Lina waved goodbye. “See you at next year’s festival!” she called. Arif waved back. He realised that he had not only fixed his kite that day, but had also made a new friend."
+      ]
+     },
+     {
+      "n": 73,
+      "marks": 3,
+      "topic": "Comprehension: feelings and evidence",
+      "slug": [
+       "Arif had been looking forward to the kite-flying festival for weeks. He and his grandfather had spent three Saturdays building a kite shaped like an eagle. It had brown paper wings, a long tail made of ribbons and two big yellow eyes that Arif had painted himself.",
+       "On the morning of the festival, the sky was clear and a strong breeze was blowing. “Perfect kite-flying weather,” Grandpa said with a smile.",
+       "When they reached the field, it was already crowded with families. Colourful kites of all shapes and sizes filled the sky. Arif quickly unrolled the string and ran across the grass. The eagle rose higher and higher until it was soaring above the other kites. Arif laughed with delight.",
+       "Suddenly, a gust of wind pulled the kite sideways. Its string got tangled with the string of a red dragon kite flown by a girl nearby. Both kites spun wildly and crashed onto the grass. When Arif reached his eagle, he saw that one of its wings was torn.",
+       "The girl, whose name was Lina, picked up her dragon. It was not damaged at all. “I’m so sorry,” she said. “I should have stood further away from you.”",
+       "Arif’s eyes filled with tears. He wanted to blame her, but he knew that it was just an accident. He kept quiet and stared at the torn wing.",
+       "Grandpa knelt beside him and examined the kite. Then he took a roll of tape and a pair of scissors out of his bag. “Every good kite-flyer is prepared,” he said with a wink. Lina offered to help. She held the wing steady while Grandpa taped it carefully.",
+       "Twenty minutes later, the eagle was flying again. It wobbled a little, but it stayed up in the air. This time, Arif and Lina flew their kites side by side, keeping a safe distance apart.",
+       "When it was time to go home, Lina waved goodbye. “See you at next year’s festival!” she called. Arif waved back. He realised that he had not only fixed his kite that day, but had also made a new friend."
+      ]
+     },
+     {
+      "n": 74,
+      "marks": 2,
+      "topic": "Comprehension: true or false with reasons",
+      "slug": [
+       "Arif had been looking forward to the kite-flying festival for weeks. He and his grandfather had spent three Saturdays building a kite shaped like an eagle. It had brown paper wings, a long tail made of ribbons and two big yellow eyes that Arif had painted himself.",
+       "On the morning of the festival, the sky was clear and a strong breeze was blowing. “Perfect kite-flying weather,” Grandpa said with a smile.",
+       "When they reached the field, it was already crowded with families. Colourful kites of all shapes and sizes filled the sky. Arif quickly unrolled the string and ran across the grass. The eagle rose higher and higher until it was soaring above the other kites. Arif laughed with delight.",
+       "Suddenly, a gust of wind pulled the kite sideways. Its string got tangled with the string of a red dragon kite flown by a girl nearby. Both kites spun wildly and crashed onto the grass. When Arif reached his eagle, he saw that one of its wings was torn.",
+       "The girl, whose name was Lina, picked up her dragon. It was not damaged at all. “I’m so sorry,” she said. “I should have stood further away from you.”",
+       "Arif’s eyes filled with tears. He wanted to blame her, but he knew that it was just an accident. He kept quiet and stared at the torn wing.",
+       "Grandpa knelt beside him and examined the kite. Then he took a roll of tape and a pair of scissors out of his bag. “Every good kite-flyer is prepared,” he said with a wink. Lina offered to help. She held the wing steady while Grandpa taped it carefully.",
+       "Twenty minutes later, the eagle was flying again. It wobbled a little, but it stayed up in the air. This time, Arif and Lina flew their kites side by side, keeping a safe distance apart.",
+       "When it was time to go home, Lina waved goodbye. “See you at next year’s festival!” she called. Arif waved back. He realised that he had not only fixed his kite that day, but had also made a new friend."
+      ]
+     },
+     {
+      "n": 75,
+      "marks": 3,
+      "topic": "Comprehension: inference",
+      "slug": [
+       "Arif had been looking forward to the kite-flying festival for weeks. He and his grandfather had spent three Saturdays building a kite shaped like an eagle. It had brown paper wings, a long tail made of ribbons and two big yellow eyes that Arif had painted himself.",
+       "On the morning of the festival, the sky was clear and a strong breeze was blowing. “Perfect kite-flying weather,” Grandpa said with a smile.",
+       "When they reached the field, it was already crowded with families. Colourful kites of all shapes and sizes filled the sky. Arif quickly unrolled the string and ran across the grass. The eagle rose higher and higher until it was soaring above the other kites. Arif laughed with delight.",
+       "Suddenly, a gust of wind pulled the kite sideways. Its string got tangled with the string of a red dragon kite flown by a girl nearby. Both kites spun wildly and crashed onto the grass. When Arif reached his eagle, he saw that one of its wings was torn.",
+       "The girl, whose name was Lina, picked up her dragon. It was not damaged at all. “I’m so sorry,” she said. “I should have stood further away from you.”",
+       "Arif’s eyes filled with tears. He wanted to blame her, but he knew that it was just an accident. He kept quiet and stared at the torn wing.",
+       "Grandpa knelt beside him and examined the kite. Then he took a roll of tape and a pair of scissors out of his bag. “Every good kite-flyer is prepared,” he said with a wink. Lina offered to help. She held the wing steady while Grandpa taped it carefully.",
+       "Twenty minutes later, the eagle was flying again. It wobbled a little, but it stayed up in the air. This time, Arif and Lina flew their kites side by side, keeping a safe distance apart.",
+       "When it was time to go home, Lina waved goodbye. “See you at next year’s festival!” she called. Arif waved back. He realised that he had not only fixed his kite that day, but had also made a new friend."
+      ]
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Paper 2",
+    "n": "21–25",
+    "topic": "Visual text comprehension (two texts)",
+    "block": true,
+    "fig": "<svg class=\"fig\" viewBox=\"0 0 640 440\" width=\"150mm\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><rect x=\"2\" y=\"2\" width=\"636\" height=\"436\" rx=\"14\" fill=\"#f0fdf4\" stroke=\"#111\" stroke-width=\"2\"/><text x=\"320\" y=\"46\" text-anchor=\"middle\" font-size=\"34\" fill=\"#15803d\" font-weight=\"800\" >SUNNY MEADOW FARM</text><text x=\"320\" y=\"74\" text-anchor=\"middle\" font-size=\"14.5\" fill=\"#111\" font-weight=\"700\" >School Holiday Fun! · Open Tuesday to Sunday, 9 am to 5 pm (closed on Mondays)</text><rect x=\"30\" y=\"92\" width=\"580\" height=\"200\" rx=\"10\" fill=\"#fff\" stroke=\"#15803d\" stroke-width=\"1.5\"/><text x=\"50\" y=\"120\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"800\" >Activity</text><text x=\"250\" y=\"120\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"800\" >Who</text><text x=\"360\" y=\"120\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"800\" >When</text><text x=\"520\" y=\"120\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"800\" >Price</text><line x1=\"40\" y1=\"130\" x2=\"600\" y2=\"130\" stroke=\"#15803d\"/><text x=\"50\" y=\"160\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >Pony Ride</text><text x=\"250\" y=\"160\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >ages 4 to 10</text><text x=\"360\" y=\"160\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >all day</text><text x=\"520\" y=\"160\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >$6</text><text x=\"50\" y=\"196\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >Feed the Goats</text><text x=\"250\" y=\"196\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >all ages</text><text x=\"360\" y=\"196\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >all day</text><text x=\"520\" y=\"196\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >$3 a cup</text><text x=\"50\" y=\"232\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >Strawberry Picking</text><text x=\"250\" y=\"232\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >all ages</text><text x=\"360\" y=\"232\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >10 am to 12 noon</text><text x=\"520\" y=\"232\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >$10</text><text x=\"50\" y=\"268\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >Tractor Ride</text><text x=\"250\" y=\"268\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >all ages</text><text x=\"360\" y=\"268\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >every hour from 10 am</text><text x=\"520\" y=\"268\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"700\" >FREE</text><text x=\"320\" y=\"326\" text-anchor=\"middle\" font-size=\"16\" fill=\"#b45309\" font-weight=\"800\" >Entry: Adults $8 · Children $5 · Children aged 3 and below FREE</text><text x=\"320\" y=\"360\" text-anchor=\"middle\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >Remember to bring a hat and a water bottle!</text><text x=\"320\" y=\"410\" text-anchor=\"middle\" font-size=\"18\" fill=\"#15803d\" font-weight=\"700\" font-style=\"italic\">Come and meet our friendly animals!</text></svg>",
+    "text": "Study Text 1 (the poster) and Text 2 (the email), then answer the questions.<div class=\"stim\" style=\"font-size:10.4pt\"><h4>Text 2</h4>\n<p style=\"margin:0 0 2mm\"><b>From:</b> Wen Jie &nbsp;&nbsp;<b>To:</b> Kai</p>\n<p style=\"margin:0 0 2mm\">Hi Kai! My family is going to Sunny Meadow Farm this Saturday: my parents, my brother Ben (7), my sister Mei (3) and me. I’m 11, so I’m too old for one of the activities, but Ben is really excited about it.</p>\n<p style=\"margin:0\">We can only reach the farm at 12.30 pm, after my swimming lesson. Mum says the first thing we will do is take a tractor ride. Want to come along? 🚜</p></div>",
+    "parts": [
+     {
+      "label": "(21)",
+      "text": "What is the main purpose of Text 1?<br>(1) to explain how to look after goats &nbsp; (2) to describe a holiday that has ended &nbsp; (3) to sell strawberries &nbsp; (4) to attract visitors to the farm",
+      "marks": 1,
+      "ans": "(4) to attract visitors to the farm",
+      "work": "It lists activities, prices and opening hours and ends with an invitation to come."
+     },
+     {
+      "label": "(22)",
+      "text": "Why will Wen Jie’s family miss the Strawberry Picking?<br>(1) It is too expensive. &nbsp; (2) They will arrive after it has ended. &nbsp; (3) Mei is too young. &nbsp; (4) The farm is closed on Saturdays.",
+      "marks": 1,
+      "ans": "(2) They will arrive after it has ended.",
+      "work": "Strawberry Picking ends at 12 noon, and they arrive at 12.30 pm."
+     },
+     {
+      "label": "(23)",
+      "text": "Who in Wen Jie’s family can go on the Pony Ride?<br>(1) Wen Jie &nbsp; (2) Ben &nbsp; (3) Mei &nbsp; (4) Wen Jie’s father",
+      "marks": 1,
+      "ans": "(2) Ben",
+      "work": "The Pony Ride is for ages 4 to 10. Ben is 7; Mei is 3 and Wen Jie is 11."
+     },
+     {
+      "label": "(24)",
+      "text": "How much will the family pay for entry?<br>(1) $31 &nbsp; (2) $36 &nbsp; (3) $26 &nbsp; (4) $21",
+      "marks": 1,
+      "ans": "(3) $26",
+      "work": "Two adults: $16. Wen Jie and Ben: $10. Mei (3) is free. $16 + $10 = $26."
+     },
+     {
+      "label": "(25)",
+      "text": "At what time will the family most likely take their first tractor ride?<br>(1) 10 am &nbsp; (2) 12 noon &nbsp; (3) 1 pm &nbsp; (4) 12.30 pm",
+      "marks": 1,
+      "ans": "(3) 1 pm",
+      "work": "Rides run every hour from 10 am. They arrive at 12.30 pm, so the next ride is at 1 pm."
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": "61–65",
+    "topic": "Synthesis and transformation",
+    "block": true,
+    "fig": "",
+    "text": "Rewrite the given sentence(s) using the word(s) provided. Your answer must be one sentence and the meaning must stay the same.",
+    "parts": [
+     {
+      "label": "(61)",
+      "text": "Sam is taller than Ben.<br><i>Ben is not as … </i>",
+      "marks": 2,
+      "ans": "Ben is not as tall as Sam.",
+      "work": ""
+     },
+     {
+      "label": "(62)",
+      "text": "The girl is my cousin. She is wearing a red dress.<br><i>The girl who … is my cousin.</i>",
+      "marks": 2,
+      "ans": "The girl who is wearing a red dress is my cousin.",
+      "work": ""
+     },
+     {
+      "label": "(63)",
+      "text": "It was raining. We stayed at home.<br><i>Because … </i>",
+      "marks": 2,
+      "ans": "Because it was raining, we stayed at home.",
+      "work": ""
+     },
+     {
+      "label": "(64)",
+      "text": "Mother said to me, “Wash your hands before dinner.”<br><i>Mother told me … </i>",
+      "marks": 2,
+      "ans": "Mother told me to wash my hands before dinner.",
+      "work": ""
+     },
+     {
+      "label": "(65)",
+      "text": "Jane can sing. She can also dance.<br><i>Jane can both … </i>",
+      "marks": 2,
+      "ans": "Jane can both sing and dance.",
+      "work": ""
+     }
+    ]
+   },
+   {
+    "paper": "Paper 1",
+    "n": "SW",
+    "topic": "Situational writing",
+    "block": true,
+    "fig": "<svg class=\"fig\" viewBox=\"0 0 620 320\" width=\"150mm\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><rect x=\"2\" y=\"2\" width=\"616\" height=\"316\" rx=\"14\" fill=\"#fff7ed\" stroke=\"#111\" stroke-width=\"2\"/><text x=\"310\" y=\"48\" text-anchor=\"middle\" font-size=\"32\" fill=\"#c2410c\" font-weight=\"800\" >4 HOPE READING CORNER</text><text x=\"310\" y=\"80\" text-anchor=\"middle\" font-size=\"17\" fill=\"#111\" font-weight=\"700\" >Opens Monday, 6 October · Back of our classroom</text><rect x=\"50\" y=\"100\" width=\"520\" height=\"130\" rx=\"10\" fill=\"#fff\" stroke=\"#c2410c\" stroke-width=\"1.5\"/><text x=\"70\" y=\"130\" text-anchor=\"start\" font-size=\"15.5\" fill=\"#111\" font-weight=\"400\" >1.  Borrow one book at a time.</text><text x=\"70\" y=\"160\" text-anchor=\"start\" font-size=\"15.5\" fill=\"#111\" font-weight=\"400\" >2.  Write your name and the date in the record book.</text><text x=\"70\" y=\"190\" text-anchor=\"start\" font-size=\"15.5\" fill=\"#111\" font-weight=\"400\" >3.  Return the book within one week.</text><text x=\"70\" y=\"220\" text-anchor=\"start\" font-size=\"15.5\" fill=\"#111\" font-weight=\"700\" >4.  Donate a book and get a free bookmark!</text><text x=\"310\" y=\"280\" text-anchor=\"middle\" font-size=\"14\" fill=\"#333\" font-weight=\"400\" >Book monitors: Wei Ming and Aisha</text></svg>",
+    "text": "<p>Your class has started a Reading Corner. Your classmate, Priya, was away on a family holiday when it opened, and she will be back next week.</p>\n<p>Write an email to Priya. Use the poster and your notes above. In your email, you should:</p>\n<ul><li>tell her when the Reading Corner opened and where it is,</li>\n<li>explain how pupils can borrow a book,</li>\n<li>describe one problem and how the class solved it,</li>\n<li>tell her how she can get a free bookmark, and</li>\n<li><b>suggest one kind of book she could bring for the Reading Corner, and say why</b> (this is your own idea).</li></ul>\n<p>You are to write in complete sentences. Your answer will be marked for task fulfilment, and for language and organisation.</p>",
+    "parts": [
+     {
+      "label": "",
+      "text": "Write the email.",
+      "marks": 14,
+      "ans": "See the marking guide and model answer.",
+      "work": "<b>Task fulfilment:</b> all five points: (1) opened Monday 6 October, at the back of the classroom; (2) borrow one book at a time, write name and date in the record book, return within one week; (3) problem: books not returned on time; solution: reminder chart and Friday reminders by the book monitors; (4) donate a book to get a free bookmark; (5) a suggested kind of book with a reason. <b>Language and organisation:</b> friendly tone for a classmate, paragraphs, correct tenses, a subject line, greeting and closing.<br><br><b>Model answer:</b><br><b>Subject:</b> Our new Reading Corner!<br><br>Dear Priya,<br><br>\nI hope you are enjoying your holiday! I want to tell you about our class Reading Corner. It opened on Monday, 6 October, and it is at the back of our classroom.<br><br>\nTo borrow a book, you just choose one book and write your name and the date in the record book. You can borrow only one book at a time, and you must return it within one week.<br><br>\nIn the first week, many books were not returned on time. To solve this, we made a reminder chart on the notice board, and Wei Ming and Aisha, our book monitors, now remind everyone every Friday.<br><br>\nIf you donate a book, you will get a free bookmark. I think you could bring a comic book about science, because many of our classmates love comics and they could learn something too.<br><br>\nSee you next week!<br><br>Your friend,<br>Rachel<br><br>"
+     }
+    ]
+   }
+  ]
+ },
+ "p3-maths": {
+  "papers": [
+   {
+    "name": "Paper",
+    "title": "Booklets A and B",
+    "dur": "1 hour 30 minutes",
+    "marks": 80,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 1,
+      "topic": "Numbers to 10 000",
+      "slug": "p3-maths:numbers-to-10000"
+     },
+     {
+      "n": 2,
+      "marks": 1,
+      "topic": "Numbers to 10 000",
+      "slug": "p3-maths:numbers-to-10000"
+     },
+     {
+      "n": 3,
+      "marks": 1,
+      "topic": "Multiplication",
+      "slug": "p3-maths:multiplication"
+     },
+     {
+      "n": 4,
+      "marks": 1,
+      "topic": "Equivalent fractions",
+      "slug": "p3-maths:fractions"
+     },
+     {
+      "n": 5,
+      "marks": 1,
+      "topic": "Length",
+      "slug": "p3-maths:length-mass-volume"
+     },
+     {
+      "n": 6,
+      "marks": 1,
+      "topic": "Time",
+      "slug": "p3-maths:time"
+     },
+     {
+      "n": 7,
+      "marks": 1,
+      "topic": "Money",
+      "slug": "p3-maths:money"
+     },
+     {
+      "n": 8,
+      "marks": 1,
+      "topic": "Angles",
+      "slug": "p3-maths:angles-lines-and-bar-graphs"
+     },
+     {
+      "n": 9,
+      "marks": 1,
+      "topic": "Mass",
+      "slug": "p3-maths:length-mass-volume"
+     },
+     {
+      "n": 10,
+      "marks": 1,
+      "topic": "Fractions",
+      "slug": "p3-maths:fractions"
+     },
+     {
+      "n": 11,
+      "marks": 2,
+      "topic": "Addition",
+      "slug": "p3-maths:addition-and-subtraction"
+     },
+     {
+      "n": 12,
+      "marks": 2,
+      "topic": "Subtraction",
+      "slug": "p3-maths:addition-and-subtraction"
+     },
+     {
+      "n": 13,
+      "marks": 2,
+      "topic": "Multiplication",
+      "slug": "p3-maths:multiplication"
+     },
+     {
+      "n": 14,
+      "marks": 2,
+      "topic": "Division",
+      "slug": "p3-maths:division"
+     },
+     {
+      "n": 15,
+      "marks": 2,
+      "topic": "Fractions",
+      "slug": "p3-maths:fractions"
+     },
+     {
+      "n": 16,
+      "marks": 2,
+      "topic": "Perimeter",
+      "slug": "p3-maths:area-and-perimeter"
+     },
+     {
+      "n": 17,
+      "marks": 2,
+      "topic": "Area",
+      "slug": "p3-maths:area-and-perimeter"
+     },
+     {
+      "n": 18,
+      "marks": 2,
+      "topic": "Money",
+      "slug": "p3-maths:money"
+     },
+     {
+      "n": 19,
+      "marks": 2,
+      "topic": "Time",
+      "slug": "p3-maths:time"
+     },
+     {
+      "n": 20,
+      "marks": 2,
+      "topic": "Volume",
+      "slug": "p3-maths:length-mass-volume"
+     },
+     {
+      "n": 21,
+      "marks": 2,
+      "topic": "Multiplication",
+      "slug": "p3-maths:multiplication"
+     },
+     {
+      "n": 22,
+      "marks": 2,
+      "topic": "Subtraction",
+      "slug": "p3-maths:addition-and-subtraction"
+     },
+     {
+      "n": 23,
+      "marks": 2,
+      "topic": "Fractions",
+      "slug": "p3-maths:fractions"
+     },
+     {
+      "n": 24,
+      "marks": 2,
+      "topic": "Fractions",
+      "slug": "p3-maths:fractions"
+     },
+     {
+      "n": 25,
+      "marks": 2,
+      "topic": "Time",
+      "slug": "p3-maths:time"
+     },
+     {
+      "n": 26,
+      "marks": 2,
+      "topic": "Mass",
+      "slug": "p3-maths:length-mass-volume"
+     },
+     {
+      "n": 27,
+      "marks": 2,
+      "topic": "Equivalent fractions",
+      "slug": "p3-maths:fractions"
+     },
+     {
+      "n": 28,
+      "marks": 2,
+      "topic": "Division",
+      "slug": "p3-maths:division"
+     },
+     {
+      "n": 29,
+      "marks": 2,
+      "topic": "Comparing fractions",
+      "slug": "p3-maths:fractions"
+     },
+     {
+      "n": 30,
+      "marks": 2,
+      "topic": "Bar graphs",
+      "slug": "p3-maths:angles-lines-and-bar-graphs"
+     },
+     {
+      "n": 31,
+      "marks": 4,
+      "topic": "Addition and subtraction",
+      "slug": "p3-maths:addition-and-subtraction"
+     },
+     {
+      "n": 32,
+      "marks": 4,
+      "topic": "Multiplication and division",
+      "slug": "p3-maths:division"
+     },
+     {
+      "n": 33,
+      "marks": 4,
+      "topic": "Money",
+      "slug": "p3-maths:money"
+     },
+     {
+      "n": 34,
+      "marks": 4,
+      "topic": "Time",
+      "slug": "p3-maths:time"
+     },
+     {
+      "n": 35,
+      "marks": 4,
+      "topic": "Area and perimeter",
+      "slug": "p3-maths:area-and-perimeter"
+     },
+     {
+      "n": 36,
+      "marks": 4,
+      "topic": "Fractions",
+      "slug": "p3-maths:fractions"
+     },
+     {
+      "n": 37,
+      "marks": 3,
+      "topic": "Volume",
+      "slug": "p3-maths:length-mass-volume"
+     },
+     {
+      "n": 38,
+      "marks": 3,
+      "topic": "Multiplication: models",
+      "slug": "p3-maths:multiplication"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Paper",
+    "n": 18,
+    "topic": "Money",
+    "fig": "",
+    "block": true,
+    "text": "<p>Sam bought 3 pens at $1.20 each. He paid with a $5 note. How much change did he get?</p><p><b>(1)</b>&nbsp; $3.60<br><b>(2)</b>&nbsp; $1.60<br><b>(3)</b>&nbsp; $2.40<br><b>(4)</b>&nbsp; $1.40</p>",
+    "parts": [
+     {
+      "label": "",
+      "text": "Choose (1), (2), (3) or (4).",
+      "marks": 2,
+      "ans": "(4) $1.40",
+      "work": "3 × $1.20 = $3.60; $5 − $3.60 = $1.40"
+     }
+    ]
+   },
+   {
+    "paper": "Paper",
+    "n": 30,
+    "topic": "Bar graphs",
+    "fig": "<svg class=\"fig\" viewBox=\"0 0 330 220\" width=\"92mm\" height=\"61.3mm\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\" font-size=\"13\" stroke-linecap=\"round\"><line x1=\"52.0\" y1=\"178.0\" x2=\"318.0\" y2=\"178.0\" stroke=\"#bbb\" stroke-width=\"0.8\"/><text x=\"46.0\" y=\"182.0\" text-anchor=\"end\" font-size=\"11\" fill=\"#111\">0</text><line x1=\"52.0\" y1=\"164.3\" x2=\"318.0\" y2=\"164.3\" stroke=\"#ddd\" stroke-width=\"0.4\"/><line x1=\"52.0\" y1=\"150.7\" x2=\"318.0\" y2=\"150.7\" stroke=\"#bbb\" stroke-width=\"0.8\"/><text x=\"46.0\" y=\"154.7\" text-anchor=\"end\" font-size=\"11\" fill=\"#111\">10</text><line x1=\"52.0\" y1=\"137.0\" x2=\"318.0\" y2=\"137.0\" stroke=\"#ddd\" stroke-width=\"0.4\"/><line x1=\"52.0\" y1=\"123.3\" x2=\"318.0\" y2=\"123.3\" stroke=\"#bbb\" stroke-width=\"0.8\"/><text x=\"46.0\" y=\"127.3\" text-anchor=\"end\" font-size=\"11\" fill=\"#111\">20</text><line x1=\"52.0\" y1=\"109.7\" x2=\"318.0\" y2=\"109.7\" stroke=\"#ddd\" stroke-width=\"0.4\"/><line x1=\"52.0\" y1=\"96.0\" x2=\"318.0\" y2=\"96.0\" stroke=\"#bbb\" stroke-width=\"0.8\"/><text x=\"46.0\" y=\"100.0\" text-anchor=\"end\" font-size=\"11\" fill=\"#111\">30</text><line x1=\"52.0\" y1=\"82.3\" x2=\"318.0\" y2=\"82.3\" stroke=\"#ddd\" stroke-width=\"0.4\"/><line x1=\"52.0\" y1=\"68.7\" x2=\"318.0\" y2=\"68.7\" stroke=\"#bbb\" stroke-width=\"0.8\"/><text x=\"46.0\" y=\"72.7\" text-anchor=\"end\" font-size=\"11\" fill=\"#111\">40</text><line x1=\"52.0\" y1=\"55.0\" x2=\"318.0\" y2=\"55.0\" stroke=\"#ddd\" stroke-width=\"0.4\"/><line x1=\"52.0\" y1=\"41.3\" x2=\"318.0\" y2=\"41.3\" stroke=\"#bbb\" stroke-width=\"0.8\"/><text x=\"46.0\" y=\"45.3\" text-anchor=\"end\" font-size=\"11\" fill=\"#111\">50</text><line x1=\"52.0\" y1=\"27.7\" x2=\"318.0\" y2=\"27.7\" stroke=\"#ddd\" stroke-width=\"0.4\"/><line x1=\"52.0\" y1=\"14.0\" x2=\"318.0\" y2=\"14.0\" stroke=\"#bbb\" stroke-width=\"0.8\"/><text x=\"46.0\" y=\"18.0\" text-anchor=\"end\" font-size=\"11\" fill=\"#111\">60</text><rect x=\"65.3\" y=\"68.7\" width=\"39.9\" height=\"109.3\" fill=\"#cfd9ea\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"85.2\" y=\"194.0\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#111\">Ali</text><rect x=\"131.8\" y=\"109.7\" width=\"39.9\" height=\"68.3\" fill=\"#cfd9ea\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"151.8\" y=\"194.0\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#111\">Ben</text><rect x=\"198.3\" y=\"27.7\" width=\"39.9\" height=\"150.3\" fill=\"#cfd9ea\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"218.2\" y=\"194.0\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#111\">Cai</text><rect x=\"264.8\" y=\"96.0\" width=\"39.9\" height=\"82.0\" fill=\"#cfd9ea\" stroke=\"#111\" stroke-width=\"1.2\"/><text x=\"284.8\" y=\"194.0\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#111\">Dev</text><line x1=\"52.0\" y1=\"10.0\" x2=\"52.0\" y2=\"178.0\" stroke=\"#111\" stroke-width=\"1.3\"/><line x1=\"52.0\" y1=\"178.0\" x2=\"318.0\" y2=\"178.0\" stroke=\"#111\" stroke-width=\"1.3\"/><text x=\"185.0\" y=\"210.0\" text-anchor=\"middle\" font-size=\"12\" fill=\"#111\">Children</text><text x=\"14\" y=\"96\" transform=\"rotate(-90 14 96)\" text-anchor=\"middle\" font-size=\"12\">Number of stickers</text></svg>",
+    "block": true,
+    "text": "The bar graph shows the number of stickers four children have. How many more stickers does Cai have than Ben?",
+    "parts": [
+     {
+      "label": "",
+      "text": "",
+      "marks": 2,
+      "ans": "30",
+      "work": "55 − 25"
+     }
+    ]
+   },
+   {
+    "paper": "Paper",
+    "n": 35,
+    "topic": "Area and perimeter",
+    "fig": "",
+    "block": true,
+    "text": "A rectangular garden is 9 m long and 6 m wide.",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Find the area of the garden.",
+      "marks": 1,
+      "ans": "54 m²",
+      "work": "9 × 6"
+     },
+     {
+      "label": "(b)",
+      "text": "A fence is built all around the garden. The fence costs $8 per metre. How much does the fence cost?",
+      "marks": 3,
+      "ans": "$240",
+      "work": "Perimeter = 9 + 6 + 9 + 6 = 30 m [M1][M1]; 30 × $8"
+     }
+    ]
+   }
+  ]
+ },
+ "p3-science": {
+  "papers": [
+   {
+    "name": "Booklets A and B",
+    "title": "Multiple-choice and Structured Questions",
+    "dur": "1 hour 30 minutes",
+    "marks": 80,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 2,
+      "topic": "Living things",
+      "slug": "p3-science:living-and-non-living-things"
+     },
+     {
+      "n": 2,
+      "marks": 2,
+      "topic": "Living and non-living things",
+      "slug": "p3-science:living-and-non-living-things"
+     },
+     {
+      "n": 3,
+      "marks": 2,
+      "topic": "Living things",
+      "slug": "p3-science:living-and-non-living-things"
+     },
+     {
+      "n": 4,
+      "marks": 2,
+      "topic": "Living things",
+      "slug": "p3-science:living-and-non-living-things"
+     },
+     {
+      "n": 5,
+      "marks": 2,
+      "topic": "Classifying animals",
+      "slug": "p3-science:classifying-animals"
+     },
+     {
+      "n": 6,
+      "marks": 2,
+      "topic": "Classifying animals",
+      "slug": "p3-science:classifying-animals"
+     },
+     {
+      "n": 7,
+      "marks": 2,
+      "topic": "Classifying animals",
+      "slug": "p3-science:classifying-animals"
+     },
+     {
+      "n": 8,
+      "marks": 2,
+      "topic": "Classifying animals",
+      "slug": "p3-science:classifying-animals"
+     },
+     {
+      "n": 9,
+      "marks": 2,
+      "topic": "Classifying animals",
+      "slug": "p3-science:classifying-animals"
+     },
+     {
+      "n": 10,
+      "marks": 2,
+      "topic": "Classifying animals",
+      "slug": "p3-science:classifying-animals"
+     },
+     {
+      "n": 11,
+      "marks": 2,
+      "topic": "Classifying animals",
+      "slug": "p3-science:classifying-animals"
+     },
+     {
+      "n": 12,
+      "marks": 2,
+      "topic": "Classifying plants",
+      "slug": "p3-science:classifying-plants"
+     },
+     {
+      "n": 13,
+      "marks": 2,
+      "topic": "Plants",
+      "slug": "p3-science:classifying-plants"
+     },
+     {
+      "n": 14,
+      "marks": 2,
+      "topic": "Fungi",
+      "slug": "p3-science:fungi-and-bacteria"
+     },
+     {
+      "n": 15,
+      "marks": 2,
+      "topic": "Fungi",
+      "slug": "p3-science:fungi-and-bacteria"
+     },
+     {
+      "n": 16,
+      "marks": 2,
+      "topic": "Bacteria",
+      "slug": "p3-science:fungi-and-bacteria"
+     },
+     {
+      "n": 17,
+      "marks": 2,
+      "topic": "Fungi and bacteria",
+      "slug": "p3-science:fungi-and-bacteria"
+     },
+     {
+      "n": 18,
+      "marks": 2,
+      "topic": "Materials",
+      "slug": "p3-science:materials"
+     },
+     {
+      "n": 19,
+      "marks": 2,
+      "topic": "Materials",
+      "slug": "p3-science:materials"
+     },
+     {
+      "n": 20,
+      "marks": 2,
+      "topic": "Materials",
+      "slug": "p3-science:materials"
+     },
+     {
+      "n": 21,
+      "marks": 2,
+      "topic": "Materials",
+      "slug": "p3-science:materials"
+     },
+     {
+      "n": 22,
+      "marks": 2,
+      "topic": "Magnets",
+      "slug": "p3-science:magnets"
+     },
+     {
+      "n": 23,
+      "marks": 2,
+      "topic": "Magnets",
+      "slug": "p3-science:magnets"
+     },
+     {
+      "n": 24,
+      "marks": 2,
+      "topic": "Magnets",
+      "slug": "p3-science:magnets"
+     },
+     {
+      "n": 25,
+      "marks": 2,
+      "topic": "Fair tests",
+      "slug": "p3-science:fair-tests-and-answering"
+     },
+     {
+      "n": 26,
+      "marks": 3,
+      "topic": "Living and non-living things",
+      "slug": "p3-science:living-and-non-living-things"
+     },
+     {
+      "n": 27,
+      "marks": 3,
+      "topic": "Classifying animals",
+      "slug": "p3-science:classifying-animals"
+     },
+     {
+      "n": 28,
+      "marks": 3,
+      "topic": "Classifying plants",
+      "slug": "p3-science:classifying-plants"
+     },
+     {
+      "n": 29,
+      "marks": 3,
+      "topic": "Fungi",
+      "slug": "p3-science:fungi-and-bacteria"
+     },
+     {
+      "n": 30,
+      "marks": 3,
+      "topic": "Bacteria",
+      "slug": "p3-science:fungi-and-bacteria"
+     },
+     {
+      "n": 31,
+      "marks": 3,
+      "topic": "Materials",
+      "slug": "p3-science:materials"
+     },
+     {
+      "n": 32,
+      "marks": 3,
+      "topic": "Materials: absorbency",
+      "slug": "p3-science:materials"
+     },
+     {
+      "n": 33,
+      "marks": 3,
+      "topic": "Magnets",
+      "slug": "p3-science:magnets"
+     },
+     {
+      "n": 34,
+      "marks": 3,
+      "topic": "Magnets: strength",
+      "slug": "p3-science:magnets"
+     },
+     {
+      "n": 35,
+      "marks": 3,
+      "topic": "Living things: growth",
+      "slug": "p3-science:living-and-non-living-things"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Booklets A and B",
+    "n": 10,
+    "topic": "Classifying animals",
+    "fig": "",
+    "block": true,
+    "text": "<p>A lizard has dry, scaly skin and lays eggs with shells on land. Which group does it belong to?</p><p><b>(1)</b>&nbsp; amphibians<br><b>(2)</b>&nbsp; reptiles<br><b>(3)</b>&nbsp; mammals<br><b>(4)</b>&nbsp; fish</p>",
+    "parts": [
+     {
+      "label": "",
+      "text": "Choose (1), (2), (3) or (4).",
+      "marks": 2,
+      "ans": "(2) reptiles",
+      "work": "Dry scaly skin and shelled eggs on land: reptiles."
+     }
+    ]
+   },
+   {
+    "paper": "Booklets A and B",
+    "n": 29,
+    "topic": "Fungi",
+    "fig": "",
+    "block": true,
+    "text": "Two similar slices of bread were left for 4 days. Slice A was kept in a warm, damp place. Slice B was kept in a warm, dry place. Black fuzzy patches grew only on slice A.",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "What are the black fuzzy patches?",
+      "marks": 1,
+      "ans": "Mould (a fungus).",
+      "work": ""
+     },
+     {
+      "label": "(b)",
+      "text": "What does the experiment show?",
+      "marks": 1,
+      "ans": "Mould (fungi) needs water / moisture to grow.",
+      "work": ""
+     },
+     {
+      "label": "(c)",
+      "text": "Suggest one way to stop bread from turning mouldy quickly.",
+      "marks": 1,
+      "ans": "Keep it in a refrigerator / in a dry, airtight container.",
+      "work": ""
+     }
+    ]
+   },
+   {
+    "paper": "Booklets A and B",
+    "n": 32,
+    "topic": "Materials: absorbency",
+    "fig": "",
+    "block": true,
+    "text": "Ravi dipped three pieces of cloth, A, B and C, into water for 1 minute. He then squeezed each one and measured the water that came out.<table class=\"dt\" style=\"border-collapse:collapse;margin:2mm 0;font-size:10pt\"><tr><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">cloth</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">A</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">B</th><th style=\"border:1px solid #555;padding:1mm 3mm;background:#f2f6fc\">C</th></tr><tr><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">water squeezed out (ml)</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">15</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">40</td><td style=\"border:1px solid #555;padding:1mm 3mm;text-align:center\">25</td></tr></table>",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Which cloth absorbed the most water?",
+      "marks": 1,
+      "ans": "B.",
+      "work": ""
+     },
+     {
+      "label": "(b)",
+      "text": "Which cloth would make the best towel? Give a reason.",
+      "marks": 1,
+      "ans": "B; it absorbs the most water.",
+      "work": "Both needed"
+     },
+     {
+      "label": "(c)",
+      "text": "State one thing he should keep the same to make it a fair test.",
+      "marks": 1,
+      "ans": "The size of each cloth / the time each cloth was dipped / the amount of water.",
+      "work": "Any one"
+     }
+    ]
+   }
+  ]
+ },
+ "p3-english": {
+  "papers": [
+   {
+    "name": "Paper 1",
+    "title": "Writing",
+    "dur": "1 hour 10 minutes",
+    "marks": 50,
+    "qs": [
+     {
+      "n": "SW",
+      "marks": 14,
+      "topic": "Situational writing: email to your grandmother about Play Day (one point needs your own idea)",
+      "slug": "p3-english:composition"
+     },
+     {
+      "n": "CW",
+      "marks": 36,
+      "topic": "Continuous writing: “a happy surprise”, with three pictures (at least 120 words)",
+      "slug": "p3-english:composition"
+     }
+    ]
+   },
+   {
+    "name": "Paper 2",
+    "title": "Language Use and Comprehension",
+    "dur": "1 hour 50 minutes",
+    "marks": 90,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 1,
+      "topic": "Grammar: past tense",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 2,
+      "marks": 1,
+      "topic": "Grammar: articles",
+      "slug": "p3-english:subject-verb-agreement"
+     },
+     {
+      "n": 3,
+      "marks": 1,
+      "topic": "Grammar: simple present tense",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 4,
+      "marks": 1,
+      "topic": "Grammar: present continuous tense",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 5,
+      "marks": 1,
+      "topic": "Grammar: superlatives",
+      "slug": "p3-english:subject-verb-agreement"
+     },
+     {
+      "n": 6,
+      "marks": 1,
+      "topic": "Grammar: subject–verb agreement",
+      "slug": "p3-english:subject-verb-agreement"
+     },
+     {
+      "n": 7,
+      "marks": 1,
+      "topic": "Grammar: prepositions",
+      "slug": "p3-english:subject-verb-agreement"
+     },
+     {
+      "n": 8,
+      "marks": 1,
+      "topic": "Grammar: connectors",
+      "slug": "p3-english:subject-verb-agreement"
+     },
+     {
+      "n": 9,
+      "marks": 1,
+      "topic": "Grammar: pronouns",
+      "slug": "p3-english:subject-verb-agreement"
+     },
+     {
+      "n": 10,
+      "marks": 1,
+      "topic": "Grammar: quantifiers",
+      "slug": "p3-english:subject-verb-agreement"
+     },
+     {
+      "n": 11,
+      "marks": 1,
+      "topic": "Vocabulary",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 12,
+      "marks": 1,
+      "topic": "Vocabulary",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 13,
+      "marks": 1,
+      "topic": "Vocabulary",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 14,
+      "marks": 1,
+      "topic": "Vocabulary",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 15,
+      "marks": 1,
+      "topic": "Vocabulary",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 16,
+      "marks": 1,
+      "topic": "Vocabulary cloze",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 17,
+      "marks": 1,
+      "topic": "Vocabulary cloze",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 18,
+      "marks": 1,
+      "topic": "Vocabulary cloze",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 19,
+      "marks": 1,
+      "topic": "Vocabulary cloze",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 20,
+      "marks": 1,
+      "topic": "Vocabulary cloze",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 21,
+      "marks": 1,
+      "topic": "Visual text: purpose",
+      "slug": "p3-english:comprehension-open-ended"
+     },
+     {
+      "n": 22,
+      "marks": 1,
+      "topic": "Visual text: using both texts",
+      "slug": "p3-english:comprehension-open-ended"
+     },
+     {
+      "n": 23,
+      "marks": 1,
+      "topic": "Visual text: using both texts",
+      "slug": "p3-english:comprehension-open-ended"
+     },
+     {
+      "n": 24,
+      "marks": 1,
+      "topic": "Visual text: using both texts",
+      "slug": "p3-english:comprehension-open-ended"
+     },
+     {
+      "n": 25,
+      "marks": 1,
+      "topic": "Visual text: using both texts",
+      "slug": "p3-english:comprehension-open-ended"
+     },
+     {
+      "n": 26,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 27,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 28,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 29,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 30,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 31,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 32,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 33,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 34,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 35,
+      "marks": 1,
+      "topic": "Grammar cloze (word box)",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 36,
+      "marks": 1,
+      "topic": "Editing: grammar",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 37,
+      "marks": 1,
+      "topic": "Editing: grammar",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 38,
+      "marks": 1,
+      "topic": "Editing: grammar",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 39,
+      "marks": 1,
+      "topic": "Editing: grammar",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 40,
+      "marks": 1,
+      "topic": "Editing: spelling",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 41,
+      "marks": 1,
+      "topic": "Editing: spelling",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 42,
+      "marks": 1,
+      "topic": "Editing: spelling",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 43,
+      "marks": 1,
+      "topic": "Editing: spelling",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 44,
+      "marks": 1,
+      "topic": "Editing: grammar",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 45,
+      "marks": 1,
+      "topic": "Editing: spelling",
+      "slug": "p3-english:tenses"
+     },
+     {
+      "n": 46,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 47,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 48,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 49,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 50,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 51,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 52,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 53,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 54,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 55,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 56,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 57,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 58,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 59,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 60,
+      "marks": 1,
+      "topic": "Comprehension cloze",
+      "slug": "p3-english:vocabulary-cloze"
+     },
+     {
+      "n": 61,
+      "marks": 2,
+      "topic": "Synthesis and transformation",
+      "slug": "p3-english:subject-verb-agreement"
+     },
+     {
+      "n": 62,
+      "marks": 2,
+      "topic": "Synthesis and transformation",
+      "slug": "p3-english:subject-verb-agreement"
+     },
+     {
+      "n": 63,
+      "marks": 2,
+      "topic": "Synthesis and transformation",
+      "slug": "p3-english:subject-verb-agreement"
+     },
+     {
+      "n": 64,
+      "marks": 2,
+      "topic": "Synthesis and transformation",
+      "slug": "p3-english:subject-verb-agreement"
+     },
+     {
+      "n": 65,
+      "marks": 2,
+      "topic": "Synthesis and transformation",
+      "slug": "p3-english:subject-verb-agreement"
+     },
+     {
+      "n": 66,
+      "marks": 2,
+      "topic": "Comprehension: literal",
+      "slug": "p3-english:comprehension-open-ended"
+     },
+     {
+      "n": 67,
+      "marks": 1,
+      "topic": "Comprehension: literal",
+      "slug": "p3-english:comprehension-open-ended"
+     },
+     {
+      "n": 68,
+      "marks": 1,
+      "topic": "Comprehension: vocabulary in context",
+      "slug": "p3-english:comprehension-open-ended"
+     },
+     {
+      "n": 69,
+      "marks": 2,
+      "topic": "Comprehension: literal",
+      "slug": "p3-english:comprehension-open-ended"
+     },
+     {
+      "n": 70,
+      "marks": 2,
+      "topic": "Comprehension: literal",
+      "slug": "p3-english:comprehension-open-ended"
+     },
+     {
+      "n": 71,
+      "marks": 2,
+      "topic": "Comprehension: literal",
+      "slug": "p3-english:comprehension-open-ended"
+     },
+     {
+      "n": 72,
+      "marks": 2,
+      "topic": "Comprehension: inference",
+      "slug": "p3-english:comprehension-open-ended"
+     },
+     {
+      "n": 73,
+      "marks": 3,
+      "topic": "Comprehension: feelings and evidence",
+      "slug": "p3-english:comprehension-open-ended"
+     },
+     {
+      "n": 74,
+      "marks": 2,
+      "topic": "Comprehension: true or false with reasons",
+      "slug": "p3-english:comprehension-open-ended"
+     },
+     {
+      "n": 75,
+      "marks": 3,
+      "topic": "Comprehension: inference",
+      "slug": "p3-english:comprehension-open-ended"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Paper 2",
+    "n": "21–25",
+    "topic": "Visual text comprehension (two texts)",
+    "block": true,
+    "fig": "<svg class=\"fig\" viewBox=\"0 0 640 420\" width=\"150mm\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><rect x=\"2\" y=\"2\" width=\"636\" height=\"416\" rx=\"14\" fill=\"#fefce8\" stroke=\"#111\" stroke-width=\"2\"/><text x=\"320\" y=\"46\" text-anchor=\"middle\" font-size=\"32\" fill=\"#a16207\" font-weight=\"800\" >GREENHILL ANIMAL PARK</text><text x=\"320\" y=\"74\" text-anchor=\"middle\" font-size=\"16\" fill=\"#111\" font-weight=\"700\" >Holiday Shows · Open daily, 9 am to 6 pm</text><rect x=\"30\" y=\"92\" width=\"580\" height=\"200\" rx=\"10\" fill=\"#fff\" stroke=\"#a16207\" stroke-width=\"1.5\"/><text x=\"50\" y=\"120\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"800\" >Show</text><text x=\"260\" y=\"120\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"800\" >Time</text><text x=\"420\" y=\"120\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"800\" >Note</text><line x1=\"40\" y1=\"130\" x2=\"600\" y2=\"130\" stroke=\"#a16207\"/><text x=\"50\" y=\"160\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >Elephant Bath</text><text x=\"260\" y=\"160\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >10 am</text><text x=\"420\" y=\"160\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >free</text><text x=\"50\" y=\"196\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >Parrot Show</text><text x=\"260\" y=\"196\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >11.30 am and 3 pm</text><text x=\"420\" y=\"196\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >free</text><text x=\"50\" y=\"232\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >Feed the Giraffes</text><text x=\"260\" y=\"232\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >2 pm</text><text x=\"420\" y=\"232\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >$4 per child</text><text x=\"50\" y=\"268\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >Night Walk</text><text x=\"260\" y=\"268\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >7.30 pm</text><text x=\"420\" y=\"268\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >ages 6 and up</text><text x=\"320\" y=\"326\" text-anchor=\"middle\" font-size=\"16\" fill=\"#b45309\" font-weight=\"800\" >Entry: Adults $20 · Children (3 to 12) $12 · Under 3 free</text><text x=\"320\" y=\"360\" text-anchor=\"middle\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >Picnic area next to the lake.</text><text x=\"320\" y=\"396\" text-anchor=\"middle\" font-size=\"17\" fill=\"#a16207\" font-weight=\"700\" font-style=\"italic\">Come and meet the animals these holidays!</text></svg>",
+    "text": "Study Text 1 (the poster) and Text 2 (the email), then answer the questions.<div class=\"stim\" style=\"font-size:10.4pt\"><h4>Text 2</h4>\n<p style=\"margin:0 0 2mm\">Dear Leon,</p>\n<p style=\"margin:0 0 2mm\">My mum is taking my sister Amy (4) and me to Greenhill Animal Park on Saturday! We will reach the park at 10.30 am, and we must leave by 4 pm. Mum says we will feed the giraffes after lunch. I can’t wait!</p>\n<p style=\"margin:0\">From Ken (8)</p></div>",
+    "parts": [
+     {
+      "label": "(21)",
+      "text": "What is Text 1 mainly about?<br>(1) how to look after elephants &nbsp; (2) a trip that Ken took last year &nbsp; (3) the shows at an animal park &nbsp; (4) how to get to the park",
+      "marks": 1,
+      "ans": "(3) the shows at an animal park",
+      "work": "It lists the holiday shows, times and prices."
+     },
+     {
+      "label": "(22)",
+      "text": "Which show will Ken miss because he arrives too late?<br>(1) Elephant Bath &nbsp; (2) Parrot Show &nbsp; (3) Feed the Giraffes &nbsp; (4) none of them",
+      "marks": 1,
+      "ans": "(1) Elephant Bath",
+      "work": "The Elephant Bath is at 10 am, and Ken arrives at 10.30 am."
+     },
+     {
+      "label": "(23)",
+      "text": "Why will Ken NOT go on the Night Walk?<br>(1) He is too young. &nbsp; (2) It starts after they have left the park. &nbsp; (3) It is too expensive. &nbsp; (4) It is only for adults.",
+      "marks": 1,
+      "ans": "(2) It starts after they have left the park.",
+      "work": "Ken is 8, old enough, but the Night Walk is at 7.30 pm and they leave by 4 pm."
+     },
+     {
+      "label": "(24)",
+      "text": "At what time will Ken and Amy feed the giraffes?<br>(1) 10 am &nbsp; (2) 11.30 am &nbsp; (3) 3 pm &nbsp; (4) 2 pm",
+      "marks": 1,
+      "ans": "(4) 2 pm",
+      "work": "Feed the Giraffes is at 2 pm, after lunch."
+     },
+     {
+      "label": "(25)",
+      "text": "How much will Ken’s mum pay for entry for herself, Ken and Amy?<br>(1) $32 &nbsp; (2) $52 &nbsp; (3) $44 &nbsp; (4) $24",
+      "marks": 1,
+      "ans": "(3) $44",
+      "work": "Adult $20 + Ken $12 + Amy (4) $12 = $44."
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": "61–65",
+    "topic": "Synthesis and transformation",
+    "block": true,
+    "fig": "",
+    "text": "Rewrite the given sentence(s) using the word(s) provided. Your answer must be one sentence and the meaning must stay the same.",
+    "parts": [
+     {
+      "label": "(61)",
+      "text": "Tom is tall. Ali is tall.<br><i>Both … </i>",
+      "marks": 2,
+      "ans": "Both Tom and Ali are tall.",
+      "work": ""
+     },
+     {
+      "label": "(62)",
+      "text": "I like apples. I do not like pears.<br><i>I like apples but … </i>",
+      "marks": 2,
+      "ans": "I like apples but I do not like pears. <i>(Accept: … but not pears.)</i>",
+      "work": ""
+     },
+     {
+      "label": "(63)",
+      "text": "Sam was tired. He went to bed early.<br><i>Sam was tired, so … </i>",
+      "marks": 2,
+      "ans": "Sam was tired, so he went to bed early.",
+      "work": ""
+     },
+     {
+      "label": "(64)",
+      "text": "The girl is singing. She is my sister.<br><i>The girl who … is my sister.</i>",
+      "marks": 2,
+      "ans": "The girl who is singing is my sister.",
+      "work": ""
+     },
+     {
+      "label": "(65)",
+      "text": "Ben did not finish his homework. He went out to play.<br><i>Although … </i>",
+      "marks": 2,
+      "ans": "Although Ben did not finish his homework, he went out to play.",
+      "work": ""
+     }
+    ]
+   },
+   {
+    "paper": "Paper 1",
+    "n": "SW",
+    "topic": "Situational writing",
+    "block": true,
+    "fig": "<svg class=\"fig\" viewBox=\"0 0 620 320\" width=\"150mm\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><rect x=\"2\" y=\"2\" width=\"616\" height=\"316\" rx=\"14\" fill=\"#eff6ff\" stroke=\"#111\" stroke-width=\"2\"/><text x=\"310\" y=\"50\" text-anchor=\"middle\" font-size=\"32\" fill=\"#1d4ed8\" font-weight=\"800\" >PLAY DAY FOR PRIMARY 3</text><text x=\"310\" y=\"82\" text-anchor=\"middle\" font-size=\"17\" fill=\"#111\" font-weight=\"700\" >Friday, 14 November · 8 am to 11 am · School field</text><rect x=\"50\" y=\"100\" width=\"520\" height=\"130\" rx=\"10\" fill=\"#fff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><text x=\"70\" y=\"132\" text-anchor=\"start\" font-size=\"15.5\" fill=\"#111\" font-weight=\"400\" >Games: sack race, three-legged race, tug of war</text><text x=\"70\" y=\"164\" text-anchor=\"start\" font-size=\"15.5\" fill=\"#111\" font-weight=\"400\" >Teams: Red, Blue, Green and Yellow</text><text x=\"70\" y=\"196\" text-anchor=\"start\" font-size=\"15.5\" fill=\"#111\" font-weight=\"400\" >Bring: a water bottle, a cap and your PE attire</text><text x=\"310\" y=\"274\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1d4ed8\" font-weight=\"700\" font-style=\"italic\">Have fun and play fair!</text></svg>",
+    "text": "<p>Your school held a Play Day for Primary 3 pupils. Your grandmother wanted to come and watch, but she was not able to.</p>\n<p>Write an email to your grandmother. Use the poster and your notes above. In your email, you should:</p>\n<ul><li>tell her when and where Play Day was held,</li>\n<li>tell her which games you played,</li>\n<li>tell her what your team won,</li>\n<li>describe the problem and what the teachers did, and</li>\n<li><b>suggest one new game for next year’s Play Day, and say why</b> (this is your own idea).</li></ul>\n<p>You are to write in complete sentences.</p>",
+    "parts": [
+     {
+      "label": "",
+      "text": "Write the email.",
+      "marks": 14,
+      "ans": "See the marking guide and model answer.",
+      "work": "<b>Task fulfilment:</b> all five points: (1) Friday 14 November, 8 am to 11 am, school field; (2) sack race, three-legged race, tug of war; (3) the Blue team won the tug of war; (4) it rained at 9 am, and the teachers moved the games into the hall; (5) a new game with a reason. <b>Language and organisation:</b> warm, polite tone for a grandparent, correct past tense, short paragraphs, greeting and closing.<br><br><b>Model answer:</b><br><b>Subject:</b> Our Play Day<br><br>Dear Grandma,<br><br>\nI am sorry you could not come to our Play Day. It was held on Friday, 14 November, from 8 am to 11 am in the school field.<br><br>\nWe played the sack race, the three-legged race and tug of war. I was in the Blue team, and we won the tug of war!<br><br>\nAt 9 am, it started to rain. The teachers moved the rest of the games into the school hall, so we could still play.<br><br>\nNext year, I hope there will be a water balloon game, because it would be very fun and it would keep us cool.<br><br>\nLove,<br>Jun<br><br>"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -4,7 +4,7 @@ seo_title: "How to Appeal S1 Posting 2026: School Transfer Steps, COP & Deadline
 description: "Unhappy with your child's S1 posting? How to appeal for a secondary school transfer in 2026: who to apply to, the cut-off point rule, deadlines, documents and what happens next."
 date: 2026-12-18
 category: PSLE
-author: Tutor Trust SG
+author: Cassandra
 draft: false
 ---
 **In short:** To appeal your child's Secondary 1 posting, you apply **directly to the secondary school you want**, using that school's own appeal form, usually on its website. Your child's **PSLE Score must meet that school's cut-off point (COP)** for this year's posting, and a place must be available. Each school sets its own deadline, usually within a few days of the 18 December 2026 results, so act quickly. While waiting, your child should **report to the posted school** when Sec 1 starts on 4 January 2027.
@@ -17,6 +17,8 @@ draft: false
 4. **Submit before the school's deadline.** Deadlines differ by school. In 2025, many schools closed appeals between 23 and 26 December, a few days after the results.
 5. **Wait for the outcome.** Many schools only contact successful applicants, often after the end of December once vacancies are known.
 6. **Report to the posted school meanwhile.** Your child should attend the posted school from the first day of term until a transfer is approved.
+
+Before you appeal, check the school's latest cut-off point in our [table of all secondary school cut-off points](/secondary-school-cut-off-points/). Appeals are more likely to succeed where your child's PSLE Score is close to or better than the school's cut-off.
 
 ## Who decides, and what do schools look at?
 

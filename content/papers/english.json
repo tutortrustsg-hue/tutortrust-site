@@ -1,0 +1,958 @@
+{
+ "sec-1-g3-english": {
+  "papers": [
+   {
+    "name": "Paper 1",
+    "dur": "1 hour 50 minutes",
+    "marks": 70,
+    "qs": [
+     {
+      "n": "A",
+      "marks": 10,
+      "topic": "Editing: correcting grammar errors in a passage",
+      "slug": "sec-3-english:editing-accuracy"
+     },
+     {
+      "n": "B",
+      "marks": 30,
+      "topic": "Situational writing: email suggesting a Reading Week activity",
+      "slug": "sec-1-english:situational-writing-email"
+     },
+     {
+      "n": "C",
+      "marks": 30,
+      "topic": "Continuous writing: choose one of four topics (350–500 words)",
+      "slug": "sec-1-english:narrative-writing"
+     }
+    ]
+   },
+   {
+    "name": "Paper 2",
+    "dur": "1 hour 50 minutes",
+    "marks": 50,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 1,
+      "topic": "Visual text: purpose",
+      "slug": "sec-2-english:visual-text"
+     },
+     {
+      "n": 2,
+      "marks": 1,
+      "topic": "Visual text: persuasive techniques",
+      "slug": "sec-2-english:visual-text"
+     },
+     {
+      "n": 3,
+      "marks": 1,
+      "topic": "Visual text: persuasive techniques",
+      "slug": "sec-2-english:visual-text"
+     },
+     {
+      "n": 4,
+      "marks": 2,
+      "topic": "Visual text: persuasive techniques",
+      "slug": "sec-2-english:visual-text"
+     },
+     {
+      "n": 5,
+      "marks": 2,
+      "topic": "Inference: narrative passage",
+      "slug": "sec-1-english:reading-comprehension-basics"
+     },
+     {
+      "n": 6,
+      "marks": 1,
+      "topic": "Inference: narrative passage",
+      "slug": "sec-1-english:reading-comprehension-basics"
+     },
+     {
+      "n": 7,
+      "marks": 1,
+      "topic": "Identifying words and phrases",
+      "slug": "sec-1-english:reading-comprehension-basics"
+     },
+     {
+      "n": 8,
+      "marks": 2,
+      "topic": "Writer's tone and attitude",
+      "slug": "sec-1-english:reading-comprehension-basics"
+     },
+     {
+      "n": 9,
+      "marks": 2,
+      "topic": "Explaining in your own words",
+      "slug": "sec-1-english:reading-comprehension-basics"
+     },
+     {
+      "n": 10,
+      "marks": 2,
+      "topic": "Inference: narrative passage",
+      "slug": "sec-1-english:reading-comprehension-basics"
+     },
+     {
+      "n": 11,
+      "marks": 1,
+      "topic": "Identifying words and phrases",
+      "slug": "sec-1-english:reading-comprehension-basics"
+     },
+     {
+      "n": 12,
+      "marks": 3,
+      "topic": "Flowchart: how feelings change",
+      "slug": "sec-1-english:reading-comprehension-basics"
+     },
+     {
+      "n": 13,
+      "marks": 4,
+      "topic": "Vocabulary in context",
+      "slug": "sec-1-english:vocabulary-building"
+     },
+     {
+      "n": 14,
+      "marks": 2,
+      "topic": "Inference: narrative passage",
+      "slug": "sec-1-english:reading-comprehension-basics"
+     },
+     {
+      "n": 15,
+      "marks": 1,
+      "topic": "Understanding the passage",
+      "slug": "sec-1-english:reading-comprehension-basics"
+     },
+     {
+      "n": 16,
+      "marks": 2,
+      "topic": "Explaining in your own words",
+      "slug": "sec-1-english:reading-comprehension-basics"
+     },
+     {
+      "n": 17,
+      "marks": 1,
+      "topic": "Understanding the passage",
+      "slug": "sec-1-english:reading-comprehension-basics"
+     },
+     {
+      "n": 18,
+      "marks": 2,
+      "topic": "Writer's purpose and techniques",
+      "slug": "sec-1-english:reading-comprehension-basics"
+     },
+     {
+      "n": 19,
+      "marks": 2,
+      "topic": "Writer's tone and attitude",
+      "slug": "sec-1-english:reading-comprehension-basics"
+     },
+     {
+      "n": 20,
+      "marks": 2,
+      "topic": "Understanding the passage",
+      "slug": "sec-1-english:reading-comprehension-basics"
+     },
+     {
+      "n": 21,
+      "marks": 15,
+      "topic": "Summary writing (80 words)",
+      "slug": "sec-2-english:summary-introduction"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Paper 1",
+    "n": "A",
+    "topic": "Editing",
+    "block": true,
+    "fig": "",
+    "text": "The passage below contains some errors. The first and last lines are correct. In ten of the other lines there is one grammatical error. Find each error and correct it.<br><br><b>1</b> My first week at secondary school was nothing like I had imagined.<br><b>2</b> On Monday, I woke up early because I was afraid of been late.<br><b>3</b> My mother drove me to school and wish me good luck at the gate.<br><b>4</b> Everything looked enormous, and there was hundreds of students in the hall.<br><b>5</b> I did not knew anyone, so I sat quietly at the back of the hall.<br><b>6</b> A girl with a friendly smile come over and asked if she could sit beside me.<br><b>7</b> Her name was Aisha, and she was as nervous than I was.<br><b>8</b> We soon discovered that we both loved reading mystery novel.<br><b>9</b> During recess, she show me where the canteen and the library were.<br><b>10</b> By Friday, we has joined the Library Club together.<br><b>11</b> I realised that making friends was not as hard as I have feared.<br><b>12</b> Now I cannot wait to see what the rest of the year will bring.",
+    "parts": [
+     {
+      "label": "",
+      "text": "Underline and correct the ten errors.",
+      "marks": 10,
+      "ans": "line 2: been → being; line 3: wish → wished; line 4: was → were; line 5: knew → know; line 6: come → came; line 7: than → as; line 8: novel → novels; line 9: show → showed; line 10: has → had; line 11: have → had",
+      "work": ""
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": "1–4",
+    "topic": "Visual text",
+    "block": true,
+    "fig": "<svg class=\"fig\" viewBox=\"0 0 620 400\" width=\"150mm\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><rect x=\"2\" y=\"2\" width=\"616\" height=\"396\" rx=\"14\" fill=\"#fff7e6\" stroke=\"#111\" stroke-width=\"2\"/><text x=\"310\" y=\"52\" text-anchor=\"middle\" font-size=\"34\" fill=\"#b45309\" font-weight=\"800\" >Riverside Reading Festival</text><text x=\"310\" y=\"84\" text-anchor=\"middle\" font-size=\"19\" fill=\"#111\" font-weight=\"600\" font-style=\"italic\">Find your next favourite story!</text><g transform=\"rotate(-12 53.0 138.0)\"><rect x=\"40\" y=\"120\" width=\"26\" height=\"36\" rx=\"3\" fill=\"#f59e0b\" stroke=\"#111\" stroke-width=\"1.5\"/><line x1=\"45\" y1=\"123\" x2=\"45\" y2=\"153\" stroke=\"#111\" stroke-width=\"1.2\"/></g><g transform=\"rotate(0 85.0 134.0)\"><rect x=\"72\" y=\"116\" width=\"26\" height=\"36\" rx=\"3\" fill=\"#60a5fa\" stroke=\"#111\" stroke-width=\"1.5\"/><line x1=\"77\" y1=\"119\" x2=\"77\" y2=\"149\" stroke=\"#111\" stroke-width=\"1.2\"/></g><g transform=\"rotate(10 117.0 138.0)\"><rect x=\"104\" y=\"120\" width=\"26\" height=\"36\" rx=\"3\" fill=\"#34d399\" stroke=\"#111\" stroke-width=\"1.5\"/><line x1=\"109\" y1=\"123\" x2=\"109\" y2=\"153\" stroke=\"#111\" stroke-width=\"1.2\"/></g><g transform=\"rotate(-8 513.0 138.0)\"><rect x=\"500\" y=\"120\" width=\"26\" height=\"36\" rx=\"3\" fill=\"#f472b6\" stroke=\"#111\" stroke-width=\"1.5\"/><line x1=\"505\" y1=\"123\" x2=\"505\" y2=\"153\" stroke=\"#111\" stroke-width=\"1.2\"/></g><g transform=\"rotate(0 545.0 134.0)\"><rect x=\"532\" y=\"116\" width=\"26\" height=\"36\" rx=\"3\" fill=\"#a78bfa\" stroke=\"#111\" stroke-width=\"1.5\"/><line x1=\"537\" y1=\"119\" x2=\"537\" y2=\"149\" stroke=\"#111\" stroke-width=\"1.2\"/></g><g transform=\"rotate(12 577.0 140.0)\"><rect x=\"564\" y=\"122\" width=\"26\" height=\"36\" rx=\"3\" fill=\"#fbbf24\" stroke=\"#111\" stroke-width=\"1.5\"/><line x1=\"569\" y1=\"125\" x2=\"569\" y2=\"155\" stroke=\"#111\" stroke-width=\"1.2\"/></g><text x=\"310\" y=\"132\" text-anchor=\"middle\" font-size=\"17\" fill=\"#111\" font-weight=\"700\" >Sat 14 – Sun 15 March · 10 am to 6 pm</text><text x=\"310\" y=\"156\" text-anchor=\"middle\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >Riverside Community Library, Level 2</text><rect x=\"150\" y=\"176\" width=\"320\" height=\"128\" rx=\"10\" fill=\"#fff\" stroke=\"#b45309\" stroke-width=\"1.5\"/><text x=\"170\" y=\"204\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >📖  Storytelling corner for kids</text><text x=\"170\" y=\"232\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >✍️  Meet the author: J. Lim, “The Lost Island”</text><text x=\"170\" y=\"260\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >🎨  Comic-drawing workshop*</text><text x=\"170\" y=\"288\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >🔁  Book swap: bring one, take one</text><text x=\"310\" y=\"336\" text-anchor=\"middle\" font-size=\"16\" fill=\"#b45309\" font-weight=\"800\" >FREE ADMISSION · Bring a friend and get a free bookmark!</text><text x=\"310\" y=\"366\" text-anchor=\"middle\" font-size=\"12.5\" fill=\"#333\" font-weight=\"400\" >*Workshop places are limited. Register at riversidelib.example by 10 March.</text><text x=\"310\" y=\"388\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#555\" font-weight=\"400\" >Organised by Riverside Community Library and Riverside Readers’ Club</text></svg>",
+    "text": "Study the poster below and answer Questions 1 to 4.",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "What is the main purpose of the poster?",
+      "marks": 1,
+      "ans": "To persuade / invite people to come to the Riverside Reading Festival.",
+      "work": ""
+     },
+     {
+      "label": "(b)",
+      "text": "Which activity do people need to register for, and by when?",
+      "marks": 1,
+      "ans": "The comic-drawing workshop, by 10 March (both needed).",
+      "work": ""
+     },
+     {
+      "label": "(c)",
+      "text": "How does the poster encourage readers to come with someone else?",
+      "marks": 1,
+      "ans": "It offers a free bookmark if you bring a friend.",
+      "work": ""
+     },
+     {
+      "label": "(d)",
+      "text": "Identify <b>two</b> features of the poster, one visual and one in the language, that make it appealing. Explain how each one attracts readers.",
+      "marks": 2,
+      "ans": "Visual: colourful books / bright colours / icons beside each activity make it lively and easy to read. Language: the exclamation “Find your next favourite story!” addresses the reader directly and sounds exciting; “FREE ADMISSION” in capitals stresses that it costs nothing. (1 mark each, feature + effect)",
+      "work": ""
+     }
+    ]
+   },
+   {
+    "paper": "Paper 1",
+    "n": "B",
+    "topic": "Situational writing",
+    "block": true,
+    "fig": "",
+    "text": "<p>Your school’s Library Club is organising a Reading Week. You are a member of the club. The teacher-in-charge, Mrs Tan, has asked members to suggest <b>one</b> activity for the week.</p><p>Write an email to Mrs Tan. In your email, you should:</p><ul><li>describe the activity you suggest,</li><li>explain how it will encourage more students to read, and</li><li>say what help the club will need to run it.</li></ul><p>Use the information below to help you. Write in a suitable tone for writing to a teacher.</p><div style=\"border:1px solid #ccc;border-radius:8px;padding:8px 12px;margin-top:8px\"><h4>Library Club notice board</h4><ul><li>Reading Week: 13 to 17 March, during recess and after school</li><li>Survey of 200 students: 62% read for less than 1 hour a week</li><li>Most popular genres: mystery, fantasy, comics</li><li>Ideas from members: book swap, author talk, reading relay, “Blind date with a book” (books wrapped in paper with only a short clue on the cover)</li><li>Budget: $150</li></ul></div>",
+    "parts": [
+     {
+      "label": "",
+      "text": "Write your answer in 250 to 350 words.",
+      "marks": 30,
+      "ans": "See the marking guide and model answer.",
+      "work": "<b>Task fulfilment (10 marks):</b> suitable email format (subject line, greeting, sign-off); one clear activity described; at least two reasons it will encourage reading, linked to the survey (e.g. 62% read less than an hour; popular genres); realistic help needed (volunteers, budget, space, publicity); polite, respectful tone to a teacher. <b>Language (20 marks):</b> clear paragraphs, accurate grammar and spelling, varied sentences, suitable vocabulary.<br><br><b>Model answer:</b><br><b>Subject:</b> Suggestion for Reading Week: “Blind Date with a Book”<br><br>Dear Mrs Tan,<br><br>I am writing to suggest an activity for our Reading Week from 13 to 17 March. I would like the club to run a “Blind Date with a Book” stall in the library during recess.<br><br>For this activity, we would wrap about 100 books in brown paper and write a short clue on each one, such as “a missing key, a stormy night and a secret only one person knows”. Students would choose a book based only on the clue and borrow it for the week.<br><br>I believe this will encourage more students to read. Our survey showed that 62% of students read for less than an hour a week, often because they do not know what to choose. The clues make choosing a book fun and quick. We can focus on mystery, fantasy and comics, the most popular genres in the survey, so students are more likely to enjoy their book.<br><br>To run the stall, we will need about six members to wrap books and take turns at the stall. We would also need about $60 for paper, stickers and posters, and permission to use two tables near the library entrance.<br><br>Thank you for considering my suggestion. I would be happy to lead the team.<br><br>Yours sincerely,<br>Rachel Ong (1E2)"
+     }
+    ]
+   }
+  ]
+ },
+ "sec-2-g3-english": {
+  "papers": [
+   {
+    "name": "Paper 1",
+    "dur": "1 hour 50 minutes",
+    "marks": 70,
+    "qs": [
+     {
+      "n": "A",
+      "marks": 10,
+      "topic": "Editing: correcting grammar errors in a passage",
+      "slug": "sec-3-english:editing-accuracy"
+     },
+     {
+      "n": "B",
+      "marks": 30,
+      "topic": "Situational writing: email proposing an Eco-Week class project",
+      "slug": "sec-3-english:situational-writing-formats"
+     },
+     {
+      "n": "C",
+      "marks": 30,
+      "topic": "Continuous writing: choose one of four topics (350–500 words)",
+      "slug": "sec-2-english:descriptive-writing"
+     }
+    ]
+   },
+   {
+    "name": "Paper 2",
+    "dur": "1 hour 50 minutes",
+    "marks": 50,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 1,
+      "topic": "Visual text: purpose",
+      "slug": "sec-2-english:visual-text"
+     },
+     {
+      "n": 2,
+      "marks": 1,
+      "topic": "Visual text: persuasive techniques",
+      "slug": "sec-2-english:visual-text"
+     },
+     {
+      "n": 3,
+      "marks": 1,
+      "topic": "Visual text: persuasive techniques",
+      "slug": "sec-2-english:visual-text"
+     },
+     {
+      "n": 4,
+      "marks": 2,
+      "topic": "Visual text: persuasive techniques",
+      "slug": "sec-2-english:visual-text"
+     },
+     {
+      "n": 5,
+      "marks": 2,
+      "topic": "Inference: narrative passage",
+      "slug": "sec-2-english:inference-language-questions"
+     },
+     {
+      "n": 6,
+      "marks": 2,
+      "topic": "Language use and its effect",
+      "slug": "sec-2-english:inference-language-questions"
+     },
+     {
+      "n": 7,
+      "marks": 1,
+      "topic": "Inference: narrative passage",
+      "slug": "sec-2-english:inference-language-questions"
+     },
+     {
+      "n": 8,
+      "marks": 2,
+      "topic": "Language use and its effect",
+      "slug": "sec-2-english:inference-language-questions"
+     },
+     {
+      "n": 9,
+      "marks": 1,
+      "topic": "Inference: narrative passage",
+      "slug": "sec-2-english:inference-language-questions"
+     },
+     {
+      "n": 10,
+      "marks": 2,
+      "topic": "Inference: narrative passage",
+      "slug": "sec-2-english:inference-language-questions"
+     },
+     {
+      "n": 11,
+      "marks": 1,
+      "topic": "Identifying words and phrases",
+      "slug": "sec-2-english:inference-language-questions"
+     },
+     {
+      "n": 12,
+      "marks": 4,
+      "topic": "Vocabulary in context",
+      "slug": "sec-3-english:vocabulary-in-context"
+     },
+     {
+      "n": 13,
+      "marks": 2,
+      "topic": "Explaining in your own words",
+      "slug": "sec-2-english:inference-language-questions"
+     },
+     {
+      "n": 14,
+      "marks": 3,
+      "topic": "Evaluating the title",
+      "slug": "sec-2-english:inference-language-questions"
+     },
+     {
+      "n": 15,
+      "marks": 1,
+      "topic": "Writer's purpose and techniques",
+      "slug": "sec-2-english:inference-language-questions"
+     },
+     {
+      "n": 16,
+      "marks": 1,
+      "topic": "Explaining in your own words",
+      "slug": "sec-2-english:inference-language-questions"
+     },
+     {
+      "n": 17,
+      "marks": 1,
+      "topic": "Identifying words and phrases",
+      "slug": "sec-2-english:inference-language-questions"
+     },
+     {
+      "n": 18,
+      "marks": 2,
+      "topic": "Language use and its effect",
+      "slug": "sec-2-english:inference-language-questions"
+     },
+     {
+      "n": 19,
+      "marks": 1,
+      "topic": "Understanding the passage",
+      "slug": "sec-2-english:inference-language-questions"
+     },
+     {
+      "n": 20,
+      "marks": 2,
+      "topic": "Writer's tone and attitude",
+      "slug": "sec-2-english:inference-language-questions"
+     },
+     {
+      "n": 21,
+      "marks": 2,
+      "topic": "Writer's purpose and techniques",
+      "slug": "sec-2-english:inference-language-questions"
+     },
+     {
+      "n": 22,
+      "marks": 15,
+      "topic": "Summary writing (80 words)",
+      "slug": "sec-2-english:summary-introduction"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Paper 1",
+    "n": "A",
+    "topic": "Editing",
+    "block": true,
+    "fig": "",
+    "text": "The passage below contains some errors. The first and last lines are correct. In ten of the other lines there is one grammatical error. Find each error and correct it.<br><br><b>1</b> Last term, our class started a project to reduce waste in our school canteen.<br><b>2</b> We noticed that many students throws away half of their food every day.<br><b>3</b> To find out why, we interviewed fifty students and some of the canteen vendor.<br><b>4</b> Most of them said that the portions were too large for they to finish.<br><b>5</b> Others admitted that they had bought more food then they actually needed.<br><b>6</b> Based on these findings, we suggest that vendors offered smaller portions.<br><b>7</b> We also design posters reminding students to take only what they can eat.<br><b>8</b> At first, few people paid attention, and our progress were slow.<br><b>9</b> However, after our teacher mentioned the project during assembly, things began to changed.<br><b>10</b> Within a month, the amount of food waste have fallen by almost a third.<br><b>11</b> The vendors were pleased because they were throwing away less ingredient.<br><b>12</b> We learnt that small actions, repeated by many people, can make a real difference.",
+    "parts": [
+     {
+      "label": "",
+      "text": "Underline and correct the ten errors.",
+      "marks": 10,
+      "ans": "line 2: throws → throw; line 3: vendor → vendors; line 4: they → them; line 5: then → than; line 6: offered → offer; line 7: design → designed; line 8: were → was; line 9: changed → change; line 10: have → had; line 11: ingredient → ingredients",
+      "work": ""
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": "1–4",
+    "topic": "Visual text",
+    "block": true,
+    "fig": "<svg class=\"fig\" viewBox=\"0 0 620 420\" width=\"150mm\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><rect x=\"2\" y=\"2\" width=\"616\" height=\"416\" rx=\"14\" fill=\"#ecfdf5\" stroke=\"#111\" stroke-width=\"2\"/><rect x=\"2\" y=\"2\" width=\"616\" height=\"92\" rx=\"14\" fill=\"#0f766e\"/><text x=\"310\" y=\"48\" text-anchor=\"middle\" font-size=\"36\" fill=\"#fff\" font-weight=\"800\" >SWAP, DON’T SHOP</text><text x=\"310\" y=\"78\" text-anchor=\"middle\" font-size=\"17\" fill=\"#d1fae5\" font-weight=\"600\" >Greenfield Secondary Eco-Week Clothes Swap</text><circle cx=\"110\" cy=\"190\" r=\"62\" fill=\"#fde68a\" stroke=\"#111\" stroke-width=\"1.5\"/><text x=\"110\" y=\"178\" text-anchor=\"middle\" font-size=\"15\" fill=\"#111\" font-weight=\"700\" >1 T-shirt =</text><text x=\"110\" y=\"200\" text-anchor=\"middle\" font-size=\"17\" fill=\"#b91c1c\" font-weight=\"800\" >2,700 litres</text><text x=\"110\" y=\"220\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111\" font-weight=\"400\" >of water*</text><text x=\"200\" y=\"140\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >Bring clothes you no longer wear (clean, good condition).</text><text x=\"200\" y=\"166\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >Get one token for each item.</text><text x=\"200\" y=\"192\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >Use your tokens to “shop” for something new-to-you!</text><text x=\"200\" y=\"228\" text-anchor=\"start\" font-size=\"17\" fill=\"#111\" font-weight=\"800\" >Wed 22 April · 2 pm to 5 pm · School Hall</text><text x=\"200\" y=\"252\" text-anchor=\"start\" font-size=\"14\" fill=\"#333\" font-weight=\"400\" >Open to students, staff and parents</text><rect x=\"60\" y=\"286\" width=\"500\" height=\"74\" rx=\"10\" fill=\"#fff\" stroke=\"#0f766e\" stroke-width=\"1.5\"/><text x=\"310\" y=\"314\" text-anchor=\"middle\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" font-style=\"italic\">“Last year we kept 340 kg of clothes out of the bin.</text><text x=\"310\" y=\"338\" text-anchor=\"middle\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" font-style=\"italic\">This year, let’s double it!” — Eco Club President</text><text x=\"310\" y=\"388\" text-anchor=\"middle\" font-size=\"14\" fill=\"#0f766e\" font-weight=\"700\" >Leftover clothes will be donated to a local charity.</text><text x=\"310\" y=\"410\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#555\" font-weight=\"400\" >*Estimated water used to grow the cotton for one T-shirt</text></svg>",
+    "text": "Study the poster below and answer Questions 1 to 4.",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "What does the poster want readers to do?",
+      "marks": 1,
+      "ans": "Bring unwanted clothes to the swap and exchange them for other clothes instead of buying new ones.",
+      "work": ""
+     },
+     {
+      "label": "(b)",
+      "text": "Explain how the token system in the clothes swap works.",
+      "marks": 1,
+      "ans": "Each item brought gives one token, which can then be used to take another item.",
+      "work": ""
+     },
+     {
+      "label": "(c)",
+      "text": "Why do you think the poster includes the figure of “2,700 litres”?",
+      "marks": 1,
+      "ans": "To shock readers / show how much water making clothes uses, so they want to reuse clothes.",
+      "work": ""
+     },
+     {
+      "label": "(d)",
+      "text": "How does the quotation from the Eco Club President try to persuade people to take part? Give <b>two</b> ways.",
+      "marks": 2,
+      "ans": "It shows past success (340 kg saved), which proves the event works (1); it sets a challenge (“let’s double it”) and uses “let’s” to include the reader (1).",
+      "work": ""
+     }
+    ]
+   },
+   {
+    "paper": "Paper 1",
+    "n": "B",
+    "topic": "Situational writing",
+    "block": true,
+    "fig": "",
+    "text": "<p>Your class has been given $400 from the school’s Environment Fund to carry out <b>one</b> project during Eco-Week. Your form teacher, Mr Rahman, has asked students to send him proposals. Look at the two ideas below.</p><p>Write an email to Mr Rahman. In your email, you should:</p><ul><li>state which project you recommend,</li><li>explain why it is more suitable than the other project, using the information given, and</li><li>suggest how the class can make sure the project is a success.</li></ul><div style=\"border:1px solid #ccc;border-radius:8px;padding:8px 12px;margin-top:8px\"><h4>Idea A: Clothes swap</h4><ul><li>Collect pre-loved clothes from students and parents; swap using tokens</li><li>Cost: about $150 for racks, tokens and posters</li><li>Needs volunteers to sort and display clothes</li></ul><h4>Idea B: Plant a vertical garden</h4><ul><li>Build a herb garden on the wall outside the classroom</li><li>Cost: about $380 for frames, soil, pots and seeds</li><li>Needs daily watering, including during the June holidays</li></ul></div>",
+    "parts": [
+     {
+      "label": "",
+      "text": "Write your answer in 250 to 350 words.",
+      "marks": 30,
+      "ans": "See the marking guide and model answer.",
+      "work": "<b>Task fulfilment (10 marks):</b> email format and a respectful tone to a teacher; clear recommendation; comparison using the information (cost within budget, upkeep over holidays, number of people reached, volunteers needed); practical success plan (publicity, roster, collection points, sorting, donating leftovers). <b>Language (20 marks):</b> organised paragraphs, persuasive but polite language, accurate grammar.<br><br><b>Model answer:</b><br><b>Subject:</b> Proposal for our Eco-Week project: Clothes Swap<br><br>Dear Mr Rahman,<br><br>Thank you for giving our class the chance to plan an Eco-Week project. After comparing the two ideas, I recommend that we organise a clothes swap.<br><br>Firstly, the clothes swap costs about $150, which leaves more than half of our $400 budget for publicity and for buying clothes racks we can reuse next year. The vertical garden would use almost all of the money. Secondly, the garden needs daily watering, even during the June holidays, when few of us are in school. If the plants die, the money will be wasted. A clothes swap, however, is a one-day event that the whole school, including parents, can join, so it will reach far more people.<br><br>To make the swap a success, we could set up collection boxes in the canteen a week before, with a volunteer roster to sort the clothes each afternoon. We could also put up posters that show how much water is used to make one T-shirt. Any clothes left over could be donated to a charity, so nothing goes to waste.<br><br>I hope you will consider this proposal. I would be glad to help coordinate the volunteers.<br><br>Yours sincerely,<br>Darren Koh (2B)"
+     }
+    ]
+   }
+  ]
+ },
+ "sec-3-g3-english": {
+  "papers": [
+   {
+    "name": "Paper 1",
+    "dur": "1 hour 50 minutes",
+    "marks": 70,
+    "qs": [
+     {
+      "n": "A",
+      "marks": 10,
+      "topic": "Editing: correcting grammar errors in a passage",
+      "slug": "sec-3-english:editing-accuracy"
+     },
+     {
+      "n": "B",
+      "marks": 30,
+      "topic": "Situational writing: newsletter article about VIA week",
+      "slug": "sec-3-english:situational-writing-formats"
+     },
+     {
+      "n": "C",
+      "marks": 30,
+      "topic": "Continuous writing: choose one of four topics (350–500 words)",
+      "slug": "sec-3-english:argumentative-writing"
+     }
+    ]
+   },
+   {
+    "name": "Paper 2",
+    "dur": "1 hour 50 minutes",
+    "marks": 50,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 1,
+      "topic": "Visual text: target audience",
+      "slug": "sec-3-english:visual-text-exam"
+     },
+     {
+      "n": 2,
+      "marks": 1,
+      "topic": "Visual text: persuasive techniques",
+      "slug": "sec-3-english:visual-text-exam"
+     },
+     {
+      "n": 3,
+      "marks": 1,
+      "topic": "Visual text: persuasive techniques",
+      "slug": "sec-3-english:visual-text-exam"
+     },
+     {
+      "n": 4,
+      "marks": 2,
+      "topic": "Visual text: persuasive techniques",
+      "slug": "sec-3-english:visual-text-exam"
+     },
+     {
+      "n": 5,
+      "marks": 2,
+      "topic": "Language use and its effect",
+      "slug": "sec-3-english:narrative-nonnarrative-comprehension"
+     },
+     {
+      "n": 6,
+      "marks": 1,
+      "topic": "Inference: narrative passage",
+      "slug": "sec-3-english:narrative-nonnarrative-comprehension"
+     },
+     {
+      "n": 7,
+      "marks": 2,
+      "topic": "Inference: narrative passage",
+      "slug": "sec-3-english:narrative-nonnarrative-comprehension"
+     },
+     {
+      "n": 8,
+      "marks": 2,
+      "topic": "Language use and its effect",
+      "slug": "sec-3-english:narrative-nonnarrative-comprehension"
+     },
+     {
+      "n": 9,
+      "marks": 1,
+      "topic": "Inference: narrative passage",
+      "slug": "sec-3-english:narrative-nonnarrative-comprehension"
+     },
+     {
+      "n": 10,
+      "marks": 2,
+      "topic": "Identifying words and phrases",
+      "slug": "sec-3-english:narrative-nonnarrative-comprehension"
+     },
+     {
+      "n": 11,
+      "marks": 2,
+      "topic": "Explaining in your own words",
+      "slug": "sec-3-english:narrative-nonnarrative-comprehension"
+     },
+     {
+      "n": 12,
+      "marks": 2,
+      "topic": "Inference: narrative passage",
+      "slug": "sec-3-english:narrative-nonnarrative-comprehension"
+     },
+     {
+      "n": 13,
+      "marks": 4,
+      "topic": "Vocabulary in context",
+      "slug": "sec-3-english:vocabulary-in-context"
+     },
+     {
+      "n": 14,
+      "marks": 2,
+      "topic": "Inference: narrative passage",
+      "slug": "sec-3-english:narrative-nonnarrative-comprehension"
+     },
+     {
+      "n": 15,
+      "marks": 1,
+      "topic": "Language use and its effect",
+      "slug": "sec-3-english:narrative-nonnarrative-comprehension"
+     },
+     {
+      "n": 16,
+      "marks": 2,
+      "topic": "Explaining in your own words",
+      "slug": "sec-3-english:narrative-nonnarrative-comprehension"
+     },
+     {
+      "n": 17,
+      "marks": 2,
+      "topic": "Language use and its effect",
+      "slug": "sec-3-english:narrative-nonnarrative-comprehension"
+     },
+     {
+      "n": 18,
+      "marks": 1,
+      "topic": "Identifying words and phrases",
+      "slug": "sec-3-english:narrative-nonnarrative-comprehension"
+     },
+     {
+      "n": 19,
+      "marks": 1,
+      "topic": "Understanding the passage",
+      "slug": "sec-3-english:narrative-nonnarrative-comprehension"
+     },
+     {
+      "n": 20,
+      "marks": 2,
+      "topic": "Writer's tone and attitude",
+      "slug": "sec-3-english:narrative-nonnarrative-comprehension"
+     },
+     {
+      "n": 21,
+      "marks": 1,
+      "topic": "Writer's purpose and techniques",
+      "slug": "sec-3-english:narrative-nonnarrative-comprehension"
+     },
+     {
+      "n": 22,
+      "marks": 15,
+      "topic": "Summary writing (80 words)",
+      "slug": "sec-4-english:summary-writing-exam"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Paper 1",
+    "n": "A",
+    "topic": "Editing",
+    "block": true,
+    "fig": "",
+    "text": "The passage below contains some errors. The first and last lines are correct. In ten of the other lines there is one grammatical error. Find each error and correct it.<br><br><b>1</b> For the past six months, I have spent my Saturday mornings volunteering at an animal shelter.<br><b>2</b> When I first arrived, I expected to spending most of my time playing with puppies.<br><b>3</b> Instead, I was handed a mop and a bucket and told to cleaned the kennels.<br><b>4</b> The work was tiring, and the smell was so strong that I almost give up after the first week.<br><b>5</b> What kept me going was a shy, three-legged dog name Biscuit.<br><b>6</b> He had been abandoned by his owners and refuse to come near anyone.<br><b>7</b> Every week, I sat quiet outside his kennel and read aloud from a book.<br><b>8</b> Slowly, he began to trust me, and one morning he rest his head on my knee.<br><b>9</b> Last month, a young couple visited the shelter and fall in love with him immediately.<br><b>10</b> Although I was sad to see Biscuit go, I knew he was finally going to a home that he deserves.<br><b>11</b> The experience has taught me that patience is often more important then skill.<br><b>12</b> I now encourage my friends to give a few hours of their week to causes they care about.",
+    "parts": [
+     {
+      "label": "",
+      "text": "Underline and correct the ten errors.",
+      "marks": 10,
+      "ans": "line 2: spending → spend; line 3: cleaned → clean; line 4: give → gave; line 5: name → named; line 6: refuse → refused; line 7: quiet → quietly; line 8: rest → rested; line 9: fall → fell; line 10: deserves → deserved; line 11: then → than",
+      "work": ""
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": "1–4",
+    "topic": "Visual text",
+    "block": true,
+    "fig": "<svg class=\"fig\" viewBox=\"0 0 760 430\" width=\"160mm\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><rect x=\"2\" y=\"2\" width=\"756\" height=\"426\" rx=\"14\" fill=\"#eef2ff\" stroke=\"#111\" stroke-width=\"2\"/><rect x=\"2\" y=\"2\" width=\"300\" height=\"426\" rx=\"14\" fill=\"#1e1b4b\"/><rect x=\"96\" y=\"70\" width=\"112\" height=\"210\" rx=\"16\" fill=\"#fff\" stroke=\"#c7d2fe\" stroke-width=\"3\"/><text x=\"152\" y=\"120\" text-anchor=\"middle\" font-size=\"30\" fill=\"#1e1b4b\" font-weight=\"800\" >8,432</text><text x=\"152\" y=\"142\" text-anchor=\"middle\" font-size=\"12\" fill=\"#555\" font-weight=\"400\" >steps today</text><circle cx=\"152\" cy=\"200\" r=\"38\" fill=\"none\" stroke=\"#22c55e\" stroke-width=\"10\" stroke-dasharray=\"190 240\" transform=\"rotate(-90 152 200)\"/><text x=\"152\" y=\"206\" text-anchor=\"middle\" font-size=\"18\" fill=\"#1e1b4b\" font-weight=\"800\" >84%</text><text x=\"152\" y=\"330\" text-anchor=\"middle\" font-size=\"42\" fill=\"#a5b4fc\" font-weight=\"800\" >StepUp</text><text x=\"152\" y=\"362\" text-anchor=\"middle\" font-size=\"16\" fill=\"#e0e7ff\" font-weight=\"400\" font-style=\"italic\">Small steps. Big change.</text><text x=\"152\" y=\"400\" text-anchor=\"middle\" font-size=\"13\" fill=\"#c7d2fe\" font-weight=\"400\" >Free on all app stores*</text><text x=\"330\" y=\"52\" text-anchor=\"start\" font-size=\"24\" fill=\"#1e1b4b\" font-weight=\"800\" >Too busy to exercise?</text><text x=\"330\" y=\"82\" text-anchor=\"start\" font-size=\"16\" fill=\"#111\" font-weight=\"400\" >You walk more than you think.</text><text x=\"330\" y=\"126\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >✔ Turns your daily walk into a game</text><text x=\"330\" y=\"154\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >✔ Earn badges and climb the class leaderboard</text><text x=\"330\" y=\"182\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >✔ Reminders when you have been sitting too long</text><text x=\"330\" y=\"210\" text-anchor=\"start\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >✔ Join weekend “StepUp Challenges” with friends</text><rect x=\"322\" y=\"236\" width=\"420\" height=\"96\" rx=\"10\" fill=\"#fff\" stroke=\"#6366f1\" stroke-width=\"1.5\"/><text x=\"338\" y=\"264\" text-anchor=\"start\" font-size=\"13.5\" fill=\"#111\" font-weight=\"400\" font-style=\"italic\">“I used to take the bus two stops. Now I walk,</text><text x=\"338\" y=\"286\" text-anchor=\"start\" font-size=\"13.5\" fill=\"#111\" font-weight=\"400\" font-style=\"italic\">and I’ve beaten my brother three weeks in a row!”</text><text x=\"338\" y=\"314\" text-anchor=\"start\" font-size=\"13\" fill=\"#4338ca\" font-weight=\"700\" >— Hui Min, 15</text><text x=\"330\" y=\"368\" text-anchor=\"start\" font-size=\"17\" fill=\"#4338ca\" font-weight=\"800\" >Download now and get 500 bonus points!</text><text x=\"330\" y=\"408\" text-anchor=\"start\" font-size=\"11\" fill=\"#555\" font-weight=\"400\" >*In-app purchases available. Points have no cash value.</text></svg>",
+    "text": "Study the advertisement below and answer Questions 1 to 4.",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "Who is the main target audience of this advertisement? Give evidence from the advertisement.",
+      "marks": 1,
+      "ans": "Teenagers / students (½), e.g. “class leaderboard”, testimonial from a 15-year-old (½). Award 1 for audience with evidence.",
+      "work": ""
+     },
+     {
+      "label": "(b)",
+      "text": "How does the opening question “Too busy to exercise?” try to attract the reader?",
+      "marks": 1,
+      "ans": "It addresses a common problem / excuse the reader may have, and suggests the app solves it.",
+      "work": ""
+     },
+     {
+      "label": "(c)",
+      "text": "The advertisement says the app is “Free”. What information in small print suggests this may not be completely true?",
+      "marks": 1,
+      "ans": "“In-app purchases available” — users may have to pay for some features.",
+      "work": ""
+     },
+     {
+      "label": "(d)",
+      "text": "Explain how the testimonial from Hui Min makes the app appealing. Give <b>two</b> ways.",
+      "marks": 2,
+      "ans": "She is a real-sounding teenager the audience can relate to (1); it shows a concrete result / fun competition with her brother, making the app seem effective and enjoyable (1).",
+      "work": ""
+     }
+    ]
+   },
+   {
+    "paper": "Paper 1",
+    "n": "B",
+    "topic": "Situational writing",
+    "block": true,
+    "fig": "",
+    "text": "<p>Your school recently held a Values in Action (VIA) week in which every Sec 3 class worked with a community partner. As a member of the Student Council, you have been asked to write an <b>article for the school newsletter</b> about the week.</p><p>In your article, you should:</p><ul><li>describe what the Sec 3 classes did during the week,</li><li>explain what students gained from the experience, using the feedback below, and</li><li>suggest <b>one</b> improvement for next year, with a reason.</li></ul><p>Give your article a suitable title.</p><div style=\"border:1px solid #ccc;border-radius:8px;padding:8px 12px;margin-top:8px\"><h4>VIA Week summary (from the Student Council’s notes)</h4><ul><li>Partners: a senior activity centre, a food bank and a park conservation group</li><li>Activities: board games and digital-skills lessons with seniors; packing 1,200 food bundles; removing invasive plants along a nature trail</li><li>Student feedback: 87% said they understood their community better; 64% said they would volunteer again; some said the week was “too short to build real friendships” with the seniors</li><li>Comment from a senior: “The young people taught me to video-call my grandson in Australia.”</li></ul></div>",
+    "parts": [
+     {
+      "label": "",
+      "text": "Write your answer in 250 to 350 words.",
+      "marks": 30,
+      "ans": "See the marking guide and model answer.",
+      "work": "<b>Task fulfilment (10 marks):</b> article format with an engaging title and a lively but suitable tone for students and staff; clear description of all three partners/activities; benefits supported by the figures and the senior’s comment; one realistic improvement with a reason (e.g. a longer programme or follow-up visits so friendships can grow). <b>Language (20 marks):</b> engaging opening, logical paragraphs, varied sentence structures, accurate grammar.<br><br><b>Model answer:</b><br><b>More Than a Week: What Our Sec 3s Learnt in the Community</b><br><br>Last month, every Sec 3 class left the classroom to work with a community partner, and judging from the stories they brought back, the week was one of the most meaningful of the year.<br><br>At a senior activity centre, students played board games with residents and taught digital skills. One senior proudly told us that the students had taught him to video-call his grandson in Australia. Other classes spent their days at a food bank, packing an impressive 1,200 food bundles for needy families, while a third group joined a conservation group to clear invasive plants along a nature trail.<br><br>The feedback shows that the week mattered. Eighty-seven per cent of students said they now understand their community better, and almost two in three want to volunteer again. …<br><br>However, several students felt that a week was too short to build real friendships with the seniors. Next year, the Student Council suggests adding monthly follow-up visits, so that the relationships formed during VIA Week can continue to grow."
+     }
+    ]
+   }
+  ]
+ },
+ "sec-4-g3-english": {
+  "papers": [
+   {
+    "name": "Paper 1",
+    "dur": "1 hour 50 minutes",
+    "marks": 70,
+    "qs": [
+     {
+      "n": "A",
+      "marks": 10,
+      "topic": "Editing: correcting grammar errors in a passage",
+      "slug": "sec-3-english:editing-accuracy"
+     },
+     {
+      "n": "B",
+      "marks": 30,
+      "topic": "Situational writing: formal proposal for a youth and seniors event",
+      "slug": "sec-3-english:situational-writing-formats"
+     },
+     {
+      "n": "C",
+      "marks": 30,
+      "topic": "Continuous writing: choose one of four topics (350–500 words)",
+      "slug": "sec-4-english:paper-1-writing-strategy"
+     }
+    ]
+   },
+   {
+    "name": "Paper 2",
+    "dur": "1 hour 50 minutes",
+    "marks": 50,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 1,
+      "topic": "Visual text: purpose",
+      "slug": "sec-3-english:visual-text-exam"
+     },
+     {
+      "n": 2,
+      "marks": 2,
+      "topic": "Visual text: persuasive techniques",
+      "slug": "sec-3-english:visual-text-exam"
+     },
+     {
+      "n": 3,
+      "marks": 1,
+      "topic": "Visual text: persuasive techniques",
+      "slug": "sec-3-english:visual-text-exam"
+     },
+     {
+      "n": 4,
+      "marks": 1,
+      "topic": "Visual text: persuasive techniques",
+      "slug": "sec-3-english:visual-text-exam"
+     },
+     {
+      "n": 5,
+      "marks": 2,
+      "topic": "Inference: narrative passage",
+      "slug": "sec-4-english:comprehension-techniques"
+     },
+     {
+      "n": 6,
+      "marks": 2,
+      "topic": "Language use and its effect",
+      "slug": "sec-4-english:comprehension-techniques"
+     },
+     {
+      "n": 7,
+      "marks": 1,
+      "topic": "Language use and its effect",
+      "slug": "sec-4-english:comprehension-techniques"
+     },
+     {
+      "n": 8,
+      "marks": 2,
+      "topic": "Language use and its effect",
+      "slug": "sec-4-english:comprehension-techniques"
+     },
+     {
+      "n": 9,
+      "marks": 2,
+      "topic": "Inference: narrative passage",
+      "slug": "sec-4-english:comprehension-techniques"
+     },
+     {
+      "n": 10,
+      "marks": 2,
+      "topic": "Writer's purpose and techniques",
+      "slug": "sec-4-english:comprehension-techniques"
+     },
+     {
+      "n": 11,
+      "marks": 3,
+      "topic": "Explaining in your own words",
+      "slug": "sec-4-english:comprehension-techniques"
+     },
+     {
+      "n": 12,
+      "marks": 2,
+      "topic": "Writer's purpose and techniques",
+      "slug": "sec-4-english:comprehension-techniques"
+     },
+     {
+      "n": 13,
+      "marks": 2,
+      "topic": "Inference: narrative passage",
+      "slug": "sec-4-english:comprehension-techniques"
+     },
+     {
+      "n": 14,
+      "marks": 2,
+      "topic": "Vocabulary in context",
+      "slug": "sec-3-english:vocabulary-in-context"
+     },
+     {
+      "n": 15,
+      "marks": 1,
+      "topic": "Understanding the passage",
+      "slug": "sec-4-english:comprehension-techniques"
+     },
+     {
+      "n": 16,
+      "marks": 2,
+      "topic": "Language use and its effect",
+      "slug": "sec-4-english:comprehension-techniques"
+     },
+     {
+      "n": 17,
+      "marks": 1,
+      "topic": "Understanding the passage",
+      "slug": "sec-4-english:comprehension-techniques"
+     },
+     {
+      "n": 18,
+      "marks": 2,
+      "topic": "Understanding the passage",
+      "slug": "sec-4-english:comprehension-techniques"
+     },
+     {
+      "n": 19,
+      "marks": 2,
+      "topic": "Writer's purpose and techniques",
+      "slug": "sec-4-english:comprehension-techniques"
+     },
+     {
+      "n": 20,
+      "marks": 2,
+      "topic": "Writer's purpose and techniques",
+      "slug": "sec-4-english:comprehension-techniques"
+     },
+     {
+      "n": 21,
+      "marks": 15,
+      "topic": "Summary writing (80 words)",
+      "slug": "sec-4-english:summary-writing-exam"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Paper 1",
+    "n": "A",
+    "topic": "Editing",
+    "block": true,
+    "fig": "",
+    "text": "The passage below contains some errors. The first and last lines are correct. In ten of the other lines there is one grammatical error. Find each error and correct it.<br><br><b>1</b> Hawker centres are among the few places in Singapore where people from every background eat side by side.<br><b>2</b> They began in the 1970s, when the government moves street vendors into purpose-built centres.<br><b>3</b> This was done to improve hygiene, as food sold on the streets were often prepared without clean water.<br><b>4</b> Many of the hawkers who relocated had already spent decades perfecting their recipe.<br><b>5</b> Some of these dishes, such as chicken rice and laksa, have since become national symbol.<br><b>6</b> In 2020, hawker culture was added to UNESCO’s list of cultural heritage, recognising it’s importance.<br><b>7</b> Despite this honour, the hawker trade is facing a uncertain future.<br><b>8</b> Long hours, rising costs and hard physical work has discouraged many young people from taking over stalls.<br><b>9</b> As a result, some well-loved dishes risk disappearing when their creators retires.<br><b>10</b> To help, several programmes now pair aspiring hawkers with experienced ones who teaches them the trade.<br><b>11</b> Whether these efforts succeed will depend partly on us, the customers, and how much we values what they offer.<br><b>12</b> After all, a hawker centre is not just a place to eat; it is a place where a community gathers.",
+    "parts": [
+     {
+      "label": "",
+      "text": "Underline and correct the ten errors.",
+      "marks": 10,
+      "ans": "line 2: moves → moved; line 3: were → was; line 4: recipe → recipes; line 5: symbol → symbols; line 6: it’s → its; line 7: a → an; line 8: has → have; line 9: retires → retire; line 10: teaches → teach; line 11: values → value",
+      "work": ""
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": "1–4",
+    "topic": "Visual text",
+    "block": true,
+    "fig": "<svg class=\"fig\" viewBox=\"0 0 620 440\" width=\"150mm\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Inter, DejaVu Sans, sans-serif\"><rect x=\"2\" y=\"2\" width=\"616\" height=\"436\" rx=\"14\" fill=\"#fffbeb\" stroke=\"#111\" stroke-width=\"2\"/><rect x=\"2\" y=\"2\" width=\"616\" height=\"110\" rx=\"14\" fill=\"#7c2d12\"/><text x=\"310\" y=\"50\" text-anchor=\"middle\" font-size=\"26\" fill=\"#fff\" font-weight=\"800\" >Remember the Kampong. Rebuild the Spirit.</text><text x=\"310\" y=\"84\" text-anchor=\"middle\" font-size=\"18\" fill=\"#fed7aa\" font-weight=\"600\" >Join the Sungai Teduh Heritage Youth Ambassadors</text><rect x=\"30\" y=\"134\" width=\"250\" height=\"170\" rx=\"10\" fill=\"#e7e5e4\" stroke=\"#57534e\" stroke-width=\"1.5\"/><path d=\"M55 270 L95 210 L135 270 Z M120 270 L165 200 L210 270 Z\" fill=\"#a8a29e\" stroke=\"#57534e\" stroke-width=\"1.5\"/><rect x=\"75\" y=\"235\" width=\"30\" height=\"35\" fill=\"#78716c\"/><rect x=\"150\" y=\"230\" width=\"34\" height=\"40\" fill=\"#78716c\"/><text x=\"155\" y=\"294\" text-anchor=\"middle\" font-size=\"12.5\" fill=\"#44403c\" font-weight=\"400\" font-style=\"italic\">Then: neighbours who knew your name</text><rect x=\"340\" y=\"134\" width=\"250\" height=\"170\" rx=\"10\" fill=\"#dbeafe\" stroke=\"#1e3a8a\" stroke-width=\"1.5\"/><rect x=\"370\" y=\"160\" width=\"50\" height=\"115\" fill=\"#93c5fd\" stroke=\"#1e3a8a\"/><rect x=\"440\" y=\"150\" width=\"50\" height=\"125\" fill=\"#93c5fd\" stroke=\"#1e3a8a\"/><rect x=\"510\" y=\"170\" width=\"50\" height=\"105\" fill=\"#93c5fd\" stroke=\"#1e3a8a\"/><text x=\"465\" y=\"294\" text-anchor=\"middle\" font-size=\"12.5\" fill=\"#1e3a8a\" font-weight=\"400\" font-style=\"italic\">Now: neighbours you have never met?</text><text x=\"310\" y=\"336\" text-anchor=\"middle\" font-size=\"16\" fill=\"#111\" font-weight=\"700\" >As an ambassador, you will:</text><text x=\"310\" y=\"360\" text-anchor=\"middle\" font-size=\"15\" fill=\"#111\" font-weight=\"400\" >interview older residents  ·  guide heritage walks  ·  plan block parties</text><text x=\"310\" y=\"392\" text-anchor=\"middle\" font-size=\"15\" fill=\"#7c2d12\" font-weight=\"800\" >Ages 15–19 · 3 hours a month · Certificate of service provided</text><text x=\"310\" y=\"422\" text-anchor=\"middle\" font-size=\"12\" fill=\"#555\" font-weight=\"400\" >Sign up by 31 January at sungaiteduh-heritage.example  |  A community-led project</text></svg>",
+    "text": "Study the poster below, which was put up in the void decks of a housing estate. Answer Questions 1 to 4.",
+    "parts": [
+     {
+      "label": "(a)",
+      "text": "What is the main purpose of the poster?",
+      "marks": 1,
+      "ans": "To recruit young people (aged 15 to 19) as heritage youth ambassadors.",
+      "work": ""
+     },
+     {
+      "label": "(b)",
+      "text": "Explain how the two pictures and their captions work together to persuade the reader.",
+      "marks": 2,
+      "ans": "They contrast the past (low houses, neighbours who knew each other) with the present (tall blocks, strangers) (1), suggesting that community spirit has been lost and that joining will help rebuild it (1).",
+      "work": ""
+     },
+     {
+      "label": "(c)",
+      "text": "What is the effect of the question mark in “Now: neighbours you have never met?”",
+      "marks": 1,
+      "ans": "It makes readers reflect on their own lives / challenges them to admit they do not know their neighbours.",
+      "work": ""
+     },
+     {
+      "label": "(d)",
+      "text": "Which detail in the poster is meant to reassure students that the commitment is manageable?",
+      "marks": 1,
+      "ans": "“3 hours a month” (accept also: certificate of service as an extra benefit, if linked to reassurance).",
+      "work": ""
+     }
+    ]
+   },
+   {
+    "paper": "Paper 1",
+    "n": "B",
+    "topic": "Situational writing",
+    "block": true,
+    "fig": "",
+    "text": "<p>Your neighbourhood’s Residents’ Network wants to organise <b>one</b> event to help young people and older residents get to know each other better. You are a member of the network’s youth committee. The chairperson, Mr Sathish, has asked you to write a <b>formal proposal</b> recommending one of the options below.</p><p>In your proposal, you should:</p><ul><li>recommend <b>one</b> option and explain why it is more suitable than the other, using the information given,</li><li>suggest how to encourage both young people and older residents to attend, and</li><li>address <b>one</b> possible concern about your chosen option.</li></ul><div style=\"border:1px solid #ccc;border-radius:8px;padding:8px 12px;margin-top:8px\"><h4>Option 1: Intergenerational Cooking Day</h4><ul><li>Older residents teach traditional recipes; youths help to cook and film short videos</li><li>Venue: community club kitchen (holds 30 people)</li><li>Cost: about $600 for ingredients and equipment</li></ul><h4>Option 2: Kampong Games Carnival</h4><ul><li>Traditional games (five stones, chapteh, marbles) alongside modern games</li><li>Venue: open field beside the block (rain plan needed)</li><li>Cost: about $350 for game sets, tents and prizes</li></ul><h4>From the last residents’ survey</h4><ul><li>71% of residents aged 60+ said they “rarely or never” talk to teenagers in the estate</li><li>Teens said they would join events that are “fun, not too formal” and “good for social media”</li></ul></div>",
+    "parts": [
+     {
+      "label": "",
+      "text": "Write your answer in 250 to 350 words.",
+      "marks": 30,
+      "ans": "See the marking guide and model answer.",
+      "work": "<b>Task fulfilment (10 marks):</b> proposal format (title, introduction stating purpose, headed sections or clear paragraphs, conclusion and sender); formal, persuasive tone to a chairperson; clear recommendation compared with the other option, using the survey and the practical details (capacity, cost, weather); specific ideas for attracting both groups; one concern addressed realistically (e.g. rain plan, kitchen capacity). <b>Language (20 marks):</b> precise, formal vocabulary; coherent structure; accurate grammar.<br><br><b>Model answer:</b><br><b>Proposal: An Intergenerational Event for Our Estate</b><br><br><b>Purpose.</b> This proposal recommends that the Residents’ Network hold an Intergenerational Cooking Day to help young people and older residents in our estate form real connections.<br><br><b>Why the Cooking Day is more suitable.</b> According to our survey, 71% of residents aged 60 and above rarely or never speak to teenagers. A carnival brings people to the same place, but participants may stay in their own age groups. Cooking, however, requires people to work side by side for several hours, sharing tasks and stories. Older residents would also take on the respected role of teachers, while teens contribute by filming short recipe videos, which matches their wish for activities that are “good for social media”. …<br><br><b>Encouraging attendance.</b> … personal invitations through block ambassadors and senior activity centres; a short teaser video on social media; certificates of service for youth volunteers.<br><br><b>Addressing a concern.</b> The kitchen holds only 30 people. To include more residents, we could run two sessions and stream the cooking to a screen in the hall, where others can taste the dishes.<br><br><b>Conclusion.</b> … I recommend that the committee approve a budget of $600 for the Cooking Day.<br><br>Submitted by: Tan Wei Ling, Youth Committee"
+     }
+    ]
+   }
+  ]
+ }
+}

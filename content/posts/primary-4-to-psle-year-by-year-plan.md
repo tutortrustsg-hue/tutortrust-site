@@ -4,7 +4,7 @@ seo_title: "Primary 4 to PSLE: A Year-by-Year Plan for Parents"
 description: "What changes in Primary 4, 5 and 6 in Singapore, including subject-based banding and the PSLE, and how parents can plan revision and support for each year."
 date: 2026-12-04
 category: PSLE
-author: Tutor Trust SG
+author: Cassandra
 draft: false
 ---
 The last three years of primary school move quickly. Primary 4 decides your child's subject combinations, Primary 5 brings a big jump in difficulty, and Primary 6 ends with the PSLE. Here is what to expect each year, and a simple plan to help your child stay on track without burning out.
