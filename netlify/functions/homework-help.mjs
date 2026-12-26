@@ -28,7 +28,7 @@ async function solve(image, mediaType, maxChars) {
     body: JSON.stringify({ model: env("CLAUDE_MODEL") || "claude-sonnet-5-5", max_tokens: 1500, system: SYSTEM(maxChars),
       messages: [{ role: "user", content: [{ type: "image", source: { type: "base64", media_type: mediaType, data: image } }, { type: "text", text: "Please explain this question step by step." }] }] }),
   });
-  if (!r.ok) throw new Error("ai " + r.status);
+  if (!r.ok) { let t = ""; try { t = (await r.json())?.error?.message || ""; } catch (e) {} throw new Error(`ai ${r.status} ${t}`.slice(0, 160)); }
   const j = await r.json();
   return parseReply((j.content || []).filter(c => c.type === "text").map(c => c.text).join(""));
 }
@@ -61,10 +61,10 @@ export default async (req, context) => {
   if ((all?.n || 0) >= cap) return json({ error: "limit_site" }, 429);
 
   let out;
-  try { out = await solve(m[2], m[1], +(env("HW_MAX_CHARS") || 480)); } catch (e) { return json({ error: "ai_failed" }, 502); }
+  try { out = await solve(m[2], m[1], +(env("HW_MAX_CHARS") || 480)); } catch (e) { console.log("homework-help", e.message); return json({ error: "ai_failed", detail: e.message }, 502); }
   // count the attempt once the AI has answered (a failed call does not use up a turn)
   await Promise.all([store.setJSON(`v:${day}:${who}`, { n: (mine?.n || 0) + 1 }), store.setJSON(`d:${day}`, { n: (all?.n || 0) + 1 })]);
-  if (!out) return json({ error: "ai_failed" }, 502);
+  if (!out) return json({ error: "ai_failed", detail: "unreadable reply" }, 502);
   if (out.error) return json(out, 200);
   const audio = await Promise.all(out.steps.map(st => speak(st.say).catch(() => "")));
   out.steps.forEach((st, i) => { st.audio = audio[i]; });
