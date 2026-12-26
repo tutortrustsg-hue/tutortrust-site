@@ -1,4 +1,4 @@
-// PSLE Maths Power Pack shop: prices, Stripe signature check, paid-only downloads, one email per order.
+// PSLE Power Pack shop (Maths, Science, English): prices, Stripe signature check, paid-only downloads, one email per order.
 import assert from "node:assert/strict";
 import crypto from "node:crypto";
 import fs from "node:fs";
@@ -12,6 +12,13 @@ assert.equal(L.order(["speed", "ratio", "ratio"]).amount, 1490);   // duplicates
 assert.equal(L.order(["percentage", "ratio", "speed"]).amount, 1790);
 const all = L.order(L.PAID); assert.equal(all.amount, 2900); assert.equal(all.files.length, 6); assert.ok(all.all);
 assert.equal(L.order(["hack"]), null);
+// Science and English: 6 paid topics each, the free topic is added when all 6 are bought
+assert.equal(L.order(["sci_heat"]), null); assert.equal(L.order(["eng_grammar"]), null);
+assert.equal(L.order(["sci_light"]).amount, 790); assert.equal(L.order(["sci_light"]).series, "science");
+const sciAll = L.order(L.SERIES.science.paid); assert.equal(sciAll.amount, 2900); assert.equal(sciAll.files.length, 7); assert.ok(sciAll.files.includes("sci_heat"));
+assert.equal(L.order(L.SERIES.english.paid.slice(0, 5)).amount, 2790);
+assert.deepEqual(L.order(["eng_vocab", "ratio"]).files, ["eng_vocab"]);   // one series per order: the first topic decides
+assert.equal(new Set(Object.keys(L.TOPICS)).size, 20);
 
 // Stripe webhook signatures
 const secret = "whsec_test123", body = JSON.stringify({ type: "checkout.session.completed" }), t = Math.floor(Date.now() / 1000);
@@ -22,8 +29,8 @@ assert.ok(!L.verifyStripe(body, `t=${t - 3600},v1=${crypto.createHmac("sha256", 
 assert.ok(!L.verifyStripe(body, "", secret));
 
 // every paid topic has an encrypted file; none of them is a readable PDF in the repo
-for (const k of Object.keys(L.TOPICS)) { const b = fs.readFileSync(`netlify/packs/${k}.enc`); assert.ok(b.length > 100000); assert.notEqual(b.subarray(28, 33).toString(), "%PDF-"); }
-assert.ok(fs.readFileSync("downloads/psle-maths-power-pack-fractions-free.pdf").subarray(0, 5).toString() === "%PDF-");
+for (const k of Object.keys(L.TOPICS)) { const b = fs.readFileSync(fs.existsSync(`netlify/packs/${k}.enc`) ? `netlify/packs/${k}.enc` : `pk/${k}.enc`); assert.ok(b.length > 100000); assert.notEqual(b.subarray(28, 33).toString(), "%PDF-"); }
+for (const f of ["psle-maths-power-pack-fractions-free", "psle-science-power-pack-heat-free", "psle-english-power-pack-grammar-free"]) assert.ok(fs.readFileSync(`downloads/${f}.pdf`).subarray(0, 5).toString() === "%PDF-");
 
 // paidOrder + download + fulfil against a fake Stripe and a fake email service
 const sessions = {
@@ -78,6 +85,11 @@ rec.status = "completed"; const ho = await L.paidOrder("hp_" + made.id); assert.
 rec.amount = "7.90"; assert.equal((await L.paidOrder("hp_" + made.id)).paid, false); rec.amount = "17.90";   // underpaid
 const n0 = sent.length; assert.ok((await L.fulfil(hstore, ho, "hp_" + made.id)).sent); assert.ok((await L.fulfil(hstore, ho, "hp_" + made.id)).already); assert.equal(sent.length, n0 + 1);
 assert.match(sent.at(-1).html, /pack-download\?s=hp_9e9be41b/);
+// a Science order on HitPay: underscores in the reference, and the thank-you page of the Science pack
+const sm = await L.createHitpay(L.order(["sci_webs", "sci_light"]), "mum@example.com", hstore); const srec = HP[sm.id];
+assert.match(srec.reference_number, /^PP-sci_light\.sci_webs-[a-f0-9]{8}$/); assert.match(srec._redirect, /\/psle-science-power-pack\/thank-you\/\?pp=/);
+srec.status = "completed"; const so = await L.paidOrder("hp_" + sm.id); assert.ok(so.paid); assert.deepEqual(so.files, ["sci_light", "sci_webs"]);
+assert.match(L.emailFor("hp_x", so.files).subject, /PSLE Science Power Pack: Light, Food Webs/);
 globalThis.fetch = prevFetch; process.env.STRIPE_SECRET_KEY = "sk_test_x";
 
 // the download function only serves paid topics, and the file decrypts to the original PDF
@@ -92,7 +104,7 @@ r = await dl(new Request("https://tutortrust.sg/api/pack-download?s=cs_test_unpa
 r = await dl(new Request("https://tutortrust.sg/api/pack-download?s=cs_test_paid&t=../../etc")); assert.equal(r.status, 404);
 process.chdir(cwd);
 // the shop and thank-you pages' scripts must parse (a stray $' or apostrophe once broke the picker)
-for (const f of ["dist/psle-maths-power-pack/index.html", "dist/psle-maths-power-pack/thank-you/index.html"]) {
+for (const f of ["maths", "science", "english"].flatMap(k => [`dist/psle-${k}-power-pack/index.html`, `dist/psle-${k}-power-pack/thank-you/index.html`])) {
   const html = fs.readFileSync(f, "utf8");
   const js = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).filter(x => /pp|pack-order/.test(x));
   assert.ok(js.length, "no shop script in " + f);

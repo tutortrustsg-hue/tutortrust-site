@@ -1,0 +1,41 @@
+{
+  "_note": "Power Pack catalogue, shared by the shop pages (tools/build-shop.js) and the payment functions (netlify/lib/packs.mjs). Topic slugs are the names of the encrypted files. Prices are in cents: by how many paid topics are chosen, and 'all' when every paid topic is chosen (the free topic is then included in the order).",
+  "price": { "1": 790, "2": 1490, "3": 1790, "4": 2490, "5": 2790, "all": 2900 },
+  "series": {
+    "maths": {
+      "name": "PSLE Maths Power Pack", "subject": "PSLE Maths", "path": "psle-maths-power-pack", "free": "fractions",
+      "topics": [
+        ["fractions", "Fractions", "Remainder questions, fraction of a set and \"same amount left\" problem sums."],
+        ["percentage", "Percentage", "Discount, GST at 9%, percentage change and percentage of the remainder."],
+        ["ratio", "Ratio", "Sharing, combining ratios, and before-and-after questions where one part stays the same."],
+        ["speed", "Speed", "Average speed, meeting and catching-up questions, and time of arrival."],
+        ["algebra", "Algebra", "Simplifying, evaluating, forming expressions and solving equations from the P6 syllabus."],
+        ["circles", "Circles", "Circumference, area, semicircles, quarter circles and shaded parts, with drawn figures."]
+      ]
+    },
+    "science": {
+      "name": "PSLE Science Power Pack", "subject": "PSLE Science", "path": "psle-science-power-pack", "free": "sci_heat",
+      "topics": [
+        ["sci_heat", "Heat", "Heat flow, conductors and insulators, expansion and contraction, and changes of state."],
+        ["sci_light", "Light", "Light sources, how we see, transparent and opaque materials, and shadows."],
+        ["sci_electric", "Electrical Systems", "Closed circuits, conductors, series and parallel, and electromagnets."],
+        ["sci_forces", "Magnets and Forces", "Magnets, friction, gravitational force and springs, with data questions."],
+        ["sci_systems", "Plant and Human Systems", "Photosynthesis, digestion, breathing, the heart and blood, and cells."],
+        ["sci_cycles", "Reproduction and Life Cycles", "Life cycles, flowers and fertilisation, seed dispersal and germination."],
+        ["sci_webs", "Food Webs and the Environment", "Food chains and webs, adaptations, decomposers and our impact."]
+      ]
+    },
+    "english": {
+      "name": "PSLE English Power Pack", "subject": "PSLE English", "path": "psle-english-power-pack", "free": "eng_grammar",
+      "topics": [
+        ["eng_grammar", "Grammar", "Grammar MCQ, editing sentences, word forms and synthesis practice."],
+        ["eng_vocab", "Vocabulary", "Word meanings in context, best-word questions, idioms and phrasal verbs."],
+        ["eng_cloze", "Cloze Passages", "Grammar cloze with a word bank and comprehension cloze passages."],
+        ["eng_editing", "Editing", "Ten passages of spelling and grammar errors to find and correct."],
+        ["eng_synthesis", "Synthesis and Transformation", "100 sentences, from joining words to inversions for AL1."],
+        ["eng_visual", "Visual Text Comprehension", "Posters, flyers and adverts with PSLE-style multiple-choice questions."],
+        ["eng_comp", "Comprehension Open-Ended", "Ten original passages with literal, inference and vocabulary questions."]
+      ]
+    }
+  }
+}

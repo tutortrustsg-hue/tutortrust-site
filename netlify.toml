@@ -54,3 +54,10 @@
 
 [functions."pack-health"]
   included_files = ["netlify/packs/*.enc"]
+
+# Newer Power Packs are published encrypted (they only open with PACK_KEY inside the download function)
+[[headers]]
+  for = "/pk/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "public, max-age=3600"

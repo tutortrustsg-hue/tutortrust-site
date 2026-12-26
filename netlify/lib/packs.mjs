@@ -1,4 +1,4 @@
-// PSLE Maths Power Pack shop: catalogue, prices, Stripe calls, the purchase email and file decryption.
+// PSLE Power Pack shop (Maths, Science, English): catalogue, prices, Stripe calls, the purchase email and file decryption.
 // Paid PDFs live encrypted in netlify/packs/<slug>.enc (AES-256-GCM: 12-byte IV, 16-byte tag, then ciphertext),
 // so the public GitHub repo never holds a readable copy. They are decrypted only for a paid Stripe session.
 //
@@ -18,25 +18,32 @@ import fs from "node:fs";
 import path from "node:path";
 
 export const SITE = "https://tutortrust.sg";
-export const TOPICS = {
-  fractions: "Fractions", percentage: "Percentage", ratio: "Ratio",
-  speed: "Speed", algebra: "Algebra", circles: "Circles",
-};
-export const PAID = ["percentage", "ratio", "speed", "algebra", "circles"];   // Fractions is the free pack
-// price in cents by how many paid topics are chosen; all 5 paid topics = the full 6-topic pack (Fractions included)
-export const PRICE = { 1: 790, 2: 1490, 3: 1790, 4: 2490, 5: 2900 };
+import CAT from "../../content/power-packs.json" with { type: "json" };
+/* series: maths, science, english (content/power-packs.json). Topic slugs are unique across all series. */
+export const SERIES = Object.fromEntries(Object.entries(CAT.series).map(([k, v]) => [k, { ...v, key: k,
+  slugs: v.topics.map(t => t[0]), paid: v.topics.map(t => t[0]).filter(t => t !== v.free) }]));
+export const TOPICS = Object.fromEntries(Object.values(SERIES).flatMap(s => s.topics.map(([t, n]) => [t, n])));
+export const seriesOf = t => Object.values(SERIES).find(s => s.slugs.includes(t)) || null;
+export const PAID = SERIES.maths.paid;   // kept for older code and tests: the Maths paid topics
+export const priceFor = (n, total) => n >= total ? CAT.price.all : CAT.price[n];
+export const PRICE = Object.fromEntries([1, 2, 3, 4, 5].map(n => [n, priceFor(n, PAID.length)]));   // Maths prices
 
 export const env = k => (globalThis.Netlify?.env?.get?.(k) ?? process.env[k] ?? "");
 export const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 
-/* The topics a buyer gets for a list of chosen paid topics. */
+/* The topics a buyer gets for a list of chosen paid topics (all from one series). */
 export function order(topics) {
-  const pick = [...new Set((topics || []).map(String).filter(t => PAID.includes(t)))].sort((a, b) => PAID.indexOf(a) - PAID.indexOf(b));
+  const want = [...new Set((topics || []).map(String))];
+  const se = seriesOf(want.find(t => TOPICS[t]) || "");
+  if (!se) return null;
+  const pick = want.filter(t => se.paid.includes(t)).sort((a, b) => se.paid.indexOf(a) - se.paid.indexOf(b));
   if (!pick.length) return null;
-  const all = pick.length === PAID.length;
-  const files = all ? Object.keys(TOPICS) : pick;
-  return { pick, files, all, amount: PRICE[pick.length], name: all ? "PSLE Maths Power Pack: all 6 topics" : `PSLE Maths Power Pack: ${pick.map(t => TOPICS[t]).join(", ")}` };
+  const all = pick.length === se.paid.length;
+  const files = all ? se.slugs : pick;
+  return { series: se.key, pick, files, all, amount: priceFor(pick.length, se.paid.length),
+    name: all ? `${se.name}: all ${se.slugs.length} topics` : `${se.name}: ${pick.map(t => TOPICS[t]).join(", ")}` };
 }
+const pathOf = o => SERIES[o.series || "maths"].path;
 
 async function stripe(method, pathname, form) {
   const key = env("STRIPE_SECRET_KEY");
@@ -69,7 +76,7 @@ export async function createHitpay(o, email, store) {
   const token = crypto.randomBytes(12).toString("hex");
   const pr = await hitpay("POST", "/payment-requests", [
     ["amount", money2(o.amount)], ["currency", "SGD"], ["email", email.trim()], ["purpose", o.name],
-    ["reference_number", `PP-${o.files.join(".")}-${token.slice(0, 8)}`], ["redirect_url", `${SITE}/psle-maths-power-pack/thank-you/?pp=${token}`],
+    ["reference_number", `PP-${o.files.join(".")}-${token.slice(0, 8)}`], ["redirect_url", `${SITE}/${pathOf(o)}/thank-you/?pp=${token}`],
     ["payment_methods[]", "paynow_online"], ["payment_methods[]", "card"], ["allow_repeated_payments", "false"]]);
   await store.setJSON(`hp:${token}`, { id: pr.id, createdAt: new Date().toISOString() });
   return { url: pr.url, id: pr.id };
@@ -98,8 +105,8 @@ export function createCheckout(o, email) {
     "metadata[topics]": o.files.join(","),
     "payment_intent_data[description]": o.name,
     allow_promotion_codes: "true",
-    success_url: `${SITE}/psle-maths-power-pack/thank-you/?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${SITE}/psle-maths-power-pack/#buy`,
+    success_url: `${SITE}/${pathOf(o)}/thank-you/?session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${SITE}/${pathOf(o)}/#buy`,
   });
 }
 
@@ -118,9 +125,9 @@ export async function paidOrder(sessionId) {
 
 async function paidHitpay(key) {
   const pr = await hitpay("GET", `/payment-requests/${key.slice(3)}`);
-  const m = /^PP-([a-z.]+)-[a-f0-9]{8}$/.exec(pr?.reference_number || "");
+  const m = /^PP-([a-z_.]+)-[a-f0-9]{8}$/.exec(pr?.reference_number || "");
   const files = m ? m[1].split(".").filter(t => TOPICS[t]) : [];
-  const want = order(files.length === 6 ? PAID : files);
+  const want = order(files);
   const paid = !!m && pr.status === "completed" && !!want && money2(want.amount) === Number(pr.amount).toFixed(2);
   const created = Math.floor(new Date(pr.created_at || Date.now()).getTime() / 1000);
   const email = pr.email || pr.payments?.[0]?.buyer_email || "";
@@ -148,12 +155,19 @@ export function packKeyBytes() {
   if (key.length !== 32) throw new Error(env("PACK_KEY") ? "PACK_KEY is not a 44-character key" : "PACK_KEY missing");
   return key;
 }
-export function decryptPack(slug) {
-  const key = packKeyBytes();
-  const candidates = [path.join(process.cwd(), "netlify/packs", slug + ".enc"), path.join(path.dirname(new URL(import.meta.url).pathname), "../packs", slug + ".enc")];
+/* Encrypted packs: Maths ships inside the function (netlify/packs); newer series are published encrypted at /pk/<slug>.enc
+   (useless without PACK_KEY, and the repo is public anyway) so the function bundle stays small. */
+export async function packBytes(slug) {
+  const candidates = [path.join(process.cwd(), "netlify/packs", slug + ".enc"), path.join(process.cwd(), "pk", slug + ".enc"), path.join(path.dirname(new URL(import.meta.url).pathname), "../packs", slug + ".enc")];
   const file = candidates.find(f => fs.existsSync(f));
-  if (!file) throw new Error("pack file missing: " + slug);
-  const buf = fs.readFileSync(file);
+  if (file) return fs.readFileSync(file);
+  const r = await fetch(`${SITE}/pk/${slug}.enc`);
+  if (!r.ok) throw new Error("pack file missing: " + slug);
+  return Buffer.from(await r.arrayBuffer());
+}
+export async function decryptPack(slug) {
+  const key = packKeyBytes();
+  const buf = await packBytes(slug);
   const d = crypto.createDecipheriv("aes-256-gcm", key, buf.subarray(0, 12));
   d.setAuthTag(buf.subarray(12, 28));
   return Buffer.concat([d.update(buf.subarray(28)), d.final()]);
@@ -161,15 +175,16 @@ export function decryptPack(slug) {
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 export function emailFor(sessionId, files) {
+  const se = seriesOf(files[0]) || SERIES.maths, N = se.name;
   const list = files.map(t => ({ t, name: TOPICS[t], url: downloadUrl(sessionId, t) }));
-  const subject = files.length === 6 ? "Your PSLE Maths Power Pack (all 6 topics)" : `Your PSLE Maths Power Pack: ${list.map(x => x.name).join(", ")}`;
+  const subject = files.length === se.slugs.length ? `Your ${N} (all ${se.slugs.length} topics)` : `Your ${N}: ${list.map(x => x.name).join(", ")}`;
   const html = `<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.5;color:#1d2b53;max-width:560px">
-<p>Hi,</p><p>Thank you for buying the PSLE Maths Power Pack from Tutor Trust SG. Here ${list.length > 1 ? "are your packs" : "is your pack"}:</p>
+<p>Hi,</p><p>Thank you for buying the ${esc(N)} from Tutor Trust SG. Here ${list.length > 1 ? "are your packs" : "is your pack"}:</p>
 <table cellpadding="0" cellspacing="0" style="margin:8px 0 16px">${list.map(x => `<tr><td style="padding:6px 0"><a href="${esc(x.url)}" style="display:inline-block;background:#ff6a3d;color:#fff;text-decoration:none;font-weight:bold;padding:10px 18px;border-radius:999px">Download ${esc(x.name)} (PDF)</a></td></tr>`).join("")}</table>
 <p>Each pack has 100 questions (Foundation, Standard and Challenge), common mistakes, tutor tips and full worked solutions. The links keep working for 12 months, so you can download again on another device.</p>
 <p>Questions, or need a home tutor? Reply to this email or WhatsApp us. Tutor Trust SG matches you with a trusted tutor, with $0 agency fee.</p>
 <p>Tutor Trust SG<br><a href="${SITE}/">tutortrust.sg</a></p></div>`;
-  const text = `Thank you for buying the PSLE Maths Power Pack from Tutor Trust SG.\n\n${list.map(x => `${x.name}: ${x.url}`).join("\n")}\n\nThe links keep working for 12 months.\n\nTutor Trust SG\n${SITE}/`;
+  const text = `Thank you for buying the ${N} from Tutor Trust SG.\n\n${list.map(x => `${x.name}: ${x.url}`).join("\n")}\n\nThe links keep working for 12 months.\n\nTutor Trust SG\n${SITE}/`;
   return { subject, html, text };
 }
 
