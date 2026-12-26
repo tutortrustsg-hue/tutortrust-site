@@ -14,8 +14,8 @@ const { execSync } = require("child_process");
 const ROOT = __dirname;
 const OUT = path.join(ROOT, "dist");
 const BASE = "https://tutortrust.sg";
-const OG = "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1440,h=756,fit=crop,f=jpeg/mxBrowOye3c8Qw2V/happy-parents-pt-2-YNqJa96yZVsorVxJ.jpg";
-const LOGO = "https://assets.zyrosite.com/mxBrowOye3c8Qw2V/blue-minimalist-building-logo-AMqnB4lvWQh2KGGb.png";
+const OG = "https://tutortrust.sg/z/cdn-cgi/image/format=auto,w=1440,h=756,fit=crop,f=jpeg/mxBrowOye3c8Qw2V/happy-parents-pt-2-YNqJa96yZVsorVxJ.jpg";
+const LOGO = "https://tutortrust.sg/z/mxBrowOye3c8Qw2V/blue-minimalist-building-logo-AMqnB4lvWQh2KGGb.png";
 const WA = "6593888700";
 const TODAY = new Date().toISOString().slice(0, 10);
 const SKIP_ROOT = new Set(["dist", "netlify", "package.json", "package-lock.json", "tests", "content", "templates", "docs", "node_modules", ".git", ".github", "build.js", "netlify.toml",
@@ -713,7 +713,7 @@ function homeAnswers(h) {
 .ha details{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 10px;background:#fbfcff}.ha summary{font-weight:700;cursor:pointer;list-style-position:outside}
 .ha details p{margin:10px 0 0;line-height:1.6}.ha .ha-promo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:26px 0 0}@media (max-width:1060px){.ha .ha-promo{grid-template-columns:repeat(2,minmax(0,1fr))}}.ha .ha-promo a{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:#fff;color:inherit;text-decoration:none;box-shadow:0 6px 18px rgba(15,40,90,.06)}.ha .ha-promo a:hover{border-color:var(--blue)}.ha .ha-promo b{font-size:1.12rem}.ha .ha-promo span:not(.eyebrow){color:var(--muted);font-size:.95rem;line-height:1.5}.ha .ha-promo em{font-style:normal;font-weight:700;color:var(--blue);margin-top:2px}@media (max-width:700px){.ha .ha-promo{grid-template-columns:minmax(0,1fr)}}@media (max-width:1060px){.ha .ha-grid{grid-template-columns:minmax(0,1fr)}}</style>`;
   const block = `${css}<section class="ha" id="rates-summary" aria-labelledby="haH"><div class="wrap">
-    <div class="section-head" style="text-align:left;margin:0 0 22px"><span class="eyebrow">2026/2027 rates</span><h2 id="haH">2026/2027 Singapore Tuition Rates Summary</h2>
+    <div class="section-head" style="text-align:left;margin:0 0 22px"><span class="eyebrow">2026/2027 rates</span><h2 id="haH">How Much Does Home Tuition Cost in Singapore in 2026/2027?</h2>
       <p class="lead">Hourly home tuition rates for the local syllabus, by level and tutor type. $0 agency fee for parents.</p></div>
     <div class="ha-grid">
       <div><p class="ha-answer"><b>In short:</b> ${haAnswer}</p><div class="ha-tw"><table><caption>Hourly home tuition rates in Singapore for the 2026/2027 school year, in SGD per hour. Last updated <time datetime="${RATES_UPDATED}">${new Date(RATES_UPDATED + "T00:00:00Z").toLocaleDateString("en-SG", { month: "long", year: "numeric", timeZone: "UTC" })}</time>. Source: Tutor Trust SG.</caption><thead><tr>${heads.map(x => `<th scope="col">${esc(x)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr><th scope="row">${esc(r[0])}</th>${r.slice(1).map(c => `<td>${esc(c).replace(/\/hr$/, '<span class="hr">/hr</span>')}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
@@ -859,7 +859,7 @@ const faqGroups = FAQ.map((g, i) => `<div class="faq-group" id="faq-${i}"><h2 cl
     const note = it.note && it.note.en ? `<p class="note"${tattr(it.note)}>${val(it.note.en)}</p>` : "";
     return `<details class="faq-d" id="${id}"><summary><span${tattr(it.q)}>${val(it.q.en)}</span><a class="faq-link" href="#${id}" aria-label="Link to this question">#</a></summary><div class="faq-a"><p${tattr(it.a)}>${val(it.a.en)}</p>${note}</div></details>`;
   }).join("") + `</div></div>`).join("");
-const FB_SHOTS = (() => { const m = read("index.html").match(/const FEEDBACK = (\[[^\]]*\])/); try { return m ? JSON.parse(m[1]).map(p => `https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=768,fit=crop/mxBrowOye3c8Qw2V/${p}`) : []; } catch (e) { return []; } })();
+const FB_SHOTS = (() => { const m = read("index.html").match(/const FEEDBACK = (\[[^\]]*\])/); try { return m ? JSON.parse(m[1]).map(p => `https://tutortrust.sg/z/cdn-cgi/image/format=auto,w=768,fit=crop/mxBrowOye3c8Qw2V/${p}`) : []; } catch (e) { return []; } })();
 { // Parent reviews page: the Feedback testimonials at their own address, so search engines and AI assistants can cite them
   const items = TESTI.items || [];
   const lvl = x => /^P\d|Primary/i.test(x) ? "Primary" : /^Sec|Secondary|O-Level/i.test(x) ? "Secondary" : /^JC|A-Level/i.test(x) ? "JC" : "Other";
@@ -1566,6 +1566,7 @@ for (const p of POSTS) {
   <section class="section"><div class="wrap">
     <article class="article">
       ${p.cover ? `<img class="article-cover" src="${rel(p.cover, d)}"${dims(p.cover)} alt="${esc(p.cover_alt || p.title)}">` : ""}
+      ${(p.answer || p.description) && !/^\s*\*\*In short/.test(p.body) ? `<aside class="quick-answer" aria-label="Quick answer" style="margin:0 0 26px;padding:16px 20px;border-radius:16px;background:#fff6d6;border-left:5px solid #f5b400"><span style="display:block;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#a36b00;margin-bottom:4px">Quick answer</span><p style="margin:0;font-weight:600;line-height:1.55">${esc(p.answer || p.description)}</p></aside>` : ""}
       <div class="article-body">${body}</div>
       <div class="callout" style="margin-top:40px"><div><h3>Need a home tutor?</h3><p>Tell us your child's level and subject, and we'll send a free shortlist of suitable tutors, usually within 24 hours.</p></div>
         <div class="btn-row"><a class="btn btn-gold" href="${up(d)}contact/" data-cta="article-form">Request a Tutor</a><a class="btn btn-wa" href="${waLink(`Hi Tutor Trust SG, I read "${p.title}" and I'd like to find a tutor for my child.`)}" target="_blank" rel="noopener" data-cta="article">${WA_ICON}WhatsApp us</a></div></div>
@@ -2133,4 +2134,22 @@ const allRedirects = [...REDIRECTS, ...BUILTIN_REDIRECTS.filter(b => !REDIRECTS.
 const DOMAIN_REDIRECTS = ["tutortrustsg.com", "www.tutortrustsg.com", "tutortrustsg.netlify.app"]
   .flatMap(h => ["https", "http"].map(p => `${p}://${h}/*  ${BASE}/:splat  301!`));
 fs.writeFileSync(path.join(OUT, "_redirects"), [...DOMAIN_REDIRECTS, ...allRedirects.map(r => `${r.from.trim()}  ${r.to.trim()}  301`)].join("\n") + "\n");
+/* video sitemap: every page that embeds one of our YouTube lessons (from the VideoObject schema on the page) */
+{
+  const xesc = t => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : e.name === "index.html" ? [path.join(d, e.name)] : []);
+  const entries = [];
+  for (const f of walk(OUT)) {
+    const h = fs.readFileSync(f, "utf8"); if (!h.includes('"VideoObject"') || /noindex/.test(h.slice(0, 4000))) continue;
+    const loc = BASE + "/" + path.relative(OUT, f).replace(/index\.html$/, "").replace(/\\/g, "/");
+    const vids = [];
+    for (const m of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+      let j; try { j = JSON.parse(m[1]); } catch (e) { continue; }
+      const all = [].concat(j).flatMap(x => x && x["@graph"] ? x["@graph"] : [x]);
+      for (const v of all) if (v && v["@type"] === "VideoObject" && v.embedUrl) vids.push(v);
+    }
+    if (vids.length) entries.push(`<url><loc>${xesc(loc)}</loc>${vids.map(v => `<video:video><video:thumbnail_loc>${xesc([].concat(v.thumbnailUrl)[0])}</video:thumbnail_loc><video:title>${xesc(v.name)}</video:title><video:description>${xesc((v.description || v.name).slice(0, 2000))}</video:description><video:player_loc>${xesc(v.embedUrl)}</video:player_loc>${v.uploadDate ? `<video:publication_date>${xesc(v.uploadDate)}</video:publication_date>` : ""}<video:family_friendly>yes</video:family_friendly></video:video>`).join("")}</url>`);
+  }
+  fs.writeFileSync(path.join(OUT, "video-sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n${entries.join("\n")}\n</urlset>\n`);
+}
 console.log(`Built ${urls.length} pages (${TUTORS.length} tutors, ${POSTS.length} posts, ${FAQ.reduce((n, g) => n + (g.items || []).length, 0)} FAQs) into dist/`);

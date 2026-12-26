@@ -61,3 +61,15 @@
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
     Cache-Control = "public, max-age=3600"
+
+# Images first uploaded to the old site builder's CDN are served from our own domain (one host, https only)
+[[redirects]]
+  from = "/z/*"
+  to = "https://assets.zyrosite.com/:splat"
+  status = 200
+  force = true
+
+[[headers]]
+  for = "/z/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"

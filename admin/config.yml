@@ -11,7 +11,7 @@ backend:
     deleteMedia: Delete “{{path}}”
 site_url: https://tutortrust.sg
 display_url: https://tutortrust.sg
-logo_url: https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=375,fit=crop/mxBrowOye3c8Qw2V/blue-minimalist-building-logo-AMqnB4lvWQh2KGGb.png
+logo_url: https://tutortrust.sg/z/cdn-cgi/image/format=auto,w=375,fit=crop/mxBrowOye3c8Qw2V/blue-minimalist-building-logo-AMqnB4lvWQh2KGGb.png
 media_folder: images/uploads
 public_folder: /images/uploads
 collections:

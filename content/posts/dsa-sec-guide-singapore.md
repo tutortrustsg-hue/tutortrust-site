@@ -3,6 +3,7 @@ title: "DSA-Sec 2027: How Direct School Admission Works, Timeline and Tips"
 seo_title: "DSA-Sec 2027 Guide: Timeline, Talent Areas and Tips"
 description: "How DSA-Sec works for P6 students in 2027: talent areas, the May to June application window, trials and interviews, what a confirmed offer means for PSLE and posting."
 date: 2026-12-23
+answer: "DSA-Sec lets Primary 6 students secure a secondary school place through a talent, such as a sport, the arts, leadership or STEM, before the PSLE results. Apply for free on the MOE portal for up to three school-and-talent choices, usually from May to early June. A confirmed offer becomes your child's secondary school."
 category: PSLE
 author: Tutor Trust SG
 draft: false

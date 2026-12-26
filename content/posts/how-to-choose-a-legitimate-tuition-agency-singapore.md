@@ -68,7 +68,7 @@ The agency is only as good as the tutors it sends. Ask:
 
 Even a great tutor may not suit every child. Ask what happens if the first lesson doesn't work out. Good agencies replace the tutor without charging another fee.
 
-*At Tutor Trust SG, if the teaching style isn't the right fit after the first lesson, you pay only after the 2nd lesson and we arrange a replacement tutor at no extra cost.*
+*At Tutor Trust SG, you pay only after the 2nd lesson, never upfront. If the teaching style isn't the right fit, we arrange a replacement tutor at no extra cost.*
 
 ## Red flags: when to walk away
 
