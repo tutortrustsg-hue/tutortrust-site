@@ -395,8 +395,37 @@ function page({ depth, nav, title, desc, url, lds = [], main, cms, ogType = "web
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="twitter:image" content="${esc(ogImage)}">${extraHead}`;
-  s = s.replace("{{HEAD}}", head).replace("{{LD}}", lds.map(ld).join("\n")).replace("{{MAIN}}", main);
+  s = s.replace("{{HEAD}}", head).replace("{{LD}}", lds.map(ld).join("\n")).replace("{{MAIN}}", main + (noindex ? "" : packCallout(url)));
   return finish(s, depth, cms);
+}
+/* A short visible FAQ with FAQPage schema, for hub pages (AEO) */
+function hubFaq(items, title = "Questions parents ask") {
+  const html = `<section class="section"><div class="wrap narrow"><div class="section-head"><span class="eyebrow">FAQ</span><h2>${esc(title)}</h2></div><div class="faq-list">${items.map(([q, a]) => { const id = "q-" + q.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); return `<details class="faq-d" id="${id}"><summary><span>${esc(q)}</span><a class="faq-link" href="#${id}" aria-label="Link to this question">#</a></summary><div class="faq-a"><p>${a}</p></div></details>`; }).join("")}</div></div></section>`;
+  const ldo = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: items.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a.replace(/<[^>]+>/g, "") } })) };
+  return { html, ld: ldo };
+}
+const RES_FAQ = hubFaq([
+  ["Are the notes really free?", "Yes. Every topical note and its PDF is free to read, download and print, with no sign-up."],
+  ["Which levels and subjects are covered?", "Primary 1 to Primary 6, Secondary 1 to 4 (including A-Maths and the sciences) and JC, in Maths, English, Science, the Mother Tongue languages, the humanities, GP and more."],
+  ["Who writes the notes?", "Tutor Trust SG tutors write the notes, following the Singapore MOE syllabus. Each topic has key ideas, worked examples and practice questions with answers."],
+  ["Are there practice papers and printable practice packs too?", "Yes. Free <a href=\"practice-papers/\">exam practice papers with answers</a> cover PSLE and Sec 1 to 4, and the <a href=\"../power-packs/\">PSLE Power Packs</a> have 100 questions per topic, with one free topic in each subject."]]);
+const SUBJ_FAQ = hubFaq([
+  ["Which subjects can Tutor Trust SG find a tutor for?", "Every level from Preschool to JC, plus the Integrated Programme, IB and IGCSE: Maths, English, Science, the Mother Tongue languages, the humanities, A-Maths, the sciences, GP, Economics and more."],
+  ["Are the tutors home tutors or online tutors?", "Both. Tutors can teach 1-to-1 at your home anywhere in Singapore, or online."],
+  ["How much does tuition cost?", "It depends on the level and the type of tutor. See the <a href=\"../tuition-rates/\">2026/2027 tuition rates</a> for hourly and monthly costs. Matching is free for parents: $0 agency fee and no deposit."],
+  ["How fast can I get a tutor?", "Tutor profiles are usually sent within 24 hours of a request. <a href=\"../get-a-tutor/\">Request tutor profiles</a> on WhatsApp."]], "Questions about tuition subjects");
+
+/* PSLE Power Pack link on related PSLE, P5 and P6 pages (internal linking + a free download for parents) */
+const PACK_LINKS = {
+  maths: ["psle-maths-power-pack", "PSLE Maths Power Pack", "Fractions", "Fractions, Percentage, Ratio, Speed, Algebra and Circles"],
+  science: ["psle-science-power-pack", "PSLE Science Power Pack", "Heat", "Heat, Light, Electrical Systems, Forces, Systems, Life Cycles and Food Webs"],
+  english: ["psle-english-power-pack", "PSLE English Power Pack", "Grammar", "Grammar, Vocabulary, Cloze, Editing, Synthesis, Visual Text and Comprehension"] };
+function packCallout(url) {
+  if (!url || /power-pack/.test(url)) return "";
+  const m = /^\/(?:resources\/(?:psle-practice-papers\/(maths|science|english)\/|psle-(maths|science|english)-common-mistakes\/|p[56]-(maths|science|english)\/(?:[^/]+\/)?)|learn\/practice\/p[56]-(maths|science|english)\/|psle-(maths|science|english)-tuition\/)$/.exec(url);
+  const k = m && m.slice(1).find(Boolean); if (!k) return "";
+  const [slug, name, free, topics] = PACK_LINKS[k];
+  return `<section class="section" style="padding-top:8px"><div class="wrap narrow"><div class="callout"><div><h3>${name}: 100 questions per topic</h3><p>Printable PSLE practice for ${topics}, with full answers. The ${free} pack is free to download.</p></div><a class="btn btn-gold" href="/${slug}/" data-cta="pack-callout-${k}">Get the free ${free} pack</a></div></div></section>`;
 }
 const crumbs = (depth, items) => `<nav class="crumbs crumbs-light" aria-label="Breadcrumb"><a href="${up(depth)}">Home</a>` +
   items.map(([name, href]) => `<span class="sep">/</span>` + (href ? `<a href="${up(depth)}${href}">${esc(name)}</a>` : `<span aria-current="page">${esc(name)}</span>`)).join("") + `</nav>`;
@@ -1310,7 +1339,7 @@ const notesPicker = () => {
 writeOut("resources/index.html", page({ depth: 1, nav: "resources", url: "/resources/",
   title: "Free Study Notes for Singapore Students | Tutor Trust SG",
   desc: "Free topical notes with PDF downloads for Primary, Secondary and JC students in Singapore: Maths, English, Science, GP and more, written by Tutor Trust SG tutors.",
-  lds: [crumbLD([["Free Notes", "/resources/"]]), { "@context": "https://schema.org", "@type": "CollectionPage", url: BASE + "/resources/", name: "Free Study Notes", publisher: ORG,
+  lds: [crumbLD([["Free Notes", "/resources/"]]), RES_FAQ.ld, { "@context": "https://schema.org", "@type": "CollectionPage", url: BASE + "/resources/", name: "Free Study Notes", publisher: ORG,
     mainEntity: { "@type": "ItemList", itemListElement: NOTE_SETS.map((ns, i) => ({ "@type": "ListItem", position: i + 1, name: ns.title, url: `${BASE}/resources/${ns.id}/` })) } }],
   main: tpl("resources").replace("{{NOTES}}", notes).replace("{{NOTES_LIST}}", notesList).replace("{{TOPICAL}}", NOTE_SETS.length ? `<div class="section" style="padding:22px 0 6px"><div class="wrap">${TOOLS.strip(1)}</div></div><div class="section white" id="topical-notes">
     <div class="wrap">
@@ -1486,7 +1515,9 @@ if(l&&l.getBoundingClientRect().bottom>innerHeight)l.scrollIntoView({behavior:"s
     ${notesFinder(1, ["Primary", "Secondary", "Junior College"])}
     <p class="nf-foot">IP student? Use the Secondary notes for Years 1–4 and the JC notes for Years 5–6. <a href="../resources/">Browse all free notes →</a></p>
   </div></section>${NF_SCRIPT}`);
+  h = h.replace("</main>", SUBJ_FAQ.html + "</main>").replace("</head>", ld(SUBJ_FAQ.ld) + "\n</head>");
   fs.writeFileSync(f, h);
+  { const rf = path.join(OUT, "resources/index.html"); fs.writeFileSync(rf, fs.readFileSync(rf, "utf8").replace("</main>", RES_FAQ.html + "</main>")); }
   for (const [lvl, gl, label, lead] of [["primary", ["Primary"], "Primary"], ["secondary", ["Secondary"], "Secondary"], ["jc", ["Junior College"], "JC"],
       ["ip", ["Secondary", "Junior College"], "IP", "Years 1–4: use the Secondary notes. Years 5–6: use the JC notes. Pick a level, a subject, then the year."]]) {
     const lf = path.join(OUT, `subjects/${lvl}/index.html`); if (!fs.existsSync(lf)) continue;
@@ -2024,6 +2055,12 @@ fs.writeFileSync(path.join(OUT, "llms.txt"), `# Tutor Trust SG
 
 ## Get a tutor
 - [Get a Home Tutor in Singapore](${BASE}/get-a-tutor/): request free tutor profiles on WhatsApp; $0 agency fee, no deposit, profiles usually within 24 hours, pay only after the 2nd lesson
+
+## PSLE Power Packs (printable practice PDFs)
+- [PSLE Power Packs](https://tutortrust.sg/power-packs/): printable A4 topic packs, 100 questions per topic in three levels (Foundation, Standard, Challenge) with common mistakes and full answers; one topic free in each subject; $7.90 for one topic, $29 for a whole subject; PDFs are emailed after payment (PayNow or card)
+- [PSLE Maths Power Pack](https://tutortrust.sg/psle-maths-power-pack/): Fractions (free), Percentage, Ratio, Speed, Algebra, Circles, with step-by-step worked solutions
+- [PSLE Science Power Pack](https://tutortrust.sg/psle-science-power-pack/): Heat (free), Light, Electrical Systems, Magnets and Forces, Plant and Human Systems, Reproduction and Life Cycles, Food Webs and the Environment; MCQs, data questions and experiment questions with model answers
+- [PSLE English Power Pack](https://tutortrust.sg/psle-english-power-pack/): Grammar (free), Vocabulary, Cloze Passages, Editing, Synthesis and Transformation, Visual Text Comprehension, Comprehension Open-Ended (all of PSLE English Paper 2)
 
 ## Secondary 1 posting 2026 (results released 18 Dec 2026)
 - [After S1 posting results: what to do next](${BASE}/resources/preparing-for-secondary-1-after-posting-results/): results day checklist, Parents Gateway, booklists, appeals, December holiday plan before Sec 1 starts on 4 Jan 2027
