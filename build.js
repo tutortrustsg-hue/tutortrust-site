@@ -1385,9 +1385,15 @@ writeOut("resources/index.html", page({ depth: 1, nav: "resources", url: "/resou
 for (const ns of NOTE_SETS) {
   const hubUrl = `/resources/${ns.id}/`, n = ns.topics.length;
   const cta = d => `<div class="callout" style="margin-top:40px"><div><h3>Need help with ${esc(ns.short)}?</h3><p>Our tutors teach 1-to-1 at home or online and can work through any topic your child finds hard. Tell us the level and subject, and we'll send suitable tutor profiles, usually within 24 hours.</p></div>
-        <div class="btn-row"><a class="btn btn-wa" href="${waLink(`Hi Tutor Trust SG, I'd like a tutor for ${ns.short}.`)}" target="_blank" rel="noopener" data-cta="notes">${WA_ICON}<span>WhatsApp us</span></a><a class="btn btn-gold" href="${up(d)}contact/" data-cta="notes-form">Request a Tutor</a><a class="btn btn-outline" href="${up(d)}${ns.subjectLink[0]}">${esc(ns.subjectLink[1])}</a></div></div>`;
+        <div class="btn-row"><a class="btn btn-wa" href="${waLink(`Hi Tutor Trust SG, I'd like a tutor for ${ns.short}.`)}" target="_blank" rel="noopener" data-cta="notes">${WA_ICON}<span>WhatsApp us</span></a><a class="btn btn-gold" href="${up(d)}contact/" data-cta="notes-form">Request a Tutor</a><a class="btn btn-outline" href="${up(d)}${ns.subjectLink[0]}">${esc(ns.subjectLink[1])}</a>${(m => m ? `<a class="btn btn-outline" href="${up(d)}secondary-${m[1].toLowerCase()}-tuition/">${m[1]} tuition</a>` : "")(/^Sec(?:ondary)? ?[34].*?\b(Physics|Chemistry|Biology)\b/.exec(ns.short || ""))}</div></div>`;
+  // short FAQ for answer engines: what the notes are, how to use them, and where to get a tutor
+  const items = ns.item_label ? ns.item_label.toLowerCase() + "s" : "topics";
+  const nFaq = [
+    [`Are these ${ns.short} notes free?`, `Yes. All ${n} ${items} are free to read online${ns.hasPdf || ns.topics.some(t => t.pdf) ? " and to download as PDF" : ""}, with no sign-up. They are written by Tutor Trust SG tutors for Singapore students.`],
+    [`What do the ${ns.short} notes cover?`, `${ns.topics.slice(0, 6).map(t => t.title).join(", ")}${n > 6 ? `, and ${n - 6} more ${items}` : ""}. Each has key ideas, worked examples, common mistakes and practice questions.`],
+    [`How can my child get extra help with ${ns.short}?`, `Work through one ${items.replace(/s$/, "")} at a time and check the common mistakes. For 1-to-1 help, Tutor Trust SG matches a vetted home or online tutor, usually within 24 hours, with $0 agency fee. WhatsApp +65 9388 8700.`]];
   writeOut(`resources/${ns.id}/index.html`, page({ depth: 2, nav: "resources", url: hubUrl, title: ns.seo_title, desc: ns.description,
-    lds: [crumbLD([["Free Notes", "/resources/"], [ns.short, hubUrl]]), { "@context": "https://schema.org", "@type": "CollectionPage", url: BASE + hubUrl, name: ns.title,
+    lds: [crumbLD([["Free Notes", "/resources/"], [ns.short, hubUrl]]), { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: nFaq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }, { "@context": "https://schema.org", "@type": "CollectionPage", url: BASE + hubUrl, name: ns.title,
       description: ns.description, isAccessibleForFree: true, inLanguage: ns.lang ? ["en-SG", ns.lang] : "en-SG", publisher: ORG,
       ...(ns.hasPdf ? { associatedMedia: { "@type": "MediaObject", name: `${ns.title} (PDF)`, contentUrl: `${BASE}/${ns.pdf}`, encodingFormat: "application/pdf" } } : {}),
       mainEntity: { "@type": "ItemList", itemListElement: ns.topics.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.title, url: `${BASE}${hubUrl}${t.slug}/` })) } }],
@@ -1417,6 +1423,7 @@ for (const ns of NOTE_SETS) {
       <li><span style="--c:#b45309">${nsvg("star")}</span><div><b>Come back before tests.</b> Reviewing one topic a day works better than cramming.</div></li>
     </ul>
     <p>Looking for more? See our <a href="../">other free notes</a> or browse <a href="../../blog/">study tips on our blog</a>.</p>
+    <div class="faq-list" style="margin-top:26px"><h2 style="font-size:1.3rem;margin:0 0 4px">Questions about these notes</h2>${nFaq.map(([q, a]) => `<details class="faq-d"><summary><span>${esc(q)}</span></summary><div class="faq-a"><p>${esc(a)}</p></div></details>`).join("")}</div>
     ${cta(2)}
   </div></section>`, cms: "collections/pages/entries/page-resources" }), [...ns.topics.map(t => t._file), ...(ns.hasPdf ? [ns.pdf] : [])], ns.topics.map(t => t.updated || t.date).filter(Boolean).sort().pop());
   ns.topics.forEach((t, i) => {
