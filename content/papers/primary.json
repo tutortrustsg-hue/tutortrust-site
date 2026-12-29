@@ -3875,5 +3875,401 @@
     ]
    }
   ]
+ },
+ "p5-chinese": {
+  "papers": [
+   {
+    "name": "Paper 1",
+    "title": "作文 Composition",
+    "dur": "50 minutes",
+    "marks": 40,
+    "qs": [
+     {
+      "n": "1",
+      "marks": 40,
+      "topic": "作文 Composition: choose 命题作文 (topic) or 看图作文 (4 pictures), at least 100 characters",
+      "slug": "p5-chinese:descriptive-writing"
+     }
+    ]
+   },
+   {
+    "name": "Paper 2",
+    "title": "语文应用与阅读理解 Language Use and Comprehension",
+    "dur": "1 hour 40 minutes",
+    "marks": 90,
+    "qs": [
+     {
+      "n": 1,
+      "marks": 2,
+      "topic": "语文应用 Language use (pinyin, characters, words, sentences)",
+      "slug": "p5-chinese:idioms"
+     },
+     {
+      "n": 2,
+      "marks": 2,
+      "topic": "语文应用 Language use (pinyin, characters, words, sentences)",
+      "slug": "p5-chinese:idioms"
+     },
+     {
+      "n": 3,
+      "marks": 2,
+      "topic": "语文应用 Language use (pinyin, characters, words, sentences)",
+      "slug": "p5-chinese:idioms"
+     },
+     {
+      "n": 4,
+      "marks": 2,
+      "topic": "语文应用 Language use (pinyin, characters, words, sentences)",
+      "slug": "p5-chinese:idioms"
+     },
+     {
+      "n": 5,
+      "marks": 2,
+      "topic": "语文应用 Language use (pinyin, characters, words, sentences)",
+      "slug": "p5-chinese:idioms"
+     },
+     {
+      "n": 6,
+      "marks": 2,
+      "topic": "语文应用 Language use (pinyin, characters, words, sentences)",
+      "slug": "p5-chinese:idioms"
+     },
+     {
+      "n": 7,
+      "marks": 2,
+      "topic": "语文应用 Language use (pinyin, characters, words, sentences)",
+      "slug": "p5-chinese:idioms"
+     },
+     {
+      "n": 8,
+      "marks": 2,
+      "topic": "语文应用 Language use (pinyin, characters, words, sentences)",
+      "slug": "p5-chinese:idioms"
+     },
+     {
+      "n": 9,
+      "marks": 2,
+      "topic": "语文应用 Language use (pinyin, characters, words, sentences)",
+      "slug": "p5-chinese:idioms"
+     },
+     {
+      "n": 10,
+      "marks": 2,
+      "topic": "语文应用 Language use (pinyin, characters, words, sentences)",
+      "slug": "p5-chinese:idioms"
+     },
+     {
+      "n": 11,
+      "marks": 2,
+      "topic": "语文应用 Language use (pinyin, characters, words, sentences)",
+      "slug": "p5-chinese:idioms"
+     },
+     {
+      "n": 12,
+      "marks": 2,
+      "topic": "语文应用 Language use (pinyin, characters, words, sentences)",
+      "slug": "p5-chinese:idioms"
+     },
+     {
+      "n": 13,
+      "marks": 2,
+      "topic": "语文应用 Language use (pinyin, characters, words, sentences)",
+      "slug": "p5-chinese:idioms"
+     },
+     {
+      "n": 14,
+      "marks": 2,
+      "topic": "语文应用 Language use (pinyin, characters, words, sentences)",
+      "slug": "p5-chinese:idioms"
+     },
+     {
+      "n": 15,
+      "marks": 2,
+      "topic": "语文应用 Language use (pinyin, characters, words, sentences)",
+      "slug": "p5-chinese:idioms"
+     },
+     {
+      "n": 16,
+      "marks": 2,
+      "topic": "短文填空 Cloze passage (MCQ)",
+      "slug": "p5-chinese:idioms"
+     },
+     {
+      "n": 17,
+      "marks": 2,
+      "topic": "短文填空 Cloze passage (MCQ)",
+      "slug": "p5-chinese:idioms"
+     },
+     {
+      "n": 18,
+      "marks": 2,
+      "topic": "短文填空 Cloze passage (MCQ)",
+      "slug": "p5-chinese:idioms"
+     },
+     {
+      "n": 19,
+      "marks": 2,
+      "topic": "短文填空 Cloze passage (MCQ)",
+      "slug": "p5-chinese:idioms"
+     },
+     {
+      "n": 20,
+      "marks": 2,
+      "topic": "短文填空 Cloze passage (MCQ)",
+      "slug": "p5-chinese:idioms"
+     },
+     {
+      "n": 21,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ)",
+      "slug": "p5-chinese:comprehension-answers"
+     },
+     {
+      "n": 22,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ)",
+      "slug": "p5-chinese:comprehension-answers"
+     },
+     {
+      "n": 23,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ)",
+      "slug": "p5-chinese:comprehension-answers"
+     },
+     {
+      "n": 24,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ)",
+      "slug": "p5-chinese:comprehension-answers"
+     },
+     {
+      "n": 25,
+      "marks": 2,
+      "topic": "阅读理解一 Comprehension 1 (MCQ)",
+      "slug": "p5-chinese:comprehension-answers"
+     },
+     {
+      "n": 26,
+      "marks": 2,
+      "topic": "完成对话 Completing a dialogue (MCQ)",
+      "slug": "p5-chinese:oral-video-conversation"
+     },
+     {
+      "n": 27,
+      "marks": 2,
+      "topic": "完成对话 Completing a dialogue (MCQ)",
+      "slug": "p5-chinese:oral-video-conversation"
+     },
+     {
+      "n": 28,
+      "marks": 2,
+      "topic": "完成对话 Completing a dialogue (MCQ)",
+      "slug": "p5-chinese:oral-video-conversation"
+     },
+     {
+      "n": 29,
+      "marks": 2,
+      "topic": "完成对话 Completing a dialogue (MCQ)",
+      "slug": "p5-chinese:oral-video-conversation"
+     },
+     {
+      "n": 30,
+      "marks": 2,
+      "topic": "阅读理解二 Comprehension 2: notice",
+      "slug": "p5-chinese:comprehension-answers"
+     },
+     {
+      "n": 31,
+      "marks": 2,
+      "topic": "阅读理解二 Comprehension 2: notice",
+      "slug": "p5-chinese:comprehension-answers"
+     },
+     {
+      "n": 32,
+      "marks": 2,
+      "topic": "阅读理解二 Comprehension 2: notice",
+      "slug": "p5-chinese:comprehension-answers"
+     },
+     {
+      "n": 33,
+      "marks": 2,
+      "topic": "阅读理解二 Comprehension 2: notice",
+      "slug": "p5-chinese:comprehension-answers"
+     },
+     {
+      "n": 34,
+      "marks": 4,
+      "topic": "阅读理解二 Comprehension 2: notice + 书面互动 written reply",
+      "slug": "p5-chinese:comprehension-answers"
+     },
+     {
+      "n": 35,
+      "marks": 2,
+      "topic": "阅读理解二 Comprehension 2: story (open-ended)",
+      "slug": "p5-chinese:comprehension-answers"
+     },
+     {
+      "n": 36,
+      "marks": 3,
+      "topic": "阅读理解二 Comprehension 2: story (open-ended)",
+      "slug": "p5-chinese:comprehension-answers"
+     },
+     {
+      "n": 37,
+      "marks": 3,
+      "topic": "阅读理解二 Comprehension 2: story (open-ended)",
+      "slug": "p5-chinese:comprehension-answers"
+     },
+     {
+      "n": 38,
+      "marks": 3,
+      "topic": "阅读理解二 Comprehension 2: story (open-ended)",
+      "slug": "p5-chinese:comprehension-answers"
+     },
+     {
+      "n": 39,
+      "marks": 4,
+      "topic": "阅读理解二 Comprehension 2: story (open-ended)",
+      "slug": "p5-chinese:comprehension-answers"
+     },
+     {
+      "n": 40,
+      "marks": 5,
+      "topic": "阅读理解二 Comprehension 2: story (open-ended)",
+      "slug": "p5-chinese:comprehension-answers"
+     }
+    ]
+   }
+  ],
+  "samples": [
+   {
+    "paper": "Paper 2",
+    "n": "1–5",
+    "topic": "语文应用 Language use",
+    "fig": "",
+    "block": true,
+    "text": "选出最适当的答案。",
+    "parts": [
+     {
+      "label": "(1)",
+      "text": "选出句中画线词语的正确汉语拼音：<br>弟弟<u>仔细</u>地检查了一遍作业。<br>(1) zǐ xì　(2) zǎi xì　(3) zì xì　(4) zǐ xī",
+      "marks": 2,
+      "ans": "(1) zǐ xì",
+      "work": "“仔细”读 zǐ xì；“牛仔”的“仔”才读 zǎi。"
+     },
+     {
+      "label": "(2)",
+      "text": "选出句中画线词语的正确汉语拼音：<br>妹妹每天放学后都会练习<u>音乐</u>。<br>(1) yīn lè　(2) yīn yuè　(3) yīng yuè　(4) yīn yuē",
+      "marks": 2,
+      "ans": "(2) yīn yuè",
+      "work": "“音乐”的“乐”读 yuè；“快乐”的“乐”才读 lè。"
+     },
+     {
+      "label": "(3)",
+      "text": "选出括号中应填的字：<br>考试前，我们要好好（　）习。<br>(1) 服　(2) 复　(3) 福　(4) 付",
+      "marks": 2,
+      "ans": "(2) 复",
+      "work": "“复习”是把学过的再学一遍。"
+     },
+     {
+      "label": "(4)",
+      "text": "选出括号中应填的字：<br>他（　）心地照顾生病的小狗。<br>(1) 耐　(2) 奈　(3) 来　(4) 赖",
+      "marks": 2,
+      "ans": "(1) 耐",
+      "work": "“耐心”是不急躁、有耐性。"
+     },
+     {
+      "label": "(5)",
+      "text": "哥哥做事很（　），从来不会忘东忘西。<br>(1) 马虎　(2) 细心　(3) 粗心　(4) 大意",
+      "marks": 2,
+      "ans": "(2) 细心",
+      "work": "“从来不会忘东忘西”说明他细心。"
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": "30–34",
+    "topic": "阅读理解二 Notice + 书面互动",
+    "fig": "",
+    "block": true,
+    "text": "<div style=\"border:1px solid #ccc;border-radius:8px;padding:8px 12px\"><h4>淡滨尼公共图书馆 · 年终“阅读小达人”活动</h4>\n日期：11 月 23 日至 12 月 21 日<br>对象：小学三至六年级学生<br>\n参加方法：在活动期间借阅并读完 6 本书，每读完一本书，在“阅读护照”上写下书名和一句感想。<br>\n奖励：完成的学生可获得精美书签一套；最先完成的 50 名学生还可获得 $10 书券。<br>\n领取阅读护照：图书馆一楼服务柜台（请带上图书证）。<br>\n注意：每人每次最多借 8 本书；逾期还书将不能参加抽奖。<br>\n详情请向图书馆服务柜台查询。</div>",
+    "parts": [
+     {
+      "label": "(30)",
+      "text": "这个活动适合哪些学生参加？活动什么时候结束？",
+      "marks": 2,
+      "ans": "小学三至六年级学生（1分）；12 月 21 日结束（1分）。",
+      "work": ""
+     },
+     {
+      "label": "(31)",
+      "text": "参加者每读完一本书，要做什么？",
+      "marks": 2,
+      "ans": "在“阅读护照”上写下书名（1分）和一句感想（1分）。",
+      "work": ""
+     },
+     {
+      "label": "(32)",
+      "text": "去哪里领取阅读护照？要带什么？",
+      "marks": 2,
+      "ans": "图书馆一楼服务柜台（1分）；要带图书证（1分）。",
+      "work": ""
+     },
+     {
+      "label": "(33)",
+      "text": "志强读完了 6 本书，但他是第 60 个完成的学生。他会得到什么奖励？为什么？",
+      "marks": 2,
+      "ans": "一套精美书签（1分）。因为只有最先完成的 50 名学生才有书券（1分）。",
+      "work": ""
+     },
+     {
+      "label": "(34)",
+      "text": "书面互动：你的朋友发来短信：<div class=\"mail\">小美：你要不要一起参加图书馆的阅读活动？我想参加，可是不知道要怎么报名，也不知道有什么奖励。</div>请你回复小美（不少于 40 个字）。你必须：<br>（1）告诉她你会不会参加，为什么；（2）告诉她怎样参加；（3）告诉她有什么奖励。",
+      "marks": 4,
+      "ans": "内容 3 分（三个要求各 1 分），语文 1 分。参考：“小美：我会参加，因为我很喜欢看书。我们要先带图书证去图书馆一楼服务柜台领取阅读护照，然后在活动期间读完 6 本书，每本写下书名和感想。完成的人可以得到书签，最先完成的 50 人还有 $10 书券！”",
+      "work": ""
+     }
+    ]
+   },
+   {
+    "paper": "Paper 2",
+    "n": "26–29",
+    "topic": "完成对话 Completing a dialogue",
+    "fig": "",
+    "block": true,
+    "text": "（星期六早上，小华在客厅看见爷爷拿着一本旧相册。）<br>小华：爷爷，您在看什么呢？<br>爷爷：（26）<br>小华：哇，这是您吗？看起来好年轻啊！<br>爷爷：是啊，那时候我才十岁，住在甘榜里。<br>小华：（27）<br>爷爷：那时候没有电脑，我们放学后就去河边捉鱼、放风筝，玩得可开心了。<br>小华：（28）<br>爷爷：好啊！下个星期天，我们就去东海岸公园放风筝吧。<br>小华：（29）",
+    "parts": [
+     {
+      "label": "(26)",
+      "text": "(1) 我在看我小时候的照片。　(2) 我在看报纸。　(3) 我在找我的眼镜。　(4) 我不想告诉你。",
+      "marks": 2,
+      "ans": "(1) 我在看我小时候的照片。",
+      "work": ""
+     },
+     {
+      "label": "(27)",
+      "text": "(1) 我也住在甘榜里。　(2) 您小时候喜欢玩什么游戏？　(3) 我今天要去补习。　(4) 照片太旧了。",
+      "marks": 2,
+      "ans": "(2) 您小时候喜欢玩什么游戏？",
+      "work": ""
+     },
+     {
+      "label": "(28)",
+      "text": "(1) 我不喜欢放风筝。　(2) 捉鱼很危险。　(3) 听起来很好玩！爷爷，您可以教我放风筝吗？　(4) 我要去玩电脑了。",
+      "marks": 2,
+      "ans": "(3) 听起来很好玩！爷爷，您可以教我放风筝吗？",
+      "work": ""
+     },
+     {
+      "label": "(29)",
+      "text": "(1) 太好了！谢谢爷爷，我一定会准时起床的。　(2) 我没有空。　(3) 我不知道东海岸公园在哪里。　(4) 为什么要放风筝？",
+      "marks": 2,
+      "ans": "(1) 太好了！谢谢爷爷，我一定会准时起床的。",
+      "work": ""
+     }
+    ]
+   }
+  ]
  }
 }
