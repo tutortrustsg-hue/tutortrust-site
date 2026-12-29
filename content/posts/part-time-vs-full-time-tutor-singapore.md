@@ -1,6 +1,6 @@
 ---
 title: "Part-Time vs Full-Time Tutor in Singapore: Which Is Right for Your Child?"
-seo_title: "Part-Time vs Full-Time Tutor in Singapore (2026)"
+seo_title: "Part-Time vs Full-Time Tutor in Singapore (2027)"
 description: "Part-time tutors from $25/hr or full-time tutors from $50/hr? Compare cost, experience and teaching style to pick the right home tutor for your child."
 date: 2026-12-02
 category: Choosing a tutor

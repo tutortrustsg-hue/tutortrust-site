@@ -371,15 +371,32 @@ document.addEventListener("click",function(e){if(!e.target.closest||!e.target.cl
 /* ------------------------------------------------------------------ shared bits */
 const SHELL = read("templates/shell.html");
 // Keep titles and descriptions within what search results display (≈65 / 158 characters)
-function clampDesc(d) {
-  d = String(d || "").replace(/\s+/g, " ").trim(); if (d.length <= 158) return d;
-  const cut = d.slice(0, 158), dot = cut.lastIndexOf(". ");
-  if (dot >= 100) return cut.slice(0, dot + 1);
+function clampDesc(d, tail = "") {
+  d = String(d || "").replace(/\s+/g, " ").trim();
+  tail = tail && !/\bpdfs?\b/i.test(d) ? " " + tail : "";
+  if (d.length + tail.length <= 158) return tail ? d.replace(/[.…]*$/, ".") + tail : d;
+  const room = 158 - tail.length, cut = d.slice(0, room);
+  // Finish on a whole sentence where possible, otherwise close the list with "and more." so the snippet never stops mid-word
+  const dot = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("? "), cut.lastIndexOf("! "), /[.?!]$/.test(cut) ? cut.length - 1 : -1);
+  if (dot >= 80) return cut.slice(0, dot + 1) + tail;
+  const c = Math.max(cut.lastIndexOf(", ", room - 10), cut.lastIndexOf("; ", room - 10));
+  if (c >= 70) {
+    const kept = cut.slice(0, c).replace(/\s+(and|or|with|the|a|an|of|in|to)$/i, ""), last = kept.split(/[,;:] /).pop();
+    return kept + (/ (and|with) /.test(last) ? "." : " and more.") + tail;
+  }
   return cut.slice(0, cut.lastIndexOf(" ")).replace(/[\s,;:–—-]+$/, "") + "…";
 }
-const clampTitle = t => (t.length > 65 && t.endsWith(" | Tutor Trust SG")) ? t.slice(0, -17) : t;
-function page({ depth, nav, title, desc, url, lds = [], main, cms, ogType = "website", ogImage = OG, extraHead = "", noindex = false }) {
-  title = clampTitle(title); desc = clampDesc(desc);
+// Google shows the site name above every result, so drop the brand suffix when it would push the title past ~60 characters
+const KEEP_BRAND = new Set(["Home Tuition Agency Singapore: Find a Home Tutor | Tutor Trust SG"]);
+const clampTitle = t => (t.length > 60 && t.endsWith(" | Tutor Trust SG") && !KEEP_BRAND.has(t)) ? t.slice(0, -17) : t;
+// Notes topic titles say what the searcher gets (free notes, a PDF) when there is room within ~60 characters
+function topicTitle(base, pdf, brand) {
+  if (!/\b(notes|pdf)\b/i.test(base) && !/model essay|\?$/i.test(base)) for (const suf of pdf ? [" | Free Notes & PDF", " (Free PDF Notes)", " (Free PDF)"] : [" | Free Notes"])
+    if ((base + suf).length <= 60) return base + suf;
+  return brand && (base + " | Tutor Trust SG").length <= 62 ? base + " | Tutor Trust SG" : base;
+}
+function page({ depth, nav, title, desc, url, lds = [], main, cms, ogType = "website", ogImage = OG, extraHead = "", noindex = false, descTail = "" }) {
+  title = clampTitle(title); desc = clampDesc(desc, descTail);
   let s = SHELL;
   if (depth !== 1) s = s.replace(/\b(href|src)="\.\.\//g, `$1="${up(depth)}`);
   s = s.replace(' aria-current="page" class="active"', "");
@@ -393,7 +410,7 @@ function page({ depth, nav, title, desc, url, lds = [], main, cms, ogType = "web
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${BASE}${url}">
-<meta property="og:image" content="${esc(ogImage)}">${ogImage === OG ? '\n<meta property="og:image:width" content="1440">\n<meta property="og:image:height" content="756">' : ""}
+<meta property="og:image" content="${esc(ogImage)}">${ogImage === OG ? '\n<meta property="og:image:width" content="1440">\n<meta property="og:image:height" content="756">' : ogImage.includes("/images/share/") ? '\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">' : ""}
 <meta property="og:locale" content="en_SG">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(title)}">
@@ -1392,7 +1409,7 @@ for (const ns of NOTE_SETS) {
     [`Are these ${ns.short} notes free?`, `Yes. All ${n} ${items} are free to read online${ns.hasPdf || ns.topics.some(t => t.pdf) ? " and to download as PDF" : ""}, with no sign-up. They are written by Tutor Trust SG tutors for Singapore students.`],
     [`What do the ${ns.short} notes cover?`, `${ns.topics.slice(0, 6).map(t => t.title).join(", ")}${n > 6 ? `, and ${n - 6} more ${items}` : ""}. Each has key ideas, worked examples, common mistakes and practice questions.`],
     [`How can my child get extra help with ${ns.short}?`, `Work through one ${items.replace(/s$/, "")} at a time and check the common mistakes. For 1-to-1 help, Tutor Trust SG matches a vetted home or online tutor, usually within 24 hours, with $0 agency fee. WhatsApp +65 9388 8700.`]];
-  writeOut(`resources/${ns.id}/index.html`, page({ depth: 2, nav: "resources", url: hubUrl, title: ns.seo_title, desc: ns.description,
+  writeOut(`resources/${ns.id}/index.html`, page({ depth: 2, nav: "resources", url: hubUrl, title: ns.seo_title, desc: ns.description, ogImage: exists(`images/share/${ns.id}.jpg`) ? `${BASE}/images/share/${ns.id}.jpg` : OG, descTail: ns.pdf || ns.topics.some(t => t.pdf) ? "Free PDF downloads." : "",
     lds: [crumbLD([["Free Notes", "/resources/"], [ns.short, hubUrl]]), { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: nFaq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }, { "@context": "https://schema.org", "@type": "CollectionPage", url: BASE + hubUrl, name: ns.title,
       description: ns.description, isAccessibleForFree: true, inLanguage: ns.lang ? ["en-SG", ns.lang] : "en-SG", publisher: ORG,
       ...(ns.hasPdf ? { associatedMedia: { "@type": "MediaObject", name: `${ns.title} (PDF)`, contentUrl: `${BASE}/${ns.pdf}`, encodingFormat: "application/pdf" } } : {}),
@@ -1433,7 +1450,7 @@ for (const ns of NOTE_SETS) {
     const src = t.body.split("\n").map((l, k, a) => !special(l) && a[k + 1] !== undefined && !special(a[k + 1]) ? l + "  " : l).join("\n");
     const body = decorateNotes(relativize(markdown(src), d));
     writeOut(`resources/${ns.id}/${t.slug}/index.html`, page({ depth: d, nav: "resources", url, ogType: "article",
-      title: (t.seo_title || `${ns.short}: ${t.title}`) + ((t.seo_title || "").length <= 45 ? " | Tutor Trust SG" : ""), desc: t.description || strip(markdown(t.body)).slice(0, 155),
+      title: topicTitle(t.seo_title || `${ns.short}: ${t.title}`, !!t.pdf, (t.seo_title || "").length <= 45), ogImage: exists(`images/share/${ns.id}/${t.slug}.jpg`) ? `${BASE}/images/share/${ns.id}/${t.slug}.jpg` : OG, desc: t.description || strip(markdown(t.body)).slice(0, 155), descTail: t.pdf ? "Includes a free PDF." : "",
       lds: [crumbLD([["Free Notes", "/resources/"], [ns.short, hubUrl], [t.title, url]]), ...(postFaqLD(t.body).length ? postFaqLD(t.body) : practiceFaqLD(t.body)), { "@context": "https://schema.org", "@type": "LearningResource",
         ...(t.pdf ? { encoding: { "@type": "MediaObject", contentUrl: `${BASE}/${t.pdf}`, encodingFormat: "application/pdf", name: `${t.title} (PDF)` } } : {}),
         name: `${ns.short}: ${t.title}`, description: t.description || "", url: BASE + url, inLanguage: ns.lang ? ["en-SG", ns.lang] : "en-SG", isAccessibleForFree: true,
@@ -1788,7 +1805,7 @@ ${FAQS.map(([q, a]) => `        <details class="faq-d"><summary>${esc(q)}</summa
       </div>
     </div>
   </div></section>`;
-    const title = "Home Tuition Budget Calculator Singapore 2026 | Tutor Trust SG";
+    const title = "Home Tuition Budget Calculator Singapore 2027 | Tutor Trust SG";
     const desc = `Free home tuition budget calculator for Singapore. See which tutors your monthly budget covers: part-time from ${$m(pt[0])}/month, full-time and MOE teachers.`;
     writeOut("tuition-budget-calculator/index.html", page({ depth: 1, nav: "rates", title, desc, url, cms: "collections/pages/entries/tuition-rates",
       lds: [crumbLD([["Tuition Rates", "/tuition-rates/"], ["Budget Calculator", url]]),
@@ -2084,6 +2101,29 @@ fs.writeFileSync(path.join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="U
 ${urls.map(u => `  <url><loc>${BASE}${u.url}</loc><lastmod>${u.lastmod}</lastmod></url>`).join("\n")}
 </urlset>
 `);
+// Every indexable page states when it was last updated (search engines and AI answers favour fresh, dated pages)
+for (const u of urls) {
+  const f = path.join(OUT, u.url.replace(/^\//, ""), "index.html");
+  if (!fs.existsSync(f)) continue;
+  let h = fs.readFileSync(f, "utf8");
+  if (h.includes("dateModified") || /<meta name="robots" content="noindex/.test(h)) continue;
+  let done = false;
+  h = h.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g, (m, j) => {
+    if (done) return m;
+    try {
+      const o = JSON.parse(j), nodes = Array.isArray(o) ? o : o["@graph"] ? o["@graph"] : [o];
+      const n = nodes.find(x => /^(WebPage|CollectionPage|AboutPage|ContactPage|ProfilePage|ItemList|Service|WebApplication|SoftwareApplication|Course)$/.test([].concat(x["@type"])[0]));
+      if (!n) return m;
+      n.dateModified = u.lastmod; done = true;
+      return `<script type="application/ld+json">${JSON.stringify(o)}</script>`;
+    } catch (e) { return m; }
+  });
+  if (!done) {
+    const t = (h.match(/<title>([^<]*)<\/title>/) || [])[1] || "";
+    h = h.replace("</head>", `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "WebPage", url: BASE + u.url, name: t.replace(/&amp;/g, "&"), isPartOf: { "@id": BASE + "/#website" }, dateModified: u.lastmod })}</script>\n</head>`);
+  }
+  fs.writeFileSync(f, h);
+}
 // llms.txt: a plain-text guide to the site for AI assistants (ChatGPT, Claude, Perplexity)
 fs.writeFileSync(path.join(OUT, "llms.txt"), `# Tutor Trust SG
 

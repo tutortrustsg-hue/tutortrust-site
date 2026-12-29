@@ -193,7 +193,7 @@ n.textContent=v?(k?k+" town"+(k>1?"s":"")+" found":"No match. WhatsApp us your a
 `;
     writeOut("tutors/locations/index.html", page({ depth: d, nav: "locations", url,
       title: "Tutor Near Me Singapore | Home Tutors by Town, $0 Agency Fee",
-      desc: `Find a home tutor near you in all ${AREAS.length} Singapore towns, from Tampines to Jurong West. Free tutor profiles in 24 hours, $0 agency fee, pay after the 2nd lesson.`,
+      desc: `Home tutors near you in all ${AREAS.length} Singapore towns. Type your estate or MRT station and get tutor profiles within 24 hours. $0 agency fee for parents.`,
       lds: [crumbLD([["Tutors", "/tutors/"], ["Tutors by location", url]]), faqLD(faqs),
         { "@context": "https://schema.org", "@type": "CollectionPage", url: BASE + url, name: "Home tutors by location in Singapore", isPartOf: { "@id": BASE + "/#website" },
           mainEntity: { "@type": "ItemList", itemListElement: AREAS.map((a, i) => ({ "@type": "ListItem", position: i + 1, url: `${BASE}/tutors/locations/${a.slug}/`, name: `Home tutors in ${a.name}` })) } }],
