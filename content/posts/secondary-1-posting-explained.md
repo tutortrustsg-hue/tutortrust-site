@@ -1,7 +1,7 @@
 ---
 title: "Secondary 1 Posting Explained: PSLE Score, Choice Order and Tie-Breakers"
-seo_title: "S1 Posting Results 2026: 18 Dec Date, How to Check & How Posting Works"
-description: "2026 S1 posting results are out on Friday 18 December 2026 at 9am. How secondary school posting works: Posting Groups, 6 choices, cut-off points and tie-breakers."
+seo_title: "S1 Posting Results 2026 (Sec 1 in 2027): How to Check & How It Works"
+description: "2026 S1 posting results for Sec 1 in 2027 were released on 18 December 2026. How to check your child's school, and how Posting Groups, 6 choices, cut-off points and tie-breakers work."
 date: 2026-12-03
 updated: 2026-12-18
 category: PSLE
