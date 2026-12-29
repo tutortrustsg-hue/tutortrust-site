@@ -1,0 +1,37 @@
+{
+  "slug": "singapore-study-trends-december-2026",
+  "title": "What Singapore Students Studied in December 2026",
+  "published": "2026-12-29",
+  "period": "from when download tracking began in early December 2026 to 28 December 2026",
+  "periodShort": "December 2026",
+  "source_downloads": "Google Analytics 4: file_download events (clicks on PDF download buttons) on tutortrust.sg, grouped by the page the download started from",
+  "source_search": "Google Search Console: Singapore web searches in which a tutortrust.sg page appeared, 30 November to 27 December 2026 (top 1,000 queries)",
+  "downloads": 1351,
+  "users": 448,
+  "pagesWithDownloads": 282,
+  "countries": [["Singapore", 1100, true], ["India", 61], ["Malaysia", 39], ["Vietnam", 38], ["Myanmar", 14], ["Indonesia", 9], ["Thailand", 7]],
+  "byStage": [["Secondary (Sec 1–4)", 595], ["Upper primary (P5–P6)", 419], ["Lower primary (P1–P4)", 215], ["Junior college", 120], ["Other", 2]],
+  "byLevel": [["Sec 1", 303], ["P6", 266], ["P5", 153], ["JC1–JC2", 120], ["P3", 112], ["Sec 3", 103], ["Sec 2", 78], ["Sec 3–4 combined and mother tongue sets", 80], ["P4", 49], ["Sec 4", 31], ["P2", 28], ["P1", 26], ["Other", 2]],
+  "bySubject": [["Maths", 511], ["Science", 405], ["English", 174], ["Chinese", 105], ["General Paper", 57], ["Tamil", 39], ["Humanities (History, Geography, Social Studies, Literature, POA, Economics)", 39], ["Malay", 15], ["Other", 6]],
+  "byKind": [["Topic notes", 1047], ["Practice papers", 304]],
+  "top": [
+    ["PSLE Science: Answering Open-Ended Questions", "/resources/p6-science/psle-science-answering/", 105],
+    ["GP Model Essays: 42 Sample Essays by Theme", "/resources/gp-model-essays/", 37],
+    ["Sec 2 G3 English Practice Paper", "/resources/english-practice-papers/sec-2/", 30],
+    ["Sec 1 G1 Maths Practice Paper", "/resources/sec-1-maths-practice-papers/g1/", 28],
+    ["Sec 1 Maths: Percentage", "/resources/sec-1-e-maths/percentage/", 28],
+    ["Sec 1 Maths: Perimeter, Area, Volume and Surface Area", "/resources/sec-1-e-maths/mensuration/", 24],
+    ["Sec 1 G3 English Practice Paper", "/resources/english-practice-papers/sec-1/", 23],
+    ["Secondary Chinese Practice Papers (all levels)", "/resources/chinese-practice-papers/", 22],
+    ["Sec 1 G3 Chinese Practice Paper", "/resources/chinese-practice-papers/sec-1/", 21],
+    ["Sec 1 Maths: Basic Algebra", "/resources/sec-1-e-maths/basic-algebra/", 21]
+  ],
+  "sec1Papers": [["G1", 28], ["G2", 1], ["G3", 13]],
+  "search": {
+    "impressions": 66400,
+    "clicks": 773,
+    "topQueriesImpressions": 42517,
+    "themes": [["Secondary 1 posting", 42, 1220], ["Composition, essays and writing", 34, 761], ["Comprehension", 19, 667], ["Oral", 14, 321], ["PSLE score and Achievement Levels", 7, 224]],
+    "comprehension": [["English comprehension", 361], ["Chinese comprehension", 204]]
+  }
+}

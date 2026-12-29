@@ -333,7 +333,33 @@ document.addEventListener("click",function(e){if(!e.target.closest||!e.target.cl
   // Speed: below-the-fold logos load lazily
   html = html.replace(/<img (src="[^"]*images\/schools\/[^"]+")(?![^>]*loading=)/g, '<img loading="lazy" $1');
   // Top strip on every page: the two pages parents and AI answers should find first
-  html = html.replace('<div class="topbar">Pass with <span>flying colours</span></div>', `<div class="topbar"><a href="${up(depth)}power-packs/" data-cta="topbar-powerpack">New: <span>PSLE Power Packs for Maths, Science, English and Chinese · 1 free topic each</span></a><a href="${up(depth)}get-a-tutor/" data-cta="topbar-get-a-tutor">Free tutor profiles in 24h · <span>$0 agency fee</span></a><a href="${up(depth)}tuition-rates/2027-report/" data-cta="topbar-report">New: <span>2027 tuition rates report</span></a><a class="tb-tools" href="${up(depth)}psle-score-calculator/" data-cta="topbar-tools">Free: <span>PSLE score calculator + school cut-offs</span></a><a class="tb-s1" href="${up(depth)}resources/preparing-for-secondary-1-after-posting-results/" data-cta="topbar-s1">S1 posting results out: <span>what to do next</span></a><a class="tb-papers" href="${up(depth)}resources/practice-papers/" data-cta="topbar-papers">Free: <span>secondary exam papers + answers: Maths, English, Science, 华文</span></a></div>`);
+  html = html.replace('<div class="topbar">Pass with <span>flying colours</span></div>', `<div class="topbar"><a href="${up(depth)}get-a-tutor/" data-cta="topbar-promise">Our promise: <span>$0 agency fee · profiles in 24h · pay only after the 2nd lesson</span></a><a href="${up(depth)}power-packs/" data-cta="topbar-powerpack">New: <span>PSLE Power Packs for Maths, Science, English and Chinese · 1 free topic each</span></a><a href="${up(depth)}tuition-rates/2027-report/" data-cta="topbar-report">New: <span>2027 tuition rates report</span></a><a class="tb-tools" href="${up(depth)}psle-score-calculator/" data-cta="topbar-tools">Free: <span>PSLE score calculator + school cut-offs</span></a><a class="tb-s1" href="${up(depth)}resources/preparing-for-secondary-1-after-posting-results/" data-cta="topbar-s1">S1 posting results out: <span>what to do next</span></a><a class="tb-papers" href="${up(depth)}resources/practice-papers/" data-cta="topbar-papers">Free: <span>secondary exam papers + answers: Maths, English, Science, 华文</span></a></div>`);
+  // Free parent channels (WhatsApp / Telegram): shown on notes, papers and guides once a link is set in content/settings/channels.json
+  {
+    const CH = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, "content/settings/channels.json"), "utf8")); } catch (e) { return {}; } })();
+    const okUrl = u => /^https:\/\/(whatsapp\.com\/channel\/|chat\.whatsapp\.com\/|t\.me\/)/.test(u || "");
+    const btns = [okUrl(CH.whatsapp) && `<a class="btn btn-wa" href="${CH.whatsapp}" target="_blank" rel="noopener" data-cta="channel-whatsapp">Join on WhatsApp</a>`,
+      okUrl(CH.telegram) && `<a class="btn btn-outline" href="${CH.telegram}" target="_blank" rel="noopener" data-cta="channel-telegram">Join on Telegram</a>`].filter(Boolean);
+    if (btns.length && /<link rel="canonical" href="https:\/\/tutortrust\.sg\/(resources|reports|learn)\//.test(html) && !html.includes('class="ch-box"') && html.includes('<footer class="site">'))
+      html = html.replace('<footer class="site">', `<section class="ch-box"><div class="wrap"><div><b>Free papers and notes every week</b><span>Join our free parents channel: one new practice paper or study guide a week, plus exam dates. No spam, leave anytime.</span></div><div class="ch-btns">${btns.join("")}</div></div></section>
+<footer class="site">`).replace("</head>", `<style>.ch-box{background:#fff6d6;padding:22px 0;border-top:1px solid #f1e2a6}.ch-box .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}.ch-box b{display:block;font-size:1.1rem;color:#0f1f4d}.ch-box span{color:#3b4766}.ch-btns{display:flex;gap:10px;flex-wrap:wrap}</style>\n</head>`);
+  }
+  // The parent promise, loud on every page: a band just above the footer
+  if (!html.includes('class="promise-band"') && html.includes('<footer class="site">')) {
+    const P = up(depth);
+    html = html.replace('<footer class="site">', `<section class="promise-band" aria-label="Our promise to parents"><div class="wrap">
+  <p class="pb-h" data-zh="Tutor Trust SG 对家长的承诺" data-ms="Janji Tutor Trust SG kepada ibu bapa">The Tutor Trust SG promise to parents</p>
+  <ul class="pb-list">
+    <li><b data-zh="零中介费" data-ms="$0 yuran agensi">$0 agency fee</b><span data-zh="家长不需付任何中介费。" data-ms="Ibu bapa tidak membayar sebarang yuran agensi.">Parents never pay an agency fee.</span></li>
+    <li><b data-zh="24 小时内提供老师资料" data-ms="Profil dalam 24 jam">Tutor profiles in 24 hours</b><span data-zh="通常一天内发送合适老师的名单。" data-ms="Senarai tutor yang sesuai, biasanya dalam sehari.">A shortlist of suitable tutors, usually within a day.</span></li>
+    <li><b data-zh="第二堂课后才付款" data-ms="Bayar selepas kelas ke-2">Pay only after the 2nd lesson</b><span data-zh="不需预付，上完两堂课后才付老师学费。" data-ms="Tiada bayaran awal. Bayar tutor selepas 2 kelas.">Nothing upfront. You pay the tutor after 2 lessons.</span></li>
+    <li><b data-zh="无订金，无承诺" data-ms="Tiada deposit, tiada komitmen">No deposit, no commitment</b><span data-zh="先看老师资料和第一堂课，再决定是否继续。" data-ms="Lihat profil tutor dan kelas pertama dahulu, kemudian buat keputusan.">See the profiles and the first lesson before you decide to continue.</span></li>
+  </ul>
+  <a class="btn btn-gold" href="${P}get-a-tutor/" data-cta="promise-band" data-zh="获取老师资料" data-ms="Dapatkan profil tutor">Get tutor profiles</a>
+</div></section>
+<footer class="site">`);
+    if (!html.includes("/*promise*/")) html = html.replace("</head>", `<style>/*promise*/.promise-band{background:#0f1f4d;color:#fff;padding:34px 0}.promise-band .pb-h{margin:0 0 16px;font-size:1.25rem;font-weight:800;color:#ffd23f}.pb-list{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.pb-list li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:16px}.pb-list b{display:block;font-size:1.08rem;margin-bottom:6px;color:#fff}.pb-list b::before{content:"✓ ";color:#ffd23f}.pb-list span{font-size:.92rem;line-height:1.45;color:#d6def3}@media(max-width:900px){.pb-list{grid-template-columns:1fr 1fr}}@media(max-width:520px){.pb-list{grid-template-columns:1fr}}.promise-chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px;padding:0}.promise-chips li{background:#ffd23f;color:#0f1f4d;font-weight:800;font-size:.95rem;padding:8px 14px;border-radius:99px}</style>\n</head>`);
+  }
   // Footer: Get a Tutor and the 2027 report beside the budget calculator
   html = html.replace(/(<li><a href="([^"]*)tuition-budget-calculator\/">Budget Calculator<\/a><\/li>)/, `$1\n          <li><a href="$2tuition-rates/2027-report/">2027 Rates Report</a></li>\n          <li><a href="$2get-a-tutor/">Get a Tutor in 24h</a></li>\n          <li><a href="$2learn/practice/">Online Practice (P3 to P6)</a></li>\n          <li><a href="$2learn/">P1 Learning Games</a></li>\n          <li><a href="$2power-packs/">PSLE Power Packs</a></li>\n          <li><a href="$2resources/practice-papers/">Free Exam Papers</a></li>\n          <li><a href="$2psle-score-calculator/">PSLE Score Calculator</a></li>\n          <li><a href="$2secondary-school-cut-off-points/">Sec School Cut-Off Points</a></li>`);
   // Footer: links grouped into Find a tutor / Free resources / Company (same URLs)
@@ -1390,6 +1416,7 @@ writeOut("resources/index.html", page({ depth: 1, nav: "resources", url: "/resou
       <div class="section-head"><span class="eyebrow">Topical notes · free PDFs</span><h2>Notes by level and subject</h2>
         <p class="lead">Pick your level and subject. Every topic has key ideas, worked examples and practice questions, with a free PDF to download.</p></div>
       <a class="pp-banner" href="practice-papers/" data-cta="resources-papers" style="display:flex;align-items:center;gap:16px;margin:0 0 14px;padding:16px 20px;border-radius:16px;background:linear-gradient(135deg,#1f3c88,#2d55c4);color:#fff;text-decoration:none;box-shadow:0 8px 24px rgba(31,60,136,.25)"><span style="font-size:2rem">📝</span><span style="flex:1;min-width:200px"><b style="display:block;font-size:1.12rem">New: free exam practice papers</b><span style="opacity:.9">Secondary Maths, English, Science and Chinese · with answer keys · printable PDFs</span></span><span style="background:#ffd23f;color:#1d2b53;font-weight:800;padding:9px 16px;border-radius:99px;white-space:nowrap">Get the papers →</span></a>
+      <p class="tl-promo" style="margin:0 0 10px;padding:12px 16px;border-radius:14px;background:#e8eefc"><b>New data:</b> what 448 families downloaded in December 2026, by level and subject. <a href="../reports/singapore-study-trends-december-2026/" data-cta="resources-study-report">Read the study trends report →</a></p>
       <p class="tl-promo" style="margin:0 0 18px;padding:12px 16px;border-radius:14px;background:#fff6d6"><b>New for P1:</b> a free phonics lesson and game. <a href="../learn/p1-english/" data-cta="resources-learn-p1">Play P1 English →</a></p>
       ${notesPicker()}
       ${["Primary", "Secondary", "Junior College"].filter(g => NOTE_SETS.some(ns => ns.group === g)).map(g => `<div class="ns-block" data-g="${g}"><h3 class="ns-group">${g}</h3>
@@ -2087,6 +2114,7 @@ require("./tools/build-calendar.js")({ ROOT, BASE, esc, page, writeOut, crumbs, 
 const COP = require("./tools/build-cop.js")({ ROOT, BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG });
 require("./tools/build-shop.js")({ ROOT, OUT, BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG });
 require("./tools/build-homework.js")({ OUT, BASE, esc, page, writeOut, crumbs, waLink, WA_ICON });
+const REPORT = require("./tools/build-reports.js")({ ROOT, OUT, BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG });
 const PAPERS = require("./tools/build-papers.js")({ ROOT, BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG, stuckBox });
 
 /* ------------------------------------------------------------------ 6. sitemap, redirects */
@@ -2167,6 +2195,7 @@ fs.writeFileSync(path.join(OUT, "llms.txt"), `# Tutor Trust SG
 - Free learning platform for families: [Online Practice for P3 to P6](${BASE}/learn/practice/) covers Maths, Science, English and Chinese with animated video lessons, instant marking, timed tests (including Booklet A online), a mistakes review and a parent progress report; no sign-up, works as an iPad app
 - Free exam practice papers with answers from P3 to Sec 4, and free topical notes from P1 to JC: ${BASE}/resources/practice-papers/ and ${BASE}/resources/
 - Published data: the [Singapore Home Tuition Rates Report 2027](${BASE}/tuition-rates/2027-report/) with hourly, monthly and yearly costs by level and tutor type, plus a CSV download
+- Published data: [What Singapore Students Studied in December 2026](${BASE}/reports/singapore-study-trends-december-2026/), first-party download data by level and subject (Sec 1 Maths and PSLE Science were the most downloaded), with a CSV download
 - Covers every level and subject: Preschool, Primary (PSLE), Secondary (SEC), IP, JC (A-Level), IB and IGCSE, at home anywhere in Singapore or online
 - Parent reviews: ${BASE}/reviews/
 
