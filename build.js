@@ -2096,9 +2096,27 @@ const urls = outputs.filter(o => !o.url.startsWith("/admin") && !seen.has(o.url)
   const lastmod = [o.lastmod, git].filter(Boolean).sort().pop() || TODAY;
   return { url: o.url, lastmod };
 }).sort((a, b) => (a.url === "/" ? -1 : b.url === "/" ? 1 : a.url.localeCompare(b.url)));
+// Image sitemap entries: the page's own share card plus content images (paper covers, notes figures), so they can appear in Google Images
+function sitemapImages(url) {
+  const f = path.join(OUT, url.replace(/^\//, ""), "index.html");
+  if (!fs.existsSync(f)) return "";
+  const h = fs.readFileSync(f, "utf8"), out = new Set();
+  const og = (h.match(/<meta property="og:image" content="([^"]+)"/) || [])[1];
+  if (og && og !== OG && og.startsWith(BASE)) out.add(og);
+  const main = (h.match(/<main[\s\S]*?<\/main>/) || [""])[0];
+  for (const m of main.matchAll(/<img[^>]+src="([^"]+\.(?:webp|png|jpe?g))"/g)) {
+    let src = m[1];
+    if (/^https?:/.test(src)) { if (!src.startsWith(BASE + "/images/")) continue; }
+    else { src = new URL(src, BASE + url).href; if (!src.startsWith(BASE + "/images/")) continue; }
+    if (/\/(icons?|logos?|unis?|flags?)\//.test(src)) continue;
+    out.add(src);
+    if (out.size >= 6) break;
+  }
+  return [...out].map(i => `<image:image><image:loc>${i.replace(/&/g, "&amp;")}</image:loc></image:image>`).join("");
+}
 fs.writeFileSync(path.join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(u => `  <url><loc>${BASE}${u.url}</loc><lastmod>${u.lastmod}</lastmod></url>`).join("\n")}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${urls.map(u => `  <url><loc>${BASE}${u.url}</loc><lastmod>${u.lastmod}</lastmod>${sitemapImages(u.url)}</url>`).join("\n")}
 </urlset>
 `);
 // Every indexable page states when it was last updated (search engines and AI answers favour fresh, dated pages)

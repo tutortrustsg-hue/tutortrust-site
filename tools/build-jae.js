@@ -81,6 +81,7 @@ ${C.slice().sort((a, b) => ((a.science || a.ib).hi - (b.science || b.ib).hi) || 
     ${crumbs(1, [["Free Resources", "resources/"], ["L1R5 Calculator"]])}
     <h1>L1R5 and ELR2B2 Calculator (with JC Cut-Off Points)</h1>
     <p>Enter your O-Level grades to get your best L1R5 and ELR2B2-A, B, C and D scores, bonus points, and which junior colleges your net L1R5 met in the ${JAE} JAE. Free, no sign-up.</p>
+    <p style="font-size:.95rem"><b>2026 O-Level results:</b> due 13 to 15 January 2027 (tentative). See <a href="${"../"}resources/o-level-results-2027-jae-guide/">results day and JAE 2027: what to do next</a>.</p>
   </div></section>
   <section class="section"><div class="wrap">
     <div class="lc" id="calculator">
@@ -190,6 +191,7 @@ $("lcCCA").onchange=run;$("lcAff").onchange=run;run();
     ${crumbs(1, [["Free Resources", "resources/"], ["JC Cut-Off Points"]])}
     <h1>JC Cut-Off Points ${JAE} (Net L1R5, Every Junior College)</h1>
     <p>The latest junior college cut-off points from MOE's ${NEXT} JAE course list: Arts, Science and IB for every JC, plus Millennia Institute. Check your own score with the <a href="../l1r5-calculator/" style="color:#ffd86b;font-weight:700">L1R5 calculator</a>.</p>
+    <p style="font-size:.95rem"><b>2026 O-Level results:</b> due 13 to 15 January 2027 (tentative). See <a href="${"../"}resources/o-level-results-2027-jae-guide/">results day and JAE 2027: what to do next</a>.</p>
   </div></section>
   <section class="section"><div class="wrap">
     <div class="answer-box" style="margin-top:0"><h2>JC cut-off points at a glance</h2><p>${esc(ans)}</p></div>
