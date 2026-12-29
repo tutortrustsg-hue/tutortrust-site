@@ -2,15 +2,16 @@
 from psle_chinese import Q
 import render_psle_zh as RZ
 import figs as F
+import comic_stories as CS
 
 P1 = dict(
     q1='以《一次难忘的经历》为题，写一篇作文。',
     q1_tip='写作提示：那是什么经历？发生在什么时候、什么地方？经过怎样？为什么让你难忘？你有什么感受或收获？',
-    q2='仔细看下面的四幅图，根据图意写一篇作文。你可以自己拟定题目。',
+    q2='仔细看下面的六幅图，根据图意写一篇作文。第六幅图的内容由你自己想象。你可以自己拟定题目。',
     guide=['<b>内容（20 分）</b>：切题，事情有起因、经过、结果；经过部分写得最详细，有动作、语言和心理描写；结尾写出感受或明白的道理。',
            '<b>语文与结构（20 分）</b>：用词恰当，句子通顺，少错别字；分段清楚（开头、经过、结尾）；适当运用好词好句，标点正确。',
            '<b>第 1 题思路</b>：选一件真实、有变化的事，例如第一次上台表演、在比赛中失败后再站起来、帮家人做一件难事，写出事前、事中和事后心情的变化。',
-           '<b>第 2 题思路</b>：放学坐巴士，“我”坐着玩手机 → 一位提着重袋子的老婆婆上车，没有位子，车子一晃她差点跌倒 → “我”犹豫后站起来让座，还帮她放好袋子 → 老婆婆道谢，其他乘客向“我”微笑，“我”心里暖暖的。'])
+           '<b>第 2 题思路</b>：放学坐巴士，“我”坐着玩手机（图1）→ 一位提着两袋水果的婆婆上车，座位都坐满了，“我”看了她一眼又低头玩手机（图2）→ 司机突然刹车，婆婆差点跌倒，橙子滚了一地（图3）→ “我”站起来说“婆婆，请坐！”（图4）→ 婆婆坐下道谢，“我”把捡到的橙子还给她，旁边的叔叔对“我”微笑（图5）→ 图6自己想象，例如婆婆下车时再次道谢，或“我”回家后告诉妈妈，明白了“助人为快乐之本”。图6要写得合理，并和前面的情节连起来。'])
 
 def bus(extra):
     return ('<rect x="2" y="12" width="196" height="96" rx="8" fill="#f8fafc" stroke="#111" stroke-width="1.4"/>'
@@ -122,5 +123,5 @@ R2B = [
 ]
 LV = dict(h1='小学五年级 · 年终考试模拟卷 P5 Practice', fmt='小学华文课程（五年级）及学校年终考试常用的格式', notes='p5-chinese', notesName='小五',
           key='小五 华文年终考试模拟卷', who='小五', label='Primary 5 Chinese', meta='Primary 5 Standard Chinese')
-SET = dict(slug='p5-chinese', stem='TTSG P5 Chinese', LV=LV, PANELS=panels, P1=P1, LU=LU, CLOZE_TEXT=CLOZE_TEXT, CLOZE=CLOZE, R1_TEXT=R1_TEXT, R1=R1, DLG_TEXT=DLG_TEXT, DLG=DLG,
+SET = dict(slug='p5-chinese', stem='TTSG P5 Chinese', LV=LV, PANELS=CS.bus_panels, P1=P1, LU=LU, CLOZE_TEXT=CLOZE_TEXT, CLOZE=CLOZE, R1_TEXT=R1_TEXT, R1=R1, DLG_TEXT=DLG_TEXT, DLG=DLG,
            NOTICE=NOTICE, R2A=R2A, STORY_TITLE=STORY_TITLE, STORY=STORY, R2B=R2B)

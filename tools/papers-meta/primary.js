@@ -6,7 +6,7 @@ const MF4 = "Paper 1 (1 hour, 50 marks: Booklet A with 10 one-mark and 8 two-mar
 const MF3 = "one paper of 80 marks in 1 hour 30 minutes, with no calculator: Booklet A (10 one-mark and 10 two-mark multiple-choice questions) and Booklet B (10 two-mark short questions and 8 longer questions worth 3 or 4 marks)";
 const SF3 = "Booklet A (25 multiple-choice questions, 2 marks each) and Booklet B (10 structured questions, 3 marks each), 80 marks in 1 hour 30 minutes";
 const MF = "Paper 1 (no calculator, 1 hour 10 minutes, 50 marks: Booklet A with 10 one-mark and 8 two-mark multiple-choice questions, and Booklet B with 12 two-mark short-answer questions) and Paper 2 (calculator allowed, 1 hour 20 minutes, 50 marks: 5 two-mark short-answer questions and 10 structured questions worth 3 to 5 marks)";
-const ZF5 = "Paper 1 作文 (50 minutes, 40 marks: one topic composition or one 4-picture composition) and Paper 2 语文应用与阅读理解 (1 hour 40 minutes, 90 marks: 15 language-use MCQ, a 5-question cloze, comprehension MCQ, dialogue completion, a notice with a written reply and a story with open-ended questions)";
+const ZF5 = "Paper 1 作文 (50 minutes, 40 marks: one topic composition or one 6-picture composition whose last picture is a question mark) and Paper 2 语文应用与阅读理解 (1 hour 40 minutes, 90 marks: 15 language-use MCQ, a 5-question cloze, comprehension MCQ, dialogue completion, a notice with a written reply and a story with open-ended questions)";
 module.exports = T => ({
   id: "primary", label: "Primary", subject: "Primary", about: "Primary education", notes: "", notesName: "Free Primary Notes",
   title: "Free Primary School Exam Papers with Answers (P3 to P5) | Tutor Trust SG",
@@ -121,7 +121,7 @@ module.exports = T => ({
       heroP: "A full Primary 5 Standard Chinese end-of-year paper in the PSLE-style format: Paper 1 作文 (composition) and Paper 2 语文应用与阅读理解 (language use and comprehension), with a full answer key.",
       answer: `The free P5 Chinese exam paper by Tutor Trust SG follows the PSLE-style format many schools use for Primary 5: ${ZF5}. All passages, pictures and questions are original. The answer key gives every MCQ answer with a short explanation, marking points for the open-ended questions and a composition marking guide.`,
       topics: [N("p5-chinese")("idioms", "成语 Idioms"), N("p5-chinese")("figures-of-speech", "修辞 Figures of speech"), N("p5-chinese")("sentence-errors", "病句 Sentence errors"), N("p5-chinese")("comprehension-answers", "阅读理解 Comprehension"), N("p5-chinese")("descriptive-writing", "作文 Descriptive writing"), N("p5-chinese")("oral-video-conversation", "口试 Oral")],
-      style: "A picture composition about giving up a seat on the bus, 15 language-use MCQ, a year-end spring-cleaning cloze, a school recycling-corner passage, a dialogue with grandpa about kites, a library reading-challenge notice with a written reply, and the story 《迟到的风筝》." },
+      style: "A 6-picture composition about giving up a seat on the bus (picture 6 is a question mark), 15 language-use MCQ, a year-end spring-cleaning cloze, a school recycling-corner passage, a dialogue with grandpa about kites, a library reading-challenge notice with a written reply, and the story 《迟到的风筝》." },
   ],
   faqs: [
     ["Are these real school exam papers?", "No. Every question was written by Tutor Trust SG to follow the MOE syllabus and the format many schools use, without copying any school paper."],

@@ -14,7 +14,7 @@ def nt(*keys):
             if k in n: return f'{N}:{n}'
     return ''
 datafile = os.path.join(ROOT, 'content', 'papers', COL + '.json'); out = json.load(open(datafile))
-p1 = [{'n': '1', 'marks': 40, 'topic': '作文 Composition: choose 命题作文 (topic) or 看图作文 (4 pictures), at least 100 characters', 'slug': nt('composition', 'writing', 'zuowen')}]
+p1 = [{'n': '1', 'marks': 40, 'topic': '作文 Composition: choose 命题作文 (topic) or 看图作文 (6 pictures, the last one a question mark), at least 100 characters', 'slug': nt('composition', 'writing', 'zuowen')}]
 p2 = []; n = 0
 for q in S['LU']: n += 1; p2.append({'n': n, 'marks': 2, 'topic': '语文应用 Language use (pinyin, characters, words, sentences)', 'slug': nt('vocab', 'language', 'word', 'idiom', 'sentence')})
 for q in S['CLOZE']: n += 1; p2.append({'n': n, 'marks': 2, 'topic': '短文填空 Cloze passage (MCQ)', 'slug': nt('cloze', 'language', 'idiom')})

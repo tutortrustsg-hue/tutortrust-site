@@ -93,7 +93,7 @@ def key(S):
     for q in S['LU'] + S['CLOZE'] + S['R1'] + S['DLG']:
         n += 1; o += f'<tr><td class="n">{n}</td><td class="a"><b>({q["a"]})</b> {q["o"][q["a"] - 1]}</td><td class="w">{q["w"]}</td><td class="m">2</td></tr>'
     o += '<tr><td></td><td class="a">小计</td><td></td><td class="m"><b>58</b></td></tr></table>'
-    o += '<h2>试卷二 阅读理解二（第 30 至 40 题）</h2><table class="akt"><tr><th>题</th><th>参考答案与评分</th><th>分</th></tr>'
+    o += '<h2 style="break-before:page">试卷二 阅读理解二（第 30 至 40 题）</h2><table class="akt"><tr><th>题</th><th>参考答案与评分</th><th>分</th></tr>'
     for q in S['R2A'] + S['R2B']:
         n += 1; o += f'<tr><td class="n">{n}</td><td class="w">{q["a"]}</td><td class="m">{q["m"]}</td></tr>'
     o += '<tr><td></td><td class="a">小计</td><td class="m"><b>32</b></td></tr></table>'
