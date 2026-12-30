@@ -9,7 +9,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dist = path.join(root, "dist");
 const community = JSON.parse(fs.readFileSync(path.join(root, "content/settings/community.json"), "utf8"));
 const LINKS = [community.facebook, community.whatsapp, community.telegram];
-const HEADING = "Get free notes and practice papers every week";
+const HEADING = "Get free notes and practice papers";
 const TEXT = "Join our Tutor Trust SG Free Notes &amp; Papers community for P1 to JC.";
 
 execFileSync(process.execPath, ["build.js"], { cwd: root, stdio: "inherit" });
@@ -44,6 +44,7 @@ function assertCommunityBlock(html, file) {
   }
   assert.doesNotMatch(block, /instagram\.com/i, `${file} should not include an Instagram link yet`);
   assert.doesNotMatch(block, />Instagram</);
+  assert.doesNotMatch(block, /every week|weekly/i, `${file} community block should not mention weekly posting`);
   assert.match(html, /Need a home tutor\?/);
   assert.match(html, /data-cta="article-form"|data-cta="blog-form"/);
 }

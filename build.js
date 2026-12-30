@@ -549,7 +549,7 @@ const COMMUNITY_LINKS = [
 function communityCTA(opts = {}) {
   const links = COMMUNITY_LINKS.filter(([k, , re]) => re.test(String(COMMUNITY[k] || "")));
   if (!links.length) return "";
-  const heading = COMMUNITY.heading || "Get free notes and practice papers every week";
+  const heading = COMMUNITY.heading || "Get free notes and practice papers";
   const text = COMMUNITY.text || "Join our Tutor Trust SG Free Notes & Papers community for P1 to JC.";
   const tag = opts.tag || "h3";
   const cls = opts.index ? "community-cta community-cta-index" : "community-cta";
