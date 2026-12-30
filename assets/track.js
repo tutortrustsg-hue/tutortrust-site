@@ -224,7 +224,7 @@
     } catch (e) {}
   }
   function capture(form) {
-    if (!form || (form.id !== "miniForm" && form.id !== "contactForm" && form.id !== "tutorForm" && form.id !== "guideForm" && form.id !== "lpForm") || form._ttLeadLock) return;
+    if (!form || (form.id !== "miniForm" && form.id !== "contactForm" && form.id !== "tutorForm" && form.id !== "guideForm" && form.id !== "lpForm" && form.id !== "talkForm" && form.id !== "referForm") || form._ttLeadLock) return;
     if (!formReady(form)) return;
     form._ttLeadLock = true;
     setTimeout(function () { form._ttLeadLock = false; }, 0);
@@ -258,6 +258,7 @@
     };
     var notes = fieldVal(form, "notes");
     if (notes) payload.notes = notes;
+    if (form.id === "talkForm" || form.id === "referForm") { var em2 = fieldVal(form, "email"); if (em2) payload.email = em2; }
     if (form.id === "lpForm") {
       var email = fieldVal(form, "email");
       if (email) payload.email = email;
@@ -302,7 +303,7 @@
     }
   }
   function armForms() {
-    try { ["miniForm", "contactForm", "tutorForm", "guideForm", "lpForm"].forEach(function (id) { armHoneypot(document.getElementById(id)); }); } catch (e) {}
+    try { ["miniForm", "contactForm", "tutorForm", "guideForm", "lpForm", "talkForm", "referForm"].forEach(function (id) { armHoneypot(document.getElementById(id)); }); } catch (e) {}
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", armForms);
   else armForms();
