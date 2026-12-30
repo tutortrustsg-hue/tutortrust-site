@@ -538,6 +538,27 @@ const descOf = t => {
 };
 const leadCTA = (d, title, text, waText, tag, mt = 40) => `<div class="callout" style="margin-top:${mt}px"><div><h3>${title}</h3><p>${text}</p></div>
         <div class="btn-row"><a class="btn btn-wa" href="${waLink(waText)}" target="_blank" rel="noopener" data-cta="${tag}">${WA_ICON}<span>WhatsApp us</span></a><a class="btn btn-outline" href="${up(d)}contact/" data-cta="${tag}-form">Request a Tutor</a></div></div>`;
+// Free Notes & Papers community: links live in content/settings/community.json so Instagram can be added later.
+const COMMUNITY = (() => { try { return readJSON("content/settings/community.json"); } catch (e) { return {}; } })();
+const COMMUNITY_LINKS = [
+  ["facebook", "Facebook", /^https:\/\/(www\.)?facebook\.com\//],
+  ["whatsapp", "WhatsApp", /^https:\/\/(www\.)?(whatsapp\.com\/|chat\.whatsapp\.com\/)/],
+  ["telegram", "Telegram", /^https:\/\/t\.me\//],
+  ["instagram", "Instagram", /^https:\/\/(www\.)?instagram\.com\//],
+];
+function communityCTA(opts = {}) {
+  const links = COMMUNITY_LINKS.filter(([k, , re]) => re.test(String(COMMUNITY[k] || "")));
+  if (!links.length) return "";
+  const heading = COMMUNITY.heading || "Get free notes and practice papers";
+  const text = COMMUNITY.text || "Join our Tutor Trust SG Free Notes & Papers community for P1 to JC.";
+  const tag = opts.tag || "h3";
+  const cls = opts.index ? "community-cta community-cta-index" : "community-cta";
+  return `<aside class="${cls}" aria-label="Free notes and papers community">
+    <div class="community-cta-copy"><${tag}>${esc(heading)}</${tag}><p>${esc(text)}</p></div>
+    <div class="community-cta-links">${links.map(([k, label]) =>
+      `<a class="btn ${k === "whatsapp" ? "btn-wa" : "btn-outline"}" href="${esc(COMMUNITY[k])}" target="_blank" rel="noopener" data-cta="community-${k}">${label}</a>`).join("")}</div>
+  </aside>`;
+}
 const waLink = text => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
 // "Stuck on a question?" box for notes and practice paper pages: opens WhatsApp with the page (and question) already filled in
 const STUCK_CSS = `<style>.stuck{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:#ecfdf3;border:1px solid #b7ebc9;border-radius:16px;padding:16px 18px;margin:22px 0}.stuck>div{flex:1 1 260px}.stuck h3{margin:0 0 4px;font-size:1.08rem}.stuck p{margin:0;font-size:.94rem;color:#36424f}.stuck .stuck-q{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.stuck select{padding:9px 10px;border:1px solid #b7ebc9;border-radius:10px;font:inherit;background:#fff}@media(max-width:640px){.stuck .btn,.stuck select{width:100%;justify-content:center}}</style>`;
@@ -1359,8 +1380,8 @@ writeOut("blog/index.html", page({ depth: 1, nav: "blog", url: "/blog/",
 function run(){var s=q.value.trim().toLowerCase(),c=0;cards.forEach(function(a){var ok=(!t||('|'+a.dataset.t+'|').indexOf('|'+t+'|')>=0)&&(!s||s.split(/\s+/).every(function(w){return a.dataset.k.indexOf(w)>=0}));a.hidden=!ok;if(ok)c++});n.textContent=c?('Showing '+c+' guide'+(c>1?'s':'')+(t?' on '+t:'')):'No guides match. Try another word, or WhatsApp us your question.'}
 bs.forEach(function(b){b.addEventListener('click',function(){t=b.dataset.t;bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});run()})});q.addEventListener('input',run)})();</script>
       <div class="faq-list" style="margin-top:34px"><h2 style="font-size:1.35rem;margin:0 0 4px">About these guides</h2>${BLOG_FAQ.map(([q, a]) => `<details class="faq-d"><summary><span>${esc(q)}</span></summary><div class="faq-a"><p>${esc(a)}</p></div></details>`).join("")}</div>`
-    : `<div class="post-empty">New articles are on the way. In the meantime, browse our <a href="../resources/">free notes</a>.</div>`) + `<section class="section"><div class="wrap">${newsletterBox(1, "blog")}</div></section>` + `<section class="section white"><div class="wrap">${leadCTA(1, "Need a home tutor?", "Tell us your child's level and subject, and we'll send a free shortlist of suitable tutors, usually within 24 hours. $0 agency fees.", "Hi Tutor Trust SG, I read your blog and I'd like to find a tutor for my child.", "blog", 0)}</div></section>`,
-  extraHead: RSS_LINK, cms: "collections/posts" }), ["templates/blog.html", ...POSTS.map(p => p._file)]);
+    : `<div class="post-empty">New articles are on the way. In the meantime, browse our <a href="../resources/">free notes</a>.</div>`) + `<section class="section"><div class="wrap">${communityCTA({ index: true, tag: "h2" })}</div></section>` + `<section class="section"><div class="wrap">${newsletterBox(1, "blog")}</div></section>` + `<section class="section white"><div class="wrap">${leadCTA(1, "Need a home tutor?", "Tell us your child's level and subject, and we'll send a free shortlist of suitable tutors, usually within 24 hours. $0 agency fees.", "Hi Tutor Trust SG, I read your blog and I'd like to find a tutor for my child.", "blog", 0)}</div></section>`,
+  extraHead: RSS_LINK, cms: "collections/posts" }), ["templates/blog.html", "content/settings/community.json", ...POSTS.map(p => p._file)]);
 // Notes finder: level → year → subject filter on /resources/ (all cards stay in the HTML for search engines)
 const NF_SUBJECT = { pmath: "Maths", emath: "Maths", amath: "Maths", jcmaths: "Maths", penglish: "English", english: "English",
   pscience: "Science", science: "Science", jcphysics: "Science", jcchemistry: "Science", jcbiology: "Science",
@@ -1649,6 +1670,7 @@ for (const p of POSTS) {
       ${authorOf(p) ? `<aside class="author-box" style="display:flex;gap:16px;align-items:flex-start;margin:36px 0 0;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:#fff"><span aria-hidden="true" style="flex:none;width:48px;height:48px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.2rem">${esc(authorOf(p).name[0])}</span><div><p style="margin:0 0 2px;font-weight:800">Written by <a href="${up(d)}authors/${authorOf(p).id}/" rel="author">${esc(authorOf(p).name)}</a></p><p style="margin:0 0 6px;color:var(--muted);font-size:.92rem">${esc(authorOf(p).role)}</p><p style="margin:0;font-size:.95rem">${esc(authorOf(p).bio)}</p></div></aside>` : ""}
       <div class="callout" style="margin-top:40px"><div><h3>Need a home tutor?</h3><p>Tell us your child's level and subject, and we'll send a free shortlist of suitable tutors, usually within 24 hours.</p></div>
         <div class="btn-row"><a class="btn btn-gold" href="${up(d)}contact/" data-cta="article-form">Request a Tutor</a><a class="btn btn-wa" href="${waLink(`Hi Tutor Trust SG, I read "${p.title}" and I'd like to find a tutor for my child.`)}" target="_blank" rel="noopener" data-cta="article">${WA_ICON}WhatsApp us</a></div></div>
+      ${communityCTA()}
       ${newsletterBox(d, "post:" + p.slug)}
     </article>
   </div></section>
@@ -1661,7 +1683,7 @@ for (const p of POSTS) {
       description: p.description || "", datePublished: isoSG(p.date), dateModified: isoSG(p.updated || p.date), mainEntityOfPage: BASE + url,
       image: p.cover ? abs(p.cover) : OG, author: authorOf(p) ? authorLD(authorOf(p)) : p.author && p.author !== "Tutor Trust SG" ? { "@type": "Person", name: p.author } : ORG,
       publisher: { ...ORG, logo: { "@type": "ImageObject", url: LOGO } } }],
-    main, cms: `collections/posts/entries/${p.slug}` }), [p._file], p.updated || p.date);
+    main, cms: `collections/posts/entries/${p.slug}` }), [p._file, "content/settings/community.json"], p.updated || p.date);
 }
 
 for (const [id, a0] of Object.entries(AUTHORS)) {
