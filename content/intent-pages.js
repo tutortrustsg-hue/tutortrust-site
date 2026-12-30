@@ -960,6 +960,49 @@ module.exports = {
         ["How fast can we get an AEIS tutor?", "Usually within 24 hours. WhatsApp +65 9388 8700 with your child's age, current level and the AEIS level, or use the get-a-tutor form."],
       ],
     },
+    {
+      slug: "ex-moe-teacher-tutor",
+      title: "Ex-MOE Teacher Tutors Singapore: Home Tuition by MOE Teachers",
+      desc: "1-to-1 home tuition by current and ex-MOE teachers in Singapore for PSLE, SEC and A-Levels. Rates for 2026/2027, profiles in 24 hours, $0 agency fee.",
+      h1: "Ex-MOE and MOE Teacher Tutors in Singapore",
+      eyebrow: "PSLE · SEC · A-Level · Current and ex-MOE",
+      crumbs: [["Find a Tutor", "tutors/"], ["Ex-MOE Teacher Tutors"]],
+      nav: "tutors",
+      answer: "An ex-MOE teacher tutor is a tutor who taught in a Singapore government school under the Ministry of Education, so they know the MOE syllabus, the exam format and how marks are awarded. Tutor Trust SG shortlists current and ex-MOE teachers for home or online tuition from Primary to JC, usually within 24 hours, with $0 agency fee for parents. MOE teachers charge the highest rates in our table, so families often choose them for the PSLE, SEC and A-Level years.",
+      rateKeys: [/Lower Primary/, /Upper Primary/, /Lower Secondary/, /Upper Secondary/, /Junior College/],
+      hours: 1.5,
+      rateLabel: "Ex-MOE teacher",
+      tableCaption: "When an MOE teacher is worth the higher rate.",
+      table: [
+        ["Exam years", "P6 (PSLE), Sec 4 (SEC) and JC2 (A-Levels), when exam technique and marking schemes matter most."],
+        ["Big jumps", "P4 to P5, Sec 2 to Sec 3 (A-Maths and the pure sciences) and Sec 4 to JC1."],
+        ["Mother tongue", "Chinese, Malay and Tamil composition and oral, where school-style marking makes a big difference."],
+        ["Struggling students", "Teachers who have taught whole classes can spot the gap quickly and rebuild from the right point."],
+      ],
+      sections: [
+        { h: "What to ask an ex-MOE teacher", ul: [
+            "How many years did you teach in MOE schools, and at which levels?",
+            "Have you marked or set school exams for this subject?",
+            "How will you find my child's weak topics in the first lesson?",
+            "How do you track progress between school tests?"] },
+        { h: "Current vs ex-MOE teachers", p: [
+            "Current MOE teachers have the most up-to-date view of the syllabus, but they have less free time and must follow MOE's rules on work outside school. Ex-MOE teachers usually have more flexible hours and many have tutored full-time since leaving. Both are on our shortlist when you ask for an MOE teacher."] },
+      ],
+      links: [
+        ["PSLE Maths tuition", "subjects/primary/maths/"],
+        ["PSLE Science tuition", "psle-science-tuition/"],
+        ["Chinese tuition", "chinese-tuition/"],
+        ["JC tuition", "subjects/jc/"],
+        ["Meet our tutors", "tutors/"],
+        ["Home tuition rates", "tuition-rates/"],
+      ],
+      faqs: [
+        ["How much does an ex-MOE teacher tutor cost?", "Current and ex-MOE teachers charge the highest rates in Tutor Trust SG's 2026/2027 rates table. The table on this page shows the hourly range at each level."],
+        ["Is an ex-MOE teacher better than a full-time tutor?", "Not always. Many full-time tutors have years of experience and strong results. An MOE teacher is most useful in exam years and for subjects where knowing the school marking scheme matters. We can send both types of profile so you can compare."],
+        ["Will we definitely get an MOE teacher?", "We shortlist MOE teachers whenever one fits your level, subject, location and timing. In popular areas and subjects this is usually possible; we will tell you honestly if not."],
+        ["How fast can we get an MOE teacher?", "Usually within 24 hours. WhatsApp +65 9388 8700 with the level, subject, location and preferred times, and say that you would like a current or ex-MOE teacher."],
+      ],
+    },
   ],
   estates: [
     {

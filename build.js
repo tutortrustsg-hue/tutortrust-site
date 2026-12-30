@@ -802,6 +802,7 @@ function homeAnswers(h) {
 const LOC = require("./tools/build-locations.js")({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG, ld });
 const locTeaser = LOC.teaser;
 const TOOLS = require("./tools/build-tools.js")({ BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG });
+require("./tools/build-tutor-jobs.js")({ BASE, esc, up, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, RATE_ROWS });
 const INTENT = require("./tools/build-intent-pages.js")({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG, ld, strip, RATE_ROWS, areas: LOC.areas });
 for (const r of handPages) {
   const depth = r.split("/").length - 1;
@@ -1884,6 +1885,7 @@ ${FAQS.map(([q, a]) => `        <details class="faq-d"><summary>${esc(q)}</summa
     <span class="eyebrow" data-zh="老师注册" data-ms="Pendaftaran tutor" data-ta="ஆசிரியர் பதிவு">Tutor registration</span>
     <h1 data-zh="加入 Tutor Trust SG，成为家教老师" data-ms="Jadi tutor di rumah bersama Tutor Trust SG" data-ta="Tutor Trust SG-உடன் வீட்டு ஆசிரியராக சேருங்கள்">Become a Home Tutor with Tutor Trust SG</h1>
     <p data-zh="免费注册。我们为新加坡家庭配对上门及网课一对一老师。佣金在第二堂课之后才收取。" data-ms="Pendaftaran percuma. Kami memadankan tutor 1-ke-1 di rumah dan dalam talian untuk keluarga di Singapura. Komisen hanya selepas kelas ke-2." data-ta="பதிவு இலவசம். சிங்கப்பூர் குடும்பங்களுக்கு வீட்டிலும் இணையத்திலும் ஒருவருக்கு ஒருவர் ஆசிரியர்களை இணைக்கிறோம். கமிஷன் 2-ஆம் பாடத்துக்குப் பிறகே.">Register for free. We match 1-to-1 home and online tutors with families across Singapore. Commission is due only after the 2nd lesson.</p>
+    <p style="margin-top:10px"><b>Looking for assignments?</b> See the latest <a href="../tuition-jobs/">tuition jobs</a> on our Telegram channel <a href="https://t.me/TutorTrustAssignments" target="_blank" rel="noopener">t.me/TutorTrustAssignments</a>, or <a href="../moe-teacher-tuition-jobs/">jobs for MOE and ex-MOE teachers</a>.</p>
   </div></div>
   <div class="section"><div class="wrap contact-grid">
     <div>
