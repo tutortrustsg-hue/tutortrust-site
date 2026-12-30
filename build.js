@@ -803,6 +803,7 @@ const LOC = require("./tools/build-locations.js")({ ROOT, OUT, BASE, esc, up, pa
 const locTeaser = LOC.teaser;
 const TOOLS = require("./tools/build-tools.js")({ BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG });
 require("./tools/build-tutor-jobs.js")({ BASE, esc, up, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, RATE_ROWS });
+require("./tools/build-schools.js")({ ROOT, BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA_ICON });
 const INTENT = require("./tools/build-intent-pages.js")({ ROOT, OUT, BASE, esc, up, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG, ld, strip, RATE_ROWS, areas: LOC.areas });
 for (const r of handPages) {
   const depth = r.split("/").length - 1;
