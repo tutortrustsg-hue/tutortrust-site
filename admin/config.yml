@@ -2103,6 +2103,17 @@ collections:
         name: strip
         widget: boolean
         default: false
+  - label: Free Notes & Papers community (blog)
+    name: community
+    file: content/settings/community.json
+    description: Invite links for the Tutor Trust SG Free Notes & Papers community. The compact join box appears near the end of every blog article and once on the Blog page. Leave a link blank to hide that button. Add Instagram later by pasting the URL; leave it blank until then.
+    fields:
+    - {label: Heading, name: heading, widget: string}
+    - {label: Short line under the heading, name: text, widget: string}
+    - {label: Facebook group URL, name: facebook, widget: string, required: false}
+    - {label: WhatsApp channel URL, name: whatsapp, widget: string, required: false}
+    - {label: Telegram channel URL, name: telegram, widget: string, required: false}
+    - {label: Instagram URL (optional, add later), name: instagram, widget: string, required: false, hint: "Leave blank until an Instagram community link is ready."}
   - label: Instagram feed (Home and About pages)
     name: instagram
     file: content/settings/instagram.json
