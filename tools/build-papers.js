@@ -88,6 +88,7 @@ module.exports = ({ ROOT, BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA
   </div></section>
   <section class="section"><div class="wrap">
     <div class="answer-box"><h2>What's in these ${label} papers?</h2><p>${esc(M.answer)}</p></div>
+    ${/^(psle|primary)$/.test(id) ? `<p class="tl-promo" style="margin:14px 0 0;padding:12px 16px;border-radius:14px;background:#e9f8ef"><b>New: PSLE March holiday crash courses</b>, 15 to 18 March 2027, online in small groups. <a href="${"../../"}holiday-crash-courses/" data-cta="papers-courses">Register interest →</a></p>` : ""}
     <div class="pp-grid">${L.map(card).join("\n")}</div>
   </div></section>
   <section class="section white"><div class="wrap narrow">

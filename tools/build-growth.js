@@ -59,6 +59,7 @@ module.exports = ({ BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA_ICON,
         <li><b>Subject by subject:</b> Maths problem sums, Science open-ended answers (the most-downloaded topic on our site), English composition and Mother Tongue oral.</li>
         <li><b>Your questions:</b> live Q&amp;A.</li>
       </ol>
+      <p>Want focused revision too? See our <a href="../../holiday-crash-courses/">PSLE March holiday crash courses</a> (15 to 18 March, online, small groups).</p>
       <div class="form-card" id="signup" style="margin:26px 0">
         <h2 style="font-size:1.4rem;margin:0 0 6px">Save your free seat</h2>
         <p class="hint">We send the Zoom link by WhatsApp (and email if you add one) before the talk.</p>
@@ -144,5 +145,68 @@ module.exports = ({ BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA_ICON,
     writeOut("refer-a-friend/index.html", page({ depth: 1, nav: "", url, title, desc,
       lds: [crumbLD([["Refer a Friend", url]]), { "@context": "https://schema.org", "@type": "WebPage", "@id": BASE + url, url: BASE + url, name: title, description: desc, inLanguage: "en-SG", isPartOf: { "@id": BASE + "/#website" } }, faqLD(faqs)], main }),
       ["tools/build-growth.js"]);
+  }
+
+  /* ---------------- holiday crash courses ---------------- */
+  {
+    const url = "/holiday-crash-courses/";
+    const title = "PSLE March Holiday Crash Courses 2027 (Online, Small Groups)";
+    const desc = "Online PSLE crash courses in the March 2027 school holidays: Maths, Science, English and Chinese. 4 x 2-hour live classes, max 8 students. Register interest free.";
+    const C = [
+      ["PSLE Maths", "9am to 11am", "Problem sums and heuristics: fractions, ratio, percentage and speed, with bar models and timed Paper 2 questions."],
+      ["PSLE Science", "11.30am to 1.30pm", "Open-ended answers with the CER method and keywords, experiment questions, and the topics where marks are lost most."],
+      ["PSLE English", "2.30pm to 4.30pm", "Continuous and situational writing, synthesis and transformation, and comprehension answering techniques."],
+      ["PSLE Chinese", "5pm to 7pm", "作文 picture composition, 阅读理解 answering techniques and 口试 video-conversation practice."],
+    ];
+    const faqs = [
+      ["When are the March holiday crash courses?", "Monday 15 to Thursday 18 March 2027, during the MOE March school holidays (13 to 21 March 2027). Each subject has one 2-hour live class a day, so 8 hours in total."],
+      ["How big are the classes?", "At most 8 students per class, so the tutor can see every child's working and answer questions."],
+      ["Are the courses online?", "Yes. Classes are live on Zoom with a shared whiteboard. Your child needs a laptop or tablet and a quiet place to work."],
+      ["How much do the courses cost?", "Fees will be announced when registration opens. Families who register interest now hear first and can book before places are released publicly."],
+      ["Can my child take more than one subject?", "Yes. The four subjects run at different times each day, so a child can take any combination."],
+      ["Who teaches the courses?", "Experienced PSLE tutors from the Tutor Trust SG tutor pool, teaching to the MOE syllabus."],
+    ];
+    const course = { "@context": "https://schema.org", "@type": "Course", name: "PSLE March Holiday Crash Courses 2027", description: desc, provider: { "@id": BASE + "/#organization" }, inLanguage: "en-SG",
+      educationalLevel: "Primary 6", teaches: C.map(c => c[0]),
+      hasCourseInstance: C.map(([n, t]) => ({ "@type": "CourseInstance", name: `${n} crash course`, courseMode: "online", startDate: "2027-03-15", endDate: "2027-03-18", courseWorkload: "PT8H", location: { "@type": "VirtualLocation", url: BASE + url } })) };
+    const main = `<section><div class="page-hero"><div class="wrap">
+      ${crumbs(1, [["Holiday Crash Courses", null]])}
+      <span class="eyebrow">March holidays 2027 · Online · Max 8 per class</span>
+      <h1>PSLE March Holiday Crash Courses</h1>
+      <p>Four days of focused PSLE revision in the March school holidays: live online classes in Maths, Science, English and Chinese, taught in small groups by experienced PSLE tutors.</p>
+      <div class="btn-row" style="margin-top:14px"><a class="btn btn-gold" href="#interest" data-cta="course-hero">Register interest (free)</a></div>
+    </div></div><div class="section"><div class="wrap narrow">
+      <div class="rate-ans"><p><b>When:</b> Monday 15 to Thursday 18 March 2027 (MOE March holidays: 13 to 21 March)<br><b>Format:</b> 4 live classes of 2 hours per subject (8 hours), on Zoom<br><b>Class size:</b> at most 8 students<br><b>For:</b> Primary 6 students taking the PSLE in 2027<br><b>Fees:</b> announced when registration opens</p></div>
+      <h2>The four courses</h2>
+      <div class="table-wrap"><table class="cc-t"><caption>Planned daily times, Monday 15 to Thursday 18 March 2027.</caption><thead><tr><th scope="col">Course</th><th scope="col">Daily time</th><th scope="col">What it covers</th></tr></thead>
+      <tbody>${C.map(([n, t, w]) => `<tr><th scope="row">${esc(n)}</th><td style="white-space:nowrap">${esc(t)}</td><td>${esc(w)}</td></tr>`).join("")}</tbody></table></div><style>.cc-t{width:100%;border-collapse:collapse;background:#fff;font-size:.95rem;margin:8px 0}.cc-t caption{caption-side:bottom;text-align:left;font-size:.86rem;color:var(--muted);padding-top:6px}.cc-t th,.cc-t td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;white-space:normal}.cc-t thead th{background:var(--blue-soft);font-size:.88rem}</style>
+      <h2>Why the March holidays</h2>
+      <ul>
+        <li>Term 1 results show which topics need work, and Term 2 brings the first big PSLE-style tests.</li>
+        <li>Four days in a row build momentum that one weekly lesson cannot.</li>
+        <li>Small groups keep the cost lower than 1-to-1 tuition while the tutor still sees each child's working.</li>
+      </ul>
+      <div class="form-card" id="interest" style="margin:26px 0">
+        <h2 style="font-size:1.4rem;margin:0 0 6px">Register interest (free, no obligation)</h2>
+        <p class="hint">We will WhatsApp you first when registration and fees open.</p>
+        <form id="courseForm" novalidate>
+          <div class="fgrid">
+            ${input("cName", "name", "Your name", true, 'autocomplete="name"')}
+            ${input("cPhone", "phone", "WhatsApp / mobile", true, 'inputmode="tel" autocomplete="tel"')}
+            ${input("cSubj", "subject", "Courses you are interested in", true, 'placeholder="e.g. PSLE Maths and Science" full')}
+            ${input("cEmail", "email", "Email (optional)", false, 'type="email" autocomplete="email"')}
+          </div>
+          <input type="text" name="company" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+          <div class="form-foot"><small>Submitting saves your interest and opens WhatsApp with a message you can send.</small><button class="btn btn-gold" type="submit">Register interest</button></div>
+          <p id="courseFormMsg" role="status" style="color:#c0392b;font-weight:600;margin:12px 0 0;display:none"></p>
+        </form>
+      </div>
+      <p>Prefer 1-to-1 help all year? We can send <a href="../get-a-tutor/">tutor profiles</a> within 24 hours. Or join our free <a href="../talks/psle-2027-plan/">PSLE 2027 parent talk</a> on Saturday 23 January.</p>
+      <h2>Frequently asked questions</h2>
+      ${faqBlock(faqs)}
+    </div></div></section>
+    ${formScript("courseForm", "Hi Tutor Trust SG, I'm interested in your PSLE March holiday crash courses (15 to 18 March 2027).", ["name", "phone", "subject"])}`;
+    writeOut("holiday-crash-courses/index.html", page({ depth: 1, nav: "", url, title, desc,
+      lds: [crumbLD([["Holiday Crash Courses", url]]), course, faqLD(faqs)], main }), ["tools/build-growth.js"]);
   }
 };
