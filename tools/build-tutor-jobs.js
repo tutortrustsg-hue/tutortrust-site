@@ -5,7 +5,7 @@ module.exports = function ({ BASE, esc, up, page, writeOut, crumbs, crumbLD, waL
   const CONTACT = "https://t.me/sgtutortrust";
   const $ = n => `$${n}`;
   const rows = RATE_ROWS.filter(r => /Preschool|Lower Primary|Upper Primary|Lower Secondary|Upper Secondary|Junior College|IB Diploma|IGCSE/.test(r.name));
-  const rateTable = (focus) => `<div class="table-wrap"><table class="ra-table"><caption>Hourly rates (SGD) parents typically pay, 2026/2027, from the Tutor Trust SG rates table.</caption>
+  const rateTable = (focus) => `<div class="table-wrap"><table class="ra-table"><caption>Hourly rates (SGD) parents typically pay, 2027, from the Tutor Trust SG rates table.</caption>
     <thead><tr><th scope="col">Level</th><th scope="col">Part-time tutor</th><th scope="col">Full-time tutor</th><th scope="col"${focus ? ' style="background:#fff6d6"' : ""}>Current / ex-MOE teacher</th></tr></thead>
     <tbody>${rows.map(r => `<tr><th scope="row">${esc(r.name)}</th>${[0, 1, 2].map(i => `<td${focus && i === 2 ? ' style="background:#fff6d6;font-weight:700"' : ""}>${r.r[i] ? `${$(r.r[i][0])}–${$(r.r[i][1])}` : "–"}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
     <p class="ra-more"><a href="${up(1)}resources/home-tutor-rates-guide-for-tutors/">How much to charge as a home tutor</a> · <a href="${up(1)}tuition-rates/">Full rates table</a></p>`;
@@ -34,7 +34,7 @@ module.exports = function ({ BASE, esc, up, page, writeOut, crumbs, crumbLD, waL
       ["Where do I find Tutor Trust SG tuition assignments?", "On our Telegram channel, t.me/TutorTrustAssignments. Each post lists the level, subject, location, lesson frequency, rate and the parent's requests. To apply, message the assignment code to @sgtutortrust on Telegram or WhatsApp 9388 8700."],
       ["How much commission does Tutor Trust SG charge?", "50% of the first month's lesson fees for each successful assignment, as stated on each post. It is due only after the 2nd lesson. There is no registration fee and no deposit."],
       ["Do I need to register before applying?", "Registering your profile is free and helps us send your profile to parents faster. You can also apply straight from the Telegram channel with the assignment code."],
-      ["What rates can I ask for?", "It depends on the level and your profile. The table on this page shows the hourly rates parents typically pay in 2026/2027 for part-time tutors, full-time tutors and current or ex-MOE teachers."],
+      ["What rates can I ask for?", "It depends on the level and your profile. The table on this page shows the hourly rates parents typically pay in 2027 for part-time tutors, full-time tutors and current or ex-MOE teachers."],
       ["Can undergraduates and polytechnic students apply?", "Yes. Many primary and lower secondary assignments suit undergraduates, especially from NUS, NTU, SMU and SUTD. Parents choose from the profiles we send."],
       ["How fast do assignments get taken?", "Popular assignments often close within a day, so turn on notifications for the channel and reply with your assignment code as soon as you see one that fits."],
     ];
@@ -59,7 +59,7 @@ Remarks: prefers a female tutor with experience
 50% of first month fees goes to agency
 Text the assignment code to @sgtutortrust to apply</pre>
 
-    <h2>Rates parents pay in 2026/2027</h2>
+    <h2>Rates parents pay in 2027</h2>
     ${rateTable(false)}
 
     <h2>Which tutors parents ask for most</h2>
@@ -96,7 +96,7 @@ Text the assignment code to @sgtutortrust to apply</pre>
     const title = "Tuition Jobs for MOE and Ex-MOE Teachers in Singapore";
     const desc = "Home tuition assignments for current and ex-MOE teachers in Singapore: the rates parents pay, what to put in your profile and how to apply. Free to register.";
     const faqs = [
-      ["Do parents pay more for MOE teachers?", "Yes. In our 2026/2027 rates table, current and ex-MOE teachers are the highest-paid tutor type at every level. The table on this page shows the hourly ranges."],
+      ["Do parents pay more for MOE teachers?", "Yes. In our 2027 rates table, current and ex-MOE teachers are the highest-paid tutor type at every level. The table on this page shows the hourly ranges."],
       ["Can current MOE teachers give private tuition?", "Current MOE teachers must follow MOE's rules on work outside school, including any approval or declaration MOE requires. Please check these rules with your school before you take an assignment. Ex-MOE teachers can apply directly."],
       ["What should I put in my profile?", "Your years of MOE teaching, the levels and subjects you taught, any roles such as subject head or HOD, exam marking or setting experience, and the results your students achieved."],
       ["How much commission does Tutor Trust SG charge?", "50% of the first month's lesson fees for each successful assignment, due only after the 2nd lesson. Registration is free, with no deposit."],
@@ -105,7 +105,7 @@ Text the assignment code to @sgtutortrust to apply</pre>
     const body = `
     <div class="rate-ans"><p><b>In short:</b> Many Singapore parents ask specifically for a current or ex-MOE teacher, especially for the PSLE, SEC and A-Level years, and they pay the highest rates for it. Tutor Trust SG posts these assignments on <a href="${CHANNEL}" target="_blank" rel="noopener">our Telegram channel</a>. Registration is free; commission is 50% of the first month's fees, due only after the 2nd lesson.</p></div>
 
-    <h2>Rates for MOE and ex-MOE teachers, 2026/2027</h2>
+    <h2>Rates for MOE and ex-MOE teachers, 2027</h2>
     ${rateTable(true)}
 
     <h2>Why parents ask for MOE teachers</h2>

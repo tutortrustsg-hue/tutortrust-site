@@ -63,6 +63,19 @@
     Cache-Control = "public, max-age=3600"
 
 # Images first uploaded to the old site builder's CDN are served from our own domain (one host, https only)
+# Short link for parents to leave a Google review: tutortrust.sg/review
+[[redirects]]
+  from = "/review"
+  to = "https://search.google.com/local/writereview?placeid=ChIJPWi3bSz7m0cRYTpEry-W3ms"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/review/"
+  to = "https://search.google.com/local/writereview?placeid=ChIJPWi3bSz7m0cRYTpEry-W3ms"
+  status = 302
+  force = true
+
 [[redirects]]
   from = "/z/*"
   to = "https://assets.zyrosite.com/:splat"

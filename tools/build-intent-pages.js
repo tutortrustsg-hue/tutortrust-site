@@ -38,11 +38,11 @@ module.exports = function buildIntent(h) {
       const v = span(rows, i);
       return v ? `${$(v[0])}–${$(v[1])} with a ${TYPES[i]}` : "";
     }).filter(Boolean);
-    const sentence = `${label} home tuition in Singapore costs about ${$(lo)}–${$(hi)} an hour in 2026/2027: ${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}. With one ${hours}-hour lesson a week, budget about ${$(month(lo, hours))}–${$(month(hi, hours))} a month. Parents pay $0 agency fees and no deposit, and only the tutor's hourly rate after the 2nd lesson.`;
-    const table = `<div class="table-wrap"><table class="ra-table"><caption>${esc(label)} home tuition rates per hour (SGD), 2026/2027, from the Tutor Trust SG rates table.</caption>
+    const sentence = `${label} home tuition in Singapore costs about ${$(lo)}–${$(hi)} an hour in 2027: ${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}. With one ${hours}-hour lesson a week, budget about ${$(month(lo, hours))}–${$(month(hi, hours))} a month. Parents pay $0 agency fees and no deposit, and only the tutor's hourly rate after the 2nd lesson.`;
+    const table = `<div class="table-wrap"><table class="ra-table"><caption>${esc(label)} home tuition rates per hour (SGD), 2027, from the Tutor Trust SG rates table.</caption>
       <thead><tr><th scope="col">Level</th><th scope="col">Part-time tutor</th><th scope="col">Full-time tutor</th><th scope="col">Current / ex-MOE teacher</th></tr></thead>
       <tbody>${rows.map(r => `<tr><th scope="row">${esc(r.name)}</th>${[0, 1, 2].map(i => `<td>${r.r[i] ? `${$(r.r[i][0])}–${$(r.r[i][1])}` : "–"}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
-      <p class="ra-more"><a href="${up(1)}tuition-rates/">Full 2026/2027 rates</a> · <a href="${up(1)}tuition-rates/2027-report/">2027 rates report</a> · <a href="${up(1)}tuition-budget-calculator/">Budget calculator</a></p>`;
+      <p class="ra-more"><a href="${up(1)}tuition-rates/">Full 2027 rates</a> · <a href="${up(1)}tuition-rates/2027-report/">2027 rates report</a> · <a href="${up(1)}tuition-budget-calculator/">Budget calculator</a></p>`;
     return { sentence, table, lo, hi };
   }
 
@@ -159,7 +159,7 @@ module.exports = function buildIntent(h) {
     const cols = [0, 1, 2].map(i => span(picked, i)).filter(Boolean);
     const lo = Math.min(...cols.map(c => c[0]));
     const hi = Math.max(...cols.map(c => c[1]));
-    const table = `<div class="table-wrap"><table class="ra-table"><caption>Home tuition rates per hour in Singapore (SGD), 2026/2027. The same table applies in every town.</caption>
+    const table = `<div class="table-wrap"><table class="ra-table"><caption>Home tuition rates per hour in Singapore (SGD), 2027. The same table applies in every town.</caption>
       <thead><tr><th scope="col">Level</th><th scope="col">Part-time tutor</th><th scope="col">Full-time tutor</th><th scope="col">Current / ex-MOE teacher</th></tr></thead>
       <tbody>${picked.map(r => `<tr><th scope="row">${esc(r.name)}</th>${[0, 1, 2].map(i => `<td>${r.r[i] ? `${$(r.r[i][0])}–${$(r.r[i][1])}` : "–"}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
       <p class="ra-more">Primary lessons are often 1.5 hours, secondary 1.5 hours and JC 2 hours, once a week. <a href="${up(1)}tuition-rates/">Full rates</a> · <a href="${up(1)}tuition-budget-calculator/">Budget calculator</a></p>`;
@@ -250,7 +250,7 @@ module.exports = function buildIntent(h) {
     return `<style>.hub-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;list-style:none;padding:0;margin:0}.hub-links a{display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-weight:700;color:inherit}.hub-links a small{display:block;font-weight:600;color:var(--muted);margin-top:2px}.hub-links a:hover{border-color:var(--blue)}</style>
     <section class="section" id="intent-guides"><div class="wrap">
       <div class="section-head"><span class="eyebrow">Guides</span><h2>Subject and neighbourhood guides</h2>
-        <p class="lead">Direct answers on the subjects and estates parents search for, with the 2026/2027 hourly rates and a link to the matching learning plan or town map.</p></div>
+        <p class="lead">Direct answers on the subjects and estates parents search for, with the 2027 hourly rates and a link to the matching learning plan or town map.</p></div>
       <h3 style="margin:0 0 10px">By subject and level</h3>
       <ul class="hub-links">${subjects}</ul>
       <h3 style="margin:22px 0 10px">By neighbourhood</h3>

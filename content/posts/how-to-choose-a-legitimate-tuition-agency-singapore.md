@@ -51,7 +51,7 @@ Agencies make money in different ways, so ask before you agree to anything:
 
 Get the answers in writing (a WhatsApp message is fine). A legitimate agency will be happy to put its fees in writing.
 
-*At Tutor Trust SG, parents pay **$0 agency fees** and **no deposit**. You pay only the tutor's hourly rate, and only after the 2nd lesson is completed. Our [2026/2027 tuition rates](/tuition-rates/) are published openly.*
+*At Tutor Trust SG, parents pay **$0 agency fees** and **no deposit**. You pay only the tutor's hourly rate, and only after the 2nd lesson is completed. Our [2027 tuition rates](/tuition-rates/) are published openly.*
 
 ## Step 4: Ask how tutors are vetted
 

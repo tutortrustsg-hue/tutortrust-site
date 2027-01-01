@@ -88,6 +88,7 @@ module.exports = function buildLocations(h) {
 .lm-p.lm-dim{opacity:.35}.lm-p.lm-cur{fill:var(--gold);stroke:#8a6500;stroke-width:1.6}.lmap a:hover .lm-p,.lmap a:focus .lm-p{fill:var(--gold);opacity:1}
 .lm-labels text{fill:#121a33;text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
 .lm-legend{display:flex;align-items:center;gap:6px;justify-content:flex-end;font-size:.8rem;color:var(--muted);margin-top:8px}.lm-legend i{width:26px;height:10px;border-radius:3px;display:inline-block}.lm-legend i.b0{background:#cfdaf3}.lm-legend i.b1{background:#a9bde8}.lm-legend i.b2{background:#7f9bd8}.lm-legend i.b3{background:#4f72c0}.lm-legend i.b4{background:#1f3c88}
+.page-hero p.loc-answer{display:block!important;-webkit-line-clamp:unset!important;overflow:visible!important;cursor:auto}
 .loc-note{font-size:.85rem;color:var(--muted);margin:10px 2px 0}
 .loc-find{display:flex;gap:10px;align-items:center;margin:0 0 18px}.loc-find input{flex:1;min-width:0;font:inherit;padding:12px 14px;border:1px solid var(--blue-line);border-radius:12px;background:#fff}
 .loc-regions{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
@@ -158,7 +159,7 @@ module.exports = function buildLocations(h) {
     }).join("\n");
     const faqs = [
       ["Do you have home tutors near me?", `Yes. Tutor Trust SG has 35,000+ tutors spread across ${AREAS.length} towns, from ${tutorRank[0].name} (about ${num(tutorRank[0].tutors)}) and ${tutorRank[1].name} to smaller central areas like ${list(tutorRank.slice(-3).map(a => a.name))}. Pick your town above, or WhatsApp us your address and your child's level, and we will send profiles of tutors who can travel to you.`],
-      ["Does home tuition cost more in some towns?", `No. Our rates are the same across Singapore. Home tuition costs about ${$(allRate[0])}–${$(allRate[1])} an hour depending on the level and the tutor type, with $0 agency fees for parents. See the full <a href="${up(d)}tuition-rates/">2026/2027 tuition rates</a>.`],
+      ["Does home tuition cost more in some towns?", `No. Our rates are the same across Singapore. Home tuition costs about ${$(allRate[0])}–${$(allRate[1])} an hour depending on the level and the tutor type, with $0 agency fees for parents. See the full <a href="${up(d)}tuition-rates/">2027 tuition rates</a>.`],
       ["What if no tutor lives close to us?", "Most tutors travel 20 to 40 minutes for a regular student, so families in every town are usually matched within a few days. If you prefer, lessons can also be held online with the same tutor."],
       ["How are the tutor numbers on this map worked out?", `They are estimates of how many tutors in our database of 35,000+ live in or near each town, based on where Singapore residents live (Department of Statistics, General Household Survey 2025). They are rounded and updated from time to time.`],
     ];
@@ -167,7 +168,8 @@ module.exports = function buildLocations(h) {
     ${crumbs(d, [["Tutors", "tutors/"], ["Tutors by location"]])}
     <span class="eyebrow">Island-wide home tuition</span>
     <h1>Find a home tutor near you in Singapore</h1>
-    <p class="lead"><b>Looking for a tutor near you?</b> Tell us your estate or nearest MRT and we'll usually send profiles of tutors who live nearby within 24 hours, with $0 agency fee. Tap your town on the map to see roughly how many Tutor Trust SG tutors live nearby, the schools they know and the MRT stations they use. Every town has 1-to-1 home tutors for Preschool, Primary, Secondary and JC.</p>
+    <p class="lead loc-answer"><b>Tutor Trust SG, a Singapore home tuition agency, sends profiles of home tutors near you, usually within 24 hours.</b> WhatsApp <a href="${waLink("Hi Tutor Trust SG, I'm looking for a home tutor near me. My estate / nearest MRT: \nMy child's level and subject: ")}" target="_blank" rel="noopener" data-cta="near-me-answer">+65 9388 8700</a> with your estate or MRT and your child's level. $0 agency fee, no deposit, and you pay only after the 2nd lesson. Home tuition costs about ${$(allRate[0])}–${$(allRate[1])} an hour, the same in every town.</p>
+    <p class="lead">Tap your town on the map to see roughly how many Tutor Trust SG tutors live nearby, the schools they know and the MRT stations they use. Every town has 1-to-1 home tutors for Preschool, Primary, Secondary and JC.</p>
     <p class="lead">Neighbourhood guides: <a href="${up(d)}home-tuition-tampines/">Tampines</a>, <a href="${up(d)}home-tuition-bishan/">Bishan</a>, <a href="${up(d)}home-tuition-bukit-timah/">Bukit Timah</a>, <a href="${up(d)}home-tuition-jurong/">Jurong</a> and <a href="${up(d)}home-tuition-woodlands/">Woodlands</a>.</p>
     <ul class="loc-stats"><li><b>35,000+</b> tutors in ${AREAS.length} towns</li><li><b>${num(10000)}+</b> students matched</li><li><b>$0</b> agency fees for parents</li></ul>
   </div></section>
@@ -195,6 +197,9 @@ n.textContent=v?(k?k+" town"+(k>1?"s":"")+" found":"No match. WhatsApp us your a
       title: "Tutor Near Me Singapore | Home Tutors by Town, $0 Agency Fee",
       desc: `Home tutors near you in all ${AREAS.length} Singapore towns. Type your estate or MRT station and get tutor profiles within 24 hours. $0 agency fee for parents.`,
       lds: [crumbLD([["Tutors", "/tutors/"], ["Tutors by location", url]]), faqLD(faqs),
+        { "@context": "https://schema.org", "@type": "Service", "@id": BASE + url + "#service", name: "Home tutors near you in Singapore", serviceType: "Home tuition agency", url: BASE + url,
+          provider: { "@id": BASE + "/#organization" }, areaServed: AREAS.map(a => ({ "@type": "Place", name: `${a.name}, Singapore` })),
+          offers: { "@type": "Offer", description: "Tutor profiles usually within 24 hours. $0 agency fee and no deposit for parents; pay only after the 2nd lesson.", priceSpecification: { "@type": "UnitPriceSpecification", priceCurrency: "SGD", minPrice: allRate[0], maxPrice: allRate[1], unitText: "HOUR" } } },
         { "@context": "https://schema.org", "@type": "CollectionPage", url: BASE + url, name: "Home tutors by location in Singapore", isPartOf: { "@id": BASE + "/#website" },
           mainEntity: { "@type": "ItemList", itemListElement: AREAS.map((a, i) => ({ "@type": "ListItem", position: i + 1, url: `${BASE}/tutors/locations/${a.slug}/`, name: `Home tutors in ${a.name}` })) } }],
       main, cms: "collections/settings/entries/locations" }), srcFiles);

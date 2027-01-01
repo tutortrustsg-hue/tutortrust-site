@@ -9,7 +9,7 @@ draft: false
 ---
 Setting your rate is one of the hardest parts of starting out as a tutor. Charge too little and you undervalue your work; charge too much and you'll struggle to get your first students. This guide uses the rates parents see on our [tuition rates page](/tuition-rates/) to help you price fairly.
 
-## Typical hourly rates in Singapore (2026/2027)
+## Typical hourly rates in Singapore (2027)
 
 | Level | Part-time tutor | Full-time tutor | Current / ex-MOE teacher |
 |---|---|---|---|

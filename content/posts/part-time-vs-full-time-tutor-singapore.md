@@ -13,7 +13,7 @@ For most Singapore families, the choice comes down to two kinds of private tutor
 
 | | Part-time tutor | Full-time tutor |
 | --- | --- | --- |
-| Hourly rate (2026/2027) | $25 – $55/hr | $50 – $70/hr |
+| Hourly rate (2027) | $25 – $55/hr | $50 – $70/hr |
 | One 1.5-hour lesson a week | From about $150/month | From about $300/month |
 | Who they are | Undergraduates (e.g. NUS, NTU, SMU, SUTD) or working professionals with top grades in the subject | Career educators who teach full-time |
 | Best for | Foundations, homework discipline, steady practice | Steady grade jumps and structured exam preparation |

@@ -43,7 +43,7 @@ Hiring a tutor directly through friends, school groups or online listings can wo
 
 ## Cost: what to expect
 
-Home tuition rates depend mostly on the level and the tutor type (part-time tutor, full-time tutor, or current or ex-MOE teacher), not on whether you go through an agency with $0 agency fee or hire directly. See our [2026/2027 tuition rates](/tuition-rates/) and [budget calculator](/tuition-budget-calculator/) for current hourly and monthly costs.
+Home tuition rates depend mostly on the level and the tutor type (part-time tutor, full-time tutor, or current or ex-MOE teacher), not on whether you go through an agency with $0 agency fee or hire directly. See our [2027 tuition rates](/tuition-rates/) and [budget calculator](/tuition-budget-calculator/) for current hourly and monthly costs.
 
 ## Frequently asked questions
 
