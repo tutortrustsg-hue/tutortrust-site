@@ -93,15 +93,25 @@ assert.match(sub, /ttCaptureLead/);
 const INTENT_SLUGS = [
   "psle-english-tuition",
   "psle-science-tuition",
+  "psle-math-tuition",
   "primary-chinese-tuition",
   "sec-1-2-science-tuition",
+  "sec-emath-amath-tuition",
+  "secondary-science-tuition",
   "secondary-humanities-tuition",
   "jc-gp-tuition",
+  "jc-h2-math-chemistry-tuition",
   "home-tuition-tampines",
   "home-tuition-bishan",
+  "home-tuition-bishan-toa-payoh",
   "home-tuition-bukit-timah",
+  "home-tuition-bukit-timah-clementi",
   "home-tuition-jurong",
+  "home-tuition-tampines-pasir-ris",
+  "home-tuition-punggol-sengkang",
   "home-tuition-woodlands",
+  "home-tuition-woodlands-yishun",
+  "tuition",
 ];
 const INTENT_URLS = INTENT_SLUGS.map(s => `https://tutortrust.sg/${s}/`);
 const INTENT_PATHS = INTENT_SLUGS.map(s => `${s}/index.html`);
@@ -118,8 +128,8 @@ const LATER = ["resources/a-level-results-2027-release-date/", "holiday-crash-co
   const rd = f => JSON.parse(fs.readFileSync(path.join(root, "content/settings", f), "utf8"));
   LATER.push("secondary-schools/", "junior-colleges/", ...rd("cut-off-points.json").schools.map(s => `secondary-schools/${slug(s.name)}/`), ...rd("jc-cut-off-points.json").colleges.map(c => `junior-colleges/${slug(c.name)}/`));
 }
-assert.equal(locs.length, 869 + LATER.length);
-assert.equal(new Set(locs).size, 869 + LATER.length);
+assert.equal(locs.length, 879 + LATER.length);
+assert.equal(new Set(locs).size, 879 + LATER.length);
 const extra = locs.filter(u => !before.includes(u));
 assert.deepEqual([...extra].sort(), [GUIDE_URL, POST_URL, "https://tutortrust.sg/get-a-tutor/", ...MAGNETS.map(([, url]) => url), ...INTENT_URLS, ...NEW_NOTE_URLS, "https://tutortrust.sg/learn/", "https://tutortrust.sg/learn/p1-english/", "https://tutortrust.sg/learn/p1-english/short-e/", "https://tutortrust.sg/tutors/arushi/", "https://tutortrust.sg/learn/p1-english/short-i/", "https://tutortrust.sg/learn/p1-english/short-o/", "https://tutortrust.sg/learn/p1-maths/", "https://tutortrust.sg/learn/p1-maths/addition/", "https://tutortrust.sg/learn/p1-science/", "https://tutortrust.sg/learn/p1-science/five-senses/", "https://tutortrust.sg/learn/p1-maths/subtraction/", "https://tutortrust.sg/learn/p1-maths/numbers-to-20/", "https://tutortrust.sg/learn/p1-maths/shapes/", "https://tutortrust.sg/learn/p1-chinese/", "https://tutortrust.sg/resources/when-to-start-sec-1-tuition/", "https://tutortrust.sg/resources/how-to-appeal-secondary-school-posting/", "https://tutortrust.sg/resources/psle-science-open-ended-questions-experimental-design/", "https://tutortrust.sg/resources/psle-english-composition-comprehension-oral-guide/", "https://tutortrust.sg/resources/sec-humanities-social-studies-geography-history-guide/", "https://tutortrust.sg/resources/jc-general-paper-essay-comprehension-application-question-guide/", "https://tutortrust.sg/resources/secondary-chinese-higher-chinese-sec-1-guide/", "https://tutortrust.sg/resources/sec-1-maths-practice-papers/", "https://tutortrust.sg/resources/sec-1-maths-practice-papers/g1/", "https://tutortrust.sg/resources/sec-1-maths-practice-papers/g2/", "https://tutortrust.sg/resources/sec-1-maths-practice-papers/g3/", "https://tutortrust.sg/resources/practice-papers/", "https://tutortrust.sg/resources/sec-2-maths-practice-papers/", "https://tutortrust.sg/resources/sec-2-maths-practice-papers/g1/", "https://tutortrust.sg/resources/sec-2-maths-practice-papers/g2/", "https://tutortrust.sg/resources/sec-2-maths-practice-papers/g3/", "https://tutortrust.sg/resources/sec-3-maths-practice-papers/", "https://tutortrust.sg/resources/sec-3-maths-practice-papers/g1/", "https://tutortrust.sg/resources/sec-3-maths-practice-papers/g2/", "https://tutortrust.sg/resources/sec-3-maths-practice-papers/g3/", "https://tutortrust.sg/resources/sec-3-maths-practice-papers/a-maths/", "https://tutortrust.sg/resources/sec-4-maths-practice-papers/", "https://tutortrust.sg/resources/sec-4-maths-practice-papers/g1/", "https://tutortrust.sg/resources/sec-4-maths-practice-papers/g2/", "https://tutortrust.sg/resources/sec-4-maths-practice-papers/g3/", "https://tutortrust.sg/resources/sec-4-maths-practice-papers/a-maths/", "https://tutortrust.sg/resources/english-practice-papers/", "https://tutortrust.sg/resources/english-practice-papers/sec-1/", "https://tutortrust.sg/resources/english-practice-papers/sec-2/", "https://tutortrust.sg/resources/english-practice-papers/sec-3/", "https://tutortrust.sg/resources/english-practice-papers/sec-4/", "https://tutortrust.sg/resources/sec-4-science-practice-papers/", "https://tutortrust.sg/resources/sec-4-science-practice-papers/physics/", "https://tutortrust.sg/resources/sec-4-science-practice-papers/chemistry/", "https://tutortrust.sg/resources/sec-4-science-practice-papers/biology/", "https://tutortrust.sg/resources/sec-4-science-practice-papers/combined-physics-chemistry/", "https://tutortrust.sg/resources/sec-4-science-practice-papers/combined-chemistry-biology/", "https://tutortrust.sg/resources/sec-3-science-practice-papers/", "https://tutortrust.sg/resources/sec-3-science-practice-papers/physics/", "https://tutortrust.sg/resources/sec-3-science-practice-papers/chemistry/", "https://tutortrust.sg/resources/sec-3-science-practice-papers/biology/", "https://tutortrust.sg/resources/sec-3-science-practice-papers/combined-physics-chemistry/", "https://tutortrust.sg/resources/sec-3-science-practice-papers/combined-chemistry-biology/", "https://tutortrust.sg/resources/lower-sec-science-practice-papers/", "https://tutortrust.sg/resources/lower-sec-science-practice-papers/sec-1/", "https://tutortrust.sg/resources/lower-sec-science-practice-papers/sec-2/", "https://tutortrust.sg/resources/chinese-practice-papers/", "https://tutortrust.sg/resources/chinese-practice-papers/sec-1/", "https://tutortrust.sg/resources/chinese-practice-papers/sec-2/", "https://tutortrust.sg/resources/chinese-practice-papers/sec-3/", "https://tutortrust.sg/resources/chinese-practice-papers/sec-4/", "https://tutortrust.sg/resources/psle-practice-papers/", "https://tutortrust.sg/resources/psle-practice-papers/maths/", "https://tutortrust.sg/resources/psle-practice-papers/science/", "https://tutortrust.sg/resources/psle-practice-papers/english/", "https://tutortrust.sg/psle-score-calculator/", "https://tutortrust.sg/secondary-school-cut-off-points/", "https://tutortrust.sg/l1r5-calculator/", "https://tutortrust.sg/jc-cut-off-points/", "https://tutortrust.sg/free-tools/", "https://tutortrust.sg/school-calendar-2027/", "https://tutortrust.sg/resources/home-vs-online-tuition-singapore/", "https://tutortrust.sg/resources/how-many-hours-of-tuition-per-week/", "https://tutortrust.sg/resources/group-vs-one-to-one-tuition-singapore/", "https://tutortrust.sg/resources/how-to-become-a-home-tutor-singapore/", "https://tutortrust.sg/resources/home-tutor-rates-guide-for-tutors/", "https://tutortrust.sg/resources/dsa-sec-guide-singapore/", "https://tutortrust.sg/resources/p1-registration-guide-singapore/", "https://tutortrust.sg/free-revision-planner/", "https://tutortrust.sg/resources/psle-maths-common-mistakes/", "https://tutortrust.sg/resources/psle-science-common-mistakes/", "https://tutortrust.sg/resources/psle-english-common-mistakes/", "https://tutortrust.sg/resources/a-math-common-mistakes/", "https://tutortrust.sg/resources/psle-practice-papers/chinese/", "https://tutortrust.sg/resources/jc-practice-papers/", "https://tutortrust.sg/resources/jc-practice-papers/h2-maths/", "https://tutortrust.sg/resources/jc-practice-papers/gp/", "https://tutortrust.sg/resources/jc-practice-papers/h2-economics/", ...LATER.map(p => "https://tutortrust.sg/" + p)].sort());
 for (const u of before) assert.ok(locs.includes(u), `missing previous sitemap URL ${u}`);
@@ -282,4 +292,4 @@ assert.equal(sha(path.join(dist, "robots.txt")), "0c39319c3594fd357a84015254362b
 assert.equal(sha(path.join(dist, "_redirects")), "7386c8cb33689e5ae297045cacfbad3be70d440bdefc6ada0bd94f191da4d4e4");
 assert.doesNotMatch(fs.readFileSync(path.join(dist, "_redirects"), "utf8"), /psle-sec-2027-term-1-checklist/);
 
-console.log("✓ parent guides, the get-a-tutor page, and the 11 subject and neighbourhood guides build together");
+console.log("✓ parent guides, the get-a-tutor page, and the subject and neighbourhood guides build together");
