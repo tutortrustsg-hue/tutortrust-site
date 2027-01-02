@@ -7,6 +7,7 @@ module.exports = ({ ROOT, BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA
   const fs = require("fs"), path = require("path");
   const D = JSON.parse(fs.readFileSync(path.join(ROOT, "content/settings/cut-off-points.json"), "utf8"));
   const S = D.schools;
+  const SLUG = n => n.toLowerCase().replace(/['’.]/g, "").replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const YEAR = (D.source.match(/range of (\d{4})/) || [, "2026"])[1];          // MOE's label, e.g. "2026"
   const INTAKE = (D.applies.match(/\d{4}/) || [, "2027"])[0];                  // Sec 1 year these figures are the latest for
   const cop = r => r ? r[2] + (r[3] || "") : "–";
@@ -175,7 +176,7 @@ run();
     const cell = r => r ? `<td class="c" data-v="${r[2]}">${cop(r)}<small>${rngTxt(r)}</small></td>` : `<td class="c" data-v="99">–</td>`;
     const tbl = `<table class="cop-t" id="copT"><caption class="sr-only">Secondary school cut-off points, PSLE score range of ${YEAR}</caption>
       <thead><tr><th scope="col" data-k="0">School</th><th scope="col" data-k="1">Zone</th><th scope="col" data-k="2">IP</th><th scope="col" data-k="3">PG3</th><th scope="col" data-k="4">PG2</th><th scope="col" data-k="5">PG1</th><th scope="col">Affiliated</th></tr></thead><tbody>
-${rows.map(s => `      <tr data-z="${s.zone || ""}" data-n="${s.nature[0]}" data-s="${s.sap ? 1 : 0}"><th scope="row" style="font-weight:600">${esc(s.name)}<small style="display:block;color:var(--muted);font-weight:500">${s.nature}${s.sap ? " · SAP" : ""}${s.ip ? " · IP" : ""}</small></th><td>${s.zone || "–"}</td>${cell(s.ip)}${cell(s.pg3)}${cell(s.pg2)}${cell(s.pg1)}<td style="font-size:.85rem">${affTxt(s) || "–"}</td></tr>`).join("\n")}
+${rows.map(s => `      <tr data-z="${s.zone || ""}" data-n="${s.nature[0]}" data-s="${s.sap ? 1 : 0}"><th scope="row" style="font-weight:600"><a href="../secondary-schools/${SLUG(s.name)}/">${esc(s.name)}</a><small style="display:block;color:var(--muted);font-weight:500">${s.nature}${s.sap ? " · SAP" : ""}${s.ip ? " · IP" : ""}</small></th><td>${s.zone || "–"}</td>${cell(s.ip)}${cell(s.pg3)}${cell(s.pg2)}${cell(s.pg1)}<td style="font-size:.85rem">${affTxt(s) || "–"}</td></tr>`).join("\n")}
       </tbody></table>`;
     const ans = `These are the latest secondary school cut-off points: MOE's PSLE score ranges of ${YEAR}, from the ${YEAR} Secondary 1 posting, the latest figures for Sec 1 in ${INTAKE}. The cut-off point is the PSLE score of the last student admitted (lower is harder). The hardest Integrated Programme cut-offs were ${list(topIP)}. The hardest Posting Group 3 cut-off was ${byPG3[0].pg3[2]}, at ${list(topPG3)}. ${band(4, 10)} schools had a Posting Group 3 cut-off of 10 or better, ${band(11, 14)} were between 11 and 14, ${band(15, 18)} between 15 and 18, and ${band(19, 22)} between 19 and 22.`;
     const FAQS = [

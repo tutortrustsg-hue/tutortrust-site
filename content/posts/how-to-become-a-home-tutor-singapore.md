@@ -25,7 +25,7 @@ Pick the levels and subjects you know best and can teach with confidence. It's b
 
 ## Step 2: Set a fair hourly rate
 
-Start from the typical market rate for your category and level, then adjust for your experience and results. Our [2026/2027 tuition rates](/tuition-rates/) show the ranges parents see, for example:
+Start from the typical market rate for your category and level, then adjust for your experience and results. Our [2027 tuition rates](/tuition-rates/) show the ranges parents see, for example:
 
 | Level | Part-time tutor | Full-time tutor | Current / ex-MOE teacher |
 |---|---|---|---|

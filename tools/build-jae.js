@@ -9,6 +9,7 @@
 module.exports = ({ ROOT, BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA_ICON, ORG }) => {
   const fs = require("fs"), path = require("path");
   const D = JSON.parse(fs.readFileSync(path.join(ROOT, "content/settings/jc-cut-off-points.json"), "utf8"));
+  const SLUG = n => n.toLowerCase().replace(/['’.]/g, "").replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const C = D.colleges, MI = D.mi, JAE = D.jae, NEXT = +JAE + 1;
   const short = n => n.replace(" Junior College", " JC");
   const rng = c => c ? `${c.lo} to ${c.hi}${c.vacant ? "*" : ""}` : "–";
@@ -19,7 +20,7 @@ module.exports = ({ ROOT, BASE, esc, page, writeOut, crumbs, crumbLD, waLink, WA
   const srcLine = `Source: MOE's ${NEXT} JAE course list, net L1R5 range for the previous (${JAE}) JAE. Checked by Tutor Trust SG on ${new Date(D.checked).toLocaleDateString("en-SG", { day: "numeric", month: "long", year: "numeric" })}. * Places were left after posting, so MOE shows the cut-off as 20.`;
   const jcTable = `<div class="cop-wrap" style="max-height:none"><table class="cop-t"><caption class="sr-only">Junior college cut-off points, net L1R5 ranges in the ${JAE} JAE</caption>
     <thead><tr><th scope="col">College</th><th scope="col">Arts (net L1R5)</th><th scope="col">Science (net L1R5)</th><th scope="col">IB (net L1R5)</th></tr></thead><tbody>
-${C.slice().sort((a, b) => ((a.science || a.ib).hi - (b.science || b.ib).hi) || a.name.localeCompare(b.name)).map(c => `      <tr><th scope="row" style="font-weight:600">${esc(c.name)}</th><td class="c">${c.arts ? `<b>${c.arts.hi}${c.arts.vacant ? "*" : ""}</b><small>${rng(c.arts)} · ${c.arts.code}</small>` : "–"}</td><td class="c">${c.science ? `<b>${c.science.hi}</b><small>${rng(c.science)} · ${c.science.code}</small>` : "–"}</td><td class="c">${c.ib ? `<b>${c.ib.hi}</b><small>${rng(c.ib)} · ${c.ib.code}</small>` : "–"}</td></tr>`).join("\n")}
+${C.slice().sort((a, b) => ((a.science || a.ib).hi - (b.science || b.ib).hi) || a.name.localeCompare(b.name)).map(c => `      <tr><th scope="row" style="font-weight:600"><a href="../junior-colleges/${SLUG(c.name)}/">${esc(c.name)}</a></th><td class="c">${c.arts ? `<b>${c.arts.hi}${c.arts.vacant ? "*" : ""}</b><small>${rng(c.arts)} · ${c.arts.code}</small>` : "–"}</td><td class="c">${c.science ? `<b>${c.science.hi}</b><small>${rng(c.science)} · ${c.science.code}</small>` : "–"}</td><td class="c">${c.ib ? `<b>${c.ib.hi}</b><small>${rng(c.ib)} · ${c.ib.code}</small>` : "–"}</td></tr>`).join("\n")}
       <tr><th scope="row" style="font-weight:600">${MI.name} <small style="display:block;color:var(--muted);font-weight:500">3 years · uses net L1R4</small></th><td class="c"><b>${MI.arts.hi}</b><small>${rng(MI.arts)} · ${MI.arts.code}</small></td><td class="c"><b>${MI.science.hi}*</b><small>${rng(MI.science)} · ${MI.science.code}</small></td><td class="c"><small>Commerce ${rng(MI.commerce)} · ${MI.commerce.code}</small></td></tr>
     </tbody></table></div>`;
   const CSS = `<style>
@@ -81,6 +82,7 @@ ${C.slice().sort((a, b) => ((a.science || a.ib).hi - (b.science || b.ib).hi) || 
     ${crumbs(1, [["Free Resources", "resources/"], ["L1R5 Calculator"]])}
     <h1>L1R5 and ELR2B2 Calculator (with JC Cut-Off Points)</h1>
     <p>Enter your O-Level grades to get your best L1R5 and ELR2B2-A, B, C and D scores, bonus points, and which junior colleges your net L1R5 met in the ${JAE} JAE. Free, no sign-up.</p>
+    <p style="font-size:.95rem"><b>2026 O-Level results:</b> due 13 to 15 January 2027 (tentative). See <a href="${"../"}resources/o-level-results-2027-jae-guide/">results day and JAE 2027: what to do next</a>.</p>
   </div></section>
   <section class="section"><div class="wrap">
     <div class="lc" id="calculator">
@@ -190,6 +192,7 @@ $("lcCCA").onchange=run;$("lcAff").onchange=run;run();
     ${crumbs(1, [["Free Resources", "resources/"], ["JC Cut-Off Points"]])}
     <h1>JC Cut-Off Points ${JAE} (Net L1R5, Every Junior College)</h1>
     <p>The latest junior college cut-off points from MOE's ${NEXT} JAE course list: Arts, Science and IB for every JC, plus Millennia Institute. Check your own score with the <a href="../l1r5-calculator/" style="color:#ffd86b;font-weight:700">L1R5 calculator</a>.</p>
+    <p style="font-size:.95rem"><b>2026 O-Level results:</b> due 13 to 15 January 2027 (tentative). See <a href="${"../"}resources/o-level-results-2027-jae-guide/">results day and JAE 2027: what to do next</a>.</p>
   </div></section>
   <section class="section"><div class="wrap">
     <div class="answer-box" style="margin-top:0"><h2>JC cut-off points at a glance</h2><p>${esc(ans)}</p></div>

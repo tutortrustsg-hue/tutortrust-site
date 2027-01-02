@@ -9,22 +9,25 @@ from playwright.sync_api import sync_playwright
 from pypdf import PdfReader, PdfWriter
 import figs as F
 
+LV = dict(h1='小学六年级 · 小六会考模拟卷 PSLE Practice', fmt='小学华文课程及小六会考普通华文（0005）的考试格式', notes='p6-chinese', notesName='小六', key='小六会考 普通华文模拟卷', who='小六', label='Primary 6 PSLE Chinese', meta='Primary 6 PSLE Standard Chinese')
+
 def cover(title, dur, marks, ins):
     return f'''<section class="cover">
 <div class="top">{R.LOGO_IMG('17mm')}<div class="tag">Free practice paper by Tutor Trust SG<br><b>tutortrust.sg</b> · WhatsApp +65 9388 8700</div></div>
-<h1>小学六年级 · 小六会考模拟卷 PSLE Practice</h1>
+<h1>{LV['h1']}</h1>
 <h2>华文（普通华文）Standard Chinese Language</h2>
 <h3>{title} &nbsp;·&nbsp; Set A</h3>
 <div class="dur">{dur} &nbsp;·&nbsp; {marks} 分</div>
 <div class="idbox"><div>姓名 NAME</div><div>班级 CLASS</div><div>日期 DATE</div></div>
 <div class="instr"><b class="h">考生须知</b><ul>{''.join(f'<li>{i}</li>' for i in ins)}</ul></div>
 <div class="bottom"><div class="marksbox">评分 For marker’s use<div class="m">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;/ {marks}</div></div>
-<div class="promo">本试卷由 <b>Tutor Trust SG</b> 根据新加坡教育部小学华文课程及小六会考普通华文（0005）的考试格式编写，所有篇章、图画与题目均为原创。答案与评分指引另附。<br>
+<div class="promo">本试卷由 <b>Tutor Trust SG</b> 根据新加坡教育部{LV['fmt']}编写，所有篇章、图画与题目均为原创。答案与评分指引另附。<br>
 <b>需要华文补习老师？</b> 免费为您配对合格的家教或网课老师：<b>tutortrust.sg</b> · WhatsApp <b>+65 9388 8700</b></div></div>
 </section>'''
 
-END = ('<div class="endwrap"><div class="endp">— 试卷完 END OF PAPER —</div><div class="endbox"><b>考得怎么样？</b> 用 Tutor Trust SG 的答案自己批改。如果得分低于六成，或者总在同一类题目失分，几个星期的一对一辅导会很有帮助。<br>'
-       '免费小六华文笔记：<b>tutortrust.sg/resources/p6-chinese</b> &nbsp;·&nbsp; 找老师：<b>tutortrust.sg/contact</b> &nbsp;·&nbsp; WhatsApp <b>+65 9388 8700</b></div></div>')
+def END():
+    return ('<div class="endwrap"><div class="endp">— 试卷完 END OF PAPER —</div><div class="endbox"><b>考得怎么样？</b> 用 Tutor Trust SG 的答案自己批改。如果得分低于六成，或者总在同一类题目失分，几个星期的一对一辅导会很有帮助。<br>'
+            f'免费{LV["notesName"]}华文笔记：<b>tutortrust.sg/resources/{LV["notes"]}</b> &nbsp;·&nbsp; 找老师：<b>tutortrust.sg/contact</b> &nbsp;·&nbsp; WhatsApp <b>+65 9388 8700</b></div></div>')
 
 def person(x, y, c='#2563eb', s=1):
     return f'<g transform="translate({x} {y}) scale({s})"><circle cx="0" cy="-34" r="9" fill="#fde2c4" stroke="#111" stroke-width="1.4"/><path d="M-9 -24 h18 v24 h-18 z" fill="{c}" stroke="#111" stroke-width="1.2"/><path d="M-6 0 v18 M6 0 v18" stroke="#111" stroke-width="3"/></g>'
@@ -58,8 +61,8 @@ def paper1(S):
     h = cover('试卷一 作文 Paper 1 Composition', '50 分钟', 40, ['在上面的方格内写上姓名、班级和日期。', '从下面两道题目中<b>选一题</b>作答。', '字数不少于 100 个字。', '作文写在自备的作文纸上。', '这份试卷共 40 分。'])
     h += f'<div class="sech">作文 Composition<span>两题选一题 · 40 分</span></div>'
     h += f'<div class="task"><span class="tn">第一题</span>{P["q1"]}<br><span style="color:#444;font-size:9.6pt">{P["q1_tip"]}</span></div>'
-    h += f'<div class="task"><span class="tn">第二题</span>{P["q2"]}{panels()}</div>'
-    return h + END
+    h += f'<div class="task"><span class="tn">第二题</span>{P["q2"]}{(S.get('PANELS') or panels)()}</div>'
+    return h + END()
 
 def paper2(S):
     h = cover('试卷二 语文应用与阅读理解 Paper 2', '1 小时 40 分钟', 90, ['在上面的方格内写上姓名、班级和日期。', '回答<b>所有</b>问题。', '选择题：从四个选项中选出最适当的答案，把号码 (1)、(2)、(3) 或 (4) 写在括号里。', '开放式题目：把答案写在横线上。', '这份试卷共 90 分。'])
@@ -79,10 +82,10 @@ def paper2(S):
     h += '<div class="sec-i" style="margin-top:4mm;break-before:page">阅读下面的短文，回答第 35 至 40 题。</div>' + passage(S['STORY_TITLE'], S['STORY'])
     for q in S['R2B']:
         n += 1; h += f'<div style="break-inside:avoid"><div class="q2"><span class="qn">{n}</span><span class="tx">{q["t"]}</span><span class="mk">[{q["m"]}]</span></div>{lines(q["l"])}</div>'
-    return h + END
+    return h + END()
 
 def key(S):
-    o = f'''<div class="akcover">{R.LOGO_IMG('14mm')}<div style="text-align:right"><h1>答案与评分指引 Answer Key</h1><p>小六会考 普通华文模拟卷 · 试卷一及试卷二（Set A）</p></div></div>
+    o = f'''<div class="akcover">{R.LOGO_IMG('14mm')}<div style="text-align:right"><h1>答案与评分指引 Answer Key</h1><p>{LV['key']} · 试卷一及试卷二（Set A）</p></div></div>
 <div class="note">开放式题目的答案仅供参考，意思相同的答案也可以给分。答案有错别字可酌情扣分。</div>'''
     o += '<h2>试卷一 作文（40 分）</h2>' + ''.join(f'<div class="note">{g}</div>' for g in S['P1']['guide'])
     o += '<h2 style="break-before:page">试卷二 选择题（第 1 至 29 题，每题 2 分）</h2><table class="akt"><tr><th>题</th><th>答案</th><th>说明</th><th>分</th></tr>'
@@ -90,11 +93,11 @@ def key(S):
     for q in S['LU'] + S['CLOZE'] + S['R1'] + S['DLG']:
         n += 1; o += f'<tr><td class="n">{n}</td><td class="a"><b>({q["a"]})</b> {q["o"][q["a"] - 1]}</td><td class="w">{q["w"]}</td><td class="m">2</td></tr>'
     o += '<tr><td></td><td class="a">小计</td><td></td><td class="m"><b>58</b></td></tr></table>'
-    o += '<h2>试卷二 阅读理解二（第 30 至 40 题）</h2><table class="akt"><tr><th>题</th><th>参考答案与评分</th><th>分</th></tr>'
+    o += '<h2 style="break-before:page">试卷二 阅读理解二（第 30 至 40 题）</h2><table class="akt"><tr><th>题</th><th>参考答案与评分</th><th>分</th></tr>'
     for q in S['R2A'] + S['R2B']:
         n += 1; o += f'<tr><td class="n">{n}</td><td class="w">{q["a"]}</td><td class="m">{q["m"]}</td></tr>'
     o += '<tr><td></td><td class="a">小计</td><td class="m"><b>32</b></td></tr></table>'
-    o += '<div class="endbox" style="margin-top:6mm"><b>需要老师帮孩子分析错题？</b> Tutor Trust SG 为小六学生配对一对一华文家教或网课老师，家长免中介费。<b>tutortrust.sg/contact</b> · WhatsApp <b>+65 9388 8700</b></div>'
+    o += f'<div class="endbox" style="margin-top:6mm"><b>需要老师帮孩子分析错题？</b> Tutor Trust SG 为{LV['who']}学生配对一对一华文家教或网课老师，家长免中介费。<b>tutortrust.sg/contact</b> · WhatsApp <b>+65 9388 8700</b></div>'
     return o
 
 def page(body):
@@ -102,15 +105,16 @@ def page(body):
 
 def main(mod):
     S = importlib.import_module(mod).SET
+    LV.update(S.get('LV', {}))
     assert len(S['LU']) == 15 and len(S['CLOZE']) == 5 and len(S['R1']) == 5 and len(S['DLG']) == 4
     assert sum(q['m'] for q in S['R2A'] + S['R2B']) == 32 and len(S['R2A'] + S['R2B']) == 11
     with sync_playwright() as pw:
         br = pw.chromium.launch(); pg = br.new_page()
-        for kind, body, label in (('Practice Paper', paper1(S) + '<div class="newpaper"></div>' + paper2(S), 'Primary 6 PSLE Chinese · Practice Paper Set A'), ('Answer Key', key(S), 'Primary 6 PSLE Chinese · Answer Key')):
+        for kind, body, label in (('Practice Paper', paper1(S) + '<div class="newpaper"></div>' + paper2(S), f'{LV["label"]} · Practice Paper Set A'), ('Answer Key', key(S), f'{LV["label"]} · Answer Key')):
             pg.set_content(page(body), wait_until='load')
             path = f'{R.OUT}/{S["stem"]} {kind}.pdf'
             pg.pdf(path=path, format='A4', print_background=True, display_header_footer=True, header_template=R.header(label), footer_template=R.footer(), margin=dict(top='21mm', bottom='17mm', left='17mm', right='15mm'))
-            w = PdfWriter(clone_from=path); w.add_metadata({'/Title': f'Primary 6 PSLE Standard Chinese {kind} (Set A) - Tutor Trust SG', '/Author': 'Tutor Trust SG (tutortrust.sg)', '/Creator': 'Tutor Trust SG'}); w.write(path)
+            w = PdfWriter(clone_from=path); w.add_metadata({'/Title': f'{LV["meta"]} {kind} (Set A) - Tutor Trust SG', '/Author': 'Tutor Trust SG (tutortrust.sg)', '/Creator': 'Tutor Trust SG'}); w.write(path)
             print(path, len(PdfReader(path).pages), 'pages')
         br.close()
 

@@ -6,10 +6,11 @@ const MF4 = "Paper 1 (1 hour, 50 marks: Booklet A with 10 one-mark and 8 two-mar
 const MF3 = "one paper of 80 marks in 1 hour 30 minutes, with no calculator: Booklet A (10 one-mark and 10 two-mark multiple-choice questions) and Booklet B (10 two-mark short questions and 8 longer questions worth 3 or 4 marks)";
 const SF3 = "Booklet A (25 multiple-choice questions, 2 marks each) and Booklet B (10 structured questions, 3 marks each), 80 marks in 1 hour 30 minutes";
 const MF = "Paper 1 (no calculator, 1 hour 10 minutes, 50 marks: Booklet A with 10 one-mark and 8 two-mark multiple-choice questions, and Booklet B with 12 two-mark short-answer questions) and Paper 2 (calculator allowed, 1 hour 20 minutes, 50 marks: 5 two-mark short-answer questions and 10 structured questions worth 3 to 5 marks)";
+const ZF5 = "Paper 1 作文 (50 minutes, 40 marks: one topic composition or one 6-picture composition whose last picture is a question mark) and Paper 2 语文应用与阅读理解 (1 hour 40 minutes, 90 marks: 15 language-use MCQ, a 5-question cloze, comprehension MCQ, dialogue completion, a notice with a written reply and a story with open-ended questions)";
 module.exports = T => ({
   id: "primary", label: "Primary", subject: "Primary", about: "Primary education", notes: "", notesName: "Free Primary Notes",
   title: "Free Primary School Exam Papers with Answers (P3 to P5) | Tutor Trust SG",
-  desc: "Free primary school practice papers with answer keys: P3, P4 and P5 English, Maths and Science end-of-year papers, with more levels and subjects being added. Printable PDFs.",
+  desc: "Free primary school practice papers with answer keys: P3, P4 and P5 English, Maths and Science end-of-year papers, plus P5 Chinese. Printable PDFs with full answers.",
   h1: "Free Primary School Practice Papers with Answers",
   heroP: "Original end-of-year style papers for Primary 3 to 5, written to the MOE syllabus, with full answer keys. Free, no sign-up.",
   answer: `Free primary school practice papers with answers, written by Tutor Trust SG. The P5 Maths end-of-year paper follows the PSLE-style format now used by many schools: ${MF}. It covers the Primary 5 syllabus: whole numbers, fractions, decimals, percentage, ratio, rate, area of triangle, volume, angles and average. The P3 Maths paper is ${MF3}. The P4 Maths paper has ${MF4}. The P3 Science paper has ${SF3}. The P4 and P5 Science papers have ${SF}. The P3, P4 and P5 English papers have ${EF}. Each answer key shows every answer with working or the key ideas examiners look for. All questions are original.`,
@@ -111,15 +112,27 @@ module.exports = T => ({
       answer: `The free P5 English exam paper by Tutor Trust SG follows the PSLE-style format used by many schools: ${EF}. The answer key gives every answer, a marking guide for both writing tasks and a model situational writing email. Oral and listening are not included.`,
       topics: [N("p5-english")("grammar-tricky-rules", "Grammar"), N("p5-english")("synthesis-transformation", "Synthesis"), N("p5-english")("cloze-passages", "Cloze"), N("p5-english")("comprehension-inference", "Comprehension"), N("p5-english")("composition-show-dont-tell", "Composition"), N("p5-english")("situational-writing", "Situational writing")],
       style: "An email to a form teacher about a Recycling Challenge, a composition on “a kind act”, a kayak event visual text, and a story about running grandma’s kuih stall for comprehension." },
+    { key: "p5-chinese", pri: 5, g: "P5", short: "P5 Chinese", crumb: "P5 Chinese 华文", subj: "Chinese", slug: "p5-chinese", syllabus: "Chinese Language", about: "Chinese language", inLanguage: "zh-Hans",
+      name: "Primary 5 Standard Chinese", lvName: "Primary 5 Chinese 华文", was: "end-of-year format", color: "#be123c", tutorWord: "P5 Chinese", who2: "P5",
+      eduLevel: "Primary 5", target: "MOE Primary Chinese Language syllabus (Primary 5)", paperNoun: "Practice Paper",
+      notes: "p5-chinese", notesName: "P5 Chinese Notes",
+      title: "Free P5 Chinese Exam Paper with Answers (华文 Paper 1 & 2)",
+      who: "For Primary 5 pupils taking Standard Chinese (普通华文) in their end-of-year exams, and P6 pupils who want extra practice before the PSLE.",
+      heroP: "A full Primary 5 Standard Chinese end-of-year paper in the PSLE-style format: Paper 1 作文 (composition) and Paper 2 语文应用与阅读理解 (language use and comprehension), with a full answer key.",
+      answer: `The free P5 Chinese exam paper by Tutor Trust SG follows the PSLE-style format many schools use for Primary 5: ${ZF5}. All passages, pictures and questions are original. The answer key gives every MCQ answer with a short explanation, marking points for the open-ended questions and a composition marking guide.`,
+      topics: [N("p5-chinese")("idioms", "成语 Idioms"), N("p5-chinese")("figures-of-speech", "修辞 Figures of speech"), N("p5-chinese")("sentence-errors", "病句 Sentence errors"), N("p5-chinese")("comprehension-answers", "阅读理解 Comprehension"), N("p5-chinese")("descriptive-writing", "作文 Descriptive writing"), N("p5-chinese")("oral-video-conversation", "口试 Oral")],
+      style: "A 6-picture composition about giving up a seat on the bus (picture 6 is a question mark), 15 language-use MCQ, a year-end spring-cleaning cloze, a school recycling-corner passage, a dialogue with grandpa about kites, a library reading-challenge notice with a written reply, and the story 《迟到的风筝》." },
   ],
   faqs: [
     ["Are these real school exam papers?", "No. Every question was written by Tutor Trust SG to follow the MOE syllabus and the format many schools use, without copying any school paper."],
     ["Is the P5 Maths paper in the new PSLE format?", "Yes. It follows the 2026 PSLE format, which many schools now use for Primary 5 end-of-year exams: Paper 1 and Paper 2 are each worth 50 marks."],
     ["Are the answers included?", "Yes. The answer key has every answer, the working, and where method marks are given in structured questions."],
-    ["Will there be papers for P3, P4, Science and English?", "Yes. More primary levels and subjects are being added to this page."],
+    ["Will there be more Chinese papers?", "Yes. P5 Chinese is here now, and P3 and P4 Chinese papers are being added next."],
     ["Are the papers free?", "Yes. The PDFs are free to download and print for personal practice, with no sign-up. Please don't resell them or share them as your own."],
   ],
   levelFaq: {
+    "p5-chinese": [["How should my child use this P5 Chinese paper?", "Do Paper 1 in 50 minutes and Paper 2 in 1 hour 40 minutes. Mark Paper 2 with the answer key, read the explanation for every wrong MCQ, and rewrite open-ended answers using the marking points. Ask a teacher or tutor to mark the composition."],
+                   ["Where do P5 pupils lose marks in Chinese?", "Pinyin for characters with two readings (乐 yuè/lè), idioms used in the wrong situation, sentence errors such as 穿 vs 戴, and open-ended answers that give the feeling but not the reason."]],
     "p5-science": [["How should my child use this P5 Science paper?", "Do it in 1 hour 45 minutes without help. When marking Booklet B, compare each answer with the key ideas in the answer key, not just the keywords, and rewrite any answer that lost marks."],
                    ["What do P5 Science pupils lose marks on most often?", "Explaining condensation (say the water vapour loses heat to a cooler surface), mixing up pollination and fertilisation, and saying the variable changed in an experiment without naming exactly what was measured."]],
     "p5-english": [["How should my child use this P5 English paper?", "Do Paper 1 in 1 hour 10 minutes and Paper 2 in 1 hour 50 minutes. After marking, compare the situational writing with the model email and check that all five points were covered."],

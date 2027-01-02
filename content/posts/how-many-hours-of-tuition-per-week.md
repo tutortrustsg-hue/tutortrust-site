@@ -50,7 +50,7 @@ One well-planned 1.5-hour lesson that targets your child's weak topics, with hom
 
 ## How much does it cost?
 
-One 1.5-hour lesson a week is 6 hours a month. At our [2026/2027 rates](/tuition-rates/), that is about $150 to $210 a month for a part-time tutor at P1 to P4, and more for upper secondary and JC. Use the [tuition budget calculator](/tuition-budget-calculator/) to see what fits your budget.
+One 1.5-hour lesson a week is 6 hours a month. At our [2027 rates](/tuition-rates/), that is about $150 to $210 a month for a part-time tutor at P1 to P4, and more for upper secondary and JC. Use the [tuition budget calculator](/tuition-budget-calculator/) to see what fits your budget.
 
 ## Frequently asked questions
 

@@ -1298,7 +1298,7 @@
      {
       "n": "1",
       "marks": 40,
-      "topic": "作文 Composition: choose 命题作文 (topic) or 看图作文 (4 pictures), at least 100 characters",
+      "topic": "作文 Composition: choose 命题作文 (topic) or 看图作文 (6 pictures, the last one a question mark), at least 100 characters",
       "slug": "p6-chinese:composition-openings-endings"
      }
     ]
@@ -1463,25 +1463,25 @@
       "n": 26,
       "marks": 2,
       "topic": "完成对话 Completing a dialogue (MCQ)",
-      "slug": "p6-chinese:comprehension-advanced"
+      "slug": "p6-chinese:oral-psle"
      },
      {
       "n": 27,
       "marks": 2,
       "topic": "完成对话 Completing a dialogue (MCQ)",
-      "slug": "p6-chinese:comprehension-advanced"
+      "slug": "p6-chinese:oral-psle"
      },
      {
       "n": 28,
       "marks": 2,
       "topic": "完成对话 Completing a dialogue (MCQ)",
-      "slug": "p6-chinese:comprehension-advanced"
+      "slug": "p6-chinese:oral-psle"
      },
      {
       "n": 29,
       "marks": 2,
       "topic": "完成对话 Completing a dialogue (MCQ)",
-      "slug": "p6-chinese:comprehension-advanced"
+      "slug": "p6-chinese:oral-psle"
      },
      {
       "n": 30,

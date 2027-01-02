@@ -1,6 +1,6 @@
 /* PSLE (Primary 6) practice papers: Standard Maths and Science (2026 formats) and Standard English (format from 2025). */
 const N = set => (slug, label) => `<a href="../${set}/${slug}/">${label}</a>`;
-const ZF = "Paper 1 作文 (50 minutes, 40 marks: choose a topic composition or a 4-picture composition, at least 100 characters) and Paper 2 语文应用与阅读理解 (1 hour 40 minutes, 90 marks: 15 language-use MCQ, 5 cloze MCQ, 5 comprehension MCQ, 4 dialogue-completion MCQ and 11 open-ended questions on two passages, including a written reply)";
+const ZF = "Paper 1 作文 (50 minutes, 40 marks: choose a topic composition or a 6-picture composition whose last picture is a question mark for the pupil to complete, at least 100 characters) and Paper 2 语文应用与阅读理解 (1 hour 40 minutes, 90 marks: 15 language-use MCQ, 5 cloze MCQ, 5 comprehension MCQ, 4 dialogue-completion MCQ and 11 open-ended questions on two passages, including a written reply)";
 const EF = "Paper 1 Writing (1 hour 10 minutes, 50 marks: Situational Writing 14 marks and Continuous Writing 36 marks) and Paper 2 Language Use and Comprehension (1 hour 50 minutes, 90 marks: Booklet A with 25 multiple-choice questions on grammar, vocabulary, vocabulary cloze and two-text visual text comprehension, and Booklet B with grammar cloze, editing for spelling and grammar, comprehension cloze, synthesis and transformation, and comprehension open-ended questions)";
 const MF = "Paper 1 (no calculator, 1 hour 10 minutes, 50 marks: Booklet A with 10 one-mark and 8 two-mark multiple-choice questions, and Booklet B with 12 two-mark short-answer questions) and Paper 2 (calculator allowed, 1 hour 20 minutes, 50 marks: 5 two-mark short-answer questions and 10 structured questions worth 3 to 5 marks)";
 module.exports = T => ({
@@ -57,7 +57,7 @@ module.exports = T => ({
       heroP: "A full PSLE-style Standard Chinese paper: Paper 1 作文 (composition) and Paper 2 语文应用与阅读理解 (language use and comprehension). Print it, time it, then mark it with the answer key.",
       answer: `The free PSLE Standard Chinese practice paper by Tutor Trust SG follows the PSLE 0005 format: ${ZF}. All passages, pictures and questions are original, and the answer key gives every MCQ answer with a short explanation, marking points for the open-ended questions and a composition marking guide.`,
       topics: [N("p6-chinese")("language-use-review", "语文应用 Language use"), N("p6-chinese")("comprehension-advanced", "阅读理解 Comprehension"), N("p6-chinese")("composition-openings-endings", "作文 Composition"), N("p6-chinese")("good-phrases-bank", "好词好句 Good phrases"), N("p6-chinese")("psle-chinese-strategy", "Paper strategy"), N("p6-chinese")("oral-psle", "口试 Oral")],
-      style: "Composition (topic or 4 pictures), 15 language-use MCQ, a cloze, comprehension MCQ, dialogue completion, a notice with a written reply (书面互动) and a story with open-ended questions." },
+      style: "Composition (topic or 6 pictures, the sixth a question mark), 15 language-use MCQ, a cloze, comprehension MCQ, dialogue completion, a notice with a written reply (书面互动) and a story with open-ended questions." },
   ],
   faqs: [
     ["Are these real PSLE papers?", "No. Every question was written by Tutor Trust SG to follow the MOE Primary Mathematics syllabus and the PSLE format, without copying any school or SEAB paper."],
