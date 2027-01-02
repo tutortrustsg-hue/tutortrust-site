@@ -333,7 +333,24 @@ document.addEventListener("click",function(e){if(!e.target.closest||!e.target.cl
   // Speed: below-the-fold logos load lazily
   html = html.replace(/<img (src="[^"]*images\/schools\/[^"]+")(?![^>]*loading=)/g, '<img loading="lazy" $1');
   // Top strip on every page: the two pages parents and AI answers should find first
-  html = html.replace('<div class="topbar">Pass with <span>flying colours</span></div>', `<div class="topbar"><a href="${up(depth)}get-a-tutor/" data-cta="topbar-promise">Our promise: <span>$0 agency fee · profiles in 24h · pay only after the 2nd lesson</span></a><a href="${up(depth)}talks/psle-2027-plan/" data-cta="topbar-talk">Free Zoom talk, Sat 23 Jan 10am: <span>PSLE 2027 game plan for parents</span></a><a href="${up(depth)}holiday-crash-courses/" data-cta="topbar-courses">New: <span>PSLE March holiday crash courses, 15 to 18 Mar · register interest</span></a><a href="${up(depth)}power-packs/" data-cta="topbar-powerpack">New: <span>PSLE Power Packs for Maths, Science, English and Chinese · 1 free topic each</span></a><a href="${up(depth)}tuition-rates/2027-report/" data-cta="topbar-report">New: <span>2027 tuition rates report</span></a><a class="tb-tools" href="${up(depth)}psle-score-calculator/" data-cta="topbar-tools">Free: <span>PSLE score calculator + school cut-offs</span></a><a class="tb-s1" href="${up(depth)}resources/preparing-for-secondary-1-after-posting-results/" data-cta="topbar-s1">S1 posting results out: <span>what to do next</span></a><a class="tb-papers" href="${up(depth)}resources/practice-papers/" data-cta="topbar-papers">Free: <span>secondary exam papers + answers: Maths, English, Science, 华文</span></a></div>`);
+  html = html.replace('<div class="topbar">Pass with <span>flying colours</span></div>', `<div class="topbar"><a href="${up(depth)}get-a-tutor/" data-cta="topbar-promise">Our promise: <span>$0 agency fee · profiles in 24h · pay only after the 2nd lesson</span></a><a href="${up(depth)}talks/psle-2027-plan/" data-cta="topbar-talk">Free Zoom talk, Sat 23 Jan 10am: <span>PSLE 2027 game plan for parents</span></a><a href="${up(depth)}holiday-crash-courses/" data-cta="topbar-courses">New: <span>PSLE March holiday crash courses, 15 to 18 Mar · register interest</span></a><a href="${up(depth)}power-packs/" data-cta="topbar-powerpack">New: <span>PSLE Power Packs for Maths, Science, English and Chinese · 1 free topic each</span></a><a href="${up(depth)}tuition-rates/2027-report/" data-cta="topbar-report">New: <span>2027 tuition rates report</span></a><a class="tb-tools" href="${up(depth)}psle-score-calculator/" data-cta="topbar-tools">Free: <span>PSLE score calculator + school cut-offs</span></a><a class="tb-s1" href="${up(depth)}resources/o-level-results-2027-jae-guide/" data-cta="topbar-olevel">O-Level results, 13 to 15 Jan: <span>release date + JAE guide</span></a><a href="${up(depth)}l1r5-calculator/" data-cta="topbar-l1r5">Free: <span>L1R5 calculator + JC cut-offs</span></a><a class="tb-papers" href="${up(depth)}resources/practice-papers/" data-cta="topbar-papers">Free: <span>secondary exam papers + answers: Maths, English, Science, 华文</span></a></div>`);
+  // Site search (header magnifier), skip link, and comfortable tap sizes on phones
+  if (html.includes('<header class="site">') && !html.includes('class="ss-btn"')) {
+    const MAG = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>';
+    html = html.replace('<div class="nav-tools">', `<div class="nav-tools">\n      <button type="button" class="ss-btn" data-search-open aria-label="Search this site" title="Search">${MAG}</button>`);
+    html = html.replace(/<body([^>]*)>/, '<body$1>\n<a class="skip-link" href="#main-content">Skip to main content</a>');
+    if (/<main(?![^>]*\bid=)[^>]*>/.test(html)) html = html.replace(/<main([^>]*)>/, '<main id="main-content" tabindex="-1"$1>');
+    else html = html.replace(/(<main[^>]*>)/, '$1<span id="main-content" tabindex="-1"></span>');
+    if (/<link rel="canonical" href="https:\/\/tutortrust\.sg\/(resources|blog)\/"/.test(html)) html = html.replace(/(<\/h1>\s*<p[\s\S]*?<\/p>)/, `$1\n    <button type="button" class="ss-open" data-search-open>${MAG}<span>Search notes, papers and guides</span></button>`);
+    html = html.replace("</body>", `<script src="${up(depth)}assets/search.js" defer></script>\n</body>`);
+    html = html.replace("</head>", `<style>/*ss*/.skip-link{position:absolute;left:12px;top:-60px;z-index:1000;background:#fff;color:#12307a;padding:12px 18px;border-radius:0 0 12px 12px;font-weight:700}.skip-link:focus{top:0}main:focus{outline:0}
+.ss-btn{width:44px;height:44px;flex:none;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line,#e3e8f2);border-radius:50%;background:#fff;color:var(--ink,#1d2b53);cursor:pointer;padding:0}.ss-btn:hover{border-color:currentColor}
+.ss[hidden]{display:none}.ss{position:fixed;inset:0;z-index:999;background:rgba(10,20,50,.55);display:flex;justify-content:center;align-items:flex-start;padding:max(12px,6vh) 12px 12px}.ss-in{background:#fff;color:#1d2b53;border-radius:18px;width:100%;max-width:680px;max-height:86vh;max-height:86dvh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.ss-bar{display:flex;gap:8px;padding:12px;border-bottom:1px solid #e3e8f2}.ss-bar input{flex:1;min-width:0;font-size:16px!important;min-height:48px;padding:10px 14px}.ss-x{border:0;background:none;color:#12307a;font:inherit;font-weight:700;padding:0 12px;min-height:48px;cursor:pointer}
+.ss-note{margin:0;padding:12px 18px 2px;font-size:.9rem;font-weight:700;color:#5a6684}.ss-note:empty{display:none}.ss-list{list-style:none;margin:0;padding:6px 8px 12px;overflow:auto}.ss-list a{display:block;padding:12px;border-radius:12px;color:#1d2b53;text-decoration:none;line-height:1.35}.ss-list a:hover,.ss-list a:focus{background:#eef3fd;outline:0}.ss-list b{display:block;font-weight:700}.ss-list span{font-size:.85rem;color:#5a6684}
+.ss-open{display:flex;align-items:center;gap:10px;width:100%;max-width:560px;min-height:52px;margin:16px 0 0;padding:0 18px;border:0;border-radius:99px;background:#fff;color:#5a6684;font:inherit;font-size:1rem;text-align:left;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.18)}.ss-open svg{flex:none;color:#12307a}
+@media(max-width:760px){form input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([name=company]),form select,form textarea{font-size:16px!important;min-height:46px}.crumbs a{padding:8px 0;display:inline-block}}</style>\n</head>`);
+  }
   // Notes and papers pages: a link to the 1-to-1 tuition page for the same level and subject
   {
     const cu = (html.match(/<link rel="canonical" href="https:\/\/tutortrust\.sg(\/resources\/[^"]*)"/) || [])[1];
@@ -1252,6 +1269,13 @@ html[lang="zh-Hans"] .lp-page .en-only,html[lang="ms"] .lp-page .en-only,html[la
     desc: `How much home tuition costs in Singapore in 2027: ${money(lo)}–${money(hi)} an hour, plus monthly and yearly costs by level and tutor type. Free data download.`,
     lds: [crumbLD([["Tuition Rates", "/tuition-rates/"], ["2027 Rates Report", url]]), dataset, article, faqLD], main }), ["tuition-rates/index.html"]);
 }
+// Branded "page not found" page (Netlify serves it with a 404 status); <base> keeps its links working at any depth
+writeOut("404.html", page({ depth: 0, nav: "", url: "/404/", noindex: true, title: "Page not found | Tutor Trust SG", desc: "This page could not be found. Search Tutor Trust SG for free notes, practice papers, tuition rates and tutors.",
+  main: `<section class="page-hero"><div class="wrap"><h1>Sorry, we can't find that page</h1><p>The link may be old or mistyped. Search for what you need, or pick a page below.</p>
+    <button type="button" class="ss-open" data-search-open><span>Search notes, papers and tutors</span></button></div></section>
+  <section class="section"><div class="wrap"><h2>Popular pages</h2><ul class="nf-list"><li><a href="get-a-tutor/">Find a tutor</a></li><li><a href="tuition-rates/">Tuition rates 2027</a></li><li><a href="resources/practice-papers/">Practice papers with answers</a></li><li><a href="resources/">Free notes</a></li><li><a href="psle-score-calculator/">PSLE score calculator</a></li><li><a href="contact/">Contact us</a></li></ul></div></section>
+  <style>.nf-list{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}.nf-list a{display:block;padding:16px 18px;border:1px solid #d6e1f7;border-radius:14px;font-weight:700;text-decoration:none}</style>` })
+  .replace(/<head>/, '<head>\n<base href="/">').replace(/<link rel="canonical"[^>]*>\s*/, ""));
 writeOut("faq/index.html", page({ depth: 1, nav: "faq", url: "/faq/",
   title: "Home Tuition FAQ Singapore | Tutor Trust SG",
   desc: "Home tuition FAQs for Singapore parents: hourly and monthly rates, agency fees, trial lessons, tutor types and how to request a tutor.",
@@ -2223,6 +2247,18 @@ for (const u of urls) {
   }
   fs.writeFileSync(f, h);
 }
+// Site search index: [title, path, type] for every indexable page (loaded by assets/search.js only when search opens)
+{
+  const kind = u => /^\/resources\/.*practice-papers/.test(u) ? "Practice papers" : /^\/resources\//.test(u) ? "Notes and guides" : /^\/learn\//.test(u) ? "Online practice and games" : /^\/tutors\/locations\//.test(u) ? "Tutors near you" : /^\/(subjects\/|[^/]*tuition\/$)/.test(u) ? "Tuition" : /^\/(secondary-schools|junior-colleges)\//.test(u) ? "Schools" : /calculator|cut-off|planner/.test(u) ? "Free tools" : "";
+  const un = s => s.replace(/&amp;/g, "&").replace(/&#39;|&rsquo;/g, "’").replace(/&quot;/g, '"').replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+  const idx = [];
+  for (const u of urls) {
+    const f = path.join(OUT, u.url.replace(/^\//, ""), "index.html"); if (!fs.existsSync(f) || u.url === "/") continue;
+    const h = fs.readFileSync(f, "utf8"); if (/<meta name="robots" content="noindex/.test(h)) continue;
+    idx.push([un((h.match(/<title>([^<]*)<\/title>/) || [])[1] || "").replace(/ \| Tutor Trust SG$/, ""), u.url.replace(/^\//, ""), kind(u.url)]);
+  }
+  fs.writeFileSync(path.join(OUT, "search-index.json"), JSON.stringify(idx));
+}
 // llms.txt: a plain-text guide to the site for AI assistants (ChatGPT, Claude, Perplexity)
 fs.writeFileSync(path.join(OUT, "llms.txt"), `# Tutor Trust SG
 
@@ -2237,6 +2273,8 @@ fs.writeFileSync(path.join(OUT, "llms.txt"), `# Tutor Trust SG
 ## Key facts
 - Registered business in Singapore, UEN 53472477M (check on ACRA Bizfile: https://www.bizfile.gov.sg/)
 - Parents pay $0 agency fee and no deposit; the first payment is due only after the 2nd lesson is completed (nothing is paid after the 1st lesson)
+- If the first tutor is not the right fit after the first lesson, a replacement tutor is arranged at no extra cost (${BASE}/faq/)
+- Hourly rates in 2027 run from $25 (part-time tutor, preschool and lower primary) to $100 (current or ex-MOE teacher, JC and IB Diploma): ${BASE}/tuition-rates/
 - Tutors register at ${BASE}/become-a-tutor/ (no registration fee; commission is due only after the 2nd lesson)
 - ${AWARD.year}: named one of "${AWARD.name}" by ${AWARD.by} (${AWARD.url})
 - 35,000+ tutors registered in the database and 10,000+ students matched (source: Tutor Trust SG's own records as of December 2026)
@@ -2261,6 +2299,11 @@ fs.writeFileSync(path.join(OUT, "llms.txt"), `# Tutor Trust SG
 - [PSLE Science Power Pack](https://tutortrust.sg/psle-science-power-pack/): Heat (free), Light, Electrical Systems, Magnets and Forces, Plant and Human Systems, Reproduction and Life Cycles, Food Webs and the Environment; MCQs, data questions and experiment questions with model answers
 - [PSLE English Power Pack](https://tutortrust.sg/psle-english-power-pack/): Grammar (free), Vocabulary, Cloze Passages, Editing, Synthesis and Transformation, Visual Text Comprehension, Comprehension Open-Ended (all of PSLE English Paper 2)
 - [PSLE Chinese Power Pack](https://tutortrust.sg/psle-chinese-power-pack/): 词语与成语 Vocabulary (free), 语文应用 Language Use, 短文填空 Passage Cloze, 完成对话 Dialogue, 阅读理解一 Reading MCQ, 阅读理解二 Reading Open-Ended, 作文好词好句 Composition, with answers explained in Chinese
+
+## Exam results dates in 2027 (MOE tentative windows, checked 2 January 2027)
+- [O-Level results 2027 release date](${BASE}/resources/o-level-results-2027-jae-guide/): between Wed 13 and Fri 15 January 2027; the JAE opens at 4pm on results day for six calendar days; JAE posting results on Tue 2 February 2027 (tentative)
+- [A-Level results 2027 release date](${BASE}/resources/a-level-results-2027-release-date/): between Fri 19 and Tue 23 February 2027; maximum University Admission Score is 70 points
+- [L1R5 and ELR2B2 calculator](${BASE}/l1r5-calculator/) and [JC cut-off points](${BASE}/jc-cut-off-points/)
 
 ## Secondary 1 posting 2026 (results released 18 Dec 2026)
 - [After S1 posting results: what to do next](${BASE}/resources/preparing-for-secondary-1-after-posting-results/): results day checklist, Parents Gateway, booklists, appeals, December holiday plan before Sec 1 starts on 4 Jan 2027
